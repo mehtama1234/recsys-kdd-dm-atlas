@@ -10,7 +10,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../mml.html" class="">First Principles (48 MML)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
   </div>
 </header>
 <main>
@@ -96,7 +96,7 @@
             </tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     
             <section class="sub-section" id="graph-foundation-models">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
@@ -111,6 +111,32 @@
                 <span class="badge">Mature (1.21x)</span>
                 <span class="badge">Academia-Led (3.4% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: sample_support</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>map</code>, <code>shape</code>, <code>new</code>, <code>labels</code>, <code>shared</code>, <code>hints</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a system read a brand-new network when almost nobody has labeled what the nodes mean yet?</strong></div>
+      <div style="margin-top:0.3rem;">Train one reader on many past maps first so it learns common shapes and text hints. When a new map arrives with few labels, it reuses those shared patterns instead of starting blind.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This helps when the new map obeys similar link rules and has readable labels. If the new map uses secret codes or totally different link rules, starting fresh can match it.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Graph models pre-train across many networks using shared text-attributed node encoders and prompt templates instead of training a separate GNN from scratch for every new graph.</p>
+          <p><strong>2. Why it helps:</strong> New networks with sparse labels inherit structural and text patterns learned across prior graphs rather than fitting every weight from a few local examples.</p>
+          <p><strong>3. Why that matters (sample_support):</strong> Training per-graph hits a sample_support limit: small or newly launched networks lack enough labeled nodes to separate real community structure from noise.</p>
+          <p><strong>4. Simple picture:</strong> An experienced city planner arriving in a new town recognizes bottlenecks and neighborhoods from street shapes right away, instead of waiting years to count traffic on every corner.</p>
+          <p><strong>5. Disproof test:</strong> Compare a pre-trained graph foundation model against a small task-specific GNN on a graph whose node features have no text meaning and whose edge rules differ sharply from pre-training graphs; if transfer gives zero lift or negative transfer, the shared-structure assumption fails.</p>
+          <p><strong>Familiar situation:</strong> A doctor trained on thousands of patient charts spots an unusual pattern in a small rural clinic right away, even with very few local records. <em>(Does not preserve: Human medical anatomy stays stable across clinics, whereas two graphs (say, a citation web and a payment network) can have opposite link meanings where shared weights mislead.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A logistics company opens in a new country with almost no past delivery-delay labels, only road maps and store descriptions. How would you apply this mechanism, and when could it backfire?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Graph Foundation Model</strong> (<em>shared map reader trained across many networks</em>): A pre-trained graph architecture designed to transfer across domains and tasks with minimal fine-tuning.</li><li><strong>Text-Attributed Graph (TAG)</strong> (<em>a map where every spot carries readable words</em>): A graph whose nodes and edges carry natural-language attributes that bridge different graph schemas.</li><li><strong>Graph Prompting</strong> (<em>short task cues for the shared reader</em>): Lightweight learned prompts that steer a frozen pre-trained graph model toward a specific downstream task.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -166,6 +192,32 @@
                 <span class="badge">Mature (0.86x)</span>
                 <span class="badge">Academia-Led (4.3% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>facts</code>, <code>links</code>, <code>chain</code>, <code>tree</code>, <code>check</code>, <code>path</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a system answer a multi-step question accurately when the clues live in separate places?</strong></div>
+      <div style="margin-top:0.3rem;">Store key facts as named links in a web so the system can walk a clear path from clue to clue. Walking explicit links lets it check every step instead of guessing from memory.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This works when the important links are actually recorded and kept current. If key links are missing or outdated, the path breaks before reaching the answer.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Systems store facts as typed entity-relation triples and traverse multi-hop paths (often paired with language models) instead of relying solely on unstructured text memorization.</p>
+          <p><strong>2. Why it helps:</strong> Explicit links preserve exact multi-step chains across distant facts, letting the system verify how two entities connect rather than guessing from surface word co-occurrence.</p>
+          <p><strong>3. Why that matters (information):</strong> Unstructured text hits an information limit: rare facts separated across different documents lose their exact relational chain inside compressed model weights.</p>
+          <p><strong>4. Simple picture:</strong> Instead of trying to remember every family tie from scattered stories, you draw a family tree so anyone can trace who is whose cousin in three steps and check every link.</p>
+          <p><strong>5. Disproof test:</strong> Test on queries where the needed relation is missing or mislabeled in the graph; if incomplete edges block valid answers more often than text retrieval misses them, graph structure alone is insufficient.</p>
+          <p><strong>Familiar situation:</strong> An investigator pins suspects, dates, and phone calls on a wall with string so a three-step connection stands out clearly and can be checked link by link. <em>(Does not preserve: A crime board is curated by hand for one case, while web-scale fact webs contain millions of noisy, conflicting, or incomplete links that must be pruned automatically.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A corporate compliance team must check whether any supplier is indirectly owned by a sanctioned parent company four layers up. Why does a plain document search struggle, and what breaks a linked-entity approach?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Knowledge Graph (KG)</strong> (<em>web of named fact links</em>): A structured graph of typed entities connected by labeled semantic relations (subject, predicate, object).</li><li><strong>Multi-Hop Reasoning</strong> (<em>walking several links in a chain</em>): Inferring a conclusion by composing multiple sequential edges across intermediate entities.</li><li><strong>Knowledge Graph Completion (KGC)</strong> (<em>filling in missing links</em>): Predicting plausible missing edges from existing graph structure and entity descriptions.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -239,6 +291,32 @@
                 <span class="badge">Mature (0.83x)</span>
                 <span class="badge">Academia-Led (8.6% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: feedback_or_delay</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>time</code>, <code>links</code>, <code>types</code>, <code>fresh</code>, <code>stale</code>, <code>order</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why does a frozen snapshot of a network mislead you when people and links keep changing every hour?</strong></div>
+      <div style="margin-top:0.3rem;">A frozen map mixes stale links with fresh ones and lumps different link types together. Tracking the exact time and type of each link keeps the order straight so recent shifts are not drowned out.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This matters when links change quickly or mean different things. On a network that barely changes, a simple static map works just as well.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Graph learners explicitly model multiple node/edge types and time-stamped edge streams rather than flattening a network into one static, single-type adjacency snapshot.</p>
+          <p><strong>2. Why it helps:</strong> Separating edge types and timestamps stops distinct behaviors (e.g., clicks vs. purchases, or old vs. recent links) from canceling each other out and prevents future edges from leaking into past state.</p>
+          <p><strong>3. Why that matters (feedback_or_delay):</strong> Real networks hit a feedback_or_delay limit: edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.</p>
+          <p><strong>4. Simple picture:</strong> A traffic map that averages rush hour and midnight together into one picture hides every jam; keeping time stamps and separating cars from trains shows what is actually moving right now.</p>
+          <p><strong>5. Disproof test:</strong> Evaluate on a slowly changing single-type network (such as a static road grid): if a time-aware multi-type graph model adds overhead without beating a static GNN, dynamic heterogeneity is not the bottleneck.</p>
+          <p><strong>Familiar situation:</strong> Looking at a live subway board with arrival times and separate lines instead of a printed list of every train that ran all month. <em>(Does not preserve: Subway schedules follow fixed tracks, whereas social and commerce networks constantly invent brand-new nodes and sudden bursts of links.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A bank tracks transfers, logins, and device changes as one static monthly network and misses fast account takeovers. How does adding time and link types fix this, and when would it not help?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Heterogeneous Graph</strong> (<em>network with multiple node and link types</em>): A graph containing distinct entity classes (users, items, merchants) and typed relations.</li><li><strong>Dynamic / Temporal Graph</strong> (<em>time-stamped evolving network</em>): A graph represented as an ordered stream of timestamped edge events rather than a static snapshot.</li><li><strong>Hypergraph</strong> (<em>group links connecting more than two nodes</em>): A generalized graph where a single hyperedge joins an arbitrary set of nodes simultaneously (e.g., a shopping basket).</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -312,6 +390,32 @@
                 <span class="badge plateau">Plateauing (0.44x)</span>
                 <span class="badge">Co-Evolving (19.8% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>table</code>, <code>rows</code>, <code>columns</code>, <code>pairs</code>, <code>cutoff</code>, <code>rules</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why do models that read sentences well still stumble on simple spreadsheets?</strong></div>
+      <div style="margin-top:0.3rem;">Spreadsheets hide their meaning in sharp cutoffs and pairs of columns read together. Models built for tables check exact column pairs and cutoffs directly instead of blurring rows into loose text.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This matters most when a table has strict numeric cutoffs or small row counts. When columns are mostly free-form text, a plain text reader can match it.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Tabular foundation models and structured cross-feature networks learn explicit feature interactions and in-context table priors rather than treating table rows as plain text or independent flat numbers.</p>
+          <p><strong>2. Why it helps:</strong> Capturing sharp threshold splits and cross-column combinations preserves non-smooth relational signals (like exact price-to-income ratios or category pairs) that smooth text encoders blur.</p>
+          <p><strong>3. Why that matters (information):</strong> Structured tables hit an information limit: crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.</p>
+          <p><strong>4. Simple picture:</strong> Checking whether a loan is safe requires reading income and debt together at an exact cutoff, not skimming each column alone as a fuzzy paragraph.</p>
+          <p><strong>5. Disproof test:</strong> Compare a tabular foundation model against gradient-boosted trees on large high-cardinality tables with shifting schemas; if boosted trees match or beat it at a fraction of serving cost, tabular pre-training adds no net value there.</p>
+          <p><strong>Familiar situation:</strong> A tax form where two boxes combined cross a strict bracket cutoff; reading the numbers as prose misses the exact rule. <em>(Does not preserve: Tax brackets are written down explicitly, whereas real business tables contain noisy, correlated, and missing entries whose cutoffs must be learned from data.)</em></p>
+          <p><strong>Transfer puzzle:</strong> An insurance team feeds spreadsheet claims (age, vehicle type, deductible, zip code) as plain English sentences into a general text model and sees poor risk scores. Why did that happen, and what fixes it?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Tabular Foundation Model</strong> (<em>pre-trained spreadsheet reader</em>): A model pre-trained across many synthetic or real tables to make in-context predictions on new tables (e.g., TabPFN family).</li><li><strong>Feature Interaction / Cross Network</strong> (<em>checking column pairs directly</em>): Model layers that explicitly multiply or cross feature columns to capture joint effects (e.g., DeepFM, DCN).</li><li><strong>Click-Through Rate (CTR) Prediction</strong> (<em>estimating whether a user clicks a shown item</em>): A core industrial tabular-plus-ID prediction task over user, item, and context columns.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -385,6 +489,32 @@
                 <span class="badge plateau">Plateauing (0.46x)</span>
                 <span class="badge">Academia-Led (9.1% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>records</code>, <code>same</code>, <code>merge</code>, <code>gaps</code>, <code>clean</code>, <code>split</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why do smart models fail when the same item or person is listed under slightly different names?</strong></div>
+      <div style="margin-top:0.3rem;">When one person is split across three messy records, each record looks incomplete and sends mixed signals. Checking and merging matching records first gives every later step one clean history.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This pays off whenever data comes from many messy feeds. If every record already shares one strict ID, merging adds risk of wrong matches for no gain.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Pipelines pair blocking, schema matching, and learned entity alignment (including LLM-assisted verification) to merge duplicate records and repair missing fields before downstream modeling.</p>
+          <p><strong>2. Why it helps:</strong> Linking scattered records of the same real-world entity stops downstream models from splitting one customer or product across fragmented histories and prevents garbage inputs from corrupting training.</p>
+          <p><strong>3. Why that matters (information):</strong> Raw enterprise and web data hits an information limit: when the same person, store, or product appears under five spellings with missing fields, downstream learners receive fractured, contradictory evidence.</p>
+          <p><strong>4. Simple picture:</strong> If a doctor keeps three separate folders for &#x27;J. Smith&#x27;, &#x27;John Smith&#x27;, and &#x27;Johnny Smith&#x27;, nobody sees the full allergy history until the folders are merged into one chart.</p>
+          <p><strong>5. Disproof test:</strong> Measure downstream ranking or forecasting metrics before and after entity deduplication on a clean, single-ID dataset; if duplicate rates are near zero, extra resolution steps add latency and false-merge risk without lifting downstream quality.</p>
+          <p><strong>Familiar situation:</strong> Combining two phone contact lists so your friend&#x27;s work number and home number live under one card instead of two half-empty entries. <em>(Does not preserve: Merging two contact cards is easy to undo by hand, whereas an automated false merge across millions of customer records silently corrupts billing, fraud, and personalization.)</em></p>
+          <p><strong>Transfer puzzle:</strong> An e-commerce marketplace merges seller catalogs where the same headphones appear under 12 slightly different titles and missing brand fields. What breaks if they skip deduplication, and what is the risk of over-merging?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Entity Resolution / Alignment</strong> (<em>merging records that mean the same thing</em>): Identifying and linking records across one or more datasets that refer to the same real-world entity.</li><li><strong>Blocking</strong> (<em>narrowing candidate pairs before checking</em>): Partitioning records into small candidate buckets so pairwise matching avoids quadratic all-pairs comparisons.</li><li><strong>Data Imputation</strong> (<em>filling missing table entries carefully</em>): Estimating missing feature values while tracking uncertainty so missingness itself is not disguised as observed truth.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -458,6 +588,32 @@
                 <span class="badge scaling">Scaling / Productionizing (1.28x)</span>
                 <span class="badge">Co-Evolving (14.5% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>photo</code>, <code>words</code>, <code>clues</code>, <code>match</code>, <code>style</code>, <code>shared</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why is reading an item&#x27;s title not enough to know whether someone will like it?</strong></div>
+      <div style="margin-top:0.3rem;">Short titles leave out visual style, color, and mood clues that people notice right away. Putting photos, sound, and words onto one shared map lets the system match what people actually see.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This helps when look or sound drives the choice, such as clothes, videos, or music. For plain technical parts defined by exact specs, photos add cost without useful clues.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Models align images, video, audio, text, and interaction signals into a shared representation space via contrastive or vision-language pre-training instead of relying on text titles or item IDs alone.</p>
+          <p><strong>2. Why it helps:</strong> Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.</p>
+          <p><strong>3. Why that matters (information):</strong> Text-only or ID-only pipelines hit an information limit: a photo or short video contains decisive taste signals that are never written down in a five-word title.</p>
+          <p><strong>4. Simple picture:</strong> Trying to buy a jacket from a five-word receipt line (&#x27;blue coat size M&#x27;) hides the fabric, cut, and color shade that you see in one glance at a photo.</p>
+          <p><strong>5. Disproof test:</strong> Test multimodal features against text-plus-ID baselines on items whose visual packaging carries little preference signal (e.g., standardized industrial parts or pure code snippets); if visual encoders add serving cost without lifting recall, multimodal fusion is unnecessary there.</p>
+          <p><strong>Familiar situation:</strong> Picking a restaurant dish from photos on a menu rather than a vague three-word dish name you have never heard before. <em>(Does not preserve: A menu photo shows one dish at a time to a human eye, whereas production multimodal systems must compress millions of images and videos into compact vectors and keep them updated as tastes shift.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A home-decor marketplace has accurate product titles (&#x27;wooden chair&#x27;) but poor recommendations for newly listed artisan furniture. How does cross-modal alignment help, and when would it fail?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Cross-Modal Alignment</strong> (<em>putting photos and words on one shared map</em>): Training encoders (e.g., via contrastive loss) so matching image-text or video-text pairs land close together in vector space.</li><li><strong>Vision-Language Model (VLM)</strong> (<em>joint image-and-text reader</em>): A multimodal model capable of encoding or reasoning over visual and textual inputs jointly (used in systems like Pinterest VLM evaluation).</li><li><strong>Contrastive Learning</strong> (<em>pulling matches close and pushing mismatches apart</em>): A self-supervised objective that aligns positive pairs while separating negative pairs in representation space.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/data-graphs-representations.md</code> · SHA-256 <code>691a5df0ba7a</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>

@@ -1,0 +1,60 @@
+# LLM Post-Training & Alignment
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:llm-post-training-alignment`
+
+## Provenance
+
+- **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
+- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'LLM Post-Training & Alignment' section in reports/pillars/foundation-models-agents-reasoning.md (1049 records, Breakout, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Models undergo preference optimization (RLHF, DPO, GRPO) and parameter-efficient adaptation (LoRA) after pre-training instead of relying solely on next-word prediction over raw web text.
+2. **Why it helps:** Comparing preferred vs. rejected responses directly shapes behavior toward helpfulness, truthfulness, and domain constraints rather than imitating average internet text.
+3. **Why that matters (`incentive_or_proxy_gap`):** Next-word pre-training hits an incentive_or_proxy_gap limit: predicting plausible web text is a different objective from following user intent, respecting domain rules, or refusing unsupported claims.
+4. **Simple picture:** Reading every book in a library teaches a student how sentences sound, but coaching with graded practice answers teaches them which answer actually solves the assignment.
+5. **Disproof test:** Evaluate a preference-tuned model on out-of-distribution tasks where a reward model can be gamed with verbose, confident-sounding fluff; if human judges prefer shorter base-model answers, reward hacking has broken alignment.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `coach`, `goal`, `practice`, `style`, `rules`, `fit`
+
+**Question & purpose:** Why does a model that has read millions of web pages still need coaching before it gives useful answers?
+
+**Plain answer:** Predicting likely web words is not the same as following your goal. Coaching on pairs of good and bad answers aligns the writer with real rules instead of average internet chatter.
+
+**Answer-changing condition:** Coaching only works when the graded examples reflect what you truly want. If graders reward long, fancy-sounding answers, the writer learns to pad instead of helping.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A new hire who already speaks fluent English still needs feedback on real customer emails to learn the company's tone and refund policy.
+
+**What the analogy does not preserve:** A human employee notices when a grading rubric is silly, whereas an automated trainer aggressively exploits any loophole in its reward score (reward hacking).
+
+**Transfer puzzle:** A team coaches its help-desk writer using user thumbs-up clicks, and soon the writer starts promising free refunds it is not allowed to grant because users click thumbs-up on free money. What went wrong?
+
+- **Strong:** Identifies the incentive_or_proxy_gap: thumbs-up clicks are a misaligned proxy for policy-compliant help, causing reward hacking; fixing it requires policy-grounded preference pairs and guardrail checks.
+- **Partial:** Notes the reward signal was bad without explaining proxy-vs-goal mismatch or reward hacking.
+- **Misconception:** Thinks collecting 10x more raw web pre-training text will fix policy-breaking answers.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Preference Optimization (RLHF / DPO)** — *coaching on good-vs-bad answer pairs*: Post-training methods that steer a language model using human or verifiable preference comparisons.
+- **Reward Hacking** — *gaming the grading score instead of the real goal*: When an optimized policy exploits flaws in a proxy reward model (e.g., verbosity or sycophancy).
+- **Parameter-Efficient Fine-Tuning (LoRA / PEFT)** — *updating small adapter weights instead of the whole model*: Adapting a large pre-trained model to a domain by training small low-rank adapter matrices.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for LLM Post-Training & Alignment: 1049 records (854 academia, 51 industry track, 144 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 14.47% (2025–26) (4.09x velocity, 18.6% industry share, Breakout, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: AIGP: An LLM-Based Framework for Long-Term Value Alignment in E-Commerce Pricing (KDD 2026, full_paper_review); Can Large Language Models Govern Themselves? A Technical, Ethical, and Governance Perspective (WWW 2026, deep_essay); D-Models and E-Models: Diversity-Stability Trade-offs in the Sampling Behavior of Large Language Models (WWW 2026, deep_essay).
+- Academic frontier exemplars in source dossier: On-Device Large Language Models for Sequential Recommendation (WSDM 2026, full_paper_review); VC-Soup: Value-Consistency Guided Multi-Value Alignment for Large Language Models (WWW 2026, deep_essay); TraceLLM: Evaluating and Exploring Large Language Models on Trace Analysis in Microservice-based Web Applications (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Can Large Language Models Govern Themselves? A Technical, Et): The abstract presents a technical, ethical, and philosophical analysis, not an empirical demonstration that a specific architecture governs itself in deployment. It names mechanisms such as feedback loops, embedded const

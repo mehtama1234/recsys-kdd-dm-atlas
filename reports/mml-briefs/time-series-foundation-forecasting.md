@@ -1,0 +1,61 @@
+# Time-Series Foundation Models & Forecasting
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:time-series-foundation-forecasting`
+
+## Provenance
+
+- **Source:** `reports/pillars/time-series-spatiotemporal-anomaly.md`
+- **SHA-256:** `7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Time-Series Foundation Models & Forecasting' section in reports/pillars/time-series-spatiotemporal-anomaly.md (281 records, Plateauing, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Forecasting shifts from per-series ARIMA/ETS fitting to patched transformers and zero-shot time-series foundation models trained across thousands of diverse series with explicit seasonal and exogenous signals.
+2. **Why it helps:** Sharing temporal shapes (weekly cycles, holiday spikes, trend ramps) across many series enables reasonable forecasts for new or short series that lack years of own history.
+3. **Why that matters (`feedback_or_delay`):** Forecasting hits a feedback_or_delay limit: future outcomes are only observed after time passes, and short series cannot reveal annual cycles or rare regime shifts on their own.
+4. **Simple picture:** A new ice-cream shop with only three weeks of receipts borrows seasonal summer-and-winter curves from hundreds of older shops instead of guessing that July sales will last into January.
+5. **Disproof test:** Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows; if simple seasonal persistence matches it on stable series, heavy foundation inference is unnecessary.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `past`, `cycles`, `future`, `short`, `borrow`, `season`
+
+**Question & purpose:** How can you forecast next month's demand for a brand-new product that only has two weeks of history?
+
+**Plain answer:** Two weeks of numbers cannot show yearly seasons or holiday jumps on their own. Borrowing shared wave shapes learned from thousands of older series fills in the missing pattern right away.
+
+**Answer-changing condition:** Borrowing shapes works when the new series follows similar calendar cycles. If a sudden shock or policy change breaks past cycles, no past shape can predict it alone.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Estimating how busy a brand-new beach hotel will be in August by looking at seasonal occupancy curves of nearby hotels.
+
+**What the analogy does not preserve:** Hotels share clear weather seasons, whereas financial or web traffic series experience sudden regime breaks (new competitors, viral shocks) that break borrowed historical shapes.
+
+**Transfer puzzle:** A retail chain uses a pre-trained demand forecaster that predicts every store's weekly sales well, but misses a sudden 3x spike during an unannounced local festival. Why?
+
+- **Strong:** Past time-series shapes address delayed seasonal feedback (feedback_or_delay), but purely historical waves cannot anticipate unobserved external shocks unless exogenous event signals are supplied.
+- **Partial:** Says the model didn't know about the festival without connecting historical wave borrowing to exogenous-event limits.
+- **Misconception:** Thinks training on more historical years of normal weeks will let a forecaster predict unannounced one-off events.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Time-Series Foundation Model** — *shared wave-shape forecaster*: A model pre-trained across large collections of diverse time series to perform zero-shot or few-shot forecasting.
+- **Rolling-Origin Evaluation** — *testing forecasts strictly forward in time*: Repeatedly forecasting future horizons from moving historical cutoffs to prevent future data leakage.
+- **Exogenous Signal** — *outside calendar or event clues*: External known variables (holidays, promotions, weather) that drive spikes invisible in past values alone.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Time-Series Foundation Models & Forecasting: 281 records (265 academia, 5 industry track, 11 industrial lab, 0 engineering blog); share shifted from 4.67% (2022–23) to 3.59% (2025–26) (0.77x velocity, 5.7% industry share, Plateauing, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Macro-Micro Collaborative Learning for Logical Data Center Microservice Indicators Forecasting (WWW 2026, deep_essay); Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Coverage Mapping using Dynamic Graph Attention Networks (WWW 2026, deep_essay); Aura: Universal Multi-dimensional Exogenous Integration for Aviation Time Series (KDD 2026, abstract).
+- Academic frontier exemplars in source dossier: QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting (WWW 2026, full_paper_review); Stationarity-Aware Retrieval-Augmented Time Series Forecasting (KDD 2026, full_paper_review); GFMixer: Decoupled Temporal Gradient and Fourier-Aware Attention for Time Series Forecasting (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Macro-Micro Collaborative Learning for Logical Data Center M): Several assumptions must hold. The Macro Graph must describe real service relationships; if shared-function, backup, or cooperation links are wrong or stale, message passing can spread error. The Micro Matrix must captur
+- Recorded exemplar limit (Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Cov): The claims depend on the multi-level 5G dataset representing the kinds of high-rise environments where the method would be used. If a new building has different materials, layouts, antenna placements, or exterior sensing

@@ -1,0 +1,79 @@
+{
+  "id": "conference_topic:dense-hybrid-retrieval",
+  "title": "Dense & Hybrid Retrieval",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/retrieval-search-ranking.md",
+    "sha256": "847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Dense & Hybrid Retrieval' section in reports/pillars/retrieval-search-ranking.md (129 records, Plateauing, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Search engines combine lexical inverted indexes (BM25 / learned sparse) with dense bi-encoder vector indexes (ANN) instead of relying on exact keyword overlap alone or running slow full-text scorers over the whole corpus.",
+    "why_it_helps": "Pre-computing document vectors and indexing them lets the engine fetch semantically related passages in milliseconds while lexical terms preserve exact names, codes, and rare identifiers.",
+    "why_that_matters": "Web-scale search hits a waiting_or_movement limit: scoring millions of documents deeply per query takes far too long, while pure keyword matching misses paraphrases and pure dense vectors miss exact codes.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A library uses both an alphabetical index card drawer for exact book codes and a topic map for related ideas so you find the right shelf in seconds without reading every book.",
+    "disproof_test": "Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations) and against pure dense retrieval on conceptual queries; if hybrid fusion weights degrade either slice or fail to beat the simpler index, the fusion rule is miscalibrated."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "index",
+        "fast",
+        "exact",
+        "meaning",
+        "blend",
+        "seconds"
+      ],
+      "question_and_purpose": "How can a search box find the right page out of millions in a fraction of a second even when you use different words?",
+      "layer_1_plain_answer": "Exact word indexes are fast for names and codes, while meaning maps catch different wording. Blending both pre-built indexes pulls the right candidates in milliseconds without reading every page live.",
+      "answer_changing_condition": "Blending beats a single index when users mix exact codes with loose questions. If every search is an exact part number, a plain word index is faster and just as good."
+    },
+    "layer_2": {
+      "familiar_situation": "Searching your notes by exact file name when you know it, or by general topic folder when you only remember the idea.",
+      "what_analogy_does_not_preserve": "Human folders hold one topic per file, whereas hybrid vector indexes place every passage in a continuous multi-dimensional space where approximate search can occasionally miss a true nearest neighbor.",
+      "transfer": {
+        "puzzle": "A medical records search tool switched from keyword search to pure meaning-based vector search; doctors now find symptom descriptions easily but miss exact drug dosage codes like 'B12-500'. Why, and how do you fix it?",
+        "rubric": {
+          "strong": "Pure dense vectors compress exact rare tokens/codes; combining lexical (BM25/sparse) and dense retrieval preserves both exact codes and paraphrased symptoms within strict latency limits (waiting_or_movement).",
+          "partial": "Suggests adding keyword search back without explaining why dense vectors drop exact rare codes or how hybrid fusion works.",
+          "misconception": "Assumes making the dense vector model larger will automatically give exact-string lookup reliability."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Bi-Encoder / Dense Retrieval",
+          "plain_anchor": "pre-built meaning map for fast lookup",
+          "definition": "Encoding queries and documents separately into dense vectors so candidates are fetched via approximate nearest neighbor (ANN) search."
+        },
+        {
+          "term": "BM25 / Learned Sparse Retrieval",
+          "plain_anchor": "fast exact-word and weighted-term index",
+          "definition": "Inverted-index retrieval using lexical term statistics (BM25) or neural term expansion (SPLADE)."
+        },
+        {
+          "term": "Hybrid Retrieval",
+          "plain_anchor": "blending exact-word and meaning indexes",
+          "definition": "Combining lexical and dense candidate lists (e.g., via Reciprocal Rank Fusion or learned weights) to cover both exact terms and paraphrases."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Dense & Hybrid Retrieval: 129 records (116 academia, 2 industry track, 11 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 1.53% (2025–26) (0.45x velocity, 10.1% industry share, Plateauing, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching for Industrial Music Search (SIGIR 2026, deep_essay); Semantic Search At LinkedIn (arXiv 2026, abstract); Multilingual Semantic Retrieval for Apple Music Search (RecSys 2026, abstract).",
+          "Academic frontier exemplars in source dossier: Semantic Recall for Vector Search (SIGIR 2026, deep_essay); Recasting Web-Scale Query Suggestion as dense retrieval: Efficient, Up-to-Date, and Context-Aware Suggestions (SIGIR 2026, deep_essay); Scalable Anomaly Detection for Temporal Web Streams via Approximate Nearest Neighbor Search (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching ): The approach depends on having a good domain-specific tokenization strategy for music. If applied to a different domain (books, movies), the tokenization must be redesigned. The pre-computed term expansions can only expa"
+        ]
+      }
+    }
+  }
+}

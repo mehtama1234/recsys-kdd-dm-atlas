@@ -1,0 +1,60 @@
+# Knowledge Graphs & Reasoning
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:knowledge-graphs-reasoning`
+
+## Provenance
+
+- **Source:** `reports/pillars/data-graphs-representations.md`
+- **SHA-256:** `691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Knowledge Graphs & Reasoning' section in reports/pillars/data-graphs-representations.md (115 records, Mature, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Systems store facts as typed entity-relation triples and traverse multi-hop paths (often paired with language models) instead of relying solely on unstructured text memorization.
+2. **Why it helps:** Explicit links preserve exact multi-step chains across distant facts, letting the system verify how two entities connect rather than guessing from surface word co-occurrence.
+3. **Why that matters (`information`):** Unstructured text hits an information limit: rare facts separated across different documents lose their exact relational chain inside compressed model weights.
+4. **Simple picture:** Instead of trying to remember every family tie from scattered stories, you draw a family tree so anyone can trace who is whose cousin in three steps and check every link.
+5. **Disproof test:** Test on queries where the needed relation is missing or mislabeled in the graph; if incomplete edges block valid answers more often than text retrieval misses them, graph structure alone is insufficient.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `facts`, `links`, `chain`, `tree`, `check`, `path`
+
+**Question & purpose:** How can a system answer a multi-step question accurately when the clues live in separate places?
+
+**Plain answer:** Store key facts as named links in a web so the system can walk a clear path from clue to clue. Walking explicit links lets it check every step instead of guessing from memory.
+
+**Answer-changing condition:** This works when the important links are actually recorded and kept current. If key links are missing or outdated, the path breaks before reaching the answer.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** An investigator pins suspects, dates, and phone calls on a wall with string so a three-step connection stands out clearly and can be checked link by link.
+
+**What the analogy does not preserve:** A crime board is curated by hand for one case, while web-scale fact webs contain millions of noisy, conflicting, or incomplete links that must be pruned automatically.
+
+**Transfer puzzle:** A corporate compliance team must check whether any supplier is indirectly owned by a sanctioned parent company four layers up. Why does a plain document search struggle, and what breaks a linked-entity approach?
+
+- **Strong:** Explains that multi-hop ownership chains are fragmented across filings (information limit), so explicit entity-link traversal solves multi-step verification, while missing shell-company filings break the chain.
+- **Partial:** Suggests building an ownership database without explaining why multi-hop links beat keyword search or how missing links fail.
+- **Misconception:** Assumes a bigger text search bar will automatically connect four separate ownership filings.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Knowledge Graph (KG)** — *web of named fact links*: A structured graph of typed entities connected by labeled semantic relations (subject, predicate, object).
+- **Multi-Hop Reasoning** — *walking several links in a chain*: Inferring a conclusion by composing multiple sequential edges across intermediate entities.
+- **Knowledge Graph Completion (KGC)** — *filling in missing links*: Predicting plausible missing edges from existing graph structure and entity descriptions.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Knowledge Graphs & Reasoning: 115 records (110 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.5% (2025–26) (0.86x velocity, 4.3% industry share, Mature, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings (KDD 2026, deep_essay); GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations (KDD 2026, title); Knowledge Graph-Enhanced Long-CoT for Complex Biomolecular Reasoning (KDD 2026, title).
+- Academic frontier exemplars in source dossier: CompTox Ontology: Leveraging Knowledge Graphs for PFAS Monitoring and Decision-Making (WWW 2026, deep_essay); DSTAG: A Semantic Tag-Enhanced Dual-Graph Convolutional Network for Temporal Knowledge Graph Completion (WWW 2026, deep_essay); OntoEL: Neuro-Symbolic Biomedical Entity Linking with Differentiable Fuzzy EL&#8869; Reasoning (SIGIR 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Improving Enzyme Prediction with Chemical Reaction Equations): The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The

@@ -1,0 +1,59 @@
+# Graph Foundation Models
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:graph-foundation-models`
+
+## Provenance
+
+- **Source:** `reports/pillars/data-graphs-representations.md`
+- **SHA-256:** `691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Graph Foundation Models' section in reports/pillars/data-graphs-representations.md (29 records, Mature, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Graph models pre-train across many networks using shared text-attributed node encoders and prompt templates instead of training a separate GNN from scratch for every new graph.
+2. **Why it helps:** New networks with sparse labels inherit structural and text patterns learned across prior graphs rather than fitting every weight from a few local examples.
+3. **Why that matters (`sample_support`):** Training per-graph hits a sample_support limit: small or newly launched networks lack enough labeled nodes to separate real community structure from noise.
+4. **Simple picture:** An experienced city planner arriving in a new town recognizes bottlenecks and neighborhoods from street shapes right away, instead of waiting years to count traffic on every corner.
+5. **Disproof test:** Compare a pre-trained graph foundation model against a small task-specific GNN on a graph whose node features have no text meaning and whose edge rules differ sharply from pre-training graphs; if transfer gives zero lift or negative transfer, the shared-structure assumption fails.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `map`, `shape`, `new`, `labels`, `shared`, `hints`
+
+**Question & purpose:** How can a system read a brand-new network when almost nobody has labeled what the nodes mean yet?
+
+**Plain answer:** Train one reader on many past maps first so it learns common shapes and text hints. When a new map arrives with few labels, it reuses those shared patterns instead of starting blind.
+
+**Answer-changing condition:** This helps when the new map obeys similar link rules and has readable labels. If the new map uses secret codes or totally different link rules, starting fresh can match it.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A doctor trained on thousands of patient charts spots an unusual pattern in a small rural clinic right away, even with very few local records.
+
+**What the analogy does not preserve:** Human medical anatomy stays stable across clinics, whereas two graphs (say, a citation web and a payment network) can have opposite link meanings where shared weights mislead.
+
+**Transfer puzzle:** A logistics company opens in a new country with almost no past delivery-delay labels, only road maps and store descriptions. How would you apply this mechanism, and when could it backfire?
+
+- **Strong:** Pre-train a shared route-and-store reader on mature countries to overcome scarce local labels, and warn that opposite local rules (e.g., different holiday or traffic norms) can cause negative transfer.
+- **Partial:** Suggests reusing models from older countries, but omits why scarce local labels are the limit or when cross-country transfer fails.
+- **Misconception:** Claims adding more layers to a model trained only on the new country's tiny dataset will solve the missing-label problem.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Graph Foundation Model** — *shared map reader trained across many networks*: A pre-trained graph architecture designed to transfer across domains and tasks with minimal fine-tuning.
+- **Text-Attributed Graph (TAG)** — *a map where every spot carries readable words*: A graph whose nodes and edges carry natural-language attributes that bridge different graph schemas.
+- **Graph Prompting** — *short task cues for the shared reader*: Lightweight learned prompts that steer a frozen pre-trained graph model toward a specific downstream task.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Graph Foundation Models: 29 records (28 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.29% (2022–23) to 0.36% (2025–26) (1.21x velocity, 3.4% industry share, Mature, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Neighbor-enhanced Graph Pre-training and Prompt Learning Framework for Fraud Detection (CIKM 2025, title).
+- Academic frontier exemplars in source dossier: Text-attributed Graph Condensation via Text Selection and Attribute Matching (WWW 2026, deep_essay); Towards Graph Foundation Model: Node Feature Transfer Invariant Modeling on General Graphs (WWW 2026, deep_essay); ParaFormer: A Generalized PageRank Graph Transformer for Graph Representation Learning (WSDM 2025, abstract).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.

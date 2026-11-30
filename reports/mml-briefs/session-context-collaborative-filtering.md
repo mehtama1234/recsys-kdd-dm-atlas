@@ -1,0 +1,61 @@
+# Session, Context & Collaborative Filtering
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:session-context-collaborative-filtering`
+
+## Provenance
+
+- **Source:** `reports/pillars/recommender-systems-personalization.md`
+- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Session, Context & Collaborative Filtering' section in reports/pillars/recommender-systems-personalization.md (804 records, Scaling / Productionizing, Industry-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Context-aware and session-based recommenders condition collaborative filtering on immediate session intent, time, and location (e.g., next-POI, current basket) instead of relying on a single timeless user vector.
+2. **Why it helps:** Separating right-now context from long-term averages lets the system distinguish a weekday commute from a weekend family trip or a gift purchase for someone else.
+3. **Why that matters (`information`):** Static collaborative filtering hits an information limit: averaging all past behavior into one timeless user profile erases immediate context that completely changes what is relevant right now.
+4. **Simple picture:** A waiter notices whether you walked in alone at 7 a.m. for quick coffee or arrived with six friends at 8 p.m. for dinner, rather than serving you your average meal every time.
+5. **Disproof test:** Compare context-conditioned scoring against static collaborative filtering on a single-context utility (e.g., B2B parts reordering); if time/location context adds zero lift, static co-occurrence captures the signal.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `now`, `place`, `mood`, `group`, `average`, `session`
+
+**Question & purpose:** Why does knowing what you liked last week fail if the app ignores what you are doing right now?
+
+**Plain answer:** One lifetime average blurs your workday habits, weekend trips, and gift shopping together. Reading your current session, time, and place picks what fits right now instead of your blended average.
+
+**Answer-changing condition:** Session context matters whenever the same person wears different hats during the week. If a user always uses an app for one fixed task, context adds little.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A map app suggesting coffee shops at 8 a.m. near your train station and dinner spots at 7 p.m. near home.
+
+**What the analogy does not preserve:** Time of day is obvious, whereas inferring whether a shopping session is a gift for someone else or a personal purchase is noisy and easily misread.
+
+**Transfer puzzle:** A parent uses their shopping account for one evening to buy a birthday toy for a nephew, and their homepage is flooded with toys for weeks. How does session-aware modeling prevent this?
+
+- **Strong:** Separating short-term session intent from long-term user profiles prevents transient context (a gift session) from corrupting the permanent profile (information limit).
+- **Partial:** Suggests ignoring one-off clicks without distinguishing session-level state from long-term preference state.
+- **Misconception:** Thinks collaborative filtering needs more historical years of data to ignore a single gift session.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Collaborative Filtering (CF)** — *matching people with similar past picks*: Predicting preferences from patterns across many users' interaction matrices.
+- **Session-Based Recommendation** — *reading the current visit's intent*: Modeling short, anonymous or transient interaction sequences to capture right-now intent.
+- **Context-Aware / Next-POI Recommendation** — *factoring in time and place*: Conditioning item or location predictions on temporal, spatial, and situational context.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Session, Context & Collaborative Filtering: 804 records (625 academia, 69 industry track, 110 industrial lab, 0 engineering blog); share shifted from 21.61% (2022–23) to 7.78% (2025–26) (0.36x velocity, 22.3% industry share, Scaling / Productionizing, Industry-Led).
+- Industrial-lab & industry-track exemplars in source dossier: ONeRec: Towards Openness-Aware and Adaptive Proactive News Recommendation (WWW 2026, deep_essay); An Action-Aware Generative Sequence Modeling for Short Video Recommendation (SIGIR 2026, deep_essay); From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation (KDD 2026, deep_essay).
+- Academic frontier exemplars in source dossier: Unleashing the Potential of Neighbors: Diffusion-based Latent Neighbor Generation for Session-based Recommendation (KDD 2026, deep_essay); ZoRRO: A Zero-Weight Personalized Recommender System for Scalable News Recommendation (SIGIR 2026, deep_essay); Multi-Perspective Driven Expected Location Preferences for Next POI Recommendations (SIGIR 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (ONeRec: Towards Openness-Aware and Adaptive Proactive News R): Several assumptions have to hold. Reading history must actually reveal openness to novelty, not just reflect what the site previously exposed or what happened to be available. The target news direction must be chosen res
+- Recorded exemplar limit (An Action-Aware Generative Sequence Modeling for Short Video): The method assumes that action sequences are predictable from historical sequences, which may not hold if user behavior is highly exploratory or influenced by external factors. The model requires rich action histories to

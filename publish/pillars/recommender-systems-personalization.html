@@ -10,7 +10,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../mml.html" class="">First Principles (48 MML)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
   </div>
 </header>
 <main>
@@ -96,7 +96,7 @@
             </tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     
             <section class="sub-section" id="generative-recommendation-semantic-ids">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
@@ -111,6 +111,32 @@
                 <span class="badge breakout">Breakout (9.95x)</span>
                 <span class="badge industry">Industry-Led (56.3% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>code</code>, <code>shelf</code>, <code>guess</code>, <code>new</code>, <code>hand-off</code>, <code>list</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a service pick the right next video or song from millions of choices when new items arrive every minute?</strong></div>
+      <div style="margin-top:0.3rem;">Give each item a short multi-part code where similar items share the first parts, like a library shelf address. Then let one reader look at your past list and spell out the next code step by step. This avoids blank guesses on new items and stops good picks from being dropped at a hand-off.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This only pays off when new items share clear traits with old ones and the shelf map stays fresh. If the catalog rarely changes or the map goes stale, a plain lookup list can match it for less work.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Systems replace flat random item ID lookup tables and separate retrieve-then-rerank funnels with hierarchical multi-token item codes (Semantic IDs) and a single sequence model that directly generates the next item code from a user&#x27;s action history (e.g., TIGER&#x27;s RQ-VAE codes, Meta HSTU&#x27;s unified action transduction, Kuaishou OneRec&#x27;s encoder-decoder with preference alignment, and Meituan MTGR&#x27;s hybrid cross-feature generator).</p>
+          <p><strong>2. Why it helps:</strong> Two concrete causal shifts occur: (1) because similar items share leading code tokens, brand-new or rare items inherit meaning from neighboring items instead of starting from an unlearned flat ID row; and (2) generating the recommendation inside one model removes the hand-off where an upstream candidate filter discards items before a downstream ranker can score them.</p>
+          <p><strong>3. Why that matters (information):</strong> Recommendation systems hit a fundamental information limit: flat random IDs carry zero shared structure until an exact item gathers many clicks, and multi-stage funnels discard candidate context at each stage boundary. Shared hierarchical codes preserve similarity information across sparse or newly uploaded items, while unified generation keeps full sequence context intact through the final selection.</p>
+          <p><strong>4. Simple picture:</strong> Imagine a huge library where every new book gets a random ticket number from 1 to 10 million, and one clerk hands 50 guesses to a second clerk who can only rank those 50. Replacing random tickets with a four-part shelf address lets a single librarian read your past reading list, immediately understand brand-new books from their leading shelf digits, and spell out the exact shelf address without losing the right book at a hand-off.</p>
+          <p><strong>5. Disproof test:</strong> Hold compute budget, catalog size, and real-time context features fixed, and test on (a) a stable catalog with abundant clicks per item or (b) a fast-churning catalog without periodic codebook retraining. If hierarchical code generation fails to beat a tuned flat-ID retrieve-and-rank stack once cold-start churn and codebook staleness are measured, the information-preservation advantage does not hold in that regime.</p>
+          <p><strong>Familiar situation:</strong> A bookstore labels every book with a four-part shelf address (section, topic, subtopic, author) instead of a random barcode number. Even when a brand-new cookbook arrives with zero sales history, its shelf address immediately tells the clerk what it resembles and which regular readers will want it. <em>(Does not preserve: Physical library shelf addresses are set by humans and stay valid for decades. Learned item codes drift as short-video trends and catalogs churn, and a generator can spell an address that matches no real item unless decoding is constrained to valid codes.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A busy hospital triage desk assigns every incoming case a random serial number and asks a junior intake clerk to hand a shortlist of 20 numbers to a specialist. Rare symptom combinations have almost no past serial matches. Using the same mechanism, how would you redesign the case code and routing step, and when could your redesign fail?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Semantic ID</strong> (<em>multi-part shelf address</em>): A short tuple of discrete tokens quantized from an item&#x27;s content or collaborative representation so semantically similar items share leading token prefixes.</li><li><strong>RQ-VAE Codebook</strong> (<em>the chart that assigns shelf addresses</em>): A residual-quantized variational autoencoder that maps continuous item features into hierarchical discrete codes (introduced in Google&#x27;s TIGER).</li><li><strong>Constrained Decoding / Decoding Trie</strong> (<em>blocking fake shelf addresses</em>): A prefix tree restricting autoregressive token generation to valid codes that correspond to actual items in the live catalog (studied in RecSys 2026 Bonsai).</li><li><strong>Unified Generative Recommender</strong> (<em>one reader with no hand-off</em>): An encoder-decoder or sequential transducer model (e.g., Meta HSTU, Kuaishou OneRec, Meituan MTGR) that replaces separate retrieval and reranking stages with direct sequence-to-code generation.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -184,6 +210,32 @@
                 <span class="badge scaling">Scaling / Productionizing (0.67x)</span>
                 <span class="badge">Co-Evolving (20.8% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: waiting_or_movement</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>history</code>, <code>memory</code>, <code>recent</code>, <code>binge</code>, <code>compress</code>, <code>fast</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why does one random weekend binge ruin your feed, and why can&#x27;t apps just read your whole five-year history every second?</strong></div>
+      <div style="margin-top:0.3rem;">Short memory lets one odd binge wipe out your real tastes, but reading thousands of old actions live is too slow. Compressing old history into compact highlights keeps long-term memory fast.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Long memory pays off when your tastes repeat over months. For breaking news or one-off errands, recent clicks matter far more than last year&#x27;s history.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Recommenders model thousands of ordered lifelong user actions using compressed subsequences, hierarchical transformers, or state-space models instead of looking only at the last 20–50 clicks.</p>
+          <p><strong>2. Why it helps:</strong> Longer action histories preserve recurring seasonal tastes and distinct multi-interest clusters rather than letting one recent binge overwrite a user&#x27;s long-term profile.</p>
+          <p><strong>3. Why that matters (waiting_or_movement):</strong> Lifelong user modeling hits a waiting_or_movement limit: running full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets, forcing compression or state-space architectures.</p>
+          <p><strong>4. Simple picture:</strong> A friend who has known you for five years remembers you love jazz and hiking even if you spent one weekend watching plumbing tutorials, whereas a stranger only sees the plumbing videos.</p>
+          <p><strong>5. Disproof test:</strong> Compare a 10,000-event lifelong sequence model against a 50-event recent-window model on fast-changing impulse categories (e.g., breaking news); if old history adds noise or latency without lifting retention, short windows suffice.</p>
+          <p><strong>Familiar situation:</strong> Keeping a one-page summary of your past medical history at the front of a thick binder so a doctor sees the big picture in ten seconds. <em>(Does not preserve: A medical summary is curated carefully for lasting facts, whereas automated sequence compressors can accidentally discard a rare interest or freeze outdated tastes from years ago.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A streaming service caches a user&#x27;s 2-year taste summary to save serving time, but after the user&#x27;s kids stop watching cartoons, the feed still pushes cartoons for months. What is the trade-off?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Lifelong User Behavior Modeling</strong> (<em>remembering years of actions without slowing down</em>): Retrieving or compressing thousands of historical user interactions per request (e.g., SIM, TWIN, Netflix foundation recsys).</li><li><strong>Sequential Recommendation</strong> (<em>predicting the next item from ordered history</em>): Modeling user interactions as an ordered sequence (e.g., SASRec, Mamba/state-space, HSTU).</li><li><strong>Interest Over-Smoothing</strong> (<em>blending distinct hobbies into bland averages</em>): Collapsing a user&#x27;s separate interests (e.g., cooking and fitness) into one muddled vector.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -257,6 +309,32 @@
                 <span class="badge scaling">Scaling / Productionizing (2.6x)</span>
                 <span class="badge industry">Industry-Led (43.2% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: incentive_or_proxy_gap</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>balance</code>, <code>whole</code>, <code>page</code>, <code>clicks</code>, <code>variety</code>, <code>return</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why shouldn&#x27;t a feed just show the ten items you are most likely to click right now?</strong></div>
+      <div style="margin-top:0.3rem;">Picking ten items by click chance alone fills your screen with repeats and clickbait. Scoring the whole page at once balances clicks, variety, and fresh picks so you actually want to return.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Whole-page balancing helps when items compete for the same screen and repeat choices bore people. If you only need one exact answer, variety just gets in the way.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Rankers jointly optimize multiple signals (clicks, dwell time, completion, satisfaction, diversity, freshness) across a whole page/slate rather than greedily picking the top-K single-item click probabilities.</p>
+          <p><strong>2. Why it helps:</strong> Optimizing the whole slate balances competing goals and prevents ten near-identical clickbait items from crowding out discovery, novelty, and long-term return.</p>
+          <p><strong>3. Why that matters (incentive_or_proxy_gap):</strong> Single-metric ranking hits an incentive_or_proxy_gap limit: short-term click probability is a noisy proxy for true satisfaction, so greedily maximizing it degrades diversity and long-term user retention.</p>
+          <p><strong>4. Simple picture:</strong> A great DJ does not play your single favorite song ten times in a row; they sequence familiar hits, fresh tracks, and different tempos across the whole set.</p>
+          <p><strong>5. Disproof test:</strong> Track 14-day voluntary return and satisfaction alongside immediate clicks when tuning multi-objective weights; if a diversity boost lowers clicks without lifting return or satisfaction, the proxy weights are mis-specified.</p>
+          <p><strong>Familiar situation:</strong> Packing a balanced lunchbox with a main dish, fruit, and water instead of five identical chocolate bars, even if chocolate wins every one-on-one vote. <em>(Does not preserve: Nutrition rules are known in advance, whereas apps must guess how to weight clicks, watch time, and diversity without directly observing true user happiness.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A news app optimizes only click-through rate and sees clicks rise 8% in week 1, while 30-day active readers drop 4%. Why did that happen, and how does slate ranking address it?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Multi-Objective Ranking</strong> (<em>balancing several goals at once</em>): Combining predictions for distinct outcomes (CTR, watch time, completion, satisfaction, diversity) via learned or Pareto-optimal weights.</li><li><strong>Slate / Whole-Page Optimization</strong> (<em>scoring the full screen as one list</em>): Evaluating item interactions, redundancy, and layout position across an entire displayed slate rather than item by item.</li><li><strong>Proxy-Outcome Gap</strong> (<em>clicks do not equal lasting satisfaction</em>): The divergence between easily logged short-term engagement metrics and true long-term user welfare.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -330,6 +408,32 @@
                 <span class="badge scaling">Scaling / Productionizing (0.82x)</span>
                 <span class="badge industry">Industry-Led (23.5% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: sample_support</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>new</code>, <code>empty</code>, <code>bridge</code>, <code>other</code>, <code>clues</code>, <code>start</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a service recommend anything useful to a brand-new user or a newly uploaded item with zero clicks?</strong></div>
+      <div style="margin-top:0.3rem;">With zero clicks, a plain history table is completely blank. Borrowing clues from item descriptions or from what the person liked in a related area gives a sensible starting point right away.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Borrowing clues only works when tastes actually carry over between areas. If two areas have unrelated tastes, borrowing can steer new users the wrong way.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and leverage content/LLM priors instead of waiting for interaction counts to accumulate on every new user or item.</p>
+          <p><strong>2. Why it helps:</strong> Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.</p>
+          <p><strong>3. Why that matters (sample_support):</strong> Collaborative filtering hits a sample_support limit: with zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.</p>
+          <p><strong>4. Simple picture:</strong> When a friend moves to a new city and asks for restaurant tips, you use what they loved back home plus menu descriptions instead of waiting until they have tried 30 local spots.</p>
+          <p><strong>5. Disproof test:</strong> Test cross-domain transfer between two weakly correlated domains (e.g., grocery staples → music taste); if transferred priors hurt cold-start accuracy relative to a simple popularity-plus-content baseline, negative transfer is occurring.</p>
+          <p><strong>Familiar situation:</strong> A librarian recommending a mystery podcast to a first-time podcast listener because they know she borrows detective novels every week. <em>(Does not preserve: A librarian asks permission and sees only one bridge, whereas automated cross-domain transfer can leak private signals across apps or amplify noise when domains barely overlap.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A super-app transfers a user&#x27;s ride-hailing destination history directly into its music recommender for new listeners and sees worse song skips. Why did transfer fail?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Cold-Start Problem</strong> (<em>starting with zero clicks</em>): Making predictions for new users or newly added items that lack prior interaction history.</li><li><strong>Cross-Domain Recommendation (CDR)</strong> (<em>bridging tastes across related areas</em>): Transferring user or item representations from a data-rich source domain to a sparse target domain.</li><li><strong>Negative Transfer</strong> (<em>when borrowed clues hurt instead of help</em>): Degradation in target-domain accuracy caused by transferring mismatched patterns from an unrelated source domain.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -403,6 +507,32 @@
                 <span class="badge">Mature (1.01x)</span>
                 <span class="badge">Co-Evolving (19.1% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>tell</code>, <code>why</code>, <code>skip</code>, <code>steer</code>, <code>mood</code>, <code>clear</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why is letting people say what they want in plain words so different from guessing from silent clicks?</strong></div>
+      <div style="margin-top:0.3rem;">A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Talking helps when you have a specific mood or constraint you can name. When you just want to lean back and scroll effortlessly, typing feels like extra chores.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.</p>
+          <p><strong>2. Why it helps:</strong> Explicit natural-language feedback resolves ambiguity in one turn (e.g., &#x27;same vibe, less intense, under 30 minutes&#x27;) that would take dozens of implicit skips to infer.</p>
+          <p><strong>3. Why that matters (information):</strong> Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).</p>
+          <p><strong>4. Simple picture:</strong> Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them &#x27;no meat, something spicy&#x27;.</p>
+          <p><strong>5. Disproof test:</strong> Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning.</p>
+          <p><strong>Familiar situation:</strong> Telling a music store clerk &#x27;something upbeat for running, no lyrics&#x27; instead of listening to twenty random tracks and shaking your head. <em>(Does not preserve: A store clerk never invents albums that do not exist, whereas language-based recommendation agents can hallucinate nonexistent catalog items unless strictly grounded to live inventory.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Conversational Recommender System (CRS)</strong> (<em>steering recommendations by talking</em>): A dialogue-driven recommender that elicits preferences, explains picks, and refines suggestions across turns.</li><li><strong>Implicit Feedback Ambiguity</strong> (<em>a skip does not say why</em>): The lack of explicit negative-reason signal in click/skip logs.</li><li><strong>Matched-Experience Ablation</strong> (<em>testing the engine without changing the screen</em>): An experimental control holding the user interface constant while swapping only the underlying model or training loop.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -476,6 +606,32 @@
                 <span class="badge scaling">Scaling / Productionizing (0.36x)</span>
                 <span class="badge industry">Industry-Led (22.3% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>now</code>, <code>place</code>, <code>mood</code>, <code>group</code>, <code>average</code>, <code>session</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why does knowing what you liked last week fail if the app ignores what you are doing right now?</strong></div>
+      <div style="margin-top:0.3rem;">One lifetime average blurs your workday habits, weekend trips, and gift shopping together. Reading your current session, time, and place picks what fits right now instead of your blended average.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Session context matters whenever the same person wears different hats during the week. If a user always uses an app for one fixed task, context adds little.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Context-aware and session-based recommenders condition collaborative filtering on immediate session intent, time, and location (e.g., next-POI, current basket) instead of relying on a single timeless user vector.</p>
+          <p><strong>2. Why it helps:</strong> Separating right-now context from long-term averages lets the system distinguish a weekday commute from a weekend family trip or a gift purchase for someone else.</p>
+          <p><strong>3. Why that matters (information):</strong> Static collaborative filtering hits an information limit: averaging all past behavior into one timeless user profile erases immediate context that completely changes what is relevant right now.</p>
+          <p><strong>4. Simple picture:</strong> A waiter notices whether you walked in alone at 7 a.m. for quick coffee or arrived with six friends at 8 p.m. for dinner, rather than serving you your average meal every time.</p>
+          <p><strong>5. Disproof test:</strong> Compare context-conditioned scoring against static collaborative filtering on a single-context utility (e.g., B2B parts reordering); if time/location context adds zero lift, static co-occurrence captures the signal.</p>
+          <p><strong>Familiar situation:</strong> A map app suggesting coffee shops at 8 a.m. near your train station and dinner spots at 7 p.m. near home. <em>(Does not preserve: Time of day is obvious, whereas inferring whether a shopping session is a gift for someone else or a personal purchase is noisy and easily misread.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A parent uses their shopping account for one evening to buy a birthday toy for a nephew, and their homepage is flooded with toys for weeks. How does session-aware modeling prevent this?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Collaborative Filtering (CF)</strong> (<em>matching people with similar past picks</em>): Predicting preferences from patterns across many users&#x27; interaction matrices.</li><li><strong>Session-Based Recommendation</strong> (<em>reading the current visit&#x27;s intent</em>): Modeling short, anonymous or transient interaction sequences to capture right-now intent.</li><li><strong>Context-Aware / Next-POI Recommendation</strong> (<em>factoring in time and place</em>): Conditioning item or location predictions on temporal, spatial, and situational context.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/recommender-systems-personalization.md</code> · SHA-256 <code>d41dde3d597f</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>

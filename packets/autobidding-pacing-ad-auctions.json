@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:autobidding-pacing-ad-auctions",
+  "title": "Autobidding, Pacing & Ad Auctions",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/causal-auctions-ads-marketplaces.md",
+    "sha256": "21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Autobidding, Pacing & Ad Auctions' section in reports/pillars/causal-auctions-ads-marketplaces.md (110 records, Scaling / Productionizing, Industry-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Ad platforms replace myopic per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB) that pace spend across the full day under strict ROI and budget constraints.",
+    "why_it_helps": "Planning bids across the entire horizon avoids burning the daily budget on expensive morning auctions and balances winning impressions against ROI targets.",
+    "why_that_matters": "Real-time ad auctions hit a boundary_constraint limit: every advertiser has a hard daily budget and ROI floor competing against other strategic bidders whose prices shift hour by hour.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Going to a day-long estate auction with a strict $500 envelope means saving bids for afternoon bargains instead of spending all $500 in the first ten minutes.",
+    "disproof_test": "Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids simultaneously; if offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "budget",
+        "pace",
+        "bid",
+        "day",
+        "limit",
+        "rivals"
+      ],
+      "question_and_purpose": "Why can't an ad bidder just pay what each click is worth on every single auction?",
+      "layer_1_plain_answer": "A hard daily budget means overspending early leaves nothing for better bargains later in the day. Pacing bids across the whole day balances winning good spots while staying inside budget and return limits.",
+      "answer_changing_condition": "Trajectory pacing works well when daily traffic patterns are steady. When rival bidders suddenly change tactics at the same time, yesterday's price curve breaks."
+    },
+    "layer_2": {
+      "familiar_situation": "Pacing your energy over a full marathon so you do not sprint the first mile and walk the last ten.",
+      "what_analogy_does_not_preserve": "In a marathon your own legs set the limit, whereas in ad auctions every rival's pacing strategy directly changes the price you have to pay.",
+      "transfer": {
+        "puzzle": "An ad team trains a new auto-bidder on last month's logged auction prices and sees +15% simulated revenue, but live revenue rises only +1% once rolled out to all advertisers. Why?",
+        "rubric": {
+          "strong": "Logged auctions assume fixed rival prices; under hard budget/ROI constraints (boundary_constraint), rolling out an aggressive bidder to everyone shifts market clearing prices (equilibrium effect).",
+          "partial": "Notes competitors reacted without explaining logged-price simulation bias vs. multi-agent equilibrium.",
+          "misconception": "Assumes offline replay against historical winning prices accurately predicts market-wide rollout revenue."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Auto-Bidding & Budget Pacing",
+          "plain_anchor": "spreading a fixed budget across the day's auctions",
+          "definition": "Automated bidding policies optimizing conversions/GMV subject to hard daily budget and ROI/CPA constraints."
+        },
+        {
+          "term": "Generative Auto-Bidding (e.g., AIGB)",
+          "plain_anchor": "planning whole-day bid trajectories with diffusion",
+          "definition": "Modeling sequential bidding as conditional trajectory generation trained on logged auction histories."
+        },
+        {
+          "term": "Market Equilibrium Shift",
+          "plain_anchor": "prices change when everyone upgrades their bidder",
+          "definition": "Feedback effect where deploying a new bidding strategy alters auction clearing prices for all participants."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Autobidding, Pacing & Ad Auctions: 110 records (70 academia, 12 industry track, 28 industrial lab, 0 engineering blog); share shifted from 1.17% (2022–23) to 1.42% (2025–26) (1.2x velocity, 36.4% industry share, Scaling / Productionizing, Industry-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: AIGB / Generative Auto-Bidding in Online Advertising Auctions (NeurIPS 2024, deployed_system); Generative Auto-Bidding with Unified Modeling and Exploration (SIGIR 2026, deep_essay); Q-Regularized Generative Auto-Bidding: From Suboptimal Trajectories to Optimal Policies (KDD 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: TAR: Generative Auto-Bidding and Budget Pacing via Multi-Scale Trajectory Modeling (SIGIR 2026, deep_essay); LBM: Hierarchical Large Auto-Bidding Model via Reasoning and Acting (WWW 2026, deep_essay); AHBid: An Adaptable Hierarchical Bidding Framework for Cross-Channel Advertising (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (AIGB / Generative Auto-Bidding in Online Advertising Auction): Offline-to-online market equilibrium shifts when multiple advertisers adopt generative bidders simultaneously.",
+          "Recorded exemplar limit (Generative Auto-Bidding with Unified Modeling and Exploratio): This approach has limitations that should be understood. It assumes certain properties of input data that may not always hold. It depends on quality of structure and relationships being correctly extracted. If source inf"
+        ]
+      }
+    }
+  }
+}

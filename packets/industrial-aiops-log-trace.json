@@ -1,0 +1,79 @@
+{
+  "id": "conference_topic:industrial-aiops-log-trace",
+  "title": "Industrial & AIOps Log/Trace Mining",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/time-series-spatiotemporal-anomaly.md",
+    "sha256": "7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Industrial & AIOps Log/Trace Mining' section in reports/pillars/time-series-spatiotemporal-anomaly.md (50 records, Mature, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "AIOps pipelines parse unstructured system logs, distributed microservice traces, and metrics jointly (often with LLM-assisted root-cause localization) instead of relying on brittle hand-written regex alerts.",
+    "why_it_helps": "Correlating call-graph traces with log anomalies pinpoints the single failing upstream service rather than burying engineers under hundreds of cascading downstream symptom alerts.",
+    "why_that_matters": "Modern cloud systems hit an information limit: one failing database triggers thousands of noisy downstream timeouts across microservices, hiding the true root cause inside raw log volume.",
+    "fundamental_limit": "information",
+    "simple_picture": "When one circuit breaker trips in a house, ten appliances turn off at once; tracing the wiring diagram leads you straight to the breaker box instead of repairing ten working lamps.",
+    "disproof_test": "Inject novel fault types (unseen latency spikes, partial packet loss) into a microservice testbed and measure time-to-root-cause against simple service-dependency rule alerts; if the model only spots previously seen log templates, it has memorized past outages rather than causal traces."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "logs",
+        "trace",
+        "root",
+        "noise",
+        "chain",
+        "fault"
+      ],
+      "question_and_purpose": "When a big web app slows down and fires 500 alarms at once, how do engineers find the one broken piece?",
+      "layer_1_plain_answer": "One broken part causes a chain of alarms across every service that calls it. Following the call trace back through the noise points straight to the first failing piece instead of chasing symptoms.",
+      "answer_changing_condition": "Tracing works only when services actually log linked trace markers. If key services drop trace notes or change formats without notice, the trail breaks."
+    },
+    "layer_2": {
+      "familiar_situation": "Following a power outage back along the utility line from dark houses to the one fallen tree branch.",
+      "what_analogy_does_not_preserve": "Power lines follow a simple tree, whereas cloud microservices have retries, caches, and circular dependencies where a symptom can loop back and look like the cause.",
+      "transfer": {
+        "puzzle": "A cloud team trains a log-only outage classifier on last year's crash messages, but when a slow memory leak hits a new service, it blames the healthy frontend gateway that logged timeout errors. Why?",
+        "rubric": {
+          "strong": "Log-only symptoms suffer from cascading noise (information limit); without distributed call-trace topology, downstream timeout logs look like the fault instead of the upstream memory leak.",
+          "partial": "Says the frontend is just timing out without explaining trace-plus-log root-cause localization.",
+          "misconception": "Assumes training on more frontend timeout logs will teach a classifier to identify unseen backend leaks."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Root-Cause Analysis (RCA)",
+          "plain_anchor": "finding the first broken piece behind many alarms",
+          "definition": "Localizing the originating service or component responsible for a cascading system incident."
+        },
+        {
+          "term": "Distributed Trace",
+          "plain_anchor": "end-to-end receipt of one request across services",
+          "definition": "A linked tree of spans recording timing and calls as a single user request traverses microservices."
+        },
+        {
+          "term": "AIOps",
+          "plain_anchor": "automated monitoring and diagnosis for cloud systems",
+          "definition": "Applying data mining and ML to logs, metrics, and traces to detect anomalies and localize faults."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Industrial & AIOps Log/Trace Mining: 50 records (47 academia, 1 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.67% (2025–26) (1.47x velocity, 6.0% industry share, Mature, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: A Taxonomy and Catalog of SERP Elements Across Web Search Engines (SIGIR 2026, deep_essay); From Vulnerable Data Subjects to Vulnerabilizing Data Practices: Navigating the Protection Paradox in AI-Based Analyses of Platformized Lives (FAccT 2026, abstract); Scalable and Traceable Joint Uplift Modeling for Multi-Lever Online Marketing (KDD 2026, title).",
+          "Academic frontier exemplars in source dossier: BeeQoS: A Cloud-Native QoS System for Adaptive and Scalable Multi-Priority Bandwidth Guarantees (WWW 2026, deep_essay); Fine-Grained Traceability for Transparent ML Pipelines (WWW 2026, deep_essay); Glasses: Enabling Fast Environment-aware Few-Shot Learning via Device-Cloud Collaboration (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (A Taxonomy and Catalog of SERP Elements Across Web Search En): The taxonomy is based on six major search engines but may not cover all engines or search-adjacent interfaces (e.g., internal company search, social media search). The definition of element is somewhat subjective: when d"
+        ]
+      }
+    }
+  }
+}

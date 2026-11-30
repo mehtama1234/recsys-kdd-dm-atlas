@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Principles (48 MML) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends (2022–26)</a><a href="mml.html" class="active">First Principles (48 MML)</a><a href="industry.html" class="">Industry &amp; Labs</a><a href="explorer.html" class="">Corpus Explorer</a><a href="methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>First-Principles Atlas (All 48 Subthemes · 5-Rung Why-Ladder + MML)</h1>
+    <p class="lead">Every subtheme boiled down to plain everyday words first and anchored to one of the <strong>6 fundamental limits</strong>. All packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human meaning review.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search subtheme, plain explanation, picture...">
+      <select id="fl"><option value="">All 6 Fundamental Limits</option><option value="information">Information</option><option value="waiting_or_movement">Waiting or Movement</option><option value="feedback_or_delay">Feedback or Delay</option><option value="sample_support">Sample Support</option><option value="boundary_constraint">Boundary Constraint</option><option value="incentive_or_proxy_gap">Incentive or Proxy Gap</option></select>
+      <select id="fp"><option value="">All 9 Pillars</option><option value="data-graphs-representations">Data, Graphs &amp; Representations</option><option value="retrieval-search-ranking">Retrieval, Search &amp; Ranking</option><option value="recommender-systems-personalization">Recommender Systems &amp; Personalization</option><option value="foundation-models-agents-reasoning">Foundation Models, Agents &amp; Reasoning</option><option value="time-series-spatiotemporal-anomaly">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</option><option value="causal-auctions-ads-marketplaces">Causal Inference, Auctions, Ads &amp; Marketplaces</option><option value="evaluation-experimentation-offline-online">Evaluation, Experimentation &amp; Offline-to-Online</option><option value="trust-safety-privacy-fairness">Trust, Safety, Privacy, Fairness &amp; Governance</option><option value="systems-scaling-production-infra">Systems, Scaling &amp; Production Infrastructure</option></select>
+    </div>
+    <div class="grid-2" id="mml-grid">
+                <article class="card mml-card" data-limit="sample_support" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#graph-foundation-models">Graph Foundation Models</a>
+                  <div class="meta"><strong>How can a system read a brand-new network when almost nobody has labeled what the nodes mean yet?</strong></div>
+                  <div style="font-size:0.9rem;">Train one reader on many past maps first so it learns common shapes and text hints. When a new map arrives with few labels, it reuses those shared patterns instead of starting blind.</div>
+                  <div class="meta"><strong>Simple picture:</strong> An experienced city planner arriving in a new town recognizes bottlenecks and neighborhoods from street shapes right away, instead of waiting years to count traffic on every corner.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#knowledge-graphs-reasoning">Knowledge Graphs &amp; Reasoning</a>
+                  <div class="meta"><strong>How can a system answer a multi-step question accurately when the clues live in separate places?</strong></div>
+                  <div style="font-size:0.9rem;">Store key facts as named links in a web so the system can walk a clear path from clue to clue. Walking explicit links lets it check every step instead of guessing from memory.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Instead of trying to remember every family tie from scattered stories, you draw a family tree so anyone can trace who is whose cousin in three steps and check every link.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#heterogeneous-dynamic-graphs">Heterogeneous &amp; Dynamic Graphs</a>
+                  <div class="meta"><strong>Why does a frozen snapshot of a network mislead you when people and links keep changing every hour?</strong></div>
+                  <div style="font-size:0.9rem;">A frozen map mixes stale links with fresh ones and lumps different link types together. Tracking the exact time and type of each link keeps the order straight so recent shifts are not drowned out.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A traffic map that averages rush hour and midnight together into one picture hides every jam; keeping time stamps and separating cars from trains shows what is actually moving right now.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#tabular-learning-foundation-models">Tabular Learning &amp; Foundation Models</a>
+                  <div class="meta"><strong>Why do models that read sentences well still stumble on simple spreadsheets?</strong></div>
+                  <div style="font-size:0.9rem;">Spreadsheets hide their meaning in sharp cutoffs and pairs of columns read together. Models built for tables check exact column pairs and cutoffs directly instead of blurring rows into loose text.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Checking whether a loan is safe requires reading income and debt together at an exact cutoff, not skimming each column alone as a fuzzy paragraph.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#entity-resolution-data-quality">Entity Resolution &amp; Data Quality</a>
+                  <div class="meta"><strong>Why do smart models fail when the same item or person is listed under slightly different names?</strong></div>
+                  <div style="font-size:0.9rem;">When one person is split across three messy records, each record looks incomplete and sends mixed signals. Checking and merging matching records first gives every later step one clean history.</div>
+                  <div class="meta"><strong>Simple picture:</strong> If a doctor keeps three separate folders for &#x27;J. Smith&#x27;, &#x27;John Smith&#x27;, and &#x27;Johnny Smith&#x27;, nobody sees the full allergy history until the folders are merged into one chart.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="data-graphs-representations">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/data-graphs-representations.html#multimodal-cross-modal-representations">Multimodal &amp; Cross-Modal Representations</a>
+                  <div class="meta"><strong>Why is reading an item&#x27;s title not enough to know whether someone will like it?</strong></div>
+                  <div style="font-size:0.9rem;">Short titles leave out visual style, color, and mood clues that people notice right away. Putting photos, sound, and words onto one shared map lets the system match what people actually see.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Trying to buy a jacket from a five-word receipt line (&#x27;blue coat size M&#x27;) hides the fabric, cut, and color shade that you see in one glance at a photo.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#dense-hybrid-retrieval">Dense &amp; Hybrid Retrieval</a>
+                  <div class="meta"><strong>How can a search box find the right page out of millions in a fraction of a second even when you use different words?</strong></div>
+                  <div style="font-size:0.9rem;">Exact word indexes are fast for names and codes, while meaning maps catch different wording. Blending both pre-built indexes pulls the right candidates in milliseconds without reading every page live.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A library uses both an alphabetical index card drawer for exact book codes and a topic map for related ideas so you find the right shelf in seconds without reading every book.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#neural-llm-reranking">Neural &amp; LLM Reranking</a>
+                  <div class="meta"><strong>If a careful reader judges pages so well, why not let it read every page on the site for every search?</strong></div>
+                  <div style="font-size:0.9rem;">Reading every page carefully against your question is far too slow. Instead, a fast filter picks a small shortlist first, and the careful reader compares only those top picks side by side.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A hiring team scans 1,000 resumes quickly to pick 15 finalists, then interviews only those 15 in depth because interviewing all 1,000 would take months.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge breakout">Breakout</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#retrieval-augmented-generation">Retrieval-Augmented Generation (RAG)</a>
+                  <div class="meta"><strong>How can an answer engine stay accurate on today&#x27;s news or private product catalogs without retraining every day?</strong></div>
+                  <div style="font-size:0.9rem;">Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.</div>
+                  <div class="meta"><strong>Simple picture:</strong> An open-book exam lets a student look up today&#x27;s tax table and cite the exact page instead of guessing numbers memorized two years ago.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#multi-stage-cascade-ranking">Multi-Stage Cascade Ranking</a>
+                  <div class="meta"><strong>Why do big apps split picking items into three or four stages, and what goes wrong between them?</strong></div>
+                  <div style="font-size:0.9rem;">Scoring millions of items with a heavy model takes too long, so apps use a fast funnel of stages. If an early filter scores by a different rule than the final picker, it drops the best items early.</div>
+                  <div class="meta"><strong>Simple picture:</strong> If a soccer scout only filters players by sprint speed while the head coach only picks players by passing skill, the scout cuts the coach&#x27;s best prospects before tryouts even start.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#conversational-interactive-search">Conversational &amp; Interactive Search</a>
+                  <div class="meta"><strong>Why can a two-turn back-and-forth beat a single search box on tricky questions?</strong></div>
+                  <div style="font-size:0.9rem;">A short search box rarely holds all your hidden constraints, so the system has to guess. Asking one quick follow-up question pulls out the missing clues and narrows the results to your real goal.</div>
+                  <div class="meta"><strong>Simple picture:</strong> When you walk into a hardware store and say &#x27;I need tape&#x27;, the clerk asks &#x27;for painting walls or fixing pipes?&#x27; instead of dumping 200 rolls on the counter.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="retrieval-search-ranking">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/retrieval-search-ranking.html#query-understanding-intent">Query Understanding &amp; Intent</a>
+                  <div class="meta"><strong>Why do search engines rewrite your query behind the scenes before looking up pages?</strong></div>
+                  <div style="font-size:0.9rem;">People type short, messy phrases that rarely match the exact words inside helpful pages. Rewriting the phrase to capture your real intent bridges that gap before the lookup starts.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A helpful librarian translates your scribbled note &#x27;fix leaky sink u-pipe&#x27; into &#x27;P-trap plumbing repair&#x27; before checking the catalog.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge breakout">Breakout</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#generative-recommendation-semantic-ids">Generative Recommendation &amp; Semantic IDs</a>
+                  <div class="meta"><strong>How can a service pick the right next video or song from millions of choices when new items arrive every minute?</strong></div>
+                  <div style="font-size:0.9rem;">Give each item a short multi-part code where similar items share the first parts, like a library shelf address. Then let one reader look at your past list and spell out the next code step by step. This avoids blank guesses on new items and stops good picks from being dropped at a hand-off.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Imagine a huge library where every new book gets a random ticket number from 1 to 10 million, and one clerk hands 50 guesses to a second clerk who can only rank those 50. Replacing random tickets with a four-part shelf address lets a single librarian read your past reading list, immediately understand brand-new books from their leading shelf digits, and spell out the exact shelf address without losing the right book at a hand-off.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#sequential-long-horizon-modeling">Sequential &amp; Long-Horizon Modeling</a>
+                  <div class="meta"><strong>Why does one random weekend binge ruin your feed, and why can&#x27;t apps just read your whole five-year history every second?</strong></div>
+                  <div style="font-size:0.9rem;">Short memory lets one odd binge wipe out your real tastes, but reading thousands of old actions live is too slow. Compressing old history into compact highlights keeps long-term memory fast.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A friend who has known you for five years remembers you love jazz and hiking even if you spent one weekend watching plumbing tutorials, whereas a stranger only sees the plumbing videos.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#multi-objective-slate-ranking">Multi-Objective &amp; Slate Ranking</a>
+                  <div class="meta"><strong>Why shouldn&#x27;t a feed just show the ten items you are most likely to click right now?</strong></div>
+                  <div style="font-size:0.9rem;">Picking ten items by click chance alone fills your screen with repeats and clickbait. Scoring the whole page at once balances clicks, variety, and fresh picks so you actually want to return.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A great DJ does not play your single favorite song ten times in a row; they sequence familiar hits, fresh tracks, and different tempos across the whole set.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="sample_support" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#cold-start-cross-domain-transfer">Cold-Start &amp; Cross-Domain Transfer</a>
+                  <div class="meta"><strong>How can a service recommend anything useful to a brand-new user or a newly uploaded item with zero clicks?</strong></div>
+                  <div style="font-size:0.9rem;">With zero clicks, a plain history table is completely blank. Borrowing clues from item descriptions or from what the person liked in a related area gives a sensible starting point right away.</div>
+                  <div class="meta"><strong>Simple picture:</strong> When a friend moves to a new city and asks for restaurant tips, you use what they loved back home plus menu descriptions instead of waiting until they have tried 30 local spots.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#conversational-agentic-recsys">Conversational &amp; Agentic RecSys</a>
+                  <div class="meta"><strong>Why is letting people say what they want in plain words so different from guessing from silent clicks?</strong></div>
+                  <div style="font-size:0.9rem;">A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them &#x27;no meat, something spicy&#x27;.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="recommender-systems-personalization">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/recommender-systems-personalization.html#session-context-collaborative-filtering">Session, Context &amp; Collaborative Filtering</a>
+                  <div class="meta"><strong>Why does knowing what you liked last week fail if the app ignores what you are doing right now?</strong></div>
+                  <div style="font-size:0.9rem;">One lifetime average blurs your workday habits, weekend trips, and gift shopping together. Reading your current session, time, and place picks what fits right now instead of your blended average.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A waiter notices whether you walked in alone at 7 a.m. for quick coffee or arrived with six friends at 8 p.m. for dinner, rather than serving you your average meal every time.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="foundation-models-agents-reasoning">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge breakout">Breakout</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/foundation-models-agents-reasoning.html#llm-post-training-alignment">LLM Post-Training &amp; Alignment</a>
+                  <div class="meta"><strong>Why does a model that has read millions of web pages still need coaching before it gives useful answers?</strong></div>
+                  <div style="font-size:0.9rem;">Predicting likely web words is not the same as following your goal. Coaching on pairs of good and bad answers aligns the writer with real rules instead of average internet chatter.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Reading every book in a library teaches a student how sentences sound, but coaching with graded practice answers teaches them which answer actually solves the assignment.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="foundation-models-agents-reasoning">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/foundation-models-agents-reasoning.html#tool-using-analytical-agents">Tool-Using &amp; Analytical Agents</a>
+                  <div class="meta"><strong>Why should a language helper run real calculators and database queries instead of guessing numbers from memory?</strong></div>
+                  <div style="font-size:0.9rem;">Doing exact math or scanning huge tables in your head leads to quiet mistakes. Handing exact steps to real tools and checking each result keeps numbers right while the helper plans what to do next.</div>
+                  <div class="meta"><strong>Simple picture:</strong> An analyst does not multiply 50,000 sales rows in their head; they write a spreadsheet formula, check the total, and then explain what it means.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="foundation-models-agents-reasoning">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/foundation-models-agents-reasoning.html#multi-agent-simulation-coordination">Multi-Agent Coordination &amp; Simulation</a>
+                  <div class="meta"><strong>When does splitting a task across two or more arguing helpers beat asking one helper to do everything?</strong></div>
+                  <div style="font-size:0.9rem;">One writer quickly locks onto its first guess and rarely spots its own blind spots. Splitting roles so a second voice challenges the first brings hidden flaws into the open.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A courtroom uses both a prosecutor and a defense lawyer before a judge instead of asking one person to argue both sides in a single monologue.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="foundation-models-agents-reasoning">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/foundation-models-agents-reasoning.html#structured-reasoning-qa">Structured Reasoning &amp; QA</a>
+                  <div class="meta"><strong>Why does writing out middle steps help a system solve hard puzzles that it misses when forced to answer right away?</strong></div>
+                  <div style="font-size:0.9rem;">Jumping straight to a final answer packs too much work into one move. Writing out small middle steps on scratch paper lets each step stay simple and checkable.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Doing long division on scratch paper one step at a time works reliably, whereas trying to shout the six-digit quotient in one second produces random errors.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="sample_support" data-pillar="foundation-models-agents-reasoning">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/foundation-models-agents-reasoning.html#domain-foundation-models">Domain &amp; Scientific Foundation Models</a>
+                  <div class="meta"><strong>Why do general web models struggle on specialized fields like medicine, weather, or chemistry?</strong></div>
+                  <div style="font-size:0.9rem;">Everyday web text rarely contains the exact rules and rare patterns of labs, clinics, or weather grids. Training directly on field data builds a shared base for scarce local problems.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A general reader can pronounce medical words, but a specialist trained on thousands of lab scans spots subtle warning signs that never appear in everyday news articles.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="time-series-spatiotemporal-anomaly">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/time-series-spatiotemporal-anomaly.html#time-series-foundation-forecasting">Time-Series Foundation Models &amp; Forecasting</a>
+                  <div class="meta"><strong>How can you forecast next month&#x27;s demand for a brand-new product that only has two weeks of history?</strong></div>
+                  <div style="font-size:0.9rem;">Two weeks of numbers cannot show yearly seasons or holiday jumps on their own. Borrowing shared wave shapes learned from thousands of older series fills in the missing pattern right away.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A new ice-cream shop with only three weeks of receipts borrows seasonal summer-and-winter curves from hundreds of older shops instead of guessing that July sales will last into January.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="time-series-spatiotemporal-anomaly">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/time-series-spatiotemporal-anomaly.html#spatiotemporal-mobility-mining">Spatio-Temporal &amp; Mobility Mining</a>
+                  <div class="meta"><strong>How can a system estimate travel time or fill missing location gaps when GPS signals drop out?</strong></div>
+                  <div style="font-size:0.9rem;">Raw map dots ignore real roads, bridges, and rush-hour jams. Reading the road layout and time of day together lets the system fill gaps along real paths instead of guessing straight lines.</div>
+                  <div class="meta"><strong>Simple picture:</strong> If a delivery van&#x27;s GPS blinks out for five minutes, knowing the one-way street map and rush-hour pattern lets you trace its exact route instead of drawing a straight line through buildings.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="sample_support" data-pillar="time-series-spatiotemporal-anomaly">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/time-series-spatiotemporal-anomaly.html#fraud-abuse-anomaly-detection">Fraud, Abuse &amp; Anomaly Detection</a>
+                  <div class="meta"><strong>How can a service catch brand-new scams when real fraud is rare and cheaters keep changing tactics?</strong></div>
+                  <div style="font-size:0.9rem;">Waiting for thousands of labeled copies of each new scam is too slow. Looking for unusual links — like many fresh accounts sharing one phone or payout path — flags new rings early.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A bank teller might not recognize a brand-new scam script, but seeing 40 brand-new accounts all sending money to the exact same phone number in ten minutes immediately flags a ring.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="time-series-spatiotemporal-anomaly">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/time-series-spatiotemporal-anomaly.html#streaming-drift-detection">Streaming &amp; Concept Drift</a>
+                  <div class="meta"><strong>Why does a model that worked great last month quietly get worse on live traffic without any code changing?</strong></div>
+                  <div style="font-size:0.9rem;">Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A sailor checking wind direction every minute adjusts the sail right away instead of locking the rudder based on yesterday morning&#x27;s forecast.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="time-series-spatiotemporal-anomaly">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/time-series-spatiotemporal-anomaly.html#industrial-aiops-log-trace">Industrial &amp; AIOps Log/Trace Mining</a>
+                  <div class="meta"><strong>When a big web app slows down and fires 500 alarms at once, how do engineers find the one broken piece?</strong></div>
+                  <div style="font-size:0.9rem;">One broken part causes a chain of alarms across every service that calls it. Following the call trace back through the noise points straight to the first failing piece instead of chasing symptoms.</div>
+                  <div class="meta"><strong>Simple picture:</strong> When one circuit breaker trips in a house, ten appliances turn off at once; tracing the wiring diagram leads you straight to the breaker box instead of repairing ten working lamps.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="causal-auctions-ads-marketplaces">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/causal-auctions-ads-marketplaces.html#causal-discovery-uplift">Causal Discovery &amp; Uplift Modeling</a>
+                  <div class="meta"><strong>Why is giving coupons to your most likely buyers often a waste of money?</strong></div>
+                  <div style="font-size:0.9rem;">Likely buyers were already going to buy without a discount, so paying them creates no extra sales. Estimating who actually changes their mind because of the nudge puts budget where it makes a real difference.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Handing a 20% off coupon to someone already walking up to the cash register with the item gives away margin without creating a single extra sale.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="causal-auctions-ads-marketplaces">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/causal-auctions-ads-marketplaces.html#autobidding-pacing-ad-auctions">Autobidding, Pacing &amp; Ad Auctions</a>
+                  <div class="meta"><strong>Why can&#x27;t an ad bidder just pay what each click is worth on every single auction?</strong></div>
+                  <div style="font-size:0.9rem;">A hard daily budget means overspending early leaves nothing for better bargains later in the day. Pacing bids across the whole day balances winning good spots while staying inside budget and return limits.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Going to a day-long estate auction with a strict $500 envelope means saving bids for afternoon bargains instead of spending all $500 in the first ten minutes.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="causal-auctions-ads-marketplaces">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/causal-auctions-ads-marketplaces.html#two-sided-marketplaces-creator-economics">Two-Sided Marketplaces &amp; Creator Economics</a>
+                  <div class="meta"><strong>Why can recommending the single best restaurant or driver to everyone make the whole marketplace worse?</strong></div>
+                  <div style="font-size:0.9rem;">Real kitchens, drivers, and seats are limited and shared. Pushing everyone toward the same top pick creates long lines and delays, so ranking must balance both sides of the market at once.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Sending every hungry diner in town to the single highest-rated tiny cafe creates a two-hour line that ruins the meal for everyone, while great cafes next door sit empty.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="causal-auctions-ads-marketplaces">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/causal-auctions-ads-marketplaces.html#pricing-assortment-ecommerce">Pricing, Assortment &amp; E-Commerce Conversion</a>
+                  <div class="meta"><strong>Why do online stores get burned if they rank products solely by how many people click on them?</strong></div>
+                  <div style="font-size:0.9rem;">People click on flashy items out of curiosity without buying, or return items whose hidden fees or fit disappoint them. Ranking by real price fit and completed, kept orders aligns the shelf with what buyers actually want.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Putting a flashy $500 jacket in the store window draws lots of people inside to look, but stocking well-priced coats people actually buy and keep pays the rent.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="causal-auctions-ads-marketplaces">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/causal-auctions-ads-marketplaces.html#reinforcement-learning-long-term-value">RL &amp; Long-Term Value Optimization</a>
+                  <div class="meta"><strong>Why can maximizing what happens right now hurt how much people use a service next month?</strong></div>
+                  <div style="font-size:0.9rem;">Pushing hard for a click today — like sending constant alerts — can burn people out so they leave next week. Scoring actions by their total value across future visits keeps today&#x27;s choice aligned with lasting return.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A good personal trainer does not push you to exhaustion on day one for a big workout score; they pace intensity so you actually come back all month.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="sample_support" data-pillar="evaluation-experimentation-offline-online">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#online-ab-testing-variance-reduction">Online A/B Testing &amp; Variance Reduction</a>
+                  <div class="meta"><strong>Why can a real improvement disappear inside a live test, and how do teams spot small gains faster?</strong></div>
+                  <div style="font-size:0.9rem;">People vary wildly in how much they use an app, so raw averages are noisy. Comparing each person against their own before-test baseline strips out that noise so real small gains stand out cleanly.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Comparing two running shoes by measuring each runner&#x27;s improvement over their own previous time reveals a real 2-second edge that disappears if you just average fast pros and slow beginners together.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="sample_support" data-pillar="evaluation-experimentation-offline-online">
+                  <div class="badge-row">
+                    <span class="badge scaling">sample_support</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#off-policy-evaluation-debiasing">Off-Policy Evaluation (OPE) &amp; Debiasing</a>
+                  <div class="meta"><strong>Why can&#x27;t you judge a new recommender fairly just by replaying last month&#x27;s click logs?</strong></div>
+                  <div style="font-size:0.9rem;">Last month&#x27;s logs only show what happened to items the old system chose to display. Giving extra weight to rarely shown items corrects that tilt so the new system is judged more fairly.</div>
+                  <div class="meta"><strong>Simple picture:</strong> If a store only ever put apples at eye level and hid pears in the basement, raw sales counts make apples look 50x more popular unless you adjust for how rarely anyone saw a pear.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="evaluation-experimentation-offline-online">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#llm-as-a-judge-automated-eval">LLM-as-a-Judge &amp; Automated Evaluation</a>
+                  <div class="meta"><strong>When is it safe to let an automated judge grade search or recommendation quality instead of real people?</strong></div>
+                  <div style="font-size:0.9rem;">Automated judges grade thousands of outputs fast where human review is too slow. They are only safe when anchored to human checks that catch habits like favoring longer text or familiar style.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Hiring a fast grading assistant lets a teacher score 500 essays overnight, but if the assistant quietly gives extra points to long essays with fancy words, students learn to pad instead of write clearly.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="evaluation-experimentation-offline-online">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#user-simulators-synthetic-eval">User Simulators &amp; Synthetic Environments</a>
+                  <div class="meta"><strong>Can simulated users replace real people when testing a new interactive search or feed system?</strong></div>
+                  <div style="font-size:0.9rem;">Simulated users let you practice multi-turn ideas safely without bothering real people. They only predict real impact if their reactions actually match how real people get bored, leave, or change their minds.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Pilots practice risky landings in a flight simulator first so they do not crash real planes, but a simulator only teaches real aerodynamics if its wind and physics match reality.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="evaluation-experimentation-offline-online">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#benchmark-validity-metric-alignment">Benchmark Validity &amp; Metric Alignment</a>
+                  <div class="meta"><strong>Why do models that win academic benchmark tables often fail to beat simple baselines in production?</strong></div>
+                  <div style="font-size:0.9rem;">Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Giving a student an answer key where the right choice is always the only full sentence produces 99% test scores that tell you nothing about whether they learned the subject.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="trust-safety-privacy-fairness">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/trust-safety-privacy-fairness.html#popularity-exposure-position-bias">Popularity, Exposure &amp; Position Bias</a>
+                  <div class="meta"><strong>Why do already-famous items keep dominating feeds even when users might love lesser-known ones?</strong></div>
+                  <div style="font-size:0.9rem;">Items placed at the top get clicked more simply because people see them first, and those extra clicks tell tomorrow&#x27;s model to push them even harder. Adjusting for position and fame breaks that one-way loop.</div>
+                  <div class="meta"><strong>Simple picture:</strong> If a bookstore puts only last week&#x27;s top-10 bestsellers by the front door and hides new authors in the back corner, next week&#x27;s sales receipts simply confirm the same 10 books.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="incentive_or_proxy_gap" data-pillar="trust-safety-privacy-fairness">
+                  <div class="badge-row">
+                    <span class="badge scaling">incentive_or_proxy_gap</span>
+                    <span class="badge breakout">Breakout</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/trust-safety-privacy-fairness.html#fairness-multi-stakeholder-accountability">Fairness &amp; Multi-Stakeholder Accountability</a>
+                  <div class="meta"><strong>Why does making one group of users click more sometimes treat another group unfairly?</strong></div>
+                  <div style="font-size:0.9rem;">Optimizing only for quick consumer clicks can quietly starve smaller creators or underrepresented groups of visibility. Setting explicit balance rules and giving affected groups a voice keeps trade-offs open instead of hidden.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A city transit board cannot design bus routes solely around the fastest express line for downtown commuters if it leaves outer neighborhoods with zero buses.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="trust-safety-privacy-fairness">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/trust-safety-privacy-fairness.html#privacy-federated-unlearning">Privacy, Federated Learning &amp; Unlearning</a>
+                  <div class="meta"><strong>How can an app learn useful patterns from millions of people without hoarding everyone&#x27;s private data in one place?</strong></div>
+                  <div style="font-size:0.9rem;">Each device learns small updates locally and shares only blurred summaries, while forget-steps scrub a user&#x27;s trace when they opt out. That keeps raw private data off central servers while still learning group patterns.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A neighborhood survey collects anonymous tallies at each house instead of posting everyone&#x27;s private diary on a central bulletin board, and erases your card cleanly if you ask to opt out.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="information" data-pillar="trust-safety-privacy-fairness">
+                  <div class="badge-row">
+                    <span class="badge scaling">information</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/trust-safety-privacy-fairness.html#misinformation-manipulation-social">Misinformation, Manipulation &amp; Social Dynamics</a>
+                  <div class="meta"><strong>Why can&#x27;t a detector spot fake news just by reading how a post is written?</strong></div>
+                  <div style="font-size:0.9rem;">False claims can be written in calm, polished language that looks just like real reporting. Checking each claim against trusted sources and watching for coordinated fake crowds gives real proof instead of style guesses.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A counterfeit $100 bill printed on crisp paper fools a quick glance; checking the watermark against official records and tracing who dumped 500 identical bills at once exposes the fake.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="trust-safety-privacy-fairness">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge">Mature</span>
+                    <span class="badge">Academia-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/trust-safety-privacy-fairness.html#adversarial-robustness-security">Adversarial Robustness &amp; Security</a>
+                  <div class="meta"><strong>Why do systems that pass normal accuracy tests still get hijacked by a tiny handful of malicious inputs?</strong></div>
+                  <div style="font-size:0.9rem;">Normal tests measure average random mistakes, not a clever attacker hunting for weak spots. Treating every outside page or profile as untrusted and testing against worst-case tricks guards the system before attackers find the gap.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A bank vault is tested against a burglar with a crowbar, not just against whether the door stays shut in a gentle breeze.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="boundary_constraint" data-pillar="systems-scaling-production-infra">
+                  <div class="badge-row">
+                    <span class="badge scaling">boundary_constraint</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/systems-scaling-production-infra.html#scaling-laws-recsys-ir">Scaling Laws for RecSys &amp; IR</a>
+                  <div class="meta"><strong>Why did adding bigger GPUs make language models much smarter while old recommendation models barely budged?</strong></div>
+                  <div style="font-size:0.9rem;">Old recommendation models spent most of their time looking up giant ID tables, so extra computing power sat idle at a memory choke point. Reshaping the model into uniform sequence layers lets extra compute turn into steady gains.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Widening a highway only speeds up traffic if you also remove the single-lane tollbooth choking every car at the entrance.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="systems-scaling-production-infra">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge plateau">Plateauing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/systems-scaling-production-infra.html#feature-stores-embeddings-vector-indexes">Feature Stores, Embeddings &amp; Vector Indexes</a>
+                  <div class="meta"><strong>How do large apps store billions of user and item numbers and fetch the right ones in a few milliseconds without mix-ups?</strong></div>
+                  <div style="font-size:0.9rem;">Cramming billions of IDs into a tiny hashed table causes mix-ups, while scanning everything live is too slow. Filtering out dead IDs, indexing nearby vectors, and using one shared feature shelf keeps lookups fast and exact.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Organizing a warehouse with clear aisle indexes and keeping the exact same part labels on the order form and the shelf lets workers grab the right box in seconds without grabbing the wrong twin.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="systems-scaling-production-infra">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge breakout">Breakout</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/systems-scaling-production-infra.html#compression-quantization-distillation">Compression, Quantization &amp; Distillation</a>
+                  <div class="meta"><strong>How do apps use the smarts of a giant model when serving it live to millions of people would be too slow and expensive?</strong></div>
+                  <div style="font-size:0.9rem;">Train the giant model offline, then have it teach a small fast model and shrink its numbers so it runs cheaply in milliseconds. That keeps most of the good decisions at a fraction of the time and cost.</div>
+                  <div class="meta"><strong>Simple picture:</strong> A master chef writes a crisp one-page prep card so line cooks can plate 200 dinners an hour at almost the same quality instead of having the master chef cook every single dish alone.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="waiting_or_movement" data-pillar="systems-scaling-production-infra">
+                  <div class="badge-row">
+                    <span class="badge scaling">waiting_or_movement</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge">Co-Evolving</span>
+                  </div>
+                  <a class="card-title" href="pillars/systems-scaling-production-infra.html#low-latency-gpu-edge-serving">Low-Latency GPU, Cloud &amp; Edge Serving</a>
+                  <div class="meta"><strong>Why does a model that runs fast in a notebook still time out when thousands of users hit it at once?</strong></div>
+                  <div style="font-size:0.9rem;">In live traffic, copying data back and forth and waiting in crowded queues during traffic peaks eats up the time budget. Keeping hot work close to the hardware and separating fast paths from slow control loops keeps replies fast under rush loads.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Placing the most-used tools right on the workbench instead of walking to a basement storage room for every screw keeps work flowing smoothly even during a rush.</div>
+                </article>
+                
+                <article class="card mml-card" data-limit="feedback_or_delay" data-pillar="systems-scaling-production-infra">
+                  <div class="badge-row">
+                    <span class="badge scaling">feedback_or_delay</span>
+                    <span class="badge scaling">Scaling / Productionizing</span>
+                    <span class="badge industry">Industry-Led</span>
+                  </div>
+                  <a class="card-title" href="pillars/systems-scaling-production-infra.html#continuous-training-freshness-feedback">Continuous Training, Freshness &amp; Feedback Loops</a>
+                  <div class="meta"><strong>Why does updating a live model every few minutes boost freshness yet sometimes undo your own diversity rules?</strong></div>
+                  <div style="font-size:0.9rem;">Minute-by-minute updates catch fresh trends before they fade. Because each update immediately learns from what the app just showed, that tight loop can quickly amplify hits and undo serving tweaks meant to keep variety alive.</div>
+                  <div class="meta"><strong>Simple picture:</strong> Steering a speedboat with instant rudder feedback lets you dodge sudden waves, but over-correcting every ripple makes the boat fishtail unless you damp the feedback.</div>
+                </article>
+                </div>
+    <script>
+    (function(){
+      const q=document.getElementById('q'), fl=document.getElementById('fl'), fp=document.getElementById('fp');
+      const cards=[...document.querySelectorAll('.mml-card')];
+      function apply(){
+        const t=q.value.toLowerCase();
+        cards.forEach(c=>{
+          const ok = (!t || c.textContent.toLowerCase().includes(t))
+            && (!fl.value || c.dataset.limit===fl.value)
+            && (!fp.value || c.dataset.pillar===fp.value);
+          c.style.display = ok ? '' : 'none';
+        });
+      }
+      [q,fl,fp].forEach(el=>el.addEventListener('input',apply));
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

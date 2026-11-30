@@ -1,0 +1,61 @@
+# Low-Latency GPU, Cloud & Edge Serving
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:low-latency-gpu-edge-serving`
+
+## Provenance
+
+- **Source:** `reports/pillars/systems-scaling-production-infra.md`
+- **SHA-256:** `dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Low-Latency GPU, Cloud & Edge Serving' section in reports/pillars/systems-scaling-production-infra.md (146 records, Scaling / Productionizing, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Production stacks use GPU-fused kernels, hierarchical caching, eBPF/demand-aware network QoS, and on-device/edge execution instead of generic CPU-only request-response serving.
+2. **Why it helps:** Keeping hot weights and packet paths close to compute hardware eliminates serialization overhead and tail-latency stalls under bursty high-QPS traffic.
+3. **Why that matters (`waiting_or_movement`):** Interactive apps hit a waiting_or_movement limit: network round-trips, CPU-GPU memory copies, and queueing collisions at traffic peaks directly breach p99 latency budgets and degrade user experience.
+4. **Simple picture:** Placing the most-used tools right on the workbench instead of walking to a basement storage room for every screw keeps work flowing smoothly even during a rush.
+5. **Disproof test:** Benchmark tail latency (p99/p99.9), throughput-per-watt, and tenant isolation under realistic bursty and adversarial traffic (not just steady average QPS); if caching stale results hurts freshness or priority controls starve lower-priority tenants, the serving trade-off is misconfigured.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `wait`, `rush`, `close`, `fast`, `copy`, `peak`
+
+**Question & purpose:** Why does a model that runs fast in a notebook still time out when thousands of users hit it at once?
+
+**Plain answer:** In live traffic, copying data back and forth and waiting in crowded queues during traffic peaks eats up the time budget. Keeping hot work close to the hardware and separating fast paths from slow control loops keeps replies fast under rush loads.
+
+**Answer-changing condition:** Custom hardware paths and caching pay off under heavy rush traffic and strict millisecond targets. Under light traffic, simple standard servers are easier to maintain and debug.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A cafe pre-brewing popular drip coffee during the 8 a.m. rush while making custom espresso drinks to order.
+
+**What the analogy does not preserve:** Pre-brewed coffee stays fresh for half an hour, whereas cached recommendation scores can go stale in seconds when a user just clicked or bought the item.
+
+**Transfer puzzle:** A serving team caches personalized homepage rankings for 30 minutes to cut GPU costs by 60%, and p99 latency looks great — but users complain they keep seeing items they already bought ten minutes ago. What is the tension?
+
+- **Strong:** Caching relieves the serving latency/compute limit (waiting_or_movement), but introduces freshness staleness; production stacks must pair cached scores with fast live event filtering/invalidation.
+- **Partial:** Suggests shortening the cache TTL without framing latency-vs-freshness invalidation.
+- **Misconception:** Assumes aggressive caching is a free latency optimization for personalized feeds.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Tail Latency (p99 / p99.9)** — *how slow the worst 1% of requests get*: High-percentile response time that dominates user experience in fan-out distributed serving.
+- **GPU-Accelerated RecSys Serving (e.g., NVIDIA Merlin / HugeCTR)** — *fused hardware paths for embeddings and ranking*: Co-locating embedding lookup, quantized matrix math, and attention on GPUs to maximize throughput per watt.
+- **Data-Plane vs. Control-Plane Split** — *fast local packet path plus slower smart controller*: Decoupling ultra-fast per-request enforcement (e.g., eBPF) from periodic demand-aware reallocation.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Low-Latency GPU, Cloud & Edge Serving: 146 records (119 academia, 12 industry track, 14 industrial lab, 1 engineering blog); share shifted from 1.46% (2022–23) to 1.86% (2025–26) (1.26x velocity, 18.5% industry share, Scaling / Productionizing, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys (EngineeringBlog 2024, deployed_system); Camel: Frame-Level Bandwidth Estimation for Low-Latency Live Streaming under Video Bitrate Undershooting (WWW 2026, deep_essay); DTransKT: A Dual Transferable Knowledge Tracing Framework for Cross-Disciplinary Self-Adaptation (WWW 2026, deep_essay).
+- Academic frontier exemplars in source dossier: LaTune: Lightweight and Adaptive Configuration Tuning for LLM Inference on Edge Devices (WWW 2026, deep_essay); Blind-QEM: A Privacy-Preserving Framework for Quantum Error Mitigation via Zero-Knowledge Proofs (WWW 2026, deep_essay); Causality with Knowledge Graphs: Semantics and Inference (WSDM 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Se): Requires hardware-specific engineering and careful memory-tier tuning to prevent tail-latency spikes.
+- Recorded exemplar limit (Camel: Frame-Level Bandwidth Estimation for Low-Latency Live): The method assumes frame-level feedback is available quickly enough to guide live sending decisions and that it reflects path capacity better than packet-level signals in the studied setting. It also assumes the sender c

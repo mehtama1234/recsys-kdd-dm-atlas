@@ -1,0 +1,78 @@
+{
+  "id": "conference_topic:conversational-interactive-search",
+  "title": "Conversational & Interactive Search",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/retrieval-search-ranking.md",
+    "sha256": "847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Conversational & Interactive Search' section in reports/pillars/retrieval-search-ranking.md (18 records, Plateauing, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Search interfaces support multi-turn dialogue, clarifying questions, and stateful session refinement instead of forcing users to pack an entire complex need into one static keyword box.",
+    "why_it_helps": "Asking a targeted clarifying question or refining across turns elicits hidden constraints (budget, skill level, context) that a two-word query omits.",
+    "why_that_matters": "One-shot search hits an information limit: short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.",
+    "fundamental_limit": "information",
+    "simple_picture": "When you walk into a hardware store and say 'I need tape', the clerk asks 'for painting walls or fixing pipes?' instead of dumping 200 rolls on the counter.",
+    "disproof_test": "Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries ('weather Seattle'); if extra turns increase time-to-success without improving satisfaction, dialogue adds friction."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "ask",
+        "turns",
+        "clues",
+        "narrow",
+        "box",
+        "goal"
+      ],
+      "question_and_purpose": "Why can a two-turn back-and-forth beat a single search box on tricky questions?",
+      "layer_1_plain_answer": "A short search box rarely holds all your hidden constraints, so the system has to guess. Asking one quick follow-up question pulls out the missing clues and narrows the results to your real goal.",
+      "answer_changing_condition": "Back-and-forth helps when your goal is vague or complex. When you already know the exact page you want, extra questions just slow you down."
+    },
+    "layer_2": {
+      "familiar_situation": "Talking to a travel agent who asks your dates and budget before showing flights, instead of printing every flight leaving your city.",
+      "what_analogy_does_not_preserve": "A human agent reads impatience instantly and stops asking questions, whereas automated search dialogues can ask annoying or redundant questions that drive users back to plain keyword search.",
+      "transfer": {
+        "puzzle": "A support portal adds a chatbot that always asks three clarifying questions before showing any help articles, even when users type 'reset password'. Why did user satisfaction drop?",
+        "rubric": {
+          "strong": "Clarifying turns only help when the query is underspecified (information limit); forcing turns on clear, navigational intents adds pure friction.",
+          "partial": "Says the bot asks too many questions without distinguishing underspecified vs. clear intents.",
+          "misconception": "Assumes conversational search is always superior to one-shot search regardless of query clarity."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Conversational Search",
+          "plain_anchor": "multi-turn search with memory",
+          "definition": "Interactive IR where queries, clarifications, and results evolve across stateful dialogue turns."
+        },
+        {
+          "term": "Clarifying Question Generation",
+          "plain_anchor": "asking one question to split ambiguous intents",
+          "definition": "Selecting a minimal follow-up question that maximizes information gain over candidate user intents."
+        },
+        {
+          "term": "Exploratory Search",
+          "plain_anchor": "learning what you want as you search",
+          "definition": "Open-ended search tasks where the user's own goal refines as they inspect intermediate results."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Conversational & Interactive Search: 18 records (16 academia, 0 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.2% (2025–26) (0.4x velocity, 11.1% industry share, Plateauing, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Can LLMs Really Help Query Understanding In Web Search? A Practical Perspective (CIKM 2025, title); Leveraging Generative Models for Real-Time Query-Driven Text Summarization in Large-Scale Web Search (CIKM 2025, title).",
+          "Academic frontier exemplars in source dossier: (Everything You Never Knew You Needed To Know About) Rank-Biased Measurement For Web Search (WWW 2026, deep_essay); Cognitive Style Shapes Search Behaviours: An fNIRS Study of Exploratory Search (SIGIR 2026, deep_essay); Evaluating Proactivity in Conversational Search through Anticipatory Retrieval (SIGIR 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced."
+        ]
+      }
+    }
+  }
+}

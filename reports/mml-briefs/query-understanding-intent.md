@@ -1,0 +1,59 @@
+# Query Understanding & Intent
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:query-understanding-intent`
+
+## Provenance
+
+- **Source:** `reports/pillars/retrieval-search-ranking.md`
+- **SHA-256:** `847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Query Understanding & Intent' section in reports/pillars/retrieval-search-ranking.md (44 records, Mature, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Search pipelines rewrite, expand, and classify raw user queries (using query logs and language models) before hitting the index instead of passing noisy literal strings straight to retrieval.
+2. **Why it helps:** Resolving abbreviations, typos, synonyms, and implicit intent bridges the vocabulary gap between how users type and how documents are written.
+3. **Why that matters (`information`):** Raw user queries hit an information limit: people type 2–4 terse, misspelled, or ambiguous words that omit the exact terms used in the best documents.
+4. **Simple picture:** A helpful librarian translates your scribbled note 'fix leaky sink u-pipe' into 'P-trap plumbing repair' before checking the catalog.
+5. **Disproof test:** Evaluate query rewriting on strict Boolean or rare-entity queries; if aggressive LLM rewriting drifts away from the user's literal constraint (topic drift), precision drops below literal matching.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `words`, `intent`, `rewrite`, `bridge`, `gap`, `match`
+
+**Question & purpose:** Why do search engines rewrite your query behind the scenes before looking up pages?
+
+**Plain answer:** People type short, messy phrases that rarely match the exact words inside helpful pages. Rewriting the phrase to capture your real intent bridges that gap before the lookup starts.
+
+**Answer-changing condition:** Rewriting helps when your phrasing is messy or vague. If you typed an exact name or error code, rewriting can drift off target and hide the exact match.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Typing 'movie with talking raccoon space' and having a friend immediately know you mean 'Guardians of the Galaxy'.
+
+**What the analogy does not preserve:** A friend knows when to take you literally, whereas an automated rewriter can hallucinate extra constraints or alter a specific product model number.
+
+**Transfer puzzle:** A developer searches an internal docs engine for 'error 0x8004', and the new LLM query expander rewrites it to 'general Windows startup failure', burying the exact error page. What failed?
+
+- **Strong:** Query rewriting is meant to bridge vocabulary gaps on underspecified queries (information limit); applying unconstrained expansion to exact literal identifiers causes intent drift.
+- **Partial:** Notes the rewriter changed the error code without identifying the literal-vs-semantic routing condition.
+- **Misconception:** Thinks every query should always be expanded with more synonyms to boost recall.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Query Rewriting / Reformulation** — *translating messy typing into clear search terms*: Transforming raw user queries to fix spelling, resolve context, or align with document vocabulary.
+- **Intent Classification** — *guessing what kind of answer the user wants*: Routing queries by intent (navigational, informational, transactional) to choose retrieval and UI layout.
+- **Vocabulary Mismatch** — *user words differ from document words*: The classic IR failure where relevant documents use different terms than the user's query.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Query Understanding & Intent: 44 records (43 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.0% (2022–23) to 0.65% (2025–26) (14.0x velocity, 2.3% industry share, Mature, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Powering Job Search at Scale: LLM-Enhanced Query Understanding in Job Matching Systems (CIKM 2025, title).
+- Academic frontier exemplars in source dossier: AdaQE-CG: Adaptive Query Expansion for Web-Scale Generative AI Model and Data Card Generation (WWW 2026, deep_essay); Intent-Aware Neural Query Reformulation for Behavior-Aligned Product Search (SIGIR 2025, abstract); BOND: Bootstrapping From-Scratch Name Disambiguation with Multi-task Promoting (WWW 2024, abstract).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.

@@ -13,6 +13,7 @@ TRENDS_PATH = ROOT / "data" / "trends.json"
 DOSSIERS_PATH = ROOT / "data" / "dossiers.json"
 COVERAGE_PATH = ROOT / "audits" / "coverage.json"
 ONT_AUDIT_PATH = ROOT / "audits" / "ontology_coverage.json"
+PACKETS_DIR = ROOT / "packets"
 PUBLISH_DIR = ROOT / "publish"
 
 CSS = """\
@@ -261,6 +262,7 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
     nav_items = [
         ("index.html", "Landscape", "index"),
         ("trends.html", "Trends (2022–26)", "trends"),
+        ("mml.html", "First Principles (48 MML)", "mml"),
         ("industry.html", "Industry & Labs", "industry"),
         ("explorer.html", "Corpus Explorer", "explorer"),
         ("methodology.html", "Methodology & Bounds", "methodology"),
@@ -499,7 +501,110 @@ def build_industry(trends: dict, records: list[dict]) -> str:
     return page_shell("Industry & Industrial Labs", "industry", body)
 
 
-def build_pillar_page(pillar: dict) -> str:
+def render_mml_box(pkt: dict) -> str:
+    wl = pkt["why_ladder"]
+    l1 = pkt["mml"]["layer_1"]
+    l2 = pkt["mml"]["layer_2"]
+    l3 = pkt["mml"]["layer_3"]
+    ew = ", ".join(f"<code>{esc(w)}</code>" for w in l1["everyday_words"])
+    terms_html = "".join(
+        f"<li><strong>{esc(t['term'])}</strong> (<em>{esc(t['plain_anchor'])}</em>): {esc(t['definition'])}</li>"
+        for t in l3["precise_terms"]
+    )
+    return f"""
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: {esc(wl['fundamental_limit'])}</span>
+        <span class="badge">MML Layer 1 (Everyday Words: {ew})</span>
+        <span class="badge plateau">{esc(pkt['review_status'])}</span>
+      </div>
+      <div><strong>{esc(l1['question_and_purpose'])}</strong></div>
+      <div style="margin-top:0.3rem;">{esc(l1['layer_1_plain_answer'])}</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> {esc(l1['answer_changing_condition'])}</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
+          <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
+          <p><strong>3. Why that matters ({esc(wl['fundamental_limit'])}):</strong> {esc(wl['why_that_matters'])}</p>
+          <p><strong>4. Simple picture:</strong> {esc(wl['simple_picture'])}</p>
+          <p><strong>5. Disproof test:</strong> {esc(wl['disproof_test'])}</p>
+          <p><strong>Familiar situation:</strong> {esc(l2['familiar_situation'])} <em>(Does not preserve: {esc(l2['what_analogy_does_not_preserve'])})</em></p>
+          <p><strong>Transfer puzzle:</strong> {esc(l2['transfer']['puzzle'])}</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;">{terms_html}</ul>
+          <div class="meta">Provenance: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    """
+
+
+def build_mml_index(trends: dict, packets: dict[str, dict]) -> str:
+    limit_names = [
+        ("information", "Information"),
+        ("waiting_or_movement", "Waiting or Movement"),
+        ("feedback_or_delay", "Feedback or Delay"),
+        ("sample_support", "Sample Support"),
+        ("boundary_constraint", "Boundary Constraint"),
+        ("incentive_or_proxy_gap", "Incentive or Proxy Gap"),
+    ]
+    limit_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in limit_names)
+    pillar_opts = "".join(f'<option value="{esc(p["id"])}">{esc(p["name"])}</option>' for p in trends["pillars"])
+
+    cards = []
+    for p in trends["pillars"]:
+        for s in p["subthemes"]:
+            pkt = packets.get(s["id"])
+            if not pkt:
+                continue
+            wl = pkt["why_ladder"]
+            l1 = pkt["mml"]["layer_1"]
+            cards.append(
+                f"""
+                <article class="card mml-card" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="{esc(p['id'])}">
+                  <div class="badge-row">
+                    <span class="badge scaling">{esc(wl['fundamental_limit'])}</span>
+                    <span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])}</span>
+                    <span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span>
+                  </div>
+                  <a class="card-title" href="pillars/{esc(p['id'])}.html#{esc(s['id'])}">{esc(s['name'])}</a>
+                  <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
+                  <div style="font-size:0.9rem;">{esc(l1['layer_1_plain_answer'])}</div>
+                  <div class="meta"><strong>Simple picture:</strong> {esc(wl['simple_picture'])}</div>
+                </article>
+                """
+            )
+
+    body = f"""
+    <h1>First-Principles Atlas (All 48 Subthemes · 5-Rung Why-Ladder + MML)</h1>
+    <p class="lead">Every subtheme boiled down to plain everyday words first and anchored to one of the <strong>6 fundamental limits</strong>. All packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human meaning review.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search subtheme, plain explanation, picture...">
+      <select id="fl"><option value="">All 6 Fundamental Limits</option>{limit_opts}</select>
+      <select id="fp"><option value="">All 9 Pillars</option>{pillar_opts}</select>
+    </div>
+    <div class="grid-2" id="mml-grid">{''.join(cards)}</div>
+    <script>
+    (function(){{
+      const q=document.getElementById('q'), fl=document.getElementById('fl'), fp=document.getElementById('fp');
+      const cards=[...document.querySelectorAll('.mml-card')];
+      function apply(){{
+        const t=q.value.toLowerCase();
+        cards.forEach(c=>{{
+          const ok = (!t || c.textContent.toLowerCase().includes(t))
+            && (!fl.value || c.dataset.limit===fl.value)
+            && (!fp.value || c.dataset.pillar===fp.value);
+          c.style.display = ok ? '' : 'none';
+        }});
+      }}
+      [q,fl,fp].forEach(el=>el.addEventListener('input',apply));
+    }})();
+    </script>
+    """
+    return page_shell("First Principles (48 MML)", "mml", body)
+
+
+def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
     sub_rows = []
     sub_blocks = []
     for s in pillar["subthemes"]:
@@ -546,6 +651,8 @@ def build_pillar_page(pillar: dict) -> str:
                 """
             )
 
+        mml_html = render_mml_box(packets[s["id"]]) if s["id"] in packets else ""
+
         sub_blocks.append(
             f"""
             <section class="sub-section" id="{esc(s['id'])}">
@@ -561,6 +668,7 @@ def build_pillar_page(pillar: dict) -> str:
                 <span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])} ({s['velocity']}x)</span>
                 <span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])} ({s['industry_share_pct']}% industry)</span>
               </div>
+              {mml_html}
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -591,7 +699,7 @@ def build_pillar_page(pillar: dict) -> str:
         <tbody>{''.join(sub_rows)}</tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     {''.join(sub_blocks)}
     """
     return page_shell(pillar["name"], "index", body, depth=1)
@@ -704,6 +812,11 @@ def main() -> None:
     ont = json.loads(ONT_AUDIT_PATH.read_text(encoding="utf-8"))
     records = [json.loads(line) for line in CORPUS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
 
+    packets: dict[str, dict] = {}
+    if PACKETS_DIR.exists():
+        for pf in sorted(PACKETS_DIR.glob("*.json")):
+            packets[pf.stem] = json.loads(pf.read_text(encoding="utf-8"))
+
     PUBLISH_DIR.mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / "pillars").mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / ".nojekyll").write_text("", encoding="utf-8")
@@ -711,12 +824,13 @@ def main() -> None:
 
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")
+    (PUBLISH_DIR / "mml.html").write_text(build_mml_index(trends, packets), encoding="utf-8")
     (PUBLISH_DIR / "industry.html").write_text(build_industry(trends, records), encoding="utf-8")
     (PUBLISH_DIR / "explorer.html").write_text(build_explorer(trends), encoding="utf-8")
     (PUBLISH_DIR / "methodology.html").write_text(build_methodology(trends, coverage, ont), encoding="utf-8")
 
     for p in dossiers["pillars"]:
-        (PUBLISH_DIR / "pillars" / f"{p['id']}.html").write_text(build_pillar_page(p), encoding="utf-8")
+        (PUBLISH_DIR / "pillars" / f"{p['id']}.html").write_text(build_pillar_page(p, packets), encoding="utf-8")
 
     # Compact client-side index for explorer.html
     compact = [

@@ -1,0 +1,61 @@
+# Retrieval-Augmented Generation (RAG)
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:retrieval-augmented-generation`
+
+## Provenance
+
+- **Source:** `reports/pillars/retrieval-search-ranking.md`
+- **SHA-256:** `847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Retrieval-Augmented Generation (RAG)' section in reports/pillars/retrieval-search-ranking.md (176 records, Breakout, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time and condition generation on them instead of answering solely from frozen model weights.
+2. **Why it helps:** Injecting up-to-date, verifiable source passages gives the generator access to private, recent, or long-tail facts absent from training data and enables explicit source citations.
+3. **Why that matters (`information`):** Parametric language models hit an information limit: weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.
+4. **Simple picture:** An open-book exam lets a student look up today's tax table and cite the exact page instead of guessing numbers memorized two years ago.
+5. **Disproof test:** Test the RAG system with deliberately contradictory or irrelevant retrieved passages; if the generator still outputs confident unsupported claims or cites passages that do not entail the answer, grounding is cosmetic rather than faithful.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `look up`, `fresh`, `notes`, `cite`, `guess`, `facts`
+
+**Question & purpose:** How can an answer engine stay accurate on today's news or private product catalogs without retraining every day?
+
+**Plain answer:** Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.
+
+**Answer-changing condition:** This works only when the lookup step fetches the right notes and the writer actually obeys them. Bad lookup notes or ignored notes still produce wrong answers.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A customer-support agent checking the live return-policy handbook before answering a caller instead of relying on memory from last year.
+
+**What the analogy does not preserve:** A human agent knows when the handbook does not answer the question and says 'I don't know', whereas generative models often blend retrieved text with memorized fabrications while attaching a misleading citation.
+
+**Transfer puzzle:** A retail shopping assistant (like Amazon Rufus) answers whether a charger fits a brand-new laptop by retrieving product specs, yet occasionally invents a wattage number not in the spec sheet. Where is the failure, and how do you test it?
+
+- **Strong:** Separates retrieval failure (wrong/stale spec fetched) from generation faithfulness failure (ignoring the retrieved spec — information limit) and proposes a citation-entailment / abstain test.
+- **Partial:** Blames hallucinations generally without separating lookup quality from faithfulness to retrieved context.
+- **Misconception:** Assumes adding RAG automatically eliminates fabricated claims.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Retrieval-Augmented Generation (RAG)** — *open-book lookup before writing*: Fetching relevant external documents at inference time and conditioning an LLM's output on them.
+- **GraphRAG** — *open-book lookup over connected facts*: Retrieving structured entity neighborhoods or community summaries from a knowledge graph before generation.
+- **Citation Faithfulness** — *checking that the cited note actually proves the claim*: Whether every generated statement is directly entailed by the retrieved source it cites.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Retrieval-Augmented Generation (RAG): 176 records (152 academia, 6 industry track, 17 industrial lab, 1 engineering blog); share shifted from 0.44% (2022–23) to 2.52% (2025–26) (5.24x velocity, 13.6% industry share, Breakout, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (EngineeringBlog 2025, deployed_system); Learning to Trust: Dynamic Utilization of Retrieval-Augmented Generation for E-commerce Search Relevance (SIGIR 2026, deep_essay); Agentic Multi-Source Grounding for Enhanced Query Intent Understanding: A DoorDash Case Study (SIGIR 2026, deep_essay).
+- Academic frontier exemplars in source dossier: mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA (SIGIR 2026, deep_essay); Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation (SIGIR 2026, deep_essay); DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shoppin): Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs.
+- Recorded exemplar limit (Learning to Trust: Dynamic Utilization of Retrieval-Augmente): The method assumes that comparative signals (with vs. without context) are available during training, which requires either user clicks or explicit relevance labels. It does not establish how well the policy transfers to

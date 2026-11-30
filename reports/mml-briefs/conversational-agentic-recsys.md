@@ -1,0 +1,61 @@
+# Conversational & Agentic RecSys
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:conversational-agentic-recsys`
+
+## Provenance
+
+- **Source:** `reports/pillars/recommender-systems-personalization.md`
+- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Conversational & Agentic RecSys' section in reports/pillars/recommender-systems-personalization.md (293 records, Mature, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.
+2. **Why it helps:** Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.
+3. **Why that matters (`information`):** Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
+4. **Simple picture:** Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them 'no meat, something spicy'.
+5. **Disproof test:** Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `tell`, `why`, `skip`, `steer`, `mood`, `clear`
+
+**Question & purpose:** Why is letting people say what they want in plain words so different from guessing from silent clicks?
+
+**Plain answer:** A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.
+
+**Answer-changing condition:** Talking helps when you have a specific mood or constraint you can name. When you just want to lean back and scroll effortlessly, typing feels like extra chores.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Telling a music store clerk 'something upbeat for running, no lyrics' instead of listening to twenty random tracks and shaking your head.
+
+**What the analogy does not preserve:** A store clerk never invents albums that do not exist, whereas language-based recommendation agents can hallucinate nonexistent catalog items unless strictly grounded to live inventory.
+
+**Transfer puzzle:** A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?
+
+- **Strong:** Explicit dialogue removes implicit-skip ambiguity (information limit), but comparing a brand-new conversational UX against an old static UI confounds the interface change with the underlying agent/training loop (requires matched-UX ablation).
+- **Partial:** Notes the comparison is unfair because the UI changed, without explaining the implicit-feedback limit or matched-UX test.
+- **Misconception:** Treats any online engagement lift on a new chat surface as proof that the LLM reasoning loop itself caused the gain.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Conversational Recommender System (CRS)** — *steering recommendations by talking*: A dialogue-driven recommender that elicits preferences, explains picks, and refines suggestions across turns.
+- **Implicit Feedback Ambiguity** — *a skip does not say why*: The lack of explicit negative-reason signal in click/skip logs.
+- **Matched-Experience Ablation** — *testing the engine without changing the screen*: An experimental control holding the user interface constant while swapping only the underlying model or training loop.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Conversational & Agentic RecSys: 293 records (237 academia, 19 industry track, 37 industrial lab, 0 engineering blog); share shifted from 3.65% (2022–23) to 3.7% (2025–26) (1.01x velocity, 19.1% industry share, Mature, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: Conversational & Proactive Music Discovery Agents at Spotify (RecSys 2026, deployed_system); HumanLLM: Towards Personalized Understanding and Simulation of Human Nature (KDD 2026, deep_essay); PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework (WWW 2026, deep_essay).
+- Academic frontier exemplars in source dossier: AgenticShop: Benchmarking Agentic Product Curation for Personalized Web Shopping (WWW 2026, deep_essay); Exploring and Improving Cross- and Multi-Domain Personalized Question Answering via a Dual Retrieval Augmentation Approach (SIGIR 2026, deep_essay); Not All Information Brings Benefits: Personalization-Driven Agent Debate for Conversational Recommendation (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Conversational & Proactive Music Discovery Agents at Spotify): Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop.
+- Recorded exemplar limit (HumanLLM: Towards Personalized Understanding and Simulation ): The paper assumes public platform data accurately represents individual thinking; people present different selves on different platforms, and public posts are filtered versions. The dataset covers only users on specific

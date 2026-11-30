@@ -1,0 +1,61 @@
+# Off-Policy Evaluation (OPE) & Debiasing
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:off-policy-evaluation-debiasing`
+
+## Provenance
+
+- **Source:** `reports/pillars/evaluation-experimentation-offline-online.md`
+- **SHA-256:** `3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Off-Policy Evaluation (OPE) & Debiasing' section in reports/pillars/evaluation-experimentation-offline-online.md (101 records, Plateauing, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Offline evaluators reweight logged interactions by inverse logging propensities (IPS / doubly robust estimators) instead of treating historical click logs as if every item had an equal chance of being shown.
+2. **Why it helps:** Dividing by the probability that the old system showed an item corrects for exposure skew so rarely shown items are not unfairly penalized in offline replay.
+3. **Why that matters (`sample_support`):** Logged interaction data hits a sample_support limit: you only observe clicks on items the old policy actually chose to display, leaving near-zero support for actions the old policy rarely took.
+4. **Simple picture:** If a store only ever put apples at eye level and hid pears in the basement, raw sales counts make apples look 50x more popular unless you adjust for how rarely anyone saw a pear.
+5. **Disproof test:** Check effective sample size and propensity overlap when evaluating a radically new policy; if logging propensities are near zero for the new policy's top picks, IPS weights explode and doubly robust estimates collapse back to the biased reward model.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `shown`, `hidden`, `fair`, `count`, `weight`, `old`
+
+**Question & purpose:** Why can't you judge a new recommender fairly just by replaying last month's click logs?
+
+**Plain answer:** Last month's logs only show what happened to items the old system chose to display. Giving extra weight to rarely shown items corrects that tilt so the new system is judged more fairly.
+
+**Answer-changing condition:** Reweighting only works when the old system showed the new system's choices at least occasionally. If an item was almost never shown before, no math can invent what users would have done.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Adjusting a street survey's results because 90% of people polled happened to walk past a gym, so gym-goers are over-represented.
+
+**What the analogy does not preserve:** A street survey covers a handful of groups, whereas recommender slates have millions of item combinations where most new slates have practically zero prior logging probability.
+
+**Transfer puzzle:** A team tests a brand-new exploration recommender offline using IPS on logs from a deterministic greedy ranker that never randomized its top-5 slots. Why do the IPS estimates blow up or fail?
+
+- **Strong:** Deterministic logs have zero support (sample_support) for actions never taken by the old policy; IPS requires positive logging propensities (overlap/exploration) or weights become undefined/infinite.
+- **Partial:** Notes the old system didn't explore without explaining zero-propensity support failure.
+- **Misconception:** Believes doubly robust estimators can accurately evaluate any new policy even from completely deterministic logs.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Off-Policy Evaluation (OPE)** — *scoring a new rule using old logs*: Estimating the expected online reward of a target policy solely from data logged under a different behavior policy.
+- **Inverse Propensity Scoring (IPS)** — *up-weighting rarely shown items*: Reweighting observed outcomes by the inverse probability that the logging policy displayed that action.
+- **Positivity / Overlap Violation** — *zero prior evidence for new choices*: When the target policy picks actions that had zero or near-zero probability under the logging policy.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Off-Policy Evaluation (OPE) & Debiasing: 101 records (91 academia, 4 industry track, 6 industrial lab, 0 engineering blog); share shifted from 2.48% (2022–23) to 1.21% (2025–26) (0.5x velocity, 9.9% industry share, Plateauing, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Debiased Recommendation Beyond the Positive Propensity Assumption (SIGIR 2026, deep_essay); AHA: Scalable Alternative History Analysis for Operational Timeseries Applications (KDD 2026, deep_essay); OpenDigger: A Practical Framework for Assessing Community Health and Sustainability in Open Source Collaboration Platforms (WWW 2026, deep_essay).
+- Academic frontier exemplars in source dossier: Breaking Determinism: Stochastic Modeling for Reliable Off-Policy Evaluation in Ad Auctions (WSDM 2026, full_paper_review); Concordia: Enabling Low-Conflict Distributed Transaction Scheduling in Sharding Blockchain via Cooperative Perception (WWW 2026, deep_essay); Hyena Operator for Fast Sequential Recommendation (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Debiased Recommendation Beyond the Positive Propensity Assum): The method assumes that the propensity model can accurately distinguish between low-propensity and zero-propensity samples, which may be difficult if propensity estimates are noisy. It assumes that the pseudo-label inter
+- Recorded exemplar limit (AHA: Scalable Alternative History Analysis for Operational T): The approach assumes that statistics are decomposable—not all measures are (e.g., certain percentile operations or median computations require more care). The sparsity benefit depends on the data having low-entropy metad

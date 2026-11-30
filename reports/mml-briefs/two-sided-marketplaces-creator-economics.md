@@ -1,0 +1,61 @@
+# Two-Sided Marketplaces & Creator Economics
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:two-sided-marketplaces-creator-economics`
+
+## Provenance
+
+- **Source:** `reports/pillars/causal-auctions-ads-marketplaces.md`
+- **SHA-256:** `21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Two-Sided Marketplaces & Creator Economics' section in reports/pillars/causal-auctions-ads-marketplaces.md (75 records, Mature, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Marketplace ranking and dispatch systems jointly optimize both sides of the market (consumers + couriers/merchants/creators) and evaluate with cluster or switchback tests instead of consumer-only ranking.
+2. **Why it helps:** Accounting for limited supply (drivers, kitchen capacity, creator attention) prevents sending every consumer to one overloaded supplier and measures true marketplace equilibrium.
+3. **Why that matters (`boundary_constraint`):** Two-sided platforms hit a boundary_constraint limit: physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).
+4. **Simple picture:** Sending every hungry diner in town to the single highest-rated tiny cafe creates a two-hour line that ruins the meal for everyone, while great cafes next door sit empty.
+5. **Disproof test:** Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market; if the user-level test shows a huge lift that vanishes under switchback, the apparent gain was cannibalized from control users.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `supply`, `shared`, `line`, `both`, `sides`, `crowded`
+
+**Question & purpose:** Why can recommending the single best restaurant or driver to everyone make the whole marketplace worse?
+
+**Plain answer:** Real kitchens, drivers, and seats are limited and shared. Pushing everyone toward the same top pick creates long lines and delays, so ranking must balance both sides of the market at once.
+
+**Answer-changing condition:** Supply balancing is vital whenever items or slots are scarce (rides, tables, couriers). For digital files with unlimited copies, one user watching does not block another.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Directing highway traffic across two bridges instead of sending every car onto the shortest bridge until it gridlocks.
+
+**What the analogy does not preserve:** Bridges do not quit if they get too few cars, whereas creators, merchants, and drivers leave a platform permanently if they receive too little demand or income.
+
+**Transfer puzzle:** A food-delivery app runs a user-level A/B test where treatment users get faster courier priority and order 10% more. Leadership projects +10% company-wide orders upon full launch, but orders stay flat. Why?
+
+- **Strong:** Couriers are a finite shared resource (boundary_constraint); treatment users simply stole courier capacity from control users (network interference), which a switchback or cluster experiment would expose.
+- **Partial:** Notes there aren't enough drivers for everyone without naming network interference or switchback testing.
+- **Misconception:** Assumes a 10% lift in a user-randomized marketplace A/B test scales linearly to 100% rollout.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Two-Sided Marketplace Optimization** — *balancing both buyers and limited suppliers*: Jointly optimizing consumer demand, supplier utilization, and long-term creator/provider retention.
+- **Network Interference / Cannibalization** — *treatment users stealing shared supply from control*: Violation of SUTVA in A/B tests when treatment and control share finite supply.
+- **Switchback Experiment** — *alternating the whole region over time windows*: Clustered time-region randomization used by platforms like DoorDash and Uber to measure true marketplace effects.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Two-Sided Marketplaces & Creator Economics: 75 records (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog); share shifted from 0.88% (2022–23) to 0.97% (2025–26) (1.1x velocity, 13.3% industry share, Mature, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber (KDD 2024, deployed_system); LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenue in Ranking-Dependent DeFi (WWW 2026, deep_essay); Quantum-Safe, Efficient, and AI-Enhanced Blockchains for the Web: A Cooperative Tutorial on Quantum Computing, Blockchain Applications, and Data Standards (WWW 2026, deep_essay).
+- Academic frontier exemplars in source dossier: Alzo: Auto-Tuning with Reinforcement Learning for DAG-based Blockchains (WWW 2026, deep_essay); Decentralized Video Provenance at the Edge: Blockchain-Assisted Integrity for Security Camera Streams (WWW 2026, deep_essay); ZABAPAD 2026: 1st Workshop on Zero-knowledge Proof and Blockchain for WEB 4.0: Advancing the Post-quantum and Decentralized Era (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Two-Sided Marketplace Ranking & Real-Time Dispatch Optimizat): Switchback experiments have lower statistical power and require careful geographic/temporal clustering.
+- Recorded exemplar limit (LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenu): The available abstract does not provide the payoff equation, leader/follower timing, information assumptions, stability proof details, Ethereum sample period, pool fees, governance, withdrawal rules, or the definition of

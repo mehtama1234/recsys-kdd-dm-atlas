@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:pricing-assortment-ecommerce",
+  "title": "Pricing, Assortment & E-Commerce Conversion",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/causal-auctions-ads-marketplaces.md",
+    "sha256": "21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Pricing, Assortment & E-Commerce Conversion' section in reports/pillars/causal-auctions-ads-marketplaces.md (112 records, Scaling / Productionizing, Industry-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "E-commerce rankers model price elasticity, multi-step conversion funnels (click → cart → purchase → non-return), and fine-grained SKU assortment instead of optimizing raw product clicks.",
+    "why_it_helps": "Distinguishing curiosity clicks from real purchase willingness and accounting for total price (including fees and shipping) aligns ranking with net completed transactions and customer satisfaction.",
+    "why_that_matters": "Retail ranking hits an incentive_or_proxy_gap limit: cheap-looking or clickbait listings draw high click rates but fail to convert or trigger high returns, diverging sharply from true purchase value.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Putting a flashy $500 jacket in the store window draws lots of people inside to look, but stocking well-priced coats people actually buy and keep pays the rent.",
+    "disproof_test": "Track post-purchase return rates, host/seller acceptance, and net bookings alongside click-through rate; if a ranker boosts clicks while net completed orders or trip quality drop, the funnel proxy is misaligned."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "click",
+        "buy",
+        "price",
+        "keep",
+        "window",
+        "fit"
+      ],
+      "question_and_purpose": "Why do online stores get burned if they rank products solely by how many people click on them?",
+      "layer_1_plain_answer": "People click on flashy items out of curiosity without buying, or return items whose hidden fees or fit disappoint them. Ranking by real price fit and completed, kept orders aligns the shelf with what buyers actually want.",
+      "answer_changing_condition": "Full-funnel ranking matters when buying is rarer and costlier than clicking. If every click already represents a finished action, click rate is close enough."
+    },
+    "layer_2": {
+      "familiar_situation": "A home-rental host noticing that low headline prices with huge hidden cleaning fees get lots of views but almost zero completed bookings.",
+      "what_analogy_does_not_preserve": "A host sees bookings directly within days, whereas in travel or durable goods (like Airbnb stays or furniture), true satisfaction feedback arrives weeks or months after checkout.",
+      "transfer": {
+        "puzzle": "An e-commerce ranker adds a strong boost for high-click-rate items and sees clicks jump 14%, while completed purchases fall 3% and returns rise. What caused the split?",
+        "rubric": {
+          "strong": "Clicks are a weak proxy for completed, kept purchases (incentive_or_proxy_gap); optimizing clicks promotes curiosity-bait or mispriced items instead of price-elastic, high-conversion, low-return SKUs.",
+          "partial": "Notes clicks don't equal purchases without connecting it to price elasticity and post-purchase return signals.",
+          "misconception": "Assumes higher product page clicks always translate proportionally into higher net revenue."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Conversion Rate (CVR) & Funnel Modeling",
+          "plain_anchor": "tracking from click to cart to kept order",
+          "definition": "Modeling multi-stage purchase probabilities and post-purchase quality rather than clicks alone."
+        },
+        {
+          "term": "Price Elasticity",
+          "plain_anchor": "how sharply buying drops as price rises",
+          "definition": "Sensitivity of purchase probability to total displayed price, fees, and comparable alternatives."
+        },
+        {
+          "term": "Assortment / SKU Ranking",
+          "plain_anchor": "choosing which product variants to surface",
+          "definition": "Selecting and ordering products across price tiers and attributes (e.g., Airbnb search ranking)."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Pricing, Assortment & E-Commerce Conversion: 112 records (80 academia, 15 industry track, 17 industrial lab, 0 engineering blog); share shifted from 1.9% (2022–23) to 1.3% (2025–26) (0.69x velocity, 28.6% industry share, Scaling / Productionizing, Industry-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion (KDD 2024, deployed_system); Beyond Item-Level Prediction: Fine-Grained CVR Modeling with Price SKU in E-Commerce Recommendation (WWW 2026, deep_essay); Cheaper is Better: A Discount-Aware Network for Conversion Rate Prediction in E-commerce Recommendation System (SIGIR 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: MMRM: A Multiplex Multimodal Representation Model for Product Ranking in E-commerce Search (SIGIR 2026, deep_essay); TemporalExpertNet: Cross-Temporal Knowledge Reuse for Promotion-Aware CVR Prediction (WSDM 2026, deep_essay); Using Brand Knowledge Bases and LLM Agents to Enhance E-commerce Retailers' Catalog Quality (WSDM 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Airbnb Search Ranking: Real-Time Personalization, Pricing El): Long booking-to-stay lag delays ground-truth satisfaction feedback by weeks or months.",
+          "Recorded exemplar limit (Beyond Item-Level Prediction: Fine-Grained CVR Modeling with): The abstract does not specify the price-grouping rule, feature set, dataset size, category breakdown, A/B sample size, or which outcome each online test measures. Grouping by price can discard size, color, bundle, brand,"
+        ]
+      }
+    }
+  }
+}

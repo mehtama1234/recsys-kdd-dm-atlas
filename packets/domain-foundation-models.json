@@ -1,0 +1,79 @@
+{
+  "id": "conference_topic:domain-foundation-models",
+  "title": "Domain & Scientific Foundation Models",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/foundation-models-agents-reasoning.md",
+    "sha256": "85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Domain & Scientific Foundation Models' section in reports/pillars/foundation-models-agents-reasoning.md (159 records, Mature, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Specialized foundation models pre-train on domain-native structures (molecules, clinical records, climate grids, financial filings, scientific literature) instead of applying generic web-text models out of the box.",
+    "why_it_helps": "Domain-native tokenization and pre-training encode physical, biological, or regulatory regularities that generic web text rarely sees, enabling transfer to scarce specialized tasks.",
+    "why_that_matters": "High-stakes scientific and enterprise domains hit a sample_support limit: labeled experiments (drug trials, rare diseases, extreme weather) are costly and sparse, while generic web corpora lack domain invariants.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A general reader can pronounce medical words, but a specialist trained on thousands of lab scans spots subtle warning signs that never appear in everyday news articles.",
+    "disproof_test": "Compare a domain-specialized foundation model against a strong domain-specific physical/statistical baseline (e.g., physics simulator or XGBoost on clinical features) on prospective out-of-time splits; if the domain FM fails to beat the lightweight baseline, pre-training has not captured transferable domain laws."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "field",
+        "rare",
+        "rules",
+        "trained",
+        "scans",
+        "plain"
+      ],
+      "question_and_purpose": "Why do general web models struggle on specialized fields like medicine, weather, or chemistry?",
+      "layer_1_plain_answer": "Everyday web text rarely contains the exact rules and rare patterns of labs, clinics, or weather grids. Training directly on field data builds a shared base for scarce local problems.",
+      "answer_changing_condition": "Field pre-training pays off when local labeled examples are scarce and field rules stay consistent. When a simple physics formula already works well, a huge model may add cost without gain."
+    },
+    "layer_2": {
+      "familiar_situation": "Training a weather forecaster on decades of radar and pressure maps rather than newspaper articles about storms.",
+      "what_analogy_does_not_preserve": "Meteorologists combine radar with explicit laws of fluid physics, whereas purely data-driven domain models can still violate conservation laws or clinical safety rules outside their training distribution.",
+      "transfer": {
+        "puzzle": "A hospital trains a clinical foundation model on ten years of adult ICU charts and deploys it directly to a pediatric ward with few labeled cases, seeing dangerous dosing suggestions. Why?",
+        "rubric": {
+          "strong": "Domain pre-training addresses scarce labels (sample_support) only where underlying domain invariants hold; pediatric physiology violates adult-ICU assumptions, creating a dangerous distribution shift.",
+          "partial": "Notes kids are different from adults without framing sample support vs. domain-invariant transfer limits.",
+          "misconception": "Assumes any 'medical' foundation model transfers safely across all clinical subpopulations."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Domain Foundation Model",
+          "plain_anchor": "specialist base model trained on field-native data",
+          "definition": "A large pre-trained model built on domain-specific modalities (molecular graphs, EHRs, climate grids, financial filings)."
+        },
+        {
+          "term": "Prospective Out-of-Time Validation",
+          "plain_anchor": "testing on future unseen cases",
+          "definition": "Evaluating models strictly on chronologically later records to prevent leakage and measure real deployment drift."
+        },
+        {
+          "term": "Physical / Domain Invariant",
+          "plain_anchor": "a field law that must not be broken",
+          "definition": "Hard scientific or regulatory constraints (e.g., mass conservation, dosage bounds) that pure statistical correlation can violate."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Domain & Scientific Foundation Models: 159 records (141 academia, 3 industry track, 15 industrial lab, 0 engineering blog); share shifted from 1.9% (2022–23) to 2.15% (2025–26) (1.13x velocity, 11.3% industry share, Mature, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Balanced Anomaly-guided Ego-graph Diffusion Model for Inductive Graph Anomaly Detection (KDD 2026, deep_essay); Mapping Emerging Climate Misinformation Playbooks in the Global South (FAccT 2026, abstract); Can Open-Weight Models Compete on Financial Text Comprehension? (arXiv 2026, abstract).",
+          "Academic frontier exemplars in source dossier: BeLink: Biomedical Entity Linking meets Generative Re-Ranking (SIGIR 2026, deep_essay); BioCLEAR Benchmark for Biomedical Text Simplification (SIGIR 2026, deep_essay); Communication-efficient Federated Graph Classification via Generative Diffusion Modeling (KDD 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Balanced Anomaly-guided Ego-graph Diffusion Model for Induct): The ego-graph diffusion model assumes anomalous nodes have consistent local structure; if anomalies are heterogeneous or context-dependent, the model cannot generalize. Curriculum learning introduces hyperparameters—when"
+        ]
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../mml.html" class="">First Principles (48 MML)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
   </div>
 </header>
 <main>
@@ -96,7 +96,7 @@
             </tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     
             <section class="sub-section" id="dense-hybrid-retrieval">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
@@ -111,6 +111,32 @@
                 <span class="badge plateau">Plateauing (0.45x)</span>
                 <span class="badge">Academia-Led (10.1% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: waiting_or_movement</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>index</code>, <code>fast</code>, <code>exact</code>, <code>meaning</code>, <code>blend</code>, <code>seconds</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a search box find the right page out of millions in a fraction of a second even when you use different words?</strong></div>
+      <div style="margin-top:0.3rem;">Exact word indexes are fast for names and codes, while meaning maps catch different wording. Blending both pre-built indexes pulls the right candidates in milliseconds without reading every page live.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Blending beats a single index when users mix exact codes with loose questions. If every search is an exact part number, a plain word index is faster and just as good.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Search engines combine lexical inverted indexes (BM25 / learned sparse) with dense bi-encoder vector indexes (ANN) instead of relying on exact keyword overlap alone or running slow full-text scorers over the whole corpus.</p>
+          <p><strong>2. Why it helps:</strong> Pre-computing document vectors and indexing them lets the engine fetch semantically related passages in milliseconds while lexical terms preserve exact names, codes, and rare identifiers.</p>
+          <p><strong>3. Why that matters (waiting_or_movement):</strong> Web-scale search hits a waiting_or_movement limit: scoring millions of documents deeply per query takes far too long, while pure keyword matching misses paraphrases and pure dense vectors miss exact codes.</p>
+          <p><strong>4. Simple picture:</strong> A library uses both an alphabetical index card drawer for exact book codes and a topic map for related ideas so you find the right shelf in seconds without reading every book.</p>
+          <p><strong>5. Disproof test:</strong> Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations) and against pure dense retrieval on conceptual queries; if hybrid fusion weights degrade either slice or fail to beat the simpler index, the fusion rule is miscalibrated.</p>
+          <p><strong>Familiar situation:</strong> Searching your notes by exact file name when you know it, or by general topic folder when you only remember the idea. <em>(Does not preserve: Human folders hold one topic per file, whereas hybrid vector indexes place every passage in a continuous multi-dimensional space where approximate search can occasionally miss a true nearest neighbor.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A medical records search tool switched from keyword search to pure meaning-based vector search; doctors now find symptom descriptions easily but miss exact drug dosage codes like &#x27;B12-500&#x27;. Why, and how do you fix it?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Bi-Encoder / Dense Retrieval</strong> (<em>pre-built meaning map for fast lookup</em>): Encoding queries and documents separately into dense vectors so candidates are fetched via approximate nearest neighbor (ANN) search.</li><li><strong>BM25 / Learned Sparse Retrieval</strong> (<em>fast exact-word and weighted-term index</em>): Inverted-index retrieval using lexical term statistics (BM25) or neural term expansion (SPLADE).</li><li><strong>Hybrid Retrieval</strong> (<em>blending exact-word and meaning indexes</em>): Combining lexical and dense candidate lists (e.g., via Reciprocal Rank Fusion or learned weights) to cover both exact terms and paraphrases.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -184,6 +210,32 @@
                 <span class="badge scaling">Scaling / Productionizing (0.45x)</span>
                 <span class="badge industry">Industry-Led (22.0% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: waiting_or_movement</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>shortlist</code>, <code>compare</code>, <code>deep</code>, <code>order</code>, <code>slow</code>, <code>top</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>If a careful reader judges pages so well, why not let it read every page on the site for every search?</strong></div>
+      <div style="margin-top:0.3rem;">Reading every page carefully against your question is far too slow. Instead, a fast filter picks a small shortlist first, and the careful reader compares only those top picks side by side.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This only works if the fast filter actually puts the right page on the shortlist and the careful reader does not favor whatever appears first in the list.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Pipelines run expensive cross-encoder or listwise LLM rerankers only on the top 20–100 candidates returned by a fast retriever, while correcting for positional bias in long candidate lists.</p>
+          <p><strong>2. Why it helps:</strong> Jointly attending to the query and each candidate lets the reranker catch subtle negation, comparison, and multi-aspect fit that independent bi-encoder vectors miss, while keeping compute bounded to a tiny shortlist.</p>
+          <p><strong>3. Why that matters (waiting_or_movement):</strong> Deep query-document comparison hits a waiting_or_movement limit: cross-attention over millions of documents is physically too slow for interactive search, so deep comparison must be concentrated on a small top slice.</p>
+          <p><strong>4. Simple picture:</strong> A hiring team scans 1,000 resumes quickly to pick 15 finalists, then interviews only those 15 in depth because interviewing all 1,000 would take months.</p>
+          <p><strong>5. Disproof test:</strong> Shuffle the input order of the same top-20 candidates fed to a listwise LLM reranker; if the top-5 output changes substantially with input order (positional bias) or fails to beat a distilled cross-encoder at 10x lower latency, the LLM reranker is unreliable.</p>
+          <p><strong>Familiar situation:</strong> Skimming restaurant ratings to pick five finalists, then reading the full reviews of only those five before choosing dinner. <em>(Does not preserve: A human reading five reviews rarely gets fooled by which one was printed first, whereas LLM listwise rerankers show strong positional bias toward candidates placed at the start or end of the prompt.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A legal search team puts an LLM reranker on top of a fast retriever, but notices that reversing the shortlist order changes which court case ranks #1. What went wrong, and what is the upstream limit?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Cross-Encoder Reranker</strong> (<em>careful side-by-side query-and-page reader</em>): A neural model that processes query and candidate text jointly to score fine-grained relevance.</li><li><strong>Listwise LLM Reranking</strong> (<em>comparing a whole shortlist at once</em>): Prompting or fine-tuning a language model to output a ranked permutation of a candidate list.</li><li><strong>Positional Bias</strong> (<em>favoring items based on prompt order</em>): Sensitivity of LLM rerankers to the order in which candidates appear in the input window (e.g., studied in ECIR 2026 DebiasFirst).</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -257,6 +309,32 @@
                 <span class="badge breakout">Breakout (5.24x)</span>
                 <span class="badge">Co-Evolving (13.6% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>look up</code>, <code>fresh</code>, <code>notes</code>, <code>cite</code>, <code>guess</code>, <code>facts</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can an answer engine stay accurate on today&#x27;s news or private product catalogs without retraining every day?</strong></div>
+      <div style="margin-top:0.3rem;">Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This works only when the lookup step fetches the right notes and the writer actually obeys them. Bad lookup notes or ignored notes still produce wrong answers.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time and condition generation on them instead of answering solely from frozen model weights.</p>
+          <p><strong>2. Why it helps:</strong> Injecting up-to-date, verifiable source passages gives the generator access to private, recent, or long-tail facts absent from training data and enables explicit source citations.</p>
+          <p><strong>3. Why that matters (information):</strong> Parametric language models hit an information limit: weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.</p>
+          <p><strong>4. Simple picture:</strong> An open-book exam lets a student look up today&#x27;s tax table and cite the exact page instead of guessing numbers memorized two years ago.</p>
+          <p><strong>5. Disproof test:</strong> Test the RAG system with deliberately contradictory or irrelevant retrieved passages; if the generator still outputs confident unsupported claims or cites passages that do not entail the answer, grounding is cosmetic rather than faithful.</p>
+          <p><strong>Familiar situation:</strong> A customer-support agent checking the live return-policy handbook before answering a caller instead of relying on memory from last year. <em>(Does not preserve: A human agent knows when the handbook does not answer the question and says &#x27;I don&#x27;t know&#x27;, whereas generative models often blend retrieved text with memorized fabrications while attaching a misleading citation.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A retail shopping assistant (like Amazon Rufus) answers whether a charger fits a brand-new laptop by retrieving product specs, yet occasionally invents a wattage number not in the spec sheet. Where is the failure, and how do you test it?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Retrieval-Augmented Generation (RAG)</strong> (<em>open-book lookup before writing</em>): Fetching relevant external documents at inference time and conditioning an LLM&#x27;s output on them.</li><li><strong>GraphRAG</strong> (<em>open-book lookup over connected facts</em>): Retrieving structured entity neighborhoods or community summaries from a knowledge graph before generation.</li><li><strong>Citation Faithfulness</strong> (<em>checking that the cited note actually proves the claim</em>): Whether every generated statement is directly entailed by the retrieved source it cites.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -330,6 +408,32 @@
                 <span class="badge scaling">Scaling / Productionizing (0.69x)</span>
                 <span class="badge industry">Industry-Led (40.9% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: waiting_or_movement</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>funnel</code>, <code>stages</code>, <code>filter</code>, <code>match</code>, <code>drop</code>, <code>fast</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why do big apps split picking items into three or four stages, and what goes wrong between them?</strong></div>
+      <div style="margin-top:0.3rem;">Scoring millions of items with a heavy model takes too long, so apps use a fast funnel of stages. If an early filter scores by a different rule than the final picker, it drops the best items early.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Calibrating the stages together works while the final goal stays steady. Whenever the final stage&#x27;s goal changes, early filters must be re-aligned or they drift again.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Production funnels co-optimize retrieval, pre-ranking, ranking, and reranking objectives (e.g., calibrating pre-ranker rewards directly against downstream ranker outcomes) instead of training each stage in isolation.</p>
+          <p><strong>2. Why it helps:</strong> Aligning early-stage scores with what the final ranker and user actually value prevents the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.</p>
+          <p><strong>3. Why that matters (waiting_or_movement):</strong> Large platforms hit a waiting_or_movement limit: serving a million items in 50 milliseconds forces a multi-stage funnel, yet training stages independently creates sample selection bias and stage-to-stage objective drift.</p>
+          <p><strong>4. Simple picture:</strong> If a soccer scout only filters players by sprint speed while the head coach only picks players by passing skill, the scout cuts the coach&#x27;s best prospects before tryouts even start.</p>
+          <p><strong>5. Disproof test:</strong> Hold retrieval and the main ranker fixed while changing only the pre-ranker calibration, then measure end-to-end online outcomes; if recalibration breaks whenever the main ranker&#x27;s objective changes, the cascade proxy is environment-bound.</p>
+          <p><strong>Familiar situation:</strong> An airport security line with a fast ticket scan, then bag screening, then manual inspection — each step narrows the crowd so the slow check only runs on a few bags. <em>(Does not preserve: Airport security stages all share one fixed safety rule, whereas recommendation stages often optimize different proxies (clicks vs. watch time vs. revenue) that pull against each other.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A video app upgrades its final ranker to reward long watch time instead of clicks, but online watch time barely moves. Its pre-ranker was never retrained and still filters by click rate. What happened?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Multi-Stage Cascade</strong> (<em>narrowing funnel from millions to tens</em>): A sequential serving pipeline (retrieval → pre-ranking → ranking → reranking) that trades model complexity against candidate count.</li><li><strong>Cascade Calibration / Pre-Ranker Alignment</strong> (<em>teaching early filters what the final stage values</em>): Distilling or calibrating upstream stage scores against downstream ranker/online rewards (e.g., Alibaba/Tencent KDD ADS work).</li><li><strong>Sample Selection Bias (SSB)</strong> (<em>training only on items that survived earlier filters</em>): Distortion caused when a ranker is trained solely on impressed items rather than the full candidate pool it must score at serving time.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -403,6 +507,32 @@
                 <span class="badge plateau">Plateauing (0.4x)</span>
                 <span class="badge">Academia-Led (11.1% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>ask</code>, <code>turns</code>, <code>clues</code>, <code>narrow</code>, <code>box</code>, <code>goal</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why can a two-turn back-and-forth beat a single search box on tricky questions?</strong></div>
+      <div style="margin-top:0.3rem;">A short search box rarely holds all your hidden constraints, so the system has to guess. Asking one quick follow-up question pulls out the missing clues and narrows the results to your real goal.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Back-and-forth helps when your goal is vague or complex. When you already know the exact page you want, extra questions just slow you down.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Search interfaces support multi-turn dialogue, clarifying questions, and stateful session refinement instead of forcing users to pack an entire complex need into one static keyword box.</p>
+          <p><strong>2. Why it helps:</strong> Asking a targeted clarifying question or refining across turns elicits hidden constraints (budget, skill level, context) that a two-word query omits.</p>
+          <p><strong>3. Why that matters (information):</strong> One-shot search hits an information limit: short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.</p>
+          <p><strong>4. Simple picture:</strong> When you walk into a hardware store and say &#x27;I need tape&#x27;, the clerk asks &#x27;for painting walls or fixing pipes?&#x27; instead of dumping 200 rolls on the counter.</p>
+          <p><strong>5. Disproof test:</strong> Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries (&#x27;weather Seattle&#x27;); if extra turns increase time-to-success without improving satisfaction, dialogue adds friction.</p>
+          <p><strong>Familiar situation:</strong> Talking to a travel agent who asks your dates and budget before showing flights, instead of printing every flight leaving your city. <em>(Does not preserve: A human agent reads impatience instantly and stops asking questions, whereas automated search dialogues can ask annoying or redundant questions that drive users back to plain keyword search.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A support portal adds a chatbot that always asks three clarifying questions before showing any help articles, even when users type &#x27;reset password&#x27;. Why did user satisfaction drop?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Conversational Search</strong> (<em>multi-turn search with memory</em>): Interactive IR where queries, clarifications, and results evolve across stateful dialogue turns.</li><li><strong>Clarifying Question Generation</strong> (<em>asking one question to split ambiguous intents</em>): Selecting a minimal follow-up question that maximizes information gain over candidate user intents.</li><li><strong>Exploratory Search</strong> (<em>learning what you want as you search</em>): Open-ended search tasks where the user&#x27;s own goal refines as they inspect intermediate results.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -464,6 +594,32 @@
                 <span class="badge">Mature (14.0x)</span>
                 <span class="badge">Academia-Led (2.3% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>words</code>, <code>intent</code>, <code>rewrite</code>, <code>bridge</code>, <code>gap</code>, <code>match</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why do search engines rewrite your query behind the scenes before looking up pages?</strong></div>
+      <div style="margin-top:0.3rem;">People type short, messy phrases that rarely match the exact words inside helpful pages. Rewriting the phrase to capture your real intent bridges that gap before the lookup starts.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Rewriting helps when your phrasing is messy or vague. If you typed an exact name or error code, rewriting can drift off target and hide the exact match.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Search pipelines rewrite, expand, and classify raw user queries (using query logs and language models) before hitting the index instead of passing noisy literal strings straight to retrieval.</p>
+          <p><strong>2. Why it helps:</strong> Resolving abbreviations, typos, synonyms, and implicit intent bridges the vocabulary gap between how users type and how documents are written.</p>
+          <p><strong>3. Why that matters (information):</strong> Raw user queries hit an information limit: people type 2–4 terse, misspelled, or ambiguous words that omit the exact terms used in the best documents.</p>
+          <p><strong>4. Simple picture:</strong> A helpful librarian translates your scribbled note &#x27;fix leaky sink u-pipe&#x27; into &#x27;P-trap plumbing repair&#x27; before checking the catalog.</p>
+          <p><strong>5. Disproof test:</strong> Evaluate query rewriting on strict Boolean or rare-entity queries; if aggressive LLM rewriting drifts away from the user&#x27;s literal constraint (topic drift), precision drops below literal matching.</p>
+          <p><strong>Familiar situation:</strong> Typing &#x27;movie with talking raccoon space&#x27; and having a friend immediately know you mean &#x27;Guardians of the Galaxy&#x27;. <em>(Does not preserve: A friend knows when to take you literally, whereas an automated rewriter can hallucinate extra constraints or alter a specific product model number.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A developer searches an internal docs engine for &#x27;error 0x8004&#x27;, and the new LLM query expander rewrites it to &#x27;general Windows startup failure&#x27;, burying the exact error page. What failed?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Query Rewriting / Reformulation</strong> (<em>translating messy typing into clear search terms</em>): Transforming raw user queries to fix spelling, resolve context, or align with document vocabulary.</li><li><strong>Intent Classification</strong> (<em>guessing what kind of answer the user wants</em>): Routing queries by intent (navigational, informational, transactional) to choose retrieval and UI layout.</li><li><strong>Vocabulary Mismatch</strong> (<em>user words differ from document words</em>): The classic IR failure where relevant documents use different terms than the user&#x27;s query.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/retrieval-search-ranking.md</code> · SHA-256 <code>847327015130</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>

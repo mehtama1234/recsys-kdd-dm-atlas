@@ -1,0 +1,79 @@
+{
+  "id": "conference_topic:scaling-laws-recsys-ir",
+  "title": "Scaling Laws for RecSys & IR",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/systems-scaling-production-infra.md",
+    "sha256": "dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Scaling Laws for RecSys & IR' section in reports/pillars/systems-scaling-production-infra.md (51 records, Scaling / Productionizing, Industry-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Industrial labs replace heterogeneous hand-crafted DLRM stacks with homogeneous sequence-transformer architectures (e.g., Meta HSTU/ULTRA-HSTU) that exhibit smooth compute-and-data scaling laws.",
+    "why_it_helps": "Removing irregular memory-bound feature bottlenecks lets additional training FLOPs and longer user histories convert predictably into measurable quality gains.",
+    "why_that_matters": "Traditional recommendation architectures hit a boundary_constraint limit: giant sparse ID embedding tables are memory-bandwidth bound rather than compute bound, so throwing more GPUs at them yields flat returns until the architecture itself becomes compute-scalable.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Widening a highway only speeds up traffic if you also remove the single-lane tollbooth choking every car at the entrance.",
+    "disproof_test": "Measure quality gain per 10x compute increase on a small-catalog or low-traffic domain while accounting for serving FLOPs and memory cost; if the scaling slope flattens early or serving cost outstrips business lift, large-scale compute scaling does not pay off in that regime."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "scale",
+        "choke",
+        "more",
+        "compute",
+        "payoff",
+        "shape"
+      ],
+      "question_and_purpose": "Why did adding bigger GPUs make language models much smarter while old recommendation models barely budged?",
+      "layer_1_plain_answer": "Old recommendation models spent most of their time looking up giant ID tables, so extra computing power sat idle at a memory choke point. Reshaping the model into uniform sequence layers lets extra compute turn into steady gains.",
+      "answer_changing_condition": "Scaling laws only pay off when you have huge event streams and enough traffic to cover the higher serving bill. On a small catalog, a compact model hits the ceiling cheaply."
+    },
+    "layer_2": {
+      "familiar_situation": "Upgrading a kitchen with four extra ovens only produces more meals if you also widen the tiny prep counter where cooks were waiting in line.",
+      "what_analogy_does_not_preserve": "Kitchen throughput is easy to count in meals per hour, whereas in recommendation scaling, offline log-loss slopes can keep improving even when live user engagement plateaus.",
+      "transfer": {
+        "puzzle": "A mid-sized e-commerce site with 50,000 products copies a trillion-parameter generative scaling architecture from a giant social platform, spends 20x more on GPUs, and sees no online lift over its gradient-boosted + small transformer ranker. Why?",
+        "rubric": {
+          "strong": "Scaling laws overcome memory-bound bottlenecks (boundary_constraint) at massive data/catalog scale, but on a 50k-item catalog data/sample size — not model capacity — is the bottleneck, making huge compute uneconomical.",
+          "partial": "Notes the catalog is too small without contrasting memory-bound vs. compute-bound regimes and data ceilings.",
+          "misconception": "Assumes published trillion-parameter scaling curves automatically justify giant models at any company size."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Recommendation Scaling Laws",
+          "plain_anchor": "predictable gains as compute and data grow",
+          "definition": "Empirical power-law relationships between training FLOPs, sequence length, model size, and ranking loss (e.g., Meta HSTU / ULTRA-HSTU)."
+        },
+        {
+          "term": "Memory-Bandwidth Bound vs. Compute Bound",
+          "plain_anchor": "waiting on table lookups vs. doing math",
+          "definition": "Hardware regime distinction explaining why sparse DLRM embedding tables stall GPU utilization compared to dense attention layers."
+        },
+        {
+          "term": "Scaling Slope",
+          "plain_anchor": "how much quality rises per 10x compute",
+          "definition": "The exponent governing return on extra FLOPs — which can vary sharply between offline loss and online business metrics."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Scaling Laws for RecSys & IR: 51 records (24 academia, 15 industry track, 12 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.68% (2025–26) (1.49x velocity, 52.9% industry share, Scaling / Productionizing, Industry-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Bending the Scaling Law Curve in Large-Scale Recommendation Systems (KDD 2026, full_paper_review); Unified Semantic Modeling Framework for Large-Scale Job Understanding at Linkedin (SIGIR 2026, deep_essay); Energy Scaling Laws for Diffusion Models: Quantifying Compute in Image Generation (FAccT 2026, abstract).",
+          "Academic frontier exemplars in source dossier: Scaling and Stabilizing Large-Scale Embedding-Based Retrieval (SIGIR 2026, deep_essay); C3Flow: SIMD-Style Concurrent Claude Code Workflow for Scaling Deep Research (SIGIR 2026, deep_essay); Coarse-Fine: A Novel VPA Strategy for Boosting Resource Utilization of Transient Offline Tasks (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Unified Semantic Modeling Framework for Large-Scale Job Unde): The method assumes that the taxonomy of attributes covers the jobs users care about—if a new job type appears (e.g., prompt engineer five years ago), the system may struggle until fine-tuned on examples. It relies on the"
+        ]
+      }
+    }
+  }
+}

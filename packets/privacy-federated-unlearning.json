@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:privacy-federated-unlearning",
+  "title": "Privacy, Federated Learning & Unlearning",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/trust-safety-privacy-fairness.md",
+    "sha256": "8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Privacy, Federated Learning & Unlearning' section in reports/pillars/trust-safety-privacy-fairness.md (136 records, Mature, Co-Evolving)."
+  },
+  "why_ladder": {
+    "what_changed": "Systems keep raw user data on-device via federated learning, add differential privacy noise, and support machine unlearning (forgetting deleted users' influence) instead of centralizing all raw personal logs forever.",
+    "why_it_helps": "Bounding how much any single user's data can leak through gradients or weights satisfies legal deletion rights and reduces breach blast radius without abandoning personalization.",
+    "why_that_matters": "Personalization hits a boundary_constraint limit: legal regulations (like GDPR right-to-be-forgotten) and user privacy expectations strictly bound what raw personal data may leave a device or remain memorized in weights.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A neighborhood survey collects anonymous tallies at each house instead of posting everyone's private diary on a central bulletin board, and erases your card cleanly if you ask to opt out.",
+    "disproof_test": "Run gradient-inversion or membership-inference attacks against a federated or unlearned model (even with LoRA adapters); if an attacker can still reconstruct user text or tell whether a forgotten user was in training, the privacy claim fails."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "private",
+        "device",
+        "share",
+        "forget",
+        "leak",
+        "safe"
+      ],
+      "question_and_purpose": "How can an app learn useful patterns from millions of people without hoarding everyone's private data in one place?",
+      "layer_1_plain_answer": "Each device learns small updates locally and shares only blurred summaries, while forget-steps scrub a user's trace when they opt out. That keeps raw private data off central servers while still learning group patterns.",
+      "answer_changing_condition": "Local updates only protect privacy when blurred enough to block reconstruction attacks. Unprotected updates can still leak private text even when raw files never leave the phone."
+    },
+    "layer_2": {
+      "familiar_situation": "Voting by secret ballot so the town learns the total count without anyone seeing how a single neighbor voted.",
+      "what_analogy_does_not_preserve": "A paper ballot count cannot be reverse-engineered into individual votes, whereas high-dimensional neural weight updates can sometimes be inverted back into private user sentences unless formally bounded.",
+      "transfer": {
+        "puzzle": "A messaging app freezes its large language model and uses federated LoRA adapters so users never upload raw texts — only small adapter updates. A security team still recovers private sentences from the updates. Why?",
+        "rubric": {
+          "strong": "Privacy is a hard boundary_constraint: keeping raw text on-device does not stop gradient-inversion attacks on small adapter updates unless paired with formal differential privacy noise or secure aggregation.",
+          "partial": "Notes adapter updates still leak info without naming gradient inversion or differential privacy.",
+          "misconception": "Assumes federated learning automatically guarantees zero data leakage because raw text stays on the phone."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Federated Learning (FL)",
+          "plain_anchor": "learning locally and sharing only updates",
+          "definition": "Distributed training where devices compute model updates locally without uploading raw user data."
+        },
+        {
+          "term": "Differential Privacy (DP)",
+          "plain_anchor": "adding calibrated noise to hide any single person",
+          "definition": "A mathematical guarantee bounding how much a model's output can change if any one user's record is added or removed."
+        },
+        {
+          "term": "Machine Unlearning",
+          "plain_anchor": "scrubbing a user's influence without full retraining",
+          "definition": "Removing the statistical effect of deleted user data from a trained model to honor deletion requests."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Privacy, Federated Learning & Unlearning: 136 records (131 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.8% (2025–26) (1.03x velocity, 3.7% industry share, Mature, Co-Evolving).",
+          "Industrial-lab & industry-track exemplars in source dossier: Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints (UMAP 2025, deployed_system); FedUMM: A General Framework for Federated Learning with Unified Multimodal Models (WWW 2026, deep_essay); Does Ad-Free Mean Less Data Collection? An Empirical Study of Platform Data Practices and User Expectations (WWW 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: DIARY: Differentially Private Recovery with Adaptive Privacy Budgets in Federated Unlearning (WWW 2026, deep_essay); WinFLoRA: Incentivizing Client-Adaptive Aggregation in Federated LoRA under Privacy Heterogeneity (WWW 2026, deep_essay); CelebCaption: A Benchmark Dataset for Identity-Sensitive Unlearning in Image Captioning (WSDM 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Snap Spotlight & Real-Time On-Device / Cloud Personalization): User trust perceptions vary widely by transparency framing and cannot be inferred from engagement clicks alone.",
+          "Recorded exemplar limit (FedUMM: A General Framework for Federated Learning with Unif): The abstract supports an empirical experience report, not a universal guarantee. The method assumes the frozen BLIP3o backbone already has enough broad capability that small adapters can express the needed changes. It al"
+        ]
+      }
+    }
+  }
+}

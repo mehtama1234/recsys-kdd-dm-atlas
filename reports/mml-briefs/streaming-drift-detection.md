@@ -1,0 +1,60 @@
+# Streaming & Concept Drift
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:streaming-drift-detection`
+
+## Provenance
+
+- **Source:** `reports/pillars/time-series-spatiotemporal-anomaly.md`
+- **SHA-256:** `7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Streaming & Concept Drift' section in reports/pillars/time-series-spatiotemporal-anomaly.md (54 records, Scaling / Productionizing, Co-Evolving).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.
+2. **Why it helps:** Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.
+3. **Why that matters (`feedback_or_delay`):** Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.
+4. **Simple picture:** A sailor checking wind direction every minute adjusts the sail right away instead of locking the rudder based on yesterday morning's forecast.
+5. **Disproof test:** Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `stream`, `shift`, `stale`, `watch`, `adapt`, `late`
+
+**Question & purpose:** Why does a model that worked great last month quietly get worse on live traffic without any code changing?
+
+**Plain answer:** Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.
+
+**Answer-changing condition:** Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic retraining.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Adjusting your commute route when road construction starts, without rerouting every time a single red light slows you down for ten seconds.
+
+**What the analogy does not preserve:** Road construction is visible right away, whereas in streaming ML, ground-truth labels (like loan default or 30-day churn) arrive weeks after the shift begins.
+
+**Transfer puzzle:** A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?
+
+- **Strong:** Streaming updates solve distribution drift (feedback_or_delay), but adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.
+- **Partial:** Notes 5-minute updates are too fast without connecting label delay to proxy over-reaction.
+- **Misconception:** Assumes faster continuous updates are always safer than slower batch retraining.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Concept Drift** — *when the relationship between inputs and outcomes changes*: A shift in the underlying conditional distribution P(y|x) over time.
+- **Streaming Sketch** — *compact live summary of a fast data stream*: Sub-linear memory data structures (e.g., Count-Min Sketch, HyperLogLog) tracking stream statistics in one pass.
+- **Delayed Feedback** — *when the true outcome arrives long after the prediction*: The gap between serving time and label observation (e.g., conversions, chargebacks, or churn).
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Streaming & Concept Drift: 54 records (44 academia, 6 industry track, 4 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.73% (2025–26) (1.24x velocity, 18.5% industry share, Scaling / Productionizing, Co-Evolving).
+- Industrial-lab & industry-track exemplars in source dossier: Live or Lie: Action-Aware Capsule Multiple Instance Learning for Risk Assessment in Live Streaming Platforms (KDD 2026, deep_essay); Multi-Objective Ranking for Live-Streaming: Balancing Fresh and Delayed Signals with Segment-Aware Targeting (RecSys 2026, abstract); TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery (RecSys 2026, abstract).
+- Academic frontier exemplars in source dossier: Anomaly Detection of Interaction Behaviors in Streaming Graphs (WWW 2026, deep_essay); JitterSketch: Finding Jittery Flows in Network Streams (WWW 2026, deep_essay); CREAM: Continual Retrieval on Dynamic Streaming Corpora with Adaptive Soft Memory (KDD 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Live or Lie: Action-Aware Capsule Multiple Instance Learning): The method assumes room-level labels are accurate; if the labeling process is noisy (risky rooms mislabeled as safe, safe rooms mislabeled as risky), the learned model inherits and propagates that noise. The paper is eva

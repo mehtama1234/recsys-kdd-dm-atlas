@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:conversational-agentic-recsys",
+  "title": "Conversational & Agentic RecSys",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/recommender-systems-personalization.md",
+    "sha256": "d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Conversational & Agentic RecSys' section in reports/pillars/recommender-systems-personalization.md (293 records, Mature, Co-Evolving)."
+  },
+  "why_ladder": {
+    "what_changed": "Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.",
+    "why_it_helps": "Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.",
+    "why_that_matters": "Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).",
+    "fundamental_limit": "information",
+    "simple_picture": "Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them 'no meat, something spicy'.",
+    "disproof_test": "Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "tell",
+        "why",
+        "skip",
+        "steer",
+        "mood",
+        "clear"
+      ],
+      "question_and_purpose": "Why is letting people say what they want in plain words so different from guessing from silent clicks?",
+      "layer_1_plain_answer": "A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.",
+      "answer_changing_condition": "Talking helps when you have a specific mood or constraint you can name. When you just want to lean back and scroll effortlessly, typing feels like extra chores."
+    },
+    "layer_2": {
+      "familiar_situation": "Telling a music store clerk 'something upbeat for running, no lyrics' instead of listening to twenty random tracks and shaking your head.",
+      "what_analogy_does_not_preserve": "A store clerk never invents albums that do not exist, whereas language-based recommendation agents can hallucinate nonexistent catalog items unless strictly grounded to live inventory.",
+      "transfer": {
+        "puzzle": "A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?",
+        "rubric": {
+          "strong": "Explicit dialogue removes implicit-skip ambiguity (information limit), but comparing a brand-new conversational UX against an old static UI confounds the interface change with the underlying agent/training loop (requires matched-UX ablation).",
+          "partial": "Notes the comparison is unfair because the UI changed, without explaining the implicit-feedback limit or matched-UX test.",
+          "misconception": "Treats any online engagement lift on a new chat surface as proof that the LLM reasoning loop itself caused the gain."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Conversational Recommender System (CRS)",
+          "plain_anchor": "steering recommendations by talking",
+          "definition": "A dialogue-driven recommender that elicits preferences, explains picks, and refines suggestions across turns."
+        },
+        {
+          "term": "Implicit Feedback Ambiguity",
+          "plain_anchor": "a skip does not say why",
+          "definition": "The lack of explicit negative-reason signal in click/skip logs."
+        },
+        {
+          "term": "Matched-Experience Ablation",
+          "plain_anchor": "testing the engine without changing the screen",
+          "definition": "An experimental control holding the user interface constant while swapping only the underlying model or training loop."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Conversational & Agentic RecSys: 293 records (237 academia, 19 industry track, 37 industrial lab, 0 engineering blog); share shifted from 3.65% (2022–23) to 3.7% (2025–26) (1.01x velocity, 19.1% industry share, Mature, Co-Evolving).",
+          "Industrial-lab & industry-track exemplars in source dossier: Conversational & Proactive Music Discovery Agents at Spotify (RecSys 2026, deployed_system); HumanLLM: Towards Personalized Understanding and Simulation of Human Nature (KDD 2026, deep_essay); PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework (WWW 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: AgenticShop: Benchmarking Agentic Product Curation for Personalized Web Shopping (WWW 2026, deep_essay); Exploring and Improving Cross- and Multi-Domain Personalized Question Answering via a Dual Retrieval Augmentation Approach (SIGIR 2026, deep_essay); Not All Information Brings Benefits: Personalization-Driven Agent Debate for Conversational Recommendation (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Conversational & Proactive Music Discovery Agents at Spotify): Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop.",
+          "Recorded exemplar limit (HumanLLM: Towards Personalized Understanding and Simulation ): The paper assumes public platform data accurately represents individual thinking; people present different selves on different platforms, and public posts are filtered versions. The dataset covers only users on specific "
+        ]
+      }
+    }
+  }
+}

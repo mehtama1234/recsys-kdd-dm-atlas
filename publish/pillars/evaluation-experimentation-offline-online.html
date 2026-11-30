@@ -10,7 +10,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../mml.html" class="">First Principles (48 MML)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
   </div>
 </header>
 <main>
@@ -85,7 +85,7 @@
             </tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     
             <section class="sub-section" id="online-ab-testing-variance-reduction">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
@@ -100,6 +100,32 @@
                 <span class="badge scaling">Scaling / Productionizing (4.4x)</span>
                 <span class="badge industry">Industry-Led (45.5% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: sample_support</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>noise</code>, <code>before</code>, <code>after</code>, <code>test</code>, <code>fair</code>, <code>small</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why can a real improvement disappear inside a live test, and how do teams spot small gains faster?</strong></div>
+      <div style="margin-top:0.3rem;">People vary wildly in how much they use an app, so raw averages are noisy. Comparing each person against their own before-test baseline strips out that noise so real small gains stand out cleanly.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Using before-test habits helps when people behave fairly consistently from week to week. For brand-new visitors with no prior history, there is no baseline to subtract.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Experimentation platforms apply pre-experiment covariate adjustment (CUPED), cluster/graph randomization, and surrogate metrics instead of relying on raw unadjusted difference-in-means over user splits.</p>
+          <p><strong>2. Why it helps:</strong> Subtracting predictable pre-experiment user variation shrinks measurement noise without biasing the average, letting teams detect small real effects with far fewer users or days.</p>
+          <p><strong>3. Why that matters (sample_support):</strong> Online experiments hit a sample_support limit: real user metrics have huge natural variance (heavy users vs. casual users), drowning out true 0.5% product improvements unless noise is reduced.</p>
+          <p><strong>4. Simple picture:</strong> Comparing two running shoes by measuring each runner&#x27;s improvement over their own previous time reveals a real 2-second edge that disappears if you just average fast pros and slow beginners together.</p>
+          <p><strong>5. Disproof test:</strong> Run an A/A test (identical treatment and control) with the variance-reduction pipeline enabled; if false-positive rates exceed 5% at alpha=0.05 or pre-experiment covariates leak post-treatment state, the estimator is invalid.</p>
+          <p><strong>Familiar situation:</strong> Testing a new study method by measuring how much each student&#x27;s score rose from their own prior quiz instead of comparing raw final scores across two random classrooms. <em>(Does not preserve: Students in separate classrooms rarely affect each other&#x27;s grades, whereas users on social networks or marketplaces interact, creating spillover that plain baseline subtraction cannot fix.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A social app launches a new sharing button and wants to detect a 0.3% engagement lift in 7 days, while friends in treatment and control share links with each other. What two experimental tools are needed?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>CUPED (Variance Reduction)</strong> (<em>subtracting each user&#x27;s before-test baseline</em>): Controlled-experiment Using Pre-Experiment Data — reducing estimator variance via covariates uncorrelated with treatment assignment.</li><li><strong>Minimum Detectable Effect (MDE)</strong> (<em>smallest real gain a test can reliably spot</em>): The smallest true treatment effect detectable at chosen statistical power and significance levels.</li><li><strong>Graph / Cluster Randomization</strong> (<em>assigning whole friend groups together</em>): Randomizing at the community or geographic cluster level to bound social or marketplace spillover.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/evaluation-experimentation-offline-online.md</code> · SHA-256 <code>3e0882b95934</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -173,6 +199,32 @@
                 <span class="badge plateau">Plateauing (0.5x)</span>
                 <span class="badge">Academia-Led (9.9% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: sample_support</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>shown</code>, <code>hidden</code>, <code>fair</code>, <code>count</code>, <code>weight</code>, <code>old</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why can&#x27;t you judge a new recommender fairly just by replaying last month&#x27;s click logs?</strong></div>
+      <div style="margin-top:0.3rem;">Last month&#x27;s logs only show what happened to items the old system chose to display. Giving extra weight to rarely shown items corrects that tilt so the new system is judged more fairly.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Reweighting only works when the old system showed the new system&#x27;s choices at least occasionally. If an item was almost never shown before, no math can invent what users would have done.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Offline evaluators reweight logged interactions by inverse logging propensities (IPS / doubly robust estimators) instead of treating historical click logs as if every item had an equal chance of being shown.</p>
+          <p><strong>2. Why it helps:</strong> Dividing by the probability that the old system showed an item corrects for exposure skew so rarely shown items are not unfairly penalized in offline replay.</p>
+          <p><strong>3. Why that matters (sample_support):</strong> Logged interaction data hits a sample_support limit: you only observe clicks on items the old policy actually chose to display, leaving near-zero support for actions the old policy rarely took.</p>
+          <p><strong>4. Simple picture:</strong> If a store only ever put apples at eye level and hid pears in the basement, raw sales counts make apples look 50x more popular unless you adjust for how rarely anyone saw a pear.</p>
+          <p><strong>5. Disproof test:</strong> Check effective sample size and propensity overlap when evaluating a radically new policy; if logging propensities are near zero for the new policy&#x27;s top picks, IPS weights explode and doubly robust estimates collapse back to the biased reward model.</p>
+          <p><strong>Familiar situation:</strong> Adjusting a street survey&#x27;s results because 90% of people polled happened to walk past a gym, so gym-goers are over-represented. <em>(Does not preserve: A street survey covers a handful of groups, whereas recommender slates have millions of item combinations where most new slates have practically zero prior logging probability.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A team tests a brand-new exploration recommender offline using IPS on logs from a deterministic greedy ranker that never randomized its top-5 slots. Why do the IPS estimates blow up or fail?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Off-Policy Evaluation (OPE)</strong> (<em>scoring a new rule using old logs</em>): Estimating the expected online reward of a target policy solely from data logged under a different behavior policy.</li><li><strong>Inverse Propensity Scoring (IPS)</strong> (<em>up-weighting rarely shown items</em>): Reweighting observed outcomes by the inverse probability that the logging policy displayed that action.</li><li><strong>Positivity / Overlap Violation</strong> (<em>zero prior evidence for new choices</em>): When the target policy picks actions that had zero or near-zero probability under the logging policy.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/evaluation-experimentation-offline-online.md</code> · SHA-256 <code>3e0882b95934</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -246,6 +298,32 @@
                 <span class="badge">Mature (5.2x)</span>
                 <span class="badge">Academia-Led (6.7% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: incentive_or_proxy_gap</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>judge</code>, <code>fast</code>, <code>grade</code>, <code>bias</code>, <code>check</code>, <code>human</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>When is it safe to let an automated judge grade search or recommendation quality instead of real people?</strong></div>
+      <div style="margin-top:0.3rem;">Automated judges grade thousands of outputs fast where human review is too slow. They are only safe when anchored to human checks that catch habits like favoring longer text or familiar style.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Automated judging works well for quick screening when human spot-checks keep it honest. When teams optimize straight against the judge&#x27;s score with no human check, models learn to flatter the judge instead of helping people.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Evaluation pipelines use calibrated LLMs or VLMs with structured rubrics and human-anchor audits to score relevance and quality at scale instead of relying only on tiny human-labeled sets or raw string overlap.</p>
+          <p><strong>2. Why it helps:</strong> Automated judges score thousands of open-ended answers or visual layouts quickly, expanding evaluation coverage where human labeling is too slow or expensive.</p>
+          <p><strong>3. Why that matters (incentive_or_proxy_gap):</strong> Automated judging hits an incentive_or_proxy_gap limit: an LLM judge&#x27;s preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.</p>
+          <p><strong>4. Simple picture:</strong> Hiring a fast grading assistant lets a teacher score 500 essays overnight, but if the assistant quietly gives extra points to long essays with fancy words, students learn to pad instead of write clearly.</p>
+          <p><strong>5. Disproof test:</strong> Audit the LLM judge on held-out human-labeled pairs testing length swaps, position flips, and self-family preference; if judge agreement drops sharply on adversarial or out-of-family answers, uncalibrated judge scores cannot stand in for human evaluation.</p>
+          <p><strong>Familiar situation:</strong> Using a spell-and-grammar checker to pre-screen drafts before a human editor checks whether the article is actually true and useful. <em>(Does not preserve: A spell-checker follows explicit rules you can see, whereas an LLM judge carries hidden preferences (order bias, self-preference, length bias) that shift silently across tasks.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A search team replaces human relevance raters with an LLM judge and trains its answer model directly to maximize the judge&#x27;s score; judge scores soar 25% while live user satisfaction drops. Why?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>LLM-as-a-Judge</strong> (<em>using a language model to grade outputs</em>): Prompting or fine-tuning an LLM/VLM to score relevance, faithfulness, or preference against a rubric.</li><li><strong>Judge Calibration &amp; Uncertainty</strong> (<em>anchoring automated grades to human truth</em>): Adjusting automated judge scores and confidence intervals using held-out human labels (e.g., RecSys/SIGIR judge-reporting audits).</li><li><strong>Self-Preference / Verbosity Bias</strong> (<em>judges favoring their own style or longer text</em>): Systematic distortion where LLM judges over-rate outputs from their own model family or longer responses.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/evaluation-experimentation-offline-online.md</code> · SHA-256 <code>3e0882b95934</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -301,6 +379,32 @@
                 <span class="badge">Mature (0.94x)</span>
                 <span class="badge">Academia-Led (10.0% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>practice</code>, <code>fake</code>, <code>turns</code>, <code>real</code>, <code>match</code>, <code>safe</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Can simulated users replace real people when testing a new interactive search or feed system?</strong></div>
+      <div style="margin-top:0.3rem;">Simulated users let you practice multi-turn ideas safely without bothering real people. They only predict real impact if their reactions actually match how real people get bored, leave, or change their minds.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Simulators are great for catching obvious bugs early. They fail as final proof whenever real people behave more impatiently or unpredictably than the simulated script.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Researchers build LLM-powered or decision-theoretic user simulators to test multi-turn search, recommendation, and agent loops offline before risking live traffic.</p>
+          <p><strong>2. Why it helps:</strong> Simulators let policies interact across multiple turns and explore counterfactual slates cheaply without exposing real users to broken prototypes.</p>
+          <p><strong>3. Why that matters (information):</strong> Offline multi-turn testing hits an information limit: static click logs cannot tell you how a real human would reply to a brand-new turn 2, yet simulated users only reflect the simplified behavioral assumptions built into them.</p>
+          <p><strong>4. Simple picture:</strong> Pilots practice risky landings in a flight simulator first so they do not crash real planes, but a simulator only teaches real aerodynamics if its wind and physics match reality.</p>
+          <p><strong>5. Disproof test:</strong> Rank five candidate policies inside the user simulator and then in a real user study or online A/B test; if the simulator&#x27;s ranking fails to correlate with real human outcomes (low convergent validity), simulator wins do not predict real impact.</p>
+          <p><strong>Familiar situation:</strong> Crash-testing a car with instrumented dummies to spot structural flaws before putting drivers on the road. <em>(Does not preserve: Crash-test physics obeys known mechanical laws, whereas human boredom, curiosity, and trust are far harder to model accurately than metal deformation.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A team tunes a conversational recommender exclusively against an LLM user simulator that patiently answers 10 clarifying questions every session; in production, real users abandon after question 2. What failed?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>User Simulator</strong> (<em>interactive stand-in user for offline testing</em>): A behavioral or LLM-driven agent that generates synthetic clicks, critiques, or dialogue turns during multi-step evaluation.</li><li><strong>Sim-to-Real / Convergent Validity</strong> (<em>checking whether simulator wins match real users</em>): The empirical correlation between policy rankings in simulation and outcomes with real human users.</li><li><strong>Action Imitation vs. Decision-Making Simulation</strong> (<em>copying past clicks vs. modeling why users choose</em>): Distinguishing simulators that merely mimic logged actions from ones modeling underlying utility and abandonment.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/evaluation-experimentation-offline-online.md</code> · SHA-256 <code>3e0882b95934</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -362,6 +466,32 @@
                 <span class="badge">Mature (1.15x)</span>
                 <span class="badge">Academia-Led (11.0% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: incentive_or_proxy_gap</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>test</code>, <code>fair</code>, <code>leak</code>, <code>real</code>, <code>score</code>, <code>match</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why do models that win academic benchmark tables often fail to beat simple baselines in production?</strong></div>
+      <div style="margin-top:0.3rem;">Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Clean offline tests are trustworthy when they mirror how the system actually serves users. Even a clean offline score still cannot prove real human satisfaction until tested live.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Evaluation audits enforce chronological splits, full-catalog candidate scoring, leakage checks, and offline-to-online correlation studies instead of tiny sampled leave-one-out leaderboards.</p>
+          <p><strong>2. Why it helps:</strong> Removing future-data leakage and sampled-candidate distortions ensures reported offline gains reflect genuine generalization rather than benchmark artifacts.</p>
+          <p><strong>3. Why that matters (incentive_or_proxy_gap):</strong> Offline leaderboards hit an incentive_or_proxy_gap limit: convenient academic shortcuts (like ranking 1 true item among 99 random negatives or random time splits) reward models that game the benchmark instead of improving real serving.</p>
+          <p><strong>4. Simple picture:</strong> Giving a student an answer key where the right choice is always the only full sentence produces 99% test scores that tell you nothing about whether they learned the subject.</p>
+          <p><strong>5. Disproof test:</strong> Re-evaluate top leaderboard methods under strict global time splits, full-catalog ranking, and hyperparameter-tuned simple baselines (e.g., ItemKNN/BM25); if complex models lose their lead once leakage and sampling shortcuts are removed, the original benchmark was invalid.</p>
+          <p><strong>Familiar situation:</strong> Testing a firefighter in full gear inside a smoky training house instead of a multiple-choice quiz in an air-conditioned room. <em>(Does not preserve: Firefighting drills test one clear physical skill, whereas recommendation benchmarks must proxy shifting human tastes across millions of items.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A paper reports a +12% NDCG jump by randomly holding out 1 click per user and ranking it against 99 randomly sampled items. Why might this fail completely in production?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Temporal Leakage</strong> (<em>accidentally peeking at future data during training</em>): Data contamination caused by random or per-user leave-one-out splits that let future interactions inform past predictions.</li><li><strong>Sampled-Metric Distortion</strong> (<em>scoring against 99 easy decoys instead of the full catalog</em>): Bias introduced when top-K ranking metrics are approximated on tiny random negative samples.</li><li><strong>Offline-to-Online Alignment</strong> (<em>whether offline gains predict live A/B wins</em>): Measuring how faithfully offline metrics track real online user and business outcomes.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/evaluation-experimentation-offline-online.md</code> · SHA-256 <code>3e0882b95934</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>

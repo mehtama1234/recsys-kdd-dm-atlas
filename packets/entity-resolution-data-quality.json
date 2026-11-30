@@ -1,0 +1,79 @@
+{
+  "id": "conference_topic:entity-resolution-data-quality",
+  "title": "Entity Resolution & Data Quality",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/data-graphs-representations.md",
+    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Entity Resolution & Data Quality' section in reports/pillars/data-graphs-representations.md (55 records, Plateauing, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Pipelines pair blocking, schema matching, and learned entity alignment (including LLM-assisted verification) to merge duplicate records and repair missing fields before downstream modeling.",
+    "why_it_helps": "Linking scattered records of the same real-world entity stops downstream models from splitting one customer or product across fragmented histories and prevents garbage inputs from corrupting training.",
+    "why_that_matters": "Raw enterprise and web data hits an information limit: when the same person, store, or product appears under five spellings with missing fields, downstream learners receive fractured, contradictory evidence.",
+    "fundamental_limit": "information",
+    "simple_picture": "If a doctor keeps three separate folders for 'J. Smith', 'John Smith', and 'Johnny Smith', nobody sees the full allergy history until the folders are merged into one chart.",
+    "disproof_test": "Measure downstream ranking or forecasting metrics before and after entity deduplication on a clean, single-ID dataset; if duplicate rates are near zero, extra resolution steps add latency and false-merge risk without lifting downstream quality."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "records",
+        "same",
+        "merge",
+        "gaps",
+        "clean",
+        "split"
+      ],
+      "question_and_purpose": "Why do smart models fail when the same item or person is listed under slightly different names?",
+      "layer_1_plain_answer": "When one person is split across three messy records, each record looks incomplete and sends mixed signals. Checking and merging matching records first gives every later step one clean history.",
+      "answer_changing_condition": "This pays off whenever data comes from many messy feeds. If every record already shares one strict ID, merging adds risk of wrong matches for no gain."
+    },
+    "layer_2": {
+      "familiar_situation": "Combining two phone contact lists so your friend's work number and home number live under one card instead of two half-empty entries.",
+      "what_analogy_does_not_preserve": "Merging two contact cards is easy to undo by hand, whereas an automated false merge across millions of customer records silently corrupts billing, fraud, and personalization.",
+      "transfer": {
+        "puzzle": "An e-commerce marketplace merges seller catalogs where the same headphones appear under 12 slightly different titles and missing brand fields. What breaks if they skip deduplication, and what is the risk of over-merging?",
+        "rubric": {
+          "strong": "Explains that split histories starve each listing of click/review information (information limit), while aggressive merging falsely combines distinct models (e.g., Pro vs. Lite), corrupting price and compatibility.",
+          "partial": "Notes that duplicates clutter search results, without addressing split training evidence or false-merge hazards.",
+          "misconception": "Assumes a downstream ranking model will automatically realize 12 differently named SKUs are identical without entity resolution."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Entity Resolution / Alignment",
+          "plain_anchor": "merging records that mean the same thing",
+          "definition": "Identifying and linking records across one or more datasets that refer to the same real-world entity."
+        },
+        {
+          "term": "Blocking",
+          "plain_anchor": "narrowing candidate pairs before checking",
+          "definition": "Partitioning records into small candidate buckets so pairwise matching avoids quadratic all-pairs comparisons."
+        },
+        {
+          "term": "Data Imputation",
+          "plain_anchor": "filling missing table entries carefully",
+          "definition": "Estimating missing feature values while tracking uncertainty so missingness itself is not disguised as observed truth."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Entity Resolution & Data Quality: 55 records (50 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.64% (2025–26) (0.46x velocity, 9.1% industry share, Plateauing, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Shift-Resilient Diffusive Imputation for Variable Subset Forecasting (WWW 2026, deep_essay); A Deployed Cohort-Aware Counterfactual Imputation Pipeline for Measuring Staggered Rollouts Under Extreme Seasonality: Evidence from Affirm's BNPL Platform (KDD 2026, title); Causal Effect Estimation under Informative Censoring: A Multiple-Imputation Approach with Shadow Calibration (KDD 2026, title).",
+          "Academic frontier exemplars in source dossier: Not All Imputations are Trustworthy: An Uncertainty-aware Multi-modal Entity Alignment Framework (SIGIR 2026, deep_essay); SynSym: A Synthetic Data Generation Framework for Psychiatric Symptom Identification (KDD 2026, deep_essay); FSDI: Frequency-Shaped Diffusion For Time-Series Imputation (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Shift-Resilient Diffusive Imputation for Variable Subset For): The claims depend on the decomposition being meaningful: there must be some stable pattern to reuse and some variant pattern that can be learned from the available window. If every relationship among variables changes un"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Continuous Training, Freshness & Feedback Loops
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:continuous-training-freshness-feedback`
+
+## Provenance
+
+- **Source:** `reports/pillars/systems-scaling-production-infra.md`
+- **SHA-256:** `dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'Continuous Training, Freshness & Feedback Loops' section in reports/pillars/systems-scaling-production-infra.md (13 records, Scaling / Productionizing, Industry-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Large feeds run minute-level streaming/online training (e.g., ByteDance Monolith, YouTube Music continuous training) with explicit freshness and feedback-loop monitoring instead of daily or weekly batch retrains.
+2. **Why it helps:** Updating weights within minutes lets models capture breaking trends, sudden viral videos, and newly launched items before their relevance window closes.
+3. **Why that matters (`feedback_or_delay`):** Fast-moving platforms hit a feedback_or_delay limit: waiting 24 hours to retrain misses short-lived trends, yet continuous retraining on live logs tightly couples the model to its own serving decisions, which can neutralize diversity tweaks or amplify runaway loops.
+4. **Simple picture:** Steering a speedboat with instant rudder feedback lets you dodge sudden waves, but over-correcting every ripple makes the boat fishtail unless you damp the feedback.
+5. **Disproof test:** Measure both immediate engagement and multi-week discovery/diversity under continuous retraining vs. periodic holdout snapshots (as in the YouTube Music industry study); if continuous retraining erodes discovery or neutralizes serving interventions within days, feedback-loop controls are missing.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `live`, `fresh`, `loop`, `fast`, `drift`, `undo`
+
+**Question & purpose:** Why does updating a live model every few minutes boost freshness yet sometimes undo your own diversity rules?
+
+**Plain answer:** Minute-by-minute updates catch fresh trends before they fade. Because each update immediately learns from what the app just showed, that tight loop can quickly amplify hits and undo serving tweaks meant to keep variety alive.
+
+**Answer-changing condition:** Minute-level updates pay off when items go stale in hours, like short video or news. For slow-changing catalogs like books or appliances, daily updates avoid tight feedback loops for much less work.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** A microphone placed too close to its own speaker: instant amplification works until the tight loop starts feeding back on itself.
+
+**What the analogy does not preserve:** Audio feedback squeals loudly right away so you unplug it in one second, whereas recommender feedback loops drift quietly over days and can look like healthy short-term click gains while hollowing out discovery.
+
+**Transfer puzzle:** A short-video app moves from daily retraining to 5-minute streaming updates; day-1 watch time jumps +3%, then by day 14 new-creator discovery drops 18% even though a serving-time diversity boost is still turned on. Why?
+
+- **Strong:** Continuous training solves freshness delay (feedback_or_delay) but tightens the model-serving feedback loop, allowing continuous weight updates to adapt around and neutralize serving-time diversity interventions.
+- **Partial:** Notes faster training overfits popular videos without connecting it to continuous training neutralizing serving interventions.
+- **Misconception:** Assumes faster real-time retraining is strictly better for both engagement and long-term discovery.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **Continuous / Online Streaming Training** — *updating model weights within minutes of live events*: Incrementally updating parameters from real-time interaction streams (e.g., ByteDance Monolith) rather than offline daily batches.
+- **Feedback-Loop Neutralization** — *continuous retraining undoing serving-time rules*: Observed industrial phenomenon (e.g., YouTube Music RecSys 2026) where ongoing retraining adapts away serving-time diversity/freshness boosts.
+- **Freshness vs. Stability Trade-Off** — *chasing breaking trends without amplifying noise*: The operational balance between fast adaptation to new items and preventing runaway popularity/drift loops.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for Continuous Training, Freshness & Feedback Loops: 13 records (9 academia, 2 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.29% (2022–23) to 0.17% (2025–26) (0.65x velocity, 30.8% industry share, Scaling / Productionizing, Industry-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Continuous Training Neutralizes Serving Diversity Interventions on YouTube Music (RecSys 2026, deployed_system); Adaptive Continual Learning with User-Incremental Forward Compatibility for Meta-Augmented Cold-Start Recommenders (WSDM 2026, deep_essay); Beyond Existing Retrievals: Cross-Scenario Incremental Sample Learning Framework (WSDM 2026, deep_essay).
+- Academic frontier exemplars in source dossier: Full Retraining, Incremental Fine-tuning, and Hybrid Serving: Model Updating and Serving for Industrial Generative Recommender Systems (SIGIR 2026, deep_essay); Incremental Multi-Behavior Recommendation (SIGIR 2026, deep_essay); E2PL: Effective and Efficient Prompt Learning for Incomplete Multi-view Multi-Label Class Incremental Learning (WWW 2026, deep_essay).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Continuous Training Neutralizes Serving Diversity Interventi): Single-platform music domain; exact retraining cadence and counterfactual controls determine effect magnitude.
+- Recorded exemplar limit (Adaptive Continual Learning with User-Incremental Forward Co): Several assumptions have to hold. The few-shot interaction records must contain enough signal to reveal preference rather than accidental exposure, promotion effects, or noise from the recommender's previous choices. The

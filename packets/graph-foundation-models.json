@@ -1,0 +1,78 @@
+{
+  "id": "conference_topic:graph-foundation-models",
+  "title": "Graph Foundation Models",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/data-graphs-representations.md",
+    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Graph Foundation Models' section in reports/pillars/data-graphs-representations.md (29 records, Mature, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Graph models pre-train across many networks using shared text-attributed node encoders and prompt templates instead of training a separate GNN from scratch for every new graph.",
+    "why_it_helps": "New networks with sparse labels inherit structural and text patterns learned across prior graphs rather than fitting every weight from a few local examples.",
+    "why_that_matters": "Training per-graph hits a sample_support limit: small or newly launched networks lack enough labeled nodes to separate real community structure from noise.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "An experienced city planner arriving in a new town recognizes bottlenecks and neighborhoods from street shapes right away, instead of waiting years to count traffic on every corner.",
+    "disproof_test": "Compare a pre-trained graph foundation model against a small task-specific GNN on a graph whose node features have no text meaning and whose edge rules differ sharply from pre-training graphs; if transfer gives zero lift or negative transfer, the shared-structure assumption fails."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "map",
+        "shape",
+        "new",
+        "labels",
+        "shared",
+        "hints"
+      ],
+      "question_and_purpose": "How can a system read a brand-new network when almost nobody has labeled what the nodes mean yet?",
+      "layer_1_plain_answer": "Train one reader on many past maps first so it learns common shapes and text hints. When a new map arrives with few labels, it reuses those shared patterns instead of starting blind.",
+      "answer_changing_condition": "This helps when the new map obeys similar link rules and has readable labels. If the new map uses secret codes or totally different link rules, starting fresh can match it."
+    },
+    "layer_2": {
+      "familiar_situation": "A doctor trained on thousands of patient charts spots an unusual pattern in a small rural clinic right away, even with very few local records.",
+      "what_analogy_does_not_preserve": "Human medical anatomy stays stable across clinics, whereas two graphs (say, a citation web and a payment network) can have opposite link meanings where shared weights mislead.",
+      "transfer": {
+        "puzzle": "A logistics company opens in a new country with almost no past delivery-delay labels, only road maps and store descriptions. How would you apply this mechanism, and when could it backfire?",
+        "rubric": {
+          "strong": "Pre-train a shared route-and-store reader on mature countries to overcome scarce local labels, and warn that opposite local rules (e.g., different holiday or traffic norms) can cause negative transfer.",
+          "partial": "Suggests reusing models from older countries, but omits why scarce local labels are the limit or when cross-country transfer fails.",
+          "misconception": "Claims adding more layers to a model trained only on the new country's tiny dataset will solve the missing-label problem."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Graph Foundation Model",
+          "plain_anchor": "shared map reader trained across many networks",
+          "definition": "A pre-trained graph architecture designed to transfer across domains and tasks with minimal fine-tuning."
+        },
+        {
+          "term": "Text-Attributed Graph (TAG)",
+          "plain_anchor": "a map where every spot carries readable words",
+          "definition": "A graph whose nodes and edges carry natural-language attributes that bridge different graph schemas."
+        },
+        {
+          "term": "Graph Prompting",
+          "plain_anchor": "short task cues for the shared reader",
+          "definition": "Lightweight learned prompts that steer a frozen pre-trained graph model toward a specific downstream task."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Graph Foundation Models: 29 records (28 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.29% (2022–23) to 0.36% (2025–26) (1.21x velocity, 3.4% industry share, Mature, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Neighbor-enhanced Graph Pre-training and Prompt Learning Framework for Fraud Detection (CIKM 2025, title).",
+          "Academic frontier exemplars in source dossier: Text-attributed Graph Condensation via Text Selection and Attribute Matching (WWW 2026, deep_essay); Towards Graph Foundation Model: Node Feature Transfer Invariant Modeling on General Graphs (WWW 2026, deep_essay); ParaFormer: A Generalized PageRank Graph Transformer for Graph Representation Learning (WSDM 2025, abstract)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced."
+        ]
+      }
+    }
+  }
+}

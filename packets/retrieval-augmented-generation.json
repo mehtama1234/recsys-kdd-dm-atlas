@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:retrieval-augmented-generation",
+  "title": "Retrieval-Augmented Generation (RAG)",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/retrieval-search-ranking.md",
+    "sha256": "847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Retrieval-Augmented Generation (RAG)' section in reports/pillars/retrieval-search-ranking.md (176 records, Breakout, Co-Evolving)."
+  },
+  "why_ladder": {
+    "what_changed": "Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time and condition generation on them instead of answering solely from frozen model weights.",
+    "why_it_helps": "Injecting up-to-date, verifiable source passages gives the generator access to private, recent, or long-tail facts absent from training data and enables explicit source citations.",
+    "why_that_matters": "Parametric language models hit an information limit: weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.",
+    "fundamental_limit": "information",
+    "simple_picture": "An open-book exam lets a student look up today's tax table and cite the exact page instead of guessing numbers memorized two years ago.",
+    "disproof_test": "Test the RAG system with deliberately contradictory or irrelevant retrieved passages; if the generator still outputs confident unsupported claims or cites passages that do not entail the answer, grounding is cosmetic rather than faithful."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "look up",
+        "fresh",
+        "notes",
+        "cite",
+        "guess",
+        "facts"
+      ],
+      "question_and_purpose": "How can an answer engine stay accurate on today's news or private product catalogs without retraining every day?",
+      "layer_1_plain_answer": "Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.",
+      "answer_changing_condition": "This works only when the lookup step fetches the right notes and the writer actually obeys them. Bad lookup notes or ignored notes still produce wrong answers."
+    },
+    "layer_2": {
+      "familiar_situation": "A customer-support agent checking the live return-policy handbook before answering a caller instead of relying on memory from last year.",
+      "what_analogy_does_not_preserve": "A human agent knows when the handbook does not answer the question and says 'I don't know', whereas generative models often blend retrieved text with memorized fabrications while attaching a misleading citation.",
+      "transfer": {
+        "puzzle": "A retail shopping assistant (like Amazon Rufus) answers whether a charger fits a brand-new laptop by retrieving product specs, yet occasionally invents a wattage number not in the spec sheet. Where is the failure, and how do you test it?",
+        "rubric": {
+          "strong": "Separates retrieval failure (wrong/stale spec fetched) from generation faithfulness failure (ignoring the retrieved spec — information limit) and proposes a citation-entailment / abstain test.",
+          "partial": "Blames hallucinations generally without separating lookup quality from faithfulness to retrieved context.",
+          "misconception": "Assumes adding RAG automatically eliminates fabricated claims."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Retrieval-Augmented Generation (RAG)",
+          "plain_anchor": "open-book lookup before writing",
+          "definition": "Fetching relevant external documents at inference time and conditioning an LLM's output on them."
+        },
+        {
+          "term": "GraphRAG",
+          "plain_anchor": "open-book lookup over connected facts",
+          "definition": "Retrieving structured entity neighborhoods or community summaries from a knowledge graph before generation."
+        },
+        {
+          "term": "Citation Faithfulness",
+          "plain_anchor": "checking that the cited note actually proves the claim",
+          "definition": "Whether every generated statement is directly entailed by the retrieved source it cites."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Retrieval-Augmented Generation (RAG): 176 records (152 academia, 6 industry track, 17 industrial lab, 1 engineering blog); share shifted from 0.44% (2022–23) to 2.52% (2025–26) (5.24x velocity, 13.6% industry share, Breakout, Co-Evolving).",
+          "Industrial-lab & industry-track exemplars in source dossier: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (EngineeringBlog 2025, deployed_system); Learning to Trust: Dynamic Utilization of Retrieval-Augmented Generation for E-commerce Search Relevance (SIGIR 2026, deep_essay); Agentic Multi-Source Grounding for Enhanced Query Intent Understanding: A DoorDash Case Study (SIGIR 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA (SIGIR 2026, deep_essay); Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation (SIGIR 2026, deep_essay); DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shoppin): Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs.",
+          "Recorded exemplar limit (Learning to Trust: Dynamic Utilization of Retrieval-Augmente): The method assumes that comparative signals (with vs. without context) are available during training, which requires either user clicks or explicit relevance labels. It does not establish how well the policy transfers to"
+        ]
+      }
+    }
+  }
+}

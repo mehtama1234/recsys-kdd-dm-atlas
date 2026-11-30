@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:heterogeneous-dynamic-graphs",
+  "title": "Heterogeneous & Dynamic Graphs",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/data-graphs-representations.md",
+    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Heterogeneous & Dynamic Graphs' section in reports/pillars/data-graphs-representations.md (640 records, Mature, Academia-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Graph learners explicitly model multiple node/edge types and time-stamped edge streams rather than flattening a network into one static, single-type adjacency snapshot.",
+    "why_it_helps": "Separating edge types and timestamps stops distinct behaviors (e.g., clicks vs. purchases, or old vs. recent links) from canceling each other out and prevents future edges from leaking into past state.",
+    "why_that_matters": "Real networks hit a feedback_or_delay limit: edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A traffic map that averages rush hour and midnight together into one picture hides every jam; keeping time stamps and separating cars from trains shows what is actually moving right now.",
+    "disproof_test": "Evaluate on a slowly changing single-type network (such as a static road grid): if a time-aware multi-type graph model adds overhead without beating a static GNN, dynamic heterogeneity is not the bottleneck."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "time",
+        "links",
+        "types",
+        "fresh",
+        "stale",
+        "order"
+      ],
+      "question_and_purpose": "Why does a frozen snapshot of a network mislead you when people and links keep changing every hour?",
+      "layer_1_plain_answer": "A frozen map mixes stale links with fresh ones and lumps different link types together. Tracking the exact time and type of each link keeps the order straight so recent shifts are not drowned out.",
+      "answer_changing_condition": "This matters when links change quickly or mean different things. On a network that barely changes, a simple static map works just as well."
+    },
+    "layer_2": {
+      "familiar_situation": "Looking at a live subway board with arrival times and separate lines instead of a printed list of every train that ran all month.",
+      "what_analogy_does_not_preserve": "Subway schedules follow fixed tracks, whereas social and commerce networks constantly invent brand-new nodes and sudden bursts of links.",
+      "transfer": {
+        "puzzle": "A bank tracks transfers, logins, and device changes as one static monthly network and misses fast account takeovers. How does adding time and link types fix this, and when would it not help?",
+        "rubric": {
+          "strong": "Separating link types and preserving event timestamps prevents stale monthly activity from masking a rapid login-to-transfer takeover (feedback_or_delay limit); if fraud happens slowly across months with uniform links, static snapshots suffice.",
+          "partial": "Mentions updating the graph faster, without explaining link-type mixing or causal time order.",
+          "misconception": "Thinks averaging more months of historical links into a bigger static graph will expose sudden takeovers."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Heterogeneous Graph",
+          "plain_anchor": "network with multiple node and link types",
+          "definition": "A graph containing distinct entity classes (users, items, merchants) and typed relations."
+        },
+        {
+          "term": "Dynamic / Temporal Graph",
+          "plain_anchor": "time-stamped evolving network",
+          "definition": "A graph represented as an ordered stream of timestamped edge events rather than a static snapshot."
+        },
+        {
+          "term": "Hypergraph",
+          "plain_anchor": "group links connecting more than two nodes",
+          "definition": "A generalized graph where a single hyperedge joins an arbitrary set of nodes simultaneously (e.g., a shopping basket)."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Heterogeneous & Dynamic Graphs: 640 records (585 academia, 17 industry track, 38 industrial lab, 0 engineering blog); share shifted from 9.93% (2022–23) to 8.28% (2025–26) (0.83x velocity, 8.6% industry share, Mature, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: IACLR: Intention Alignment via Contrastive Learning for Bipartite Graph Recommendation (WWW 2026, deep_essay); DIGEST: Dynamic Graph Refinement with Dual Contrastive Semantic Transfer for Multimodal Recommendation (SIGIR 2026, deep_essay); Pre-training Language Model for Friend Recommendation: A Case Study of Large Social Graph (WSDM 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: TDHGNN: A Temporal Directed Hypergraph Neural Network for Bitcoin Fraud Detection (SIGIR 2026, deep_essay); Heterophily-Agnostic Hypergraph Neural Networks with Riemannian Local Exchanger (WWW 2026, deep_essay); Invariant Learning on Heterogeneous Graphs via Subgraph Environment Inference (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (IACLR: Intention Alignment via Contrastive Learning for Bipa): Several assumptions must hold. The added intent nodes must correspond to real shared behavioral or semantic patterns, not just convenient clusters created by the training process. The multiple data views must preserve th",
+          "Recorded exemplar limit (DIGEST: Dynamic Graph Refinement with Dual Contrastive Seman): The method assumes that noisy edges can be identified by whether they lead to prediction errors; if an edge is noisy but still leads to correct predictions, it will not be downweighted. The approach assumes that interact"
+        ]
+      }
+    }
+  }
+}

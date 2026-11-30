@@ -1,0 +1,80 @@
+{
+  "id": "conference_topic:cold-start-cross-domain-transfer",
+  "title": "Cold-Start & Cross-Domain Transfer",
+  "kind": "conference_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "reports/pillars/recommender-systems-personalization.md",
+    "sha256": "d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Pillar overview and 'Cold-Start & Cross-Domain Transfer' section in reports/pillars/recommender-systems-personalization.md (81 records, Scaling / Productionizing, Industry-Led)."
+  },
+  "why_ladder": {
+    "what_changed": "Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and leverage content/LLM priors instead of waiting for interaction counts to accumulate on every new user or item.",
+    "why_it_helps": "Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.",
+    "why_that_matters": "Collaborative filtering hits a sample_support limit: with zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "When a friend moves to a new city and asks for restaurant tips, you use what they loved back home plus menu descriptions instead of waiting until they have tried 30 local spots.",
+    "disproof_test": "Test cross-domain transfer between two weakly correlated domains (e.g., grocery staples → music taste); if transferred priors hurt cold-start accuracy relative to a simple popularity-plus-content baseline, negative transfer is occurring."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "new",
+        "empty",
+        "bridge",
+        "other",
+        "clues",
+        "start"
+      ],
+      "question_and_purpose": "How can a service recommend anything useful to a brand-new user or a newly uploaded item with zero clicks?",
+      "layer_1_plain_answer": "With zero clicks, a plain history table is completely blank. Borrowing clues from item descriptions or from what the person liked in a related area gives a sensible starting point right away.",
+      "answer_changing_condition": "Borrowing clues only works when tastes actually carry over between areas. If two areas have unrelated tastes, borrowing can steer new users the wrong way."
+    },
+    "layer_2": {
+      "familiar_situation": "A librarian recommending a mystery podcast to a first-time podcast listener because they know she borrows detective novels every week.",
+      "what_analogy_does_not_preserve": "A librarian asks permission and sees only one bridge, whereas automated cross-domain transfer can leak private signals across apps or amplify noise when domains barely overlap.",
+      "transfer": {
+        "puzzle": "A super-app transfers a user's ride-hailing destination history directly into its music recommender for new listeners and sees worse song skips. Why did transfer fail?",
+        "rubric": {
+          "strong": "Cold-start suffers from zero local clicks (sample_support), so transfer only helps when source and target domains share preference structure; unrelated domains (commute routes → music taste) cause negative transfer.",
+          "partial": "Notes the two domains are unrelated without tying it to sample support or negative transfer.",
+          "misconception": "Assumes adding more data from any other domain always improves cold-start recommendations."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Cold-Start Problem",
+          "plain_anchor": "starting with zero clicks",
+          "definition": "Making predictions for new users or newly added items that lack prior interaction history."
+        },
+        {
+          "term": "Cross-Domain Recommendation (CDR)",
+          "plain_anchor": "bridging tastes across related areas",
+          "definition": "Transferring user or item representations from a data-rich source domain to a sparse target domain."
+        },
+        {
+          "term": "Negative Transfer",
+          "plain_anchor": "when borrowed clues hurt instead of help",
+          "definition": "Degradation in target-domain accuracy caused by transferring mismatched patterns from an unrelated source domain."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Unified 2022–2026 atlas counts for Cold-Start & Cross-Domain Transfer: 81 records (62 academia, 8 industry track, 11 industrial lab, 0 engineering blog); share shifted from 1.17% (2022–23) to 0.95% (2025–26) (0.82x velocity, 23.5% industry share, Scaling / Productionizing, Industry-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: GenHAR: Generalizing Cross-domain Human Activity Recognition for Last-mile Delivery (KDD 2026, deep_essay); Set-Based Cross-Domain Recommendation (SIGIR 2026, deep_essay); Meta-Learning Driven Few-Shot Knowledge Transfer with Dual-Stage Adaptive Data Replay for Cross-Domain Recommendation (WWW 2026, deep_essay).",
+          "Academic frontier exemplars in source dossier: Sharpness-Consistent Cross-Domain Recommendation for Cold-Start Items (WWW 2026, deep_essay); DDIREC: Domain-Disentanglement on Item Representations for Cross-Domain Recommendation (WSDM 2026, deep_essay); Bridging Time and Domains: A Time-aware Framework for Cross-Domain Sequential Recommendation (WWW 2026, deep_essay)."
+        ],
+        "boundaries_and_limits": [
+          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
+          "Recorded exemplar limit (GenHAR: Generalizing Cross-domain Human Activity Recognition): The method assumes that activities have consistent temporal structure across cities and sensors. If an activity is performed very differently in different regions (e.g., local traffic rules change how workers navigate), ",
+          "Recorded exemplar limit (Set-Based Cross-Domain Recommendation): The paper does not establish that permutation-invariant architectures outperform simpler methods (like concatenating domain-specific embeddings) on standard benchmarks. The domain indicator is a simple binary tag; more c"
+        ]
+      }
+    }
+  }
+}

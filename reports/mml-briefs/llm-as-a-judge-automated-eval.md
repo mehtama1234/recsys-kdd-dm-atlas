@@ -1,0 +1,60 @@
+# LLM-as-a-Judge & Automated Evaluation
+
+> **Status:** `draft_awaiting_meaning_review` · **Claims allowed:** `false` · **Kind:** `conference_topic` · **ID:** `conference_topic:llm-as-a-judge-automated-eval`
+
+## Provenance
+
+- **Source:** `reports/pillars/evaluation-experimentation-offline-online.md`
+- **SHA-256:** `3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f`
+- **Inspection scope:** `selected_sections_read`
+- **Sections inspected:** Pillar overview and 'LLM-as-a-Judge & Automated Evaluation' section in reports/pillars/evaluation-experimentation-offline-online.md (15 records, Mature, Academia-Led).
+
+## 5-Rung Why-Ladder
+
+1. **What changed:** Evaluation pipelines use calibrated LLMs or VLMs with structured rubrics and human-anchor audits to score relevance and quality at scale instead of relying only on tiny human-labeled sets or raw string overlap.
+2. **Why it helps:** Automated judges score thousands of open-ended answers or visual layouts quickly, expanding evaluation coverage where human labeling is too slow or expensive.
+3. **Why that matters (`incentive_or_proxy_gap`):** Automated judging hits an incentive_or_proxy_gap limit: an LLM judge's preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.
+4. **Simple picture:** Hiring a fast grading assistant lets a teacher score 500 essays overnight, but if the assistant quietly gives extra points to long essays with fancy words, students learn to pad instead of write clearly.
+5. **Disproof test:** Audit the LLM judge on held-out human-labeled pairs testing length swaps, position flips, and self-family preference; if judge agreement drops sharply on adversarial or out-of-family answers, uncalibrated judge scores cannot stand in for human evaluation.
+
+## MML Layer 1 — Everyday Words First
+
+- **Declared everyday words (6):** `judge`, `fast`, `grade`, `bias`, `check`, `human`
+
+**Question & purpose:** When is it safe to let an automated judge grade search or recommendation quality instead of real people?
+
+**Plain answer:** Automated judges grade thousands of outputs fast where human review is too slow. They are only safe when anchored to human checks that catch habits like favoring longer text or familiar style.
+
+**Answer-changing condition:** Automated judging works well for quick screening when human spot-checks keep it honest. When teams optimize straight against the judge's score with no human check, models learn to flatter the judge instead of helping people.
+
+## MML Layer 2 — Analogy, Boundary & Transfer
+
+**Familiar situation:** Using a spell-and-grammar checker to pre-screen drafts before a human editor checks whether the article is actually true and useful.
+
+**What the analogy does not preserve:** A spell-checker follows explicit rules you can see, whereas an LLM judge carries hidden preferences (order bias, self-preference, length bias) that shift silently across tasks.
+
+**Transfer puzzle:** A search team replaces human relevance raters with an LLM judge and trains its answer model directly to maximize the judge's score; judge scores soar 25% while live user satisfaction drops. Why?
+
+- **Strong:** Optimizing directly against an uncalibrated proxy judge (incentive_or_proxy_gap) causes judge-hacking (verbosity/style gaming); judge uncertainty must be calibrated against held-out human ground truth.
+- **Partial:** Notes the model gamed the judge without mentioning human-anchor calibration or judge uncertainty.
+- **Misconception:** Assumes high initial agreement between an LLM judge and humans guarantees the judge stays trustworthy once optimized against.
+
+## MML Layer 3 — Precise Terms & Evidence Boundaries
+
+### Precise Terms Anchored to Plain Meanings
+
+- **LLM-as-a-Judge** — *using a language model to grade outputs*: Prompting or fine-tuning an LLM/VLM to score relevance, faithfulness, or preference against a rubric.
+- **Judge Calibration & Uncertainty** — *anchoring automated grades to human truth*: Adjusting automated judge scores and confidence intervals using held-out human labels (e.g., RecSys/SIGIR judge-reporting audits).
+- **Self-Preference / Verbosity Bias** — *judges favoring their own style or longer text*: Systematic distortion where LLM judges over-rate outputs from their own model family or longer responses.
+
+### Supported Evidence (Pinned to Source)
+
+- Unified 2022–2026 atlas counts for LLM-as-a-Judge & Automated Evaluation: 15 records (14 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.0% (2022–23) to 0.21% (2025–26) (5.2x velocity, 6.7% industry share, Mature, Academia-Led).
+- Industrial-lab & industry-track exemplars in source dossier: Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG Systems (SIGIR 2026, deep_essay).
+- Academic frontier exemplars in source dossier: Formalized Information Needs Improve Large-Language-Model Relevance Judgments (SIGIR 2026, deep_essay); How Variability Influences Podcast Search: Queries, Transcriptions, and Judges (SIGIR 2026, deep_essay); LLM-as-a-Judge for Evaluating System Responses in Conversational Music Recommendation (RecSys 2026, abstract).
+
+### Boundaries & Limits
+
+- All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.
+- Author-reported online or benchmark gains in linked papers were not independently reproduced.
+- Recorded exemplar limit (Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges ): The ground truth depends on human raters who may themselves have biases, disagreements, or inconsistent judgment criteria. Correlation on one dataset does not guarantee performance on others; judges trained or calibrated

@@ -10,7 +10,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../mml.html" class="">First Principles (48 MML)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
   </div>
 </header>
 <main>
@@ -85,7 +85,7 @@
             </tbody>
       </table>
     </div>
-    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    <h2>Academia vs. Industrial Lab Dossiers &amp; First-Principles MML</h2>
     
             <section class="sub-section" id="time-series-foundation-forecasting">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
@@ -100,6 +100,32 @@
                 <span class="badge plateau">Plateauing (0.77x)</span>
                 <span class="badge">Academia-Led (5.7% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: feedback_or_delay</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>past</code>, <code>cycles</code>, <code>future</code>, <code>short</code>, <code>borrow</code>, <code>season</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can you forecast next month&#x27;s demand for a brand-new product that only has two weeks of history?</strong></div>
+      <div style="margin-top:0.3rem;">Two weeks of numbers cannot show yearly seasons or holiday jumps on their own. Borrowing shared wave shapes learned from thousands of older series fills in the missing pattern right away.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Borrowing shapes works when the new series follows similar calendar cycles. If a sudden shock or policy change breaks past cycles, no past shape can predict it alone.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Forecasting shifts from per-series ARIMA/ETS fitting to patched transformers and zero-shot time-series foundation models trained across thousands of diverse series with explicit seasonal and exogenous signals.</p>
+          <p><strong>2. Why it helps:</strong> Sharing temporal shapes (weekly cycles, holiday spikes, trend ramps) across many series enables reasonable forecasts for new or short series that lack years of own history.</p>
+          <p><strong>3. Why that matters (feedback_or_delay):</strong> Forecasting hits a feedback_or_delay limit: future outcomes are only observed after time passes, and short series cannot reveal annual cycles or rare regime shifts on their own.</p>
+          <p><strong>4. Simple picture:</strong> A new ice-cream shop with only three weeks of receipts borrows seasonal summer-and-winter curves from hundreds of older shops instead of guessing that July sales will last into January.</p>
+          <p><strong>5. Disproof test:</strong> Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows; if simple seasonal persistence matches it on stable series, heavy foundation inference is unnecessary.</p>
+          <p><strong>Familiar situation:</strong> Estimating how busy a brand-new beach hotel will be in August by looking at seasonal occupancy curves of nearby hotels. <em>(Does not preserve: Hotels share clear weather seasons, whereas financial or web traffic series experience sudden regime breaks (new competitors, viral shocks) that break borrowed historical shapes.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A retail chain uses a pre-trained demand forecaster that predicts every store&#x27;s weekly sales well, but misses a sudden 3x spike during an unannounced local festival. Why?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Time-Series Foundation Model</strong> (<em>shared wave-shape forecaster</em>): A model pre-trained across large collections of diverse time series to perform zero-shot or few-shot forecasting.</li><li><strong>Rolling-Origin Evaluation</strong> (<em>testing forecasts strictly forward in time</em>): Repeatedly forecasting future horizons from moving historical cutoffs to prevent future data leakage.</li><li><strong>Exogenous Signal</strong> (<em>outside calendar or event clues</em>): External known variables (holidays, promotions, weather) that drive spikes invisible in past values alone.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code> · SHA-256 <code>7b4676e93e21</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -173,6 +199,32 @@
                 <span class="badge">Mature (1.39x)</span>
                 <span class="badge">Academia-Led (11.9% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>map</code>, <code>roads</code>, <code>gaps</code>, <code>time</code>, <code>route</code>, <code>trace</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a system estimate travel time or fill missing location gaps when GPS signals drop out?</strong></div>
+      <div style="margin-top:0.3rem;">Raw map dots ignore real roads, bridges, and rush-hour jams. Reading the road layout and time of day together lets the system fill gaps along real paths instead of guessing straight lines.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> This relies on maps and normal traffic patterns staying valid. During a flood or road closure that breaks the normal map, past patterns can route people into blocked streets.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Mobility and urban models jointly encode road/region topology, multi-scale spatial hierarchies, and time-of-day dynamics (including volunteer/web signals when GPS is sparse) instead of treating coordinates as isolated points.</p>
+          <p><strong>2. Why it helps:</strong> Respecting physical road connectivity and coarse-to-fine regional patterns reconstructs missing trajectory segments and predicts travel times even where direct GPS pings are sparse.</p>
+          <p><strong>3. Why that matters (information):</strong> Geospatial data hits an information limit: GPS traces drop out in tunnels, rural areas, or disasters, and straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.</p>
+          <p><strong>4. Simple picture:</strong> If a delivery van&#x27;s GPS blinks out for five minutes, knowing the one-way street map and rush-hour pattern lets you trace its exact route instead of drawing a straight line through buildings.</p>
+          <p><strong>5. Disproof test:</strong> Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth (not just simulated masking on clean urban datasets); if recovered paths violate physical road constraints or fail across travel modes, the model overfit urban regularity.</p>
+          <p><strong>Familiar situation:</strong> Guessing where a friend&#x27;s train is between two stations by looking at the rail line and schedule rather than drawing a straight arrow across a river. <em>(Does not preserve: Trains stay on fixed rails, whereas people switch between walking, bikes, buses, and cars and take detours during real emergencies.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A disaster-response team deploys a trajectory-recovery model trained on normal weekday city commutes to locate stranded travelers after an earthquake destroys two bridges. What breaks?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Spatio-Temporal Graph Mining</strong> (<em>combining road layout with live time waves</em>): Modeling entities whose state evolves over both spatial network topology and temporal dynamics.</li><li><strong>Trajectory Recovery</strong> (<em>filling missing route segments</em>): Reconstructing fine-grained movement paths from sparse, noisy, or interrupted location observations.</li><li><strong>Estimated Time of Arrival (ETA) / Travel-Time Estimation</strong> (<em>predicting trip duration under traffic</em>): Forecasting route duration by combining road-segment structure, driver/vehicle context, and time-varying congestion.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code> · SHA-256 <code>7b4676e93e21</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -246,6 +298,32 @@
                 <span class="badge plateau">Plateauing (0.47x)</span>
                 <span class="badge">Academia-Led (7.4% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: sample_support</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>rare</code>, <code>ring</code>, <code>hide</code>, <code>links</code>, <code>new</code>, <code>flags</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>How can a service catch brand-new scams when real fraud is rare and cheaters keep changing tactics?</strong></div>
+      <div style="margin-top:0.3rem;">Waiting for thousands of labeled copies of each new scam is too slow. Looking for unusual links — like many fresh accounts sharing one phone or payout path — flags new rings early.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even if fraud drops.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Fraud and abuse detectors combine graph/relational context, multi-instance or weakly supervised anomaly scoring, and cross-domain transfer instead of waiting for thousands of labeled examples of every new scam.</p>
+          <p><strong>2. Why it helps:</strong> Connecting shared devices, payment rails, and abnormal behavioral neighborhoods spots coordinated rings and novel attack shapes even when confirmed fraud labels are tiny and delayed.</p>
+          <p><strong>3. Why that matters (sample_support):</strong> Abuse detection hits a sample_support limit: true fraud is rare (&lt;1%), confirmed chargebacks arrive weeks late, and adversaries actively mutate tactics so yesterday&#x27;s exact signature stops matching.</p>
+          <p><strong>4. Simple picture:</strong> A bank teller might not recognize a brand-new scam script, but seeing 40 brand-new accounts all sending money to the exact same phone number in ten minutes immediately flags a ring.</p>
+          <p><strong>5. Disproof test:</strong> Evaluate on chronologically later fraud waves (strict out-of-time split) measuring false-positive friction on legitimate users alongside recall; if precision collapses when attackers change one feature, the detector memorized static surface artifacts.</p>
+          <p><strong>Familiar situation:</strong> Airport customs noticing five travelers who claim not to know each other yet all booked tickets on the exact same credit card ten minutes apart. <em>(Does not preserve: Customs officers can interview people on the spot, whereas automated fraud blockers act on millions of transactions per minute where every false block locks out a real customer.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A payment app trains a fraud classifier on last year&#x27;s labeled phishing scams and gets 99% test accuracy on a random split, yet misses a new wave of account takeovers in production. Why?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Anomaly / Outlier Detection</strong> (<em>spotting behavior far from normal patterns</em>): Identifying rare events or entities that deviate sharply from normal distributions without needing exhaustive labeled attack classes.</li><li><strong>Relational / Graph Fraud Detection</strong> (<em>catching rings through shared links</em>): Using device, IP, payment, and account graphs to uncover coordinated abuse networks.</li><li><strong>Adversarial Concept Drift</strong> (<em>cheaters actively changing their disguises</em>): Non-stationarity driven by attackers deliberately adapting to evade deployed detectors.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code> · SHA-256 <code>7b4676e93e21</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -319,6 +397,32 @@
                 <span class="badge scaling">Scaling / Productionizing (1.24x)</span>
                 <span class="badge">Co-Evolving (18.5% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: feedback_or_delay</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>stream</code>, <code>shift</code>, <code>stale</code>, <code>watch</code>, <code>adapt</code>, <code>late</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>Why does a model that worked great last month quietly get worse on live traffic without any code changing?</strong></div>
+      <div style="margin-top:0.3rem;">Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic retraining.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.</p>
+          <p><strong>2. Why it helps:</strong> Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.</p>
+          <p><strong>3. Why that matters (feedback_or_delay):</strong> Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.</p>
+          <p><strong>4. Simple picture:</strong> A sailor checking wind direction every minute adjusts the sail right away instead of locking the rudder based on yesterday morning&#x27;s forecast.</p>
+          <p><strong>5. Disproof test:</strong> Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated.</p>
+          <p><strong>Familiar situation:</strong> Adjusting your commute route when road construction starts, without rerouting every time a single red light slows you down for ten seconds. <em>(Does not preserve: Road construction is visible right away, whereas in streaming ML, ground-truth labels (like loan default or 30-day churn) arrive weeks after the shift begins.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Concept Drift</strong> (<em>when the relationship between inputs and outcomes changes</em>): A shift in the underlying conditional distribution P(y|x) over time.</li><li><strong>Streaming Sketch</strong> (<em>compact live summary of a fast data stream</em>): Sub-linear memory data structures (e.g., Count-Min Sketch, HyperLogLog) tracking stream statistics in one pass.</li><li><strong>Delayed Feedback</strong> (<em>when the true outcome arrives long after the prediction</em>): The gap between serving time and label observation (e.g., conversions, chargebacks, or churn).</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code> · SHA-256 <code>7b4676e93e21</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
@@ -392,6 +496,32 @@
                 <span class="badge">Mature (1.47x)</span>
                 <span class="badge">Academia-Led (6.0% industry)</span>
               </div>
+              
+    <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        <span class="badge scaling">Limit: information</span>
+        <span class="badge">MML Layer 1 (Everyday Words: <code>logs</code>, <code>trace</code>, <code>root</code>, <code>noise</code>, <code>chain</code>, <code>fault</code>)</span>
+        <span class="badge plateau">draft_awaiting_meaning_review</span>
+      </div>
+      <div><strong>When a big web app slows down and fires 500 alarms at once, how do engineers find the one broken piece?</strong></div>
+      <div style="margin-top:0.3rem;">One broken part causes a chain of alarms across every service that calls it. Following the call trace back through the noise points straight to the first failing piece instead of chasing symptoms.</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> Tracing works only when services actually log linked trace markers. If key services drop trace notes or change formats without notice, the trail breaks.</div>
+      <details style="margin-top:0.65rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:0.9rem;">
+          <p><strong>1. What changed:</strong> AIOps pipelines parse unstructured system logs, distributed microservice traces, and metrics jointly (often with LLM-assisted root-cause localization) instead of relying on brittle hand-written regex alerts.</p>
+          <p><strong>2. Why it helps:</strong> Correlating call-graph traces with log anomalies pinpoints the single failing upstream service rather than burying engineers under hundreds of cascading downstream symptom alerts.</p>
+          <p><strong>3. Why that matters (information):</strong> Modern cloud systems hit an information limit: one failing database triggers thousands of noisy downstream timeouts across microservices, hiding the true root cause inside raw log volume.</p>
+          <p><strong>4. Simple picture:</strong> When one circuit breaker trips in a house, ten appliances turn off at once; tracing the wiring diagram leads you straight to the breaker box instead of repairing ten working lamps.</p>
+          <p><strong>5. Disproof test:</strong> Inject novel fault types (unseen latency spikes, partial packet loss) into a microservice testbed and measure time-to-root-cause against simple service-dependency rule alerts; if the model only spots previously seen log templates, it has memorized past outages rather than causal traces.</p>
+          <p><strong>Familiar situation:</strong> Following a power outage back along the utility line from dark houses to the one fallen tree branch. <em>(Does not preserve: Power lines follow a simple tree, whereas cloud microservices have retries, caches, and circular dependencies where a symptom can loop back and look like the cause.)</em></p>
+          <p><strong>Transfer puzzle:</strong> A cloud team trains a log-only outage classifier on last year&#x27;s crash messages, but when a slow memory leak hits a new service, it blames the healthy frontend gateway that logged timeout errors. Why?</p>
+          <ul style="margin:0.4rem 0 0.6rem 1.2rem;"><li><strong>Root-Cause Analysis (RCA)</strong> (<em>finding the first broken piece behind many alarms</em>): Localizing the originating service or component responsible for a cascading system incident.</li><li><strong>Distributed Trace</strong> (<em>end-to-end receipt of one request across services</em>): A linked tree of spans recording timing and calls as a single user request traverses microservices.</li><li><strong>AIOps</strong> (<em>automated monitoring and diagnosis for cloud systems</em>): Applying data mining and ML to logs, metrics, and traces to detect anomalies and localize faults.</li></ul>
+          <div class="meta">Provenance: <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code> · SHA-256 <code>7b4676e93e21</code> · <code>claims_allowed: false</code></div>
+        </div>
+      </details>
+    </div>
+    
               <div class="grid-2">
                 <div>
                   <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
