@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/causal-auctions-ads-marketplaces.md`
-- **SHA-256:** `21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955`
+- **SHA-256:** `33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Causal Discovery & Uplift Modeling' section in reports/pillars/causal-auctions-ads-marketplaces.md (116 records, Mature, Co-Evolving).
+- **Sections inspected:** Pillar overview and 'Causal Discovery & Uplift Modeling' section in reports/pillars/causal-auctions-ads-marketplaces.md (118 records, Mature, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Causal Discovery & Uplift Modeling: 116 records (102 academia, 4 industry track, 10 industrial lab, 0 engineering blog); share shifted from 1.31% (2022–23) to 1.53% (2025–26) (1.16x velocity, 12.1% industry share, Mature, Co-Evolving).
+- Unified 2022–2026 atlas counts for Causal Discovery & Uplift Modeling: 118 records (102 academia, 4 industry track, 10 industrial lab, 2 engineering blog); share shifted from 1.31% (2022–23) to 1.55% (2025–26) (1.18x velocity, 13.6% industry share, Mature, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Optimizing Marketing Subsidies via Counterfactual Learning with Asymmetric Reward Function (SIGIR 2026, deep_essay); MCLMR: A Model-Agnostic Causal Learning Framework for Multi-Behavior Recommendation (WWW 2026, deep_essay); TRACE: A Conversational Framework for Sustainable Tourism Recommendation with Agentic Counterfactual Explanations (SIGIR 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Counterfactual Augmented Causal Reasoning for Aspect-Based Sentiment Analysis (WWW 2026, deep_essay); Beyond Semantic Relevance: Counterfactual Risk Minimization for Robust Retrieval-Augmented Generation (SIGIR 2026, deep_essay); From Sold-Out to Sales Uplift: Causal Inference for Intelligent Inventory Management on Online Travel Platforms (WWW 2026, deep_essay).
 

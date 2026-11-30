@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/retrieval-search-ranking.md`
-- **SHA-256:** `847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235`
+- **SHA-256:** `956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Conversational & Interactive Search' section in reports/pillars/retrieval-search-ranking.md (18 records, Plateauing, Academia-Led).
 

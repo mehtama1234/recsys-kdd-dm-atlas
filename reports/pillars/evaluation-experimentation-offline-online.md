@@ -2,34 +2,35 @@
 
 > Measuring real impact reliably across offline benchmarks, causal estimators, and live A/B tests.
 
-- **Total records:** 448 · **Maturity:** Mature · **Lead signal:** Academia-Led · **Industry share:** 11.4% · **Velocity (2025–26 vs 2022–23):** 0.94x
+- **Total records:** 459 · **Maturity:** Mature · **Lead signal:** Co-Evolving · **Industry share:** 13.5% · **Velocity (2025–26 vs 2022–23):** 0.95x
 - **Top venues:** KDD (104), SIGIR (78), RecSys (72), CIKM (43), WWW (36)
-- **Top industrial labs:** Amazon (10), Meta (8), Alibaba (4), LinkedIn (3), Microsoft (3), Tencent (2)
+- **Top industrial labs:** Amazon (15), Meta (8), Alibaba (4), NVIDIA (3), Pinterest (3), LinkedIn (3)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| Online A/B Testing & Variance Reduction | 11 | 0.0% | 0.17% | 4.4x | 45.5% | Scaling / Productionizing | Industry-Led |
-| Off-Policy Evaluation (OPE) & Debiasing | 101 | 2.48% | 1.21% | 0.5x | 9.9% | Plateauing | Academia-Led |
-| LLM-as-a-Judge & Automated Evaluation | 15 | 0.0% | 0.21% | 5.2x | 6.7% | Mature | Academia-Led |
+| Online A/B Testing & Variance Reduction | 12 | 0.0% | 0.18% | 4.6x | 50.0% | Scaling / Productionizing | Industry-Led |
+| Off-Policy Evaluation (OPE) & Debiasing | 104 | 2.48% | 1.25% | 0.51x | 12.5% | Plateauing | Co-Evolving |
+| LLM-as-a-Judge & Automated Evaluation | 16 | 0.0% | 0.23% | 5.6x | 12.5% | Mature | Co-Evolving |
 | User Simulators & Synthetic Environments | 20 | 0.29% | 0.27% | 0.94x | 10.0% | Mature | Academia-Led |
-| Benchmark Validity & Metric Alignment | 301 | 3.36% | 3.88% | 1.15x | 11.0% | Mature | Academia-Led |
+| Benchmark Validity & Metric Alignment | 307 | 3.36% | 3.93% | 1.17x | 12.7% | Mature | Co-Evolving |
 
 ## Online A/B Testing & Variance Reduction
 
 Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.
 
-- **Counts:** 11 total (6 academia, 2 industry track, 3 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.0% (2022–23) → 0.17% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Counts:** 12 total (6 academia, 2 industry track, 3 industrial lab, 1 engineering blog)
+- **Trajectory:** 0.0% (2022–23) → 0.18% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Precision at Scale: An End-to-End Graph-based Framework for Mitigating Network Interference in TikTok A/B Tests** (SIGIR 2026 [ByteDance], `deep_essay`)
   - *Outcome:* Corrected treatment effect measurement: the true effect is plus 2.08 percent, not the biased plus 1.44 percent. This leads to better decision-making; features that seemed to help actually help at the level claimed, and features that seemed 
   - *Limits:* The Learned Interference Graph depends on having rich interaction data; if interaction data is sparse (e.g., new users with few connections), the learned graph will have high uncertainty. Community partitioning is not pe
 - **Towards Reliable Social A/B Testing: Spillover-Contained Clustering with Robust Post-Experiment Analysis** (RecSys 2026 [Kuaishou], `abstract`)
+- **When Can You Ship on Offline Evals Alone?** (EngineeringBlog 2026 [Spotify], `abstract`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
 - **Experimentation Accelerator: Interpretable Insights and Creative Recommendations for A/B Testing with Content-Aware ranking** (KDD 2026, `title`)
-- **AI-Assisted Variance Reduction in Randomized Experiments** (KDD 2026 [Airbnb], `title`)
 
 ### Academic Frontier Exemplars
 - **Variance Reduction for Heavy-Tailed Monetization Metrics in Ranking Experiments via Post-Stratification** (SIGIR 2026, `deep_essay`)
@@ -43,8 +44,8 @@ Controlled online experiments, interference/network A/B tests, CUPED, and switch
 
 IPS, doubly robust estimators, and unbiased offline evaluation from logged interaction data.
 
-- **Counts:** 101 total (91 academia, 4 industry track, 6 industrial lab, 0 engineering blog)
-- **Trajectory:** 2.48% (2022–23) → 1.21% (2025–26) · **Plateauing** · **Academia-Led**
+- **Counts:** 104 total (91 academia, 4 industry track, 6 industrial lab, 3 engineering blog)
+- **Trajectory:** 2.48% (2022–23) → 1.25% (2025–26) · **Plateauing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Debiased Recommendation Beyond the Positive Propensity Assumption** (SIGIR 2026 [Microsoft], `deep_essay`)
@@ -72,13 +73,15 @@ IPS, doubly robust estimators, and unbiased offline evaluation from logged inter
 
 Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.
 
-- **Counts:** 15 total (14 academia, 0 industry track, 1 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.0% (2022–23) → 0.21% (2025–26) · **Mature** · **Academia-Led**
+- **Counts:** 16 total (14 academia, 0 industry track, 1 industrial lab, 1 engineering blog)
+- **Trajectory:** 0.0% (2022–23) → 0.23% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG Systems** (SIGIR 2026 [Meta], `deep_essay`)
   - *Outcome:* Researchers can now measure whether an LLM judge is actually reliable or just appears reliable on a particular test. The resource supports designing better judges by revealing which vulnerabilities matter most in practice and which matter r
   - *Limits:* The ground truth depends on human raters who may themselves have biases, disagreements, or inconsistent judgment criteria. Correlation on one dataset does not guarantee performance on others; judges trained or calibrated
+- **When LLM judges agree, should we believe them?** (EngineeringBlog 2026 [Amazon], `abstract`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
 
 ### Academic Frontier Exemplars
 - **Formalized Information Needs Improve Large-Language-Model Relevance Judgments** (SIGIR 2026, `deep_essay`)
@@ -114,8 +117,8 @@ Simulated users and interactive environments for testing search, recsys, and age
 
 Evaluation methodology, reproducibility, leakage audits, and offline-to-online metric gaps.
 
-- **Counts:** 301 total (268 academia, 11 industry track, 22 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.36% (2022–23) → 3.88% (2025–26) · **Mature** · **Academia-Led**
+- **Counts:** 307 total (268 academia, 11 industry track, 22 industrial lab, 6 engineering blog)
+- **Trajectory:** 3.36% (2022–23) → 3.93% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Delayed Feedback Modeling for Post-Click Gross Merchandise Volume Prediction: Benchmark, Insights and Approaches** (WWW 2026 [Alibaba], `deep_essay`)

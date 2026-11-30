@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/trust-safety-privacy-fairness.md`
-- **SHA-256:** `8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f`
+- **SHA-256:** `29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Misinformation, Manipulation & Social Dynamics' section in reports/pillars/trust-safety-privacy-fairness.md (45 records, Plateauing, Academia-Led).
 

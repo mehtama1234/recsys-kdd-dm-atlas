@@ -6,7 +6,7 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/data-graphs-representations.md",
-    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "sha256": "55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d",
     "inspection_scope": "selected_sections_read",
     "sections_inspected": "Pillar overview and 'Multimodal & Cross-Modal Representations' section in reports/pillars/data-graphs-representations.md (387 records, Scaling / Productionizing, Co-Evolving)."
   },
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Multimodal & Cross-Modal Representations: 387 records (331 academia, 11 industry track, 45 industrial lab, 0 engineering blog); share shifted from 4.09% (2022–23) to 5.26% (2025–26) (1.28x velocity, 14.5% industry share, Scaling / Productionizing, Co-Evolving).",
+          "Unified 2022–2026 atlas counts for Multimodal & Cross-Modal Representations: 387 records (331 academia, 11 industry track, 45 industrial lab, 0 engineering blog); share shifted from 4.09% (2022–23) to 5.21% (2025–26) (1.27x velocity, 14.5% industry share, Scaling / Productionizing, Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: PinSage & Visual-Language Multimodal Representation Learning at Pinterest (KDD 2024, deployed_system); Structural and Disentangled Adaptation of Large Vision Language Models for Multimodal Recommendation (SIGIR 2026, deep_essay); 1st Workshop on Applied AI and Multimodal Visualization Technologies (AAIMVT 2026) (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Label-Free Contrastive Learning for Open-World Multimodal Social Event Detection (WSDM 2026, deep_essay); Breaking Cross-modal Alignment in Embodied Intelligence: A Multimodal Adversarial Attack Framework for Vision-Language-Action Models (WWW 2026, deep_essay); MCRec: Few-Shot Multimodal Cover Recommendation via User Interest Profiles (WWW 2026, deep_essay)."
         ],

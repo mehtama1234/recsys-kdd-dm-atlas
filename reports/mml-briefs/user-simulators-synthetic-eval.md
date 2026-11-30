@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/evaluation-experimentation-offline-online.md`
-- **SHA-256:** `3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f`
+- **SHA-256:** `a2a0f7afcd36ed9bf16db90d69e4b3ed02fbeb71a45663afee503815e449d626`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'User Simulators & Synthetic Environments' section in reports/pillars/evaluation-experimentation-offline-online.md (20 records, Mature, Academia-Led).
 

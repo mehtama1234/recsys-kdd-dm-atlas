@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/retrieval-search-ranking.md`
-- **SHA-256:** `847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235`
+- **SHA-256:** `956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Neural & LLM Reranking' section in reports/pillars/retrieval-search-ranking.md (123 records, Scaling / Productionizing, Industry-Led).
+- **Sections inspected:** Pillar overview and 'Neural & LLM Reranking' section in reports/pillars/retrieval-search-ranking.md (124 records, Scaling / Productionizing, Industry-Led).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Neural & LLM Reranking: 123 records (96 academia, 13 industry track, 14 industrial lab, 0 engineering blog); share shifted from 3.21% (2022–23) to 1.42% (2025–26) (0.45x velocity, 22.0% industry share, Scaling / Productionizing, Industry-Led).
+- Unified 2022–2026 atlas counts for Neural & LLM Reranking: 124 records (96 academia, 13 industry track, 14 industrial lab, 1 engineering blog); share shifted from 3.21% (2022–23) to 1.43% (2025–26) (0.45x velocity, 22.6% industry share, Scaling / Productionizing, Industry-Led).
 - Industrial-lab & industry-track exemplars in source dossier: Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search (SIGIR 2024, deployed_system); Diagnosing Identifiability in Two-Tower Models for Unbiased Learning to Rank (SIGIR 2026, deep_essay); A Unified Generative Re-ranking Framework with Adaptive Multi-objective Fusion (RecSys 2026, abstract).
 - Academic frontier exemplars in source dossier: LongRanker: Efficient One-Pass Document Reranking with Long-Context Large Language Models (WWW 2026, deep_essay); One Pass, Any Order: Position-Invariant Listwise Reranking for LLM-Based Recommendation (SIGIR 2026, deep_essay); LTRR: Learning To Rank Retrievers for LLMs (SIGIR 2026, deep_essay).
 

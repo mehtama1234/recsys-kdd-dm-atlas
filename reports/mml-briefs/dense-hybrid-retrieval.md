@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/retrieval-search-ranking.md`
-- **SHA-256:** `847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235`
+- **SHA-256:** `956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Dense & Hybrid Retrieval' section in reports/pillars/retrieval-search-ranking.md (129 records, Plateauing, Academia-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Dense & Hybrid Retrieval: 129 records (116 academia, 2 industry track, 11 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 1.53% (2025–26) (0.45x velocity, 10.1% industry share, Plateauing, Academia-Led).
+- Unified 2022–2026 atlas counts for Dense & Hybrid Retrieval: 129 records (116 academia, 2 industry track, 11 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 1.52% (2025–26) (0.44x velocity, 10.1% industry share, Plateauing, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching for Industrial Music Search (SIGIR 2026, deep_essay); Semantic Search At LinkedIn (arXiv 2026, abstract); Multilingual Semantic Retrieval for Apple Music Search (RecSys 2026, abstract).
 - Academic frontier exemplars in source dossier: Semantic Recall for Vector Search (SIGIR 2026, deep_essay); Recasting Web-Scale Query Suggestion as dense retrieval: Efficient, Up-to-Date, and Context-Aware Suggestions (SIGIR 2026, deep_essay); Scalable Anomaly Detection for Temporal Web Streams via Approximate Nearest Neighbor Search (WWW 2026, deep_essay).
 

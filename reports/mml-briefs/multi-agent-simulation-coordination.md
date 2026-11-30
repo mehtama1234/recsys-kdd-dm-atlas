@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
-- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **SHA-256:** `d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Multi-Agent Coordination & Simulation' section in reports/pillars/foundation-models-agents-reasoning.md (42 records, Mature, Academia-Led).
 

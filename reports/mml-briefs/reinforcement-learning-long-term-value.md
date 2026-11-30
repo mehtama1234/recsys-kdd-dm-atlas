@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/causal-auctions-ads-marketplaces.md`
-- **SHA-256:** `21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955`
+- **SHA-256:** `33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'RL & Long-Term Value Optimization' section in reports/pillars/causal-auctions-ads-marketplaces.md (62 records, Scaling / Productionizing, Industry-Led).
 

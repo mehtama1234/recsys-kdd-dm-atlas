@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/trust-safety-privacy-fairness.md`
-- **SHA-256:** `8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f`
+- **SHA-256:** `29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Fairness & Multi-Stakeholder Accountability' section in reports/pillars/trust-safety-privacy-fairness.md (704 records, Breakout, Co-Evolving).
+- **Sections inspected:** Pillar overview and 'Fairness & Multi-Stakeholder Accountability' section in reports/pillars/trust-safety-privacy-fairness.md (705 records, Breakout, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Fairness & Multi-Stakeholder Accountability: 704 records (684 academia, 3 industry track, 17 industrial lab, 0 engineering blog); share shifted from 2.63% (2022–23) to 10.18% (2025–26) (3.82x velocity, 2.8% industry share, Breakout, Co-Evolving).
+- Unified 2022–2026 atlas counts for Fairness & Multi-Stakeholder Accountability: 705 records (684 academia, 3 industry track, 17 industrial lab, 1 engineering blog); share shifted from 2.63% (2022–23) to 10.1% (2025–26) (3.79x velocity, 3.0% industry share, Breakout, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: LinkedIn Feed & Job Search: Multi-Stakeholder Fairness, Graph Retrieval & LLM Reranking (KDD 2025, deployed_system); Long Story Short: Auditing U.S. Political Polarization in Recommendations for Long- vs. Short-form Videos on YouTube (WWW 2026, deep_essay); Audit?of?Audits for the Web: Bayesian Meta?Evaluation that Yields Interval?Valued, Threshold?Aligned Fairness Claims (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Putting Popularity Bias Mitigation to the Test: A User-Centric Evaluation in Music Recommenders (RecSys 2024, full_paper_review); Trustworthy Personalized Retrieval in the LLM Era: Fairness, Bias Awareness, Privacy, and Multimodality (SIGIR 2026, deep_essay); Fairness at a Glance: Can We Audit Model Fairness Before Training Completes? (WWW 2026, deep_essay).
 

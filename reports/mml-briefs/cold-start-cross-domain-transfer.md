@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/recommender-systems-personalization.md`
-- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **SHA-256:** `124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Cold-Start & Cross-Domain Transfer' section in reports/pillars/recommender-systems-personalization.md (81 records, Scaling / Productionizing, Industry-Led).
 

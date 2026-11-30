@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
-- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **SHA-256:** `d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Domain & Scientific Foundation Models' section in reports/pillars/foundation-models-agents-reasoning.md (159 records, Mature, Academia-Led).
+- **Sections inspected:** Pillar overview and 'Domain & Scientific Foundation Models' section in reports/pillars/foundation-models-agents-reasoning.md (161 records, Mature, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Domain & Scientific Foundation Models: 159 records (141 academia, 3 industry track, 15 industrial lab, 0 engineering blog); share shifted from 1.9% (2022–23) to 2.15% (2025–26) (1.13x velocity, 11.3% industry share, Mature, Academia-Led).
+- Unified 2022–2026 atlas counts for Domain & Scientific Foundation Models: 161 records (141 academia, 3 industry track, 15 industrial lab, 2 engineering blog); share shifted from 1.9% (2022–23) to 2.16% (2025–26) (1.13x velocity, 12.4% industry share, Mature, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Balanced Anomaly-guided Ego-graph Diffusion Model for Inductive Graph Anomaly Detection (KDD 2026, deep_essay); Mapping Emerging Climate Misinformation Playbooks in the Global South (FAccT 2026, abstract); Can Open-Weight Models Compete on Financial Text Comprehension? (arXiv 2026, abstract).
 - Academic frontier exemplars in source dossier: BeLink: Biomedical Entity Linking meets Generative Re-Ranking (SIGIR 2026, deep_essay); BioCLEAR Benchmark for Biomedical Text Simplification (SIGIR 2026, deep_essay); Communication-efficient Federated Graph Classification via Generative Diffusion Modeling (KDD 2026, deep_essay).
 

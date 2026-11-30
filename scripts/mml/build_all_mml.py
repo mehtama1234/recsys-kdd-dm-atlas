@@ -144,6 +144,9 @@ def main() -> None:
             brief_path = BRIEFS_DIR / f"{sid}.md"
             targets.append((pkt_path, brief_path))
             if sid == "generative-recommendation-semantic-ids" and pkt_path.exists():
+                existing = json.loads(pkt_path.read_text(encoding="utf-8"))
+                existing["provenance"]["sha256"] = sha256_file(ROOT / f"reports/pillars/{pillar['id']}.md")
+                pkt_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 continue
             entry = authored_subs[sid]
             src_rel = f"reports/pillars/{pillar['id']}.md"

@@ -2,7 +2,7 @@
 
 > How structured entities, graphs, knowledge bases, tables, and multimodal signals are represented as learnable structures.
 
-- **Total records:** 1307 · **Maturity:** Mature · **Lead signal:** Co-Evolving · **Industry share:** 10.6% · **Velocity (2025–26 vs 2022–23):** 0.86x
+- **Total records:** 1308 · **Maturity:** Mature · **Lead signal:** Co-Evolving · **Industry share:** 10.6% · **Velocity (2025–26 vs 2022–23):** 0.86x
 - **Top venues:** KDD (476), CIKM (308), WWW (199), SIGIR (98), WSDM (80)
 - **Top industrial labs:** Meta (21), Alibaba (18), Amazon (11), Tencent (10), Meituan (9), Kuaishou (8)
 
@@ -11,11 +11,11 @@
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
 | Graph Foundation Models | 29 | 0.29% | 0.36% | 1.21x | 3.4% | Mature | Academia-Led |
-| Knowledge Graphs & Reasoning | 115 | 1.75% | 1.5% | 0.86x | 4.3% | Mature | Academia-Led |
-| Heterogeneous & Dynamic Graphs | 640 | 9.93% | 8.28% | 0.83x | 8.6% | Mature | Academia-Led |
-| Tabular Learning & Foundation Models | 81 | 2.04% | 0.88% | 0.44x | 19.8% | Plateauing | Co-Evolving |
-| Entity Resolution & Data Quality | 55 | 1.46% | 0.64% | 0.46x | 9.1% | Plateauing | Academia-Led |
-| Multimodal & Cross-Modal Representations | 387 | 4.09% | 5.26% | 1.28x | 14.5% | Scaling / Productionizing | Co-Evolving |
+| Knowledge Graphs & Reasoning | 116 | 1.75% | 1.5% | 0.86x | 5.2% | Mature | Academia-Led |
+| Heterogeneous & Dynamic Graphs | 640 | 9.93% | 8.19% | 0.83x | 8.6% | Mature | Academia-Led |
+| Tabular Learning & Foundation Models | 81 | 2.04% | 0.87% | 0.44x | 19.8% | Plateauing | Co-Evolving |
+| Entity Resolution & Data Quality | 55 | 1.46% | 0.63% | 0.45x | 9.1% | Plateauing | Academia-Led |
+| Multimodal & Cross-Modal Representations | 387 | 4.09% | 5.21% | 1.27x | 14.5% | Scaling / Productionizing | Co-Evolving |
 
 ## Graph Foundation Models
 
@@ -39,16 +39,17 @@ Pre-trained or transferable graph neural architectures generalizing across tasks
 
 Knowledge graph completion, multi-hop reasoning, schema induction, and KG-grounded inference.
 
-- **Counts:** 115 total (110 academia, 1 industry track, 4 industrial lab, 0 engineering blog)
+- **Counts:** 116 total (110 academia, 1 industry track, 4 industrial lab, 1 engineering blog)
 - **Trajectory:** 1.75% (2022–23) → 1.5% (2025–26) · **Mature** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings** (KDD 2026 [Amazon, Meituan], `deep_essay`)
   - *Outcome:* The payoff is accurate prediction of enzyme-substrate interactions for new reactions. Metabolic engineers can screen computationally-predicted pairs before expensive wet-lab experiments, prioritizing high-confidence candidates and reducing 
   - *Limits:* The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The 
+- **Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale** (EngineeringBlog 2026 [Netflix], `title`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
 - **GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations** (KDD 2026, `title`)
 - **Knowledge Graph-Enhanced Long-CoT for Complex Biomolecular Reasoning** (KDD 2026 [Alibaba], `title`)
-- **GOProteinGNN: Leveraging Protein Knowledge Graphs for Protein Representation Learning** (CIKM 2025 [Meta], `title`)
 
 ### Academic Frontier Exemplars
 - **CompTox Ontology: Leveraging Knowledge Graphs for PFAS Monitoring and Decision-Making** (WWW 2026, `deep_essay`)
@@ -65,7 +66,7 @@ Knowledge graph completion, multi-hop reasoning, schema induction, and KG-ground
 Graph mining, GNNs, hypergraphs, clustering, and representation learning on evolving or multi-typed networks.
 
 - **Counts:** 640 total (585 academia, 17 industry track, 38 industrial lab, 0 engineering blog)
-- **Trajectory:** 9.93% (2022–23) → 8.28% (2025–26) · **Mature** · **Academia-Led**
+- **Trajectory:** 9.93% (2022–23) → 8.19% (2025–26) · **Mature** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **IACLR: Intention Alignment via Contrastive Learning for Bipartite Graph Recommendation** (WWW 2026 [Amazon], `deep_essay`)
@@ -96,7 +97,7 @@ Graph mining, GNNs, hypergraphs, clustering, and representation learning on evol
 Supervised, in-context, and foundation models for structured relational and tabular datasets.
 
 - **Counts:** 81 total (65 academia, 5 industry track, 11 industrial lab, 0 engineering blog)
-- **Trajectory:** 2.04% (2022–23) → 0.88% (2025–26) · **Plateauing** · **Co-Evolving**
+- **Trajectory:** 2.04% (2022–23) → 0.87% (2025–26) · **Plateauing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Deep Situation-Aware Interaction Network for Click-Through Rate Prediction** (arXiv 2026 [Meituan], `abstract`)
@@ -119,7 +120,7 @@ Supervised, in-context, and foundation models for structured relational and tabu
 Data cleaning, deduplication, entity alignment, missing-data imputation, and dataset curation.
 
 - **Counts:** 55 total (50 academia, 1 industry track, 4 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.46% (2022–23) → 0.64% (2025–26) · **Plateauing** · **Academia-Led**
+- **Trajectory:** 1.46% (2022–23) → 0.63% (2025–26) · **Plateauing** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Shift-Resilient Diffusive Imputation for Variable Subset Forecasting** (WWW 2026 [Meta], `deep_essay`)
@@ -144,7 +145,7 @@ Data cleaning, deduplication, entity alignment, missing-data imputation, and dat
 Joint text, image, video, audio, and structured-item encoders and contrastive alignment.
 
 - **Counts:** 387 total (331 academia, 11 industry track, 45 industrial lab, 0 engineering blog)
-- **Trajectory:** 4.09% (2022–23) → 5.26% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
+- **Trajectory:** 4.09% (2022–23) → 5.21% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **PinSage & Visual-Language Multimodal Representation Learning at Pinterest** (KDD 2024 [Pinterest], `deployed_system`)

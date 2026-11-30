@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/recommender-systems-personalization.md`
-- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **SHA-256:** `124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Lines 1-50: Pillar summary, Subtheme Overview table, and Generative Recommendation & Semantic IDs section (deployed systems: MTGR, OneRec, HSTU, TIGER; full-paper reviews: Differentiable Semantic ID, Bonsai, TCA4Rec, UGR).
 

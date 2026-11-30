@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/data-graphs-representations.md`
-- **SHA-256:** `691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15`
+- **SHA-256:** `55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Heterogeneous & Dynamic Graphs' section in reports/pillars/data-graphs-representations.md (640 records, Mature, Academia-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Heterogeneous & Dynamic Graphs: 640 records (585 academia, 17 industry track, 38 industrial lab, 0 engineering blog); share shifted from 9.93% (2022–23) to 8.28% (2025–26) (0.83x velocity, 8.6% industry share, Mature, Academia-Led).
+- Unified 2022–2026 atlas counts for Heterogeneous & Dynamic Graphs: 640 records (585 academia, 17 industry track, 38 industrial lab, 0 engineering blog); share shifted from 9.93% (2022–23) to 8.19% (2025–26) (0.83x velocity, 8.6% industry share, Mature, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: IACLR: Intention Alignment via Contrastive Learning for Bipartite Graph Recommendation (WWW 2026, deep_essay); DIGEST: Dynamic Graph Refinement with Dual Contrastive Semantic Transfer for Multimodal Recommendation (SIGIR 2026, deep_essay); Pre-training Language Model for Friend Recommendation: A Case Study of Large Social Graph (WSDM 2026, deep_essay).
 - Academic frontier exemplars in source dossier: TDHGNN: A Temporal Directed Hypergraph Neural Network for Bitcoin Fraud Detection (SIGIR 2026, deep_essay); Heterophily-Agnostic Hypergraph Neural Networks with Riemannian Local Exchanger (WWW 2026, deep_essay); Invariant Learning on Heterogeneous Graphs via Subgraph Environment Inference (WWW 2026, deep_essay).
 

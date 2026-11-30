@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/data-graphs-representations.md",
-    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "sha256": "55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Knowledge Graphs & Reasoning' section in reports/pillars/data-graphs-representations.md (115 records, Mature, Academia-Led)."
+    "sections_inspected": "Pillar overview and 'Knowledge Graphs & Reasoning' section in reports/pillars/data-graphs-representations.md (116 records, Mature, Academia-Led)."
   },
   "why_ladder": {
     "what_changed": "Systems store facts as typed entity-relation triples and traverse multi-hop paths (often paired with language models) instead of relying solely on unstructured text memorization.",
@@ -64,14 +64,15 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Knowledge Graphs & Reasoning: 115 records (110 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.5% (2025–26) (0.86x velocity, 4.3% industry share, Mature, Academia-Led).",
-          "Industrial-lab & industry-track exemplars in source dossier: Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings (KDD 2026, deep_essay); GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations (KDD 2026, title); Knowledge Graph-Enhanced Long-CoT for Complex Biomolecular Reasoning (KDD 2026, title).",
+          "Unified 2022–2026 atlas counts for Knowledge Graphs & Reasoning: 116 records (110 academia, 1 industry track, 4 industrial lab, 1 engineering blog); share shifted from 1.75% (2022–23) to 1.5% (2025–26) (0.86x velocity, 5.2% industry share, Mature, Academia-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings (KDD 2026, deep_essay); Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale (EngineeringBlog 2026, title); GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations (KDD 2026, title).",
           "Academic frontier exemplars in source dossier: CompTox Ontology: Leveraging Knowledge Graphs for PFAS Monitoring and Decision-Making (WWW 2026, deep_essay); DSTAG: A Semantic Tag-Enhanced Dual-Graph Convolutional Network for Temporal Knowledge Graph Completion (WWW 2026, deep_essay); OntoEL: Neuro-Symbolic Biomedical Entity Linking with Differentiable Fuzzy EL&#8869; Reasoning (SIGIR 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
           "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
-          "Recorded exemplar limit (Improving Enzyme Prediction with Chemical Reaction Equations): The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The "
+          "Recorded exemplar limit (Improving Enzyme Prediction with Chemical Reaction Equations): The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The ",
+          "Recorded exemplar limit (Ontology-Driven Observability: Building an End-to-End Knowle): Engineering blog post; metrics and architectures are company-reported without independent replication."
         ]
       }
     }

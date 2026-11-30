@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/data-graphs-representations.md`
-- **SHA-256:** `691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15`
+- **SHA-256:** `55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Graph Foundation Models' section in reports/pillars/data-graphs-representations.md (29 records, Mature, Academia-Led).
 

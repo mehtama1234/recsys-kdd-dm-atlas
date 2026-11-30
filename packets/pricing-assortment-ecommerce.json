@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/causal-auctions-ads-marketplaces.md",
-    "sha256": "21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955",
+    "sha256": "33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Pricing, Assortment & E-Commerce Conversion' section in reports/pillars/causal-auctions-ads-marketplaces.md (112 records, Scaling / Productionizing, Industry-Led)."
+    "sections_inspected": "Pillar overview and 'Pricing, Assortment & E-Commerce Conversion' section in reports/pillars/causal-auctions-ads-marketplaces.md (114 records, Scaling / Productionizing, Industry-Led)."
   },
   "why_ladder": {
     "what_changed": "E-commerce rankers model price elasticity, multi-step conversion funnels (click → cart → purchase → non-return), and fine-grained SKU assortment instead of optimizing raw product clicks.",
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Pricing, Assortment & E-Commerce Conversion: 112 records (80 academia, 15 industry track, 17 industrial lab, 0 engineering blog); share shifted from 1.9% (2022–23) to 1.3% (2025–26) (0.69x velocity, 28.6% industry share, Scaling / Productionizing, Industry-Led).",
+          "Unified 2022–2026 atlas counts for Pricing, Assortment & E-Commerce Conversion: 114 records (80 academia, 15 industry track, 17 industrial lab, 2 engineering blog); share shifted from 1.9% (2022–23) to 1.32% (2025–26) (0.7x velocity, 29.8% industry share, Scaling / Productionizing, Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion (KDD 2024, deployed_system); Beyond Item-Level Prediction: Fine-Grained CVR Modeling with Price SKU in E-Commerce Recommendation (WWW 2026, deep_essay); Cheaper is Better: A Discount-Aware Network for Conversion Rate Prediction in E-commerce Recommendation System (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: MMRM: A Multiplex Multimodal Representation Model for Product Ranking in E-commerce Search (SIGIR 2026, deep_essay); TemporalExpertNet: Cross-Temporal Knowledge Reuse for Promotion-Aware CVR Prediction (WSDM 2026, deep_essay); Using Brand Knowledge Bases and LLM Agents to Enhance E-commerce Retailers' Catalog Quality (WSDM 2026, deep_essay)."
         ],

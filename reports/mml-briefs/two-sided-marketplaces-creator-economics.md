@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/causal-auctions-ads-marketplaces.md`
-- **SHA-256:** `21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955`
+- **SHA-256:** `33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Two-Sided Marketplaces & Creator Economics' section in reports/pillars/causal-auctions-ads-marketplaces.md (75 records, Mature, Co-Evolving).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Two-Sided Marketplaces & Creator Economics: 75 records (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog); share shifted from 0.88% (2022–23) to 0.97% (2025–26) (1.1x velocity, 13.3% industry share, Mature, Co-Evolving).
+- Unified 2022–2026 atlas counts for Two-Sided Marketplaces & Creator Economics: 75 records (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog); share shifted from 0.88% (2022–23) to 0.96% (2025–26) (1.09x velocity, 13.3% industry share, Mature, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber (KDD 2024, deployed_system); LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenue in Ranking-Dependent DeFi (WWW 2026, deep_essay); Quantum-Safe, Efficient, and AI-Enhanced Blockchains for the Web: A Cooperative Tutorial on Quantum Computing, Blockchain Applications, and Data Standards (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Alzo: Auto-Tuning with Reinforcement Learning for DAG-based Blockchains (WWW 2026, deep_essay); Decentralized Video Provenance at the Edge: Blockchain-Assisted Integrity for Security Camera Streams (WWW 2026, deep_essay); ZABAPAD 2026: 1st Workshop on Zero-knowledge Proof and Blockchain for WEB 4.0: Advancing the Post-quantum and Decentralized Era (WWW 2026, deep_essay).
 

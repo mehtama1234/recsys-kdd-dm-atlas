@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/retrieval-search-ranking.md",
-    "sha256": "847327015130734bd6a05ddfa9a0477cac9f6e58205d79ba44d6ca23b8414235",
+    "sha256": "956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Retrieval-Augmented Generation (RAG)' section in reports/pillars/retrieval-search-ranking.md (176 records, Breakout, Co-Evolving)."
+    "sections_inspected": "Pillar overview and 'Retrieval-Augmented Generation (RAG)' section in reports/pillars/retrieval-search-ranking.md (177 records, Breakout, Co-Evolving)."
   },
   "why_ladder": {
     "what_changed": "Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time and condition generation on them instead of answering solely from frozen model weights.",
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Retrieval-Augmented Generation (RAG): 176 records (152 academia, 6 industry track, 17 industrial lab, 1 engineering blog); share shifted from 0.44% (2022–23) to 2.52% (2025–26) (5.24x velocity, 13.6% industry share, Breakout, Co-Evolving).",
+          "Unified 2022–2026 atlas counts for Retrieval-Augmented Generation (RAG): 177 records (152 academia, 6 industry track, 17 industrial lab, 2 engineering blog); share shifted from 0.44% (2022–23) to 2.51% (2025–26) (5.22x velocity, 14.1% industry share, Breakout, Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (EngineeringBlog 2025, deployed_system); Learning to Trust: Dynamic Utilization of Retrieval-Augmented Generation for E-commerce Search Relevance (SIGIR 2026, deep_essay); Agentic Multi-Source Grounding for Enhanced Query Intent Understanding: A DoorDash Case Study (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA (SIGIR 2026, deep_essay); Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation (SIGIR 2026, deep_essay); DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation (WWW 2026, deep_essay)."
         ],

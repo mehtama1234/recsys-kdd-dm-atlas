@@ -6,7 +6,7 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/data-graphs-representations.md",
-    "sha256": "691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15",
+    "sha256": "55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d",
     "inspection_scope": "selected_sections_read",
     "sections_inspected": "Pillar overview and 'Tabular Learning & Foundation Models' section in reports/pillars/data-graphs-representations.md (81 records, Plateauing, Co-Evolving)."
   },
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Tabular Learning & Foundation Models: 81 records (65 academia, 5 industry track, 11 industrial lab, 0 engineering blog); share shifted from 2.04% (2022–23) to 0.88% (2025–26) (0.44x velocity, 19.8% industry share, Plateauing, Co-Evolving).",
+          "Unified 2022–2026 atlas counts for Tabular Learning & Foundation Models: 81 records (65 academia, 5 industry track, 11 industrial lab, 0 engineering blog); share shifted from 2.04% (2022–23) to 0.87% (2025–26) (0.44x velocity, 19.8% industry share, Plateauing, Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Deep Situation-Aware Interaction Network for Click-Through Rate Prediction (arXiv 2026, abstract); Topology-Masked Unified Backbone for Joint Feature Interaction and Multi-Domain Sequence Modeling (arXiv 2026, abstract); UniCon: A Unified Context-Centric Modeling Paradigm for CTR Prediction (arXiv 2026, abstract).",
           "Academic frontier exemplars in source dossier: MultiTab: A Comprehensive Benchmark Suite for Multi-Dimensional Evaluation in Tabular Domains (KDD 2026, full_paper_review); HE-DeepFM: An FHE Inference System for CTR Prediction with Efficient FM Interactions (SIGIR 2026, deep_essay); Multi-Branch Cooperation Networks for Enhanced Click-Through Rate Prediction in Large-Scale E-Commerce Search (WWW 2026, deep_essay)."
         ],

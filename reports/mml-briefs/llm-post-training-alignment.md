@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
-- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **SHA-256:** `d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'LLM Post-Training & Alignment' section in reports/pillars/foundation-models-agents-reasoning.md (1049 records, Breakout, Co-Evolving).
+- **Sections inspected:** Pillar overview and 'LLM Post-Training & Alignment' section in reports/pillars/foundation-models-agents-reasoning.md (1053 records, Breakout, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for LLM Post-Training & Alignment: 1049 records (854 academia, 51 industry track, 144 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 14.47% (2025–26) (4.09x velocity, 18.6% industry share, Breakout, Co-Evolving).
+- Unified 2022–2026 atlas counts for LLM Post-Training & Alignment: 1053 records (854 academia, 51 industry track, 144 industrial lab, 4 engineering blog); share shifted from 3.5% (2022–23) to 14.39% (2025–26) (4.07x velocity, 18.9% industry share, Breakout, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: AIGP: An LLM-Based Framework for Long-Term Value Alignment in E-Commerce Pricing (KDD 2026, full_paper_review); Can Large Language Models Govern Themselves? A Technical, Ethical, and Governance Perspective (WWW 2026, deep_essay); D-Models and E-Models: Diversity-Stability Trade-offs in the Sampling Behavior of Large Language Models (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: On-Device Large Language Models for Sequential Recommendation (WSDM 2026, full_paper_review); VC-Soup: Value-Consistency Guided Multi-Value Alignment for Large Language Models (WWW 2026, deep_essay); TraceLLM: Evaluating and Exploring Large Language Models on Trace Analysis in Microservice-based Web Applications (WWW 2026, deep_essay).
 

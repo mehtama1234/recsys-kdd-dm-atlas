@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/trust-safety-privacy-fairness.md`
-- **SHA-256:** `8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f`
+- **SHA-256:** `29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Adversarial Robustness & Security' section in reports/pillars/trust-safety-privacy-fairness.md (158 records, Mature, Academia-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Adversarial Robustness & Security: 158 records (148 academia, 0 industry track, 10 industrial lab, 0 engineering blog); share shifted from 2.04% (2022–23) to 2.06% (2025–26) (1.01x velocity, 6.3% industry share, Mature, Academia-Led).
+- Unified 2022–2026 atlas counts for Adversarial Robustness & Security: 158 records (148 academia, 0 industry track, 10 industrial lab, 0 engineering blog); share shifted from 2.04% (2022–23) to 2.04% (2025–26) (1.0x velocity, 6.3% industry share, Mature, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: SEW: Strengthening Robustness of Black-box DNN Watermarking via Specificity Enhancement (KDD 2026, deep_essay); The Devil Within, The Cure Without: Securing Locally Private Graph Learning under Poisoning (WWW 2026, deep_essay); ARuleCon: Agentic Security Rule Conversion (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: A2GBD: Attack-Agnostic Graph Backdoor Defense (WWW 2026, deep_essay); Graph Adversarial Defense via Hilbert-Schmidt Independence Criterion against Influence Maximization Attacks (WWW 2026, deep_essay); SJBP: A Platform to Launch a Novel Jailbreak Attack on Large Language Models Based on Content's Spatial Distribution (WWW 2026, deep_essay).
 

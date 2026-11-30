@@ -1,9 +1,13 @@
-name: Validate and Deploy Atlas
+name: Validate, Weekly Refresh, and Deploy Atlas
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Weekly Monday 06:00 UTC auto-refresh of engineering blogs, arXiv lab preprints, trends, radar, and site
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,10 +24,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Recompute trends, dossiers, and static site
+      - name: Refresh live engineering blogs & arXiv industrial-lab feeds (scheduled / manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/ingest/fetch_engineering_blogs.py
+          python3 scripts/ingest/fetch_industrial_labs.py
+          python3 scripts/classify/assign_ontology.py
+
+      - name: Recompute trends, dossiers, radar, MML SHA-256 sync, and static site
         run: |
           python3 scripts/analyze/compute_trends.py
           python3 scripts/analyze/build_dossiers.py
+          python3 scripts/analyze/build_radar.py
+          python3 scripts/mml/build_all_mml.py
           python3 scripts/site/build_site.py
 
       - name: Run full validation suite & strict v2 MML audit
@@ -32,13 +45,13 @@ jobs:
           python3 scripts/why_ladder.py audit packets/
 
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v3
         with:
           path: publish
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: validate
     runs-on: ubuntu-latest
     environment:

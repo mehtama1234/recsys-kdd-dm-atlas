@@ -2,26 +2,26 @@
 
 > Modeling temporal dynamics, geographic mobility, streaming drift, and rare adversarial anomalies.
 
-- **Total records:** 562 · **Maturity:** Mature · **Lead signal:** Academia-Led · **Industry share:** 8.4% · **Velocity (2025–26 vs 2022–23):** 0.85x
+- **Total records:** 565 · **Maturity:** Mature · **Lead signal:** Academia-Led · **Industry share:** 8.8% · **Velocity (2025–26 vs 2022–23):** 0.85x
 - **Top venues:** KDD (211), WWW (106), CIKM (88), ICDM (39), CHI (35)
-- **Top industrial labs:** Alibaba (9), Google (4), Meta (4), ByteDance (4), Meituan (3), Tencent (3)
+- **Top industrial labs:** Alibaba (9), Google (4), Meta (4), ByteDance (4), NVIDIA (3), Meituan (3)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| Time-Series Foundation Models & Forecasting | 281 | 4.67% | 3.59% | 0.77x | 5.7% | Plateauing | Academia-Led |
-| Spatio-Temporal & Mobility Mining | 109 | 1.02% | 1.44% | 1.39x | 11.9% | Mature | Academia-Led |
-| Fraud, Abuse & Anomaly Detection | 68 | 1.75% | 0.79% | 0.47x | 7.4% | Plateauing | Academia-Led |
-| Streaming & Concept Drift | 54 | 0.58% | 0.73% | 1.24x | 18.5% | Scaling / Productionizing | Co-Evolving |
-| Industrial & AIOps Log/Trace Mining | 50 | 0.44% | 0.67% | 1.47x | 6.0% | Mature | Academia-Led |
+| Time-Series Foundation Models & Forecasting | 282 | 4.67% | 3.57% | 0.77x | 6.0% | Plateauing | Academia-Led |
+| Spatio-Temporal & Mobility Mining | 109 | 1.02% | 1.43% | 1.38x | 11.9% | Mature | Academia-Led |
+| Fraud, Abuse & Anomaly Detection | 68 | 1.75% | 0.78% | 0.46x | 7.4% | Plateauing | Academia-Led |
+| Streaming & Concept Drift | 54 | 0.58% | 0.72% | 1.22x | 18.5% | Scaling / Productionizing | Co-Evolving |
+| Industrial & AIOps Log/Trace Mining | 52 | 0.44% | 0.69% | 1.51x | 9.6% | Mature | Academia-Led |
 
 ## Time-Series Foundation Models & Forecasting
 
 Multivariate forecasting, temporal representation learning, and pre-trained time-series models.
 
-- **Counts:** 281 total (265 academia, 5 industry track, 11 industrial lab, 0 engineering blog)
-- **Trajectory:** 4.67% (2022–23) → 3.59% (2025–26) · **Plateauing** · **Academia-Led**
+- **Counts:** 282 total (265 academia, 5 industry track, 11 industrial lab, 1 engineering blog)
+- **Trajectory:** 4.67% (2022–23) → 3.57% (2025–26) · **Plateauing** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Macro-Micro Collaborative Learning for Logical Data Center Microservice Indicators Forecasting** (WWW 2026 [Alibaba], `deep_essay`)
@@ -48,7 +48,7 @@ Multivariate forecasting, temporal representation learning, and pre-trained time
 Trajectory modeling, urban computing, traffic prediction, and geospatial data mining.
 
 - **Counts:** 109 total (96 academia, 10 industry track, 3 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.02% (2022–23) → 1.44% (2025–26) · **Mature** · **Academia-Led**
+- **Trajectory:** 1.02% (2022–23) → 1.43% (2025–26) · **Mature** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation** (KDD 2026, `deep_essay`)
@@ -75,7 +75,7 @@ Trajectory modeling, urban computing, traffic prediction, and geospatial data mi
 Financial fraud, bot/spam/fake-review detection, and out-of-distribution anomaly mining.
 
 - **Counts:** 68 total (63 academia, 1 industry track, 4 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.75% (2022–23) → 0.79% (2025–26) · **Plateauing** · **Academia-Led**
+- **Trajectory:** 1.75% (2022–23) → 0.78% (2025–26) · **Plateauing** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Real or Rogue? Detecting Malicious Miniapps with Deceptive Reporting Interface** (WWW 2026 [Tencent], `deep_essay`)
@@ -102,7 +102,7 @@ Financial fraud, bot/spam/fake-review detection, and out-of-distribution anomaly
 Online learning, streaming sketches, distribution shift, and non-stationary environments.
 
 - **Counts:** 54 total (44 academia, 6 industry track, 4 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.58% (2022–23) → 0.73% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
+- **Trajectory:** 0.58% (2022–23) → 0.72% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Live or Lie: Action-Aware Capsule Multiple Instance Learning for Risk Assessment in Live Streaming Platforms** (KDD 2026 [ByteDance], `deep_essay`)
@@ -126,15 +126,18 @@ Online learning, streaming sketches, distribution shift, and non-stationary envi
 
 Root-cause analysis, distributed trace mining, cloud QoS, and telemetry monitoring.
 
-- **Counts:** 50 total (47 academia, 1 industry track, 2 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.44% (2022–23) → 0.67% (2025–26) · **Mature** · **Academia-Led**
+- **Counts:** 52 total (47 academia, 1 industry track, 2 industrial lab, 2 engineering blog)
+- **Trajectory:** 0.44% (2022–23) → 0.69% (2025–26) · **Mature** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **A Taxonomy and Catalog of SERP Elements Across Web Search Engines** (SIGIR 2026 [Baidu, Google, Microsoft], `deep_essay`)
   - *Outcome:* The payoff is that future research on search interfaces can reference a shared vocabulary. A paper on knowledge panels now refers to a standardized definition that other researchers recognize. Studies can compare how users interact with kno
   - *Limits:* The taxonomy is based on six major search engines but may not cover all engines or search-adjacent interfaces (e.g., internal company search, social media search). The definition of element is somewhat subjective: when d
+- **Agent Substrate: Advancing Kubernetes for Agents at Scale** (EngineeringBlog 2026 [NVIDIA], `abstract`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
+- **Manage Kubernetes Clusters for GPU Infrastructure with NVIDIA Kubernetes Engine** (EngineeringBlog 2026 [NVIDIA], `abstract`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
 - **From Vulnerable Data Subjects to Vulnerabilizing Data Practices: Navigating the Protection Paradox in AI-Based Analyses of Platformized Lives** (FAccT 2026 [Google], `abstract`)
-- **Scalable and Traceable Joint Uplift Modeling for Multi-Lever Online Marketing** (KDD 2026 [Alibaba], `title`)
 
 ### Academic Frontier Exemplars
 - **BeeQoS: A Cloud-Native QoS System for Adaptive and Scalable Multi-Priority Bandwidth Guarantees** (WWW 2026, `deep_essay`)

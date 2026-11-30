@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/systems-scaling-production-infra.md`
-- **SHA-256:** `dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115`
+- **SHA-256:** `5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Continuous Training, Freshness & Feedback Loops' section in reports/pillars/systems-scaling-production-infra.md (13 records, Scaling / Productionizing, Industry-Led).
 

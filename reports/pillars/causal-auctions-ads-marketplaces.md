@@ -2,26 +2,26 @@
 
 > Decision-making under intervention, online advertising auctions, pricing, and marketplace equilibrium.
 
-- **Total records:** 475 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 23.4% · **Velocity (2025–26 vs 2022–23):** 0.88x
+- **Total records:** 484 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 24.8% · **Velocity (2025–26 vs 2022–23):** 0.89x
 - **Top venues:** KDD (118), WWW (82), SIGIR (59), CIKM (57), RecSys (42)
-- **Top industrial labs:** Alibaba (23), Tencent (10), Kuaishou (9), Meituan (7), LinkedIn (6), Meta (6)
+- **Top industrial labs:** Alibaba (23), Meta (10), Tencent (10), Kuaishou (9), Amazon (8), Meituan (7)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| Causal Discovery & Uplift Modeling | 116 | 1.31% | 1.53% | 1.16x | 12.1% | Mature | Co-Evolving |
-| Autobidding, Pacing & Ad Auctions | 110 | 1.17% | 1.42% | 1.2x | 36.4% | Scaling / Productionizing | Industry-Led |
-| Two-Sided Marketplaces & Creator Economics | 75 | 0.88% | 0.97% | 1.1x | 13.3% | Mature | Co-Evolving |
-| Pricing, Assortment & E-Commerce Conversion | 112 | 1.9% | 1.3% | 0.69x | 28.6% | Scaling / Productionizing | Industry-Led |
+| Causal Discovery & Uplift Modeling | 118 | 1.31% | 1.55% | 1.18x | 13.6% | Mature | Co-Evolving |
+| Autobidding, Pacing & Ad Auctions | 115 | 1.17% | 1.49% | 1.26x | 39.1% | Scaling / Productionizing | Industry-Led |
+| Two-Sided Marketplaces & Creator Economics | 75 | 0.88% | 0.96% | 1.09x | 13.3% | Mature | Co-Evolving |
+| Pricing, Assortment & E-Commerce Conversion | 114 | 1.9% | 1.32% | 0.7x | 29.8% | Scaling / Productionizing | Industry-Led |
 | RL & Long-Term Value Optimization | 62 | 1.46% | 0.68% | 0.48x | 24.2% | Scaling / Productionizing | Industry-Led |
 
 ## Causal Discovery & Uplift Modeling
 
 Estimating treatment effects, causal graphs, instrumental variables, and uplift targeting.
 
-- **Counts:** 116 total (102 academia, 4 industry track, 10 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.31% (2022–23) → 1.53% (2025–26) · **Mature** · **Co-Evolving**
+- **Counts:** 118 total (102 academia, 4 industry track, 10 industrial lab, 2 engineering blog)
+- **Trajectory:** 1.31% (2022–23) → 1.55% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Optimizing Marketing Subsidies via Counterfactual Learning with Asymmetric Reward Function** (SIGIR 2026 [Microsoft], `deep_essay`)
@@ -51,8 +51,8 @@ Estimating treatment effects, causal graphs, instrumental variables, and uplift 
 
 Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad allocation.
 
-- **Counts:** 110 total (70 academia, 12 industry track, 28 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.17% (2022–23) → 1.42% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Counts:** 115 total (70 academia, 12 industry track, 28 industrial lab, 5 engineering blog)
+- **Trajectory:** 1.17% (2022–23) → 1.49% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **AIGB / Generative Auto-Bidding in Online Advertising Auctions** (NeurIPS 2024 [Alibaba], `deployed_system`)
@@ -83,7 +83,7 @@ Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad alloc
 Matching supply and demand, creator incentives, ridesharing/delivery dispatch, and equilibrium.
 
 - **Counts:** 75 total (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.88% (2022–23) → 0.97% (2025–26) · **Mature** · **Co-Evolving**
+- **Trajectory:** 0.88% (2022–23) → 0.96% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber** (KDD 2024 [DoorDash, Uber], `deployed_system`)
@@ -113,8 +113,8 @@ Matching supply and demand, creator incentives, ridesharing/delivery dispatch, a
 
 Dynamic pricing, conversion modeling, demand forecasting, and e-commerce merchandising.
 
-- **Counts:** 112 total (80 academia, 15 industry track, 17 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.9% (2022–23) → 1.3% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Counts:** 114 total (80 academia, 15 industry track, 17 industrial lab, 2 engineering blog)
+- **Trajectory:** 1.9% (2022–23) → 1.32% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion** (KDD 2024 [Airbnb], `deployed_system`)

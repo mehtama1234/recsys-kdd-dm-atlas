@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/evaluation-experimentation-offline-online.md",
-    "sha256": "3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f",
+    "sha256": "a2a0f7afcd36ed9bf16db90d69e4b3ed02fbeb71a45663afee503815e449d626",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Benchmark Validity & Metric Alignment' section in reports/pillars/evaluation-experimentation-offline-online.md (301 records, Mature, Academia-Led)."
+    "sections_inspected": "Pillar overview and 'Benchmark Validity & Metric Alignment' section in reports/pillars/evaluation-experimentation-offline-online.md (307 records, Mature, Co-Evolving)."
   },
   "why_ladder": {
     "what_changed": "Evaluation audits enforce chronological splits, full-catalog candidate scoring, leakage checks, and offline-to-online correlation studies instead of tiny sampled leave-one-out leaderboards.",
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Benchmark Validity & Metric Alignment: 301 records (268 academia, 11 industry track, 22 industrial lab, 0 engineering blog); share shifted from 3.36% (2022–23) to 3.88% (2025–26) (1.15x velocity, 11.0% industry share, Mature, Academia-Led).",
+          "Unified 2022–2026 atlas counts for Benchmark Validity & Metric Alignment: 307 records (268 academia, 11 industry track, 22 industrial lab, 6 engineering blog); share shifted from 3.36% (2022–23) to 3.93% (2025–26) (1.17x velocity, 12.7% industry share, Mature, Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Delayed Feedback Modeling for Post-Click Gross Merchandise Volume Prediction: Benchmark, Insights and Approaches (WWW 2026, deep_essay); scikit-rec: A Unified, Extensible Recommendation Library with scikit-rec-agent, a Conversational Interface (RecSys 2026, abstract); KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation (arXiv 2026, abstract).",
           "Academic frontier exemplars in source dossier: On the Convergent Validity of Offline Evaluation Designs for Recommender Systems (RecSys 2026, full_paper_review); A Standardized Re-evaluation of Conversational Recommender Systems on the ReDial Dataset (SIGIR 2026, full_paper_review); How to Correctly Report LLM-as-a-Judge Evaluations (ICML 2026, full_paper_review)."
         ],

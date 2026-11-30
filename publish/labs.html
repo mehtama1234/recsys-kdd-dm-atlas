@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Live Toy Experiments — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends</a><a href="mml.html" class="">86 Guides</a><a href="labs.html" class="active">6 Live Labs</a><a href="studio.html" class="">Practice &amp; Review</a><a href="advisor.html" class="">What to Build?</a><a href="radar.html" class="">Weekly Radar</a><a href="industry.html" class="">Industry</a><a href="explorer.html" class="">Explorer</a><a href="methodology.html" class="">Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>6 Live Toy Experiments (Play With the 6 Fundamental Limits)</h1>
+    <p class="lead">Move the sliders to see each fundamental limit in action — no server, no GPU, pure deterministic math right in your browser.</p>
+
+    <div class="grid-2">
+      <!-- LAB 1: INFORMATION -->
+      <section class="card" id="lab-information">
+        <div class="badge-row">
+          <span class="badge scaling">1. information</span>
+          <a class="badge" href="pillars/recommender-systems-personalization.html#generative-recommendation-semantic-ids">Semantic IDs Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Shelf Codes vs. Random IDs (and Codebook Drift)</h3>
+        <div class="meta">See why shared prefix codes beat random IDs on brand-new items — and how stale codebooks decay when items churn fast.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>New items arriving daily: <strong id="l1-churn-v">12%</strong>
+            <input id="l1-churn" type="range" min="1" max="35" value="12" style="width:100%;">
+          </label>
+          <label>Days between codebook refreshes: <strong id="l1-ref-v">14 days</strong>
+            <input id="l1-ref" type="range" min="1" max="30" value="14" style="width:100%;">
+          </label>
+          <label>How well item traits predict taste: <strong id="l1-trait-v">75%</strong>
+            <input id="l1-trait" type="range" min="20" max="95" value="75" style="width:100%;">
+          </label>
+        </div>
+        <svg id="l1-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:8px;"></svg>
+        <div id="l1-out" class="meta"></div>
+      </section>
+
+      <!-- LAB 2: FEEDBACK OR DELAY -->
+      <section class="card" id="lab-feedback">
+        <div class="badge-row">
+          <span class="badge scaling">2. feedback_or_delay</span>
+          <a class="badge" href="pillars/systems-scaling-production-infra.html#continuous-training-freshness-feedback">Continuous Training Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Daily Retraining Undoing a Variety Boost</h3>
+        <div class="meta">Reproduces the YouTube Music finding: a serving-time variety boost looks great on Day 2, then fades as daily updates adapt around it.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>Serving variety boost: <strong id="l2-boost-v">30%</strong>
+            <input id="l2-boost" type="range" min="5" max="60" value="30" style="width:100%;">
+          </label>
+          <label>Daily retraining adaptation speed: <strong id="l2-speed-v">0.18</strong>
+            <input id="l2-speed" type="range" min="2" max="40" value="18" style="width:100%;">
+          </label>
+          <label>User preference for familiar hits: <strong id="l2-fam-v">70%</strong>
+            <input id="l2-fam" type="range" min="20" max="95" value="70" style="width:100%;">
+          </label>
+        </div>
+        <svg id="l2-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:8px;"></svg>
+        <div id="l2-out" class="meta"></div>
+      </section>
+
+      <!-- LAB 3: BOUNDARY CONSTRAINT -->
+      <section class="card" id="lab-boundary">
+        <div class="badge-row">
+          <span class="badge scaling">3. boundary_constraint</span>
+          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#two-sided-marketplaces-creator-economics">Marketplace Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Shared-Courier Delivery Test: User A/B vs. Switchback</h3>
+        <div class="meta">Leave True Demand Lift at 0% and watch a user-level A/B test still report a fake win by stealing couriers from control users.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>Courier supply tightness: <strong id="l3-tight-v">80%</strong>
+            <input id="l3-tight" type="range" min="10" max="98" value="80" style="width:100%;">
+          </label>
+          <label>Treatment courier priority edge: <strong id="l3-edge-v">25%</strong>
+            <input id="l3-edge" type="range" min="0" max="50" value="25" style="width:100%;">
+          </label>
+          <label>True market-wide demand lift: <strong id="l3-true-v">0%</strong>
+            <input id="l3-true" type="range" min="0" max="15" value="0" style="width:100%;">
+          </label>
+        </div>
+        <div id="l3-bars" style="display:grid;gap:0.55rem;margin:0.5rem 0;"></div>
+        <div id="l3-out" class="meta"></div>
+      </section>
+
+      <!-- LAB 4: SAMPLE SUPPORT -->
+      <section class="card" id="lab-sample">
+        <div class="badge-row">
+          <span class="badge scaling">4. sample_support</span>
+          <a class="badge" href="mml.html">Judge Reporting Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Automated Judge Calibration (Rogan–Gladen)</h3>
+        <div class="meta">See how raw LLM-judge pass rates mislead and how error bars explode when the human check set <code>m</code> is tiny or the judge is noisy.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>Raw automated judge pass rate (p̂): <strong id="l4-p-v">80%</strong>
+            <input id="l4-p" type="range" min="20" max="95" value="80" style="width:100%;">
+          </label>
+          <label>Judge sensitivity q₁ (catches true passes): <strong id="l4-q1-v">85%</strong>
+            <input id="l4-q1" type="range" min="55" max="98" value="85" style="width:100%;">
+          </label>
+          <label>Judge specificity q₀ (catches true fails): <strong id="l4-q0-v">72%</strong>
+            <input id="l4-q0" type="range" min="55" max="98" value="72" style="width:100%;">
+          </label>
+          <label>Human check sample size (m): <strong id="l4-m-v">150</strong>
+            <input id="l4-m" type="range" min="30" max="1000" step="10" value="150" style="width:100%;">
+          </label>
+        </div>
+        <div id="l4-out" style="background:var(--surface-alt);padding:0.75rem;border-radius:8px;font-size:0.9rem;"></div>
+      </section>
+
+      <!-- LAB 5: WAITING OR MOVEMENT -->
+      <section class="card" id="lab-waiting">
+        <div class="badge-row">
+          <span class="badge scaling">5. waiting_or_movement</span>
+          <a class="badge" href="pillars/retrieval-search-ranking.html#multi-stage-cascade-ranking">Cascade Funnel Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Multi-Stage Funnel Alignment</h3>
+        <div class="meta">When an early click filter disagrees with the final watch-time picker, it drops the best videos before the final picker runs.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>Pre-filter shortlist kept (out of 10,000): <strong id="l5-k-v">200</strong>
+            <input id="l5-k" type="range" min="20" max="1000" step="20" value="200" style="width:100%;">
+          </label>
+          <label>Alignment between early filter &amp; final goal: <strong id="l5-align-v">45%</strong>
+            <input id="l5-align" type="range" min="10" max="98" value="45" style="width:100%;">
+          </label>
+        </div>
+        <div id="l5-bars" style="display:grid;gap:0.55rem;margin:0.5rem 0;"></div>
+        <div id="l5-out" class="meta"></div>
+      </section>
+
+      <!-- LAB 6: INCENTIVE OR PROXY GAP -->
+      <section class="card" id="lab-proxy">
+        <div class="badge-row">
+          <span class="badge scaling">6. incentive_or_proxy_gap</span>
+          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#causal-discovery-uplift">Uplift Targeting Guide →</a>
+        </div>
+        <h3 style="margin:0.2rem 0;">Coupons: Likely Buyers vs. Mind-Changers (Uplift)</h3>
+        <div class="meta">Giving coupons to likely buyers looks like a high conversion rate, yet wastes margin on people who would have bought anyway.</div>
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+          <label>Share of "sure-thing" buyers in top clickers: <strong id="l6-sure-v">70%</strong>
+            <input id="l6-sure" type="range" min="20" max="90" value="70" style="width:100%;">
+          </label>
+          <label>Coupon discount per order ($): <strong id="l6-disc-v">$10</strong>
+            <input id="l6-disc" type="range" min="2" max="25" value="10" style="width:100%;">
+          </label>
+          <label>Margin per full-price order ($): <strong id="l6-marg-v">$30</strong>
+            <input id="l6-marg" type="range" min="15" max="60" value="30" style="width:100%;">
+          </label>
+        </div>
+        <div id="l6-bars" style="display:grid;gap:0.55rem;margin:0.5rem 0;"></div>
+        <div id="l6-out" class="meta"></div>
+      </section>
+    </div>
+
+    <script>
+    (function(){
+      function lineSvg(svgEl, series, yMax, labels){
+        const w=420, h=150, pad=24;
+        let html = `<line x1="${pad}" y1="${h-pad}" x2="${w-10}" y2="${h-pad}" stroke="#d4d4d8" />`;
+        series.forEach(s => {
+          const pts = s.vals.map((v,i)=>{
+            const x = pad + i*(w-pad-14)/(s.vals.length-1);
+            const y = (h-pad) - (Math.max(0,Math.min(yMax,v))/yMax)*(h-2*pad);
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          }).join(' ');
+          html += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" points="${pts}" />`;
+        });
+        html += `<text x="${pad}" y="14" font-size="11" fill="#52525b">${labels}</text>`;
+        svgEl.innerHTML = html;
+      }
+      function barRow(label, pct, color, txt){
+        return `<div><div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>${label}</span><strong>${txt}</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2,Math.min(100,pct))}%;background:${color};"></div></div></div>`;
+      }
+
+      // Lab 1: Information / Shelf Codes vs Random IDs
+      function runL1(){
+        const churn = +document.getElementById('l1-churn').value / 100;
+        const ref = +document.getElementById('l1-ref').value;
+        const trait = +document.getElementById('l1-trait').value / 100;
+        document.getElementById('l1-churn-v').textContent = Math.round(churn*100)+'%';
+        document.getElementById('l1-ref-v').textContent = ref+' days';
+        document.getElementById('l1-trait-v').textContent = Math.round(trait*100)+'%';
+        const flat=[], sem=[];
+        for(let d=0; d<30; d++){
+          const sinceRef = d % ref;
+          const flatHit = Math.max(8, 62 * (1 - churn*1.6));
+          const drift = Math.exp(-churn * sinceRef * 0.45);
+          const semHit = Math.max(10, 62 * (0.35 + 0.65 * trait) * drift + 8);
+          flat.push(flatHit); sem.push(semHit);
+        }
+        lineSvg(document.getElementById('l1-svg'), [{vals:sem,color:'#1d4ed8'},{vals:flat,color:'#9ca3af'}], 80, 'Blue: Shelf Codes (Semantic IDs) · Gray: Flat Random IDs');
+        const avgS = (sem.reduce((a,b)=>a+b,0)/30).toFixed(1), avgF = (flat.reduce((a,b)=>a+b,0)/30).toFixed(1);
+        document.getElementById('l1-out').innerHTML = `30-day avg cold-start hit rate: <strong>${avgS}%</strong> (Shelf Codes) vs <strong>${avgF}%</strong> (Random IDs). Notice the sawtooth drops when refresh interval is long under high churn.`;
+      }
+
+      // Lab 2: Feedback / Continuous Training Neutralization
+      function runL2(){
+        const boost = +document.getElementById('l2-boost').value;
+        const speed = +document.getElementById('l2-speed').value / 100;
+        const fam = +document.getElementById('l2-fam').value / 100;
+        document.getElementById('l2-boost-v').textContent = boost+'%';
+        document.getElementById('l2-speed-v').textContent = speed.toFixed(2);
+        document.getElementById('l2-fam-v').textContent = Math.round(fam*100)+'%';
+        const base = 22;
+        const div = [], refLine = [];
+        for(let d=0; d<28; d++){
+          const decay = Math.exp(-speed * fam * d * 0.9);
+          div.push(base + boost * decay);
+          refLine.push(base);
+        }
+        lineSvg(document.getElementById('l2-svg'), [{vals:div,color:'#7c3aed'},{vals:refLine,color:'#9ca3af'}], 90, 'Purple: Variety Share Over 28 Days · Gray: Baseline');
+        document.getElementById('l2-out').innerHTML = `Day 2 variety: <strong>${div[1].toFixed(1)}%</strong> (+${(div[1]-base).toFixed(1)} pts) → Day 21: <strong>${div[20].toFixed(1)}%</strong> (+${(div[20]-base).toFixed(1)} pts). Daily updates quietly undo ${Math.round(100*(1-(div[20]-base)/boost))}% of the serving tweak.`;
+      }
+
+      // Lab 3: Boundary Constraint / Switchback vs User A/B
+      function runL3(){
+        const tight = +document.getElementById('l3-tight').value / 100;
+        const edge = +document.getElementById('l3-edge').value / 100;
+        const trueLift = +document.getElementById('l3-true').value;
+        document.getElementById('l3-tight-v').textContent = Math.round(tight*100)+'%';
+        document.getElementById('l3-edge-v').textContent = Math.round(edge*100)+'%';
+        document.getElementById('l3-true-v').textContent = trueLift+'%';
+        const stolen = tight * edge * 36;
+        const userAB = trueLift + stolen;
+        const switchback = trueLift;
+        document.getElementById('l3-bars').innerHTML =
+          barRow('User-Level A/B Reported Lift (Biased)', userAB*3, '#dc2626', `+${userAB.toFixed(1)}%`) +
+          barRow('Whole-City Switchback Lift (True Net)', switchback*3, '#16a34a', `+${switchback.toFixed(1)}%`);
+        document.getElementById('l3-out').innerHTML = `Fake lift from stealing control's couriers: <strong>+${stolen.toFixed(1)}%</strong>. Even with 0% real demand gain, user-level A/B reports a false launch win.`;
+      }
+
+      // Lab 4: Sample Support / Rogan-Gladen
+      function runL4(){
+        const p = +document.getElementById('l4-p').value / 100;
+        const q1 = +document.getElementById('l4-q1').value / 100;
+        const q0 = +document.getElementById('l4-q0').value / 100;
+        const m = +document.getElementById('l4-m').value;
+        document.getElementById('l4-p-v').textContent = Math.round(p*100)+'%';
+        document.getElementById('l4-q1-v').textContent = Math.round(q1*100)+'%';
+        document.getElementById('l4-q0-v').textContent = Math.round(q0*100)+'%';
+        document.getElementById('l4-m-v').textContent = m;
+        const denom = q0 + q1 - 1;
+        const theta = Math.max(0, Math.min(1, (p + q0 - 1) / denom));
+        const se = Math.sqrt((p*(1-p)/1000) + (q1*(1-q1) + q0*(1-q0))/(m*denom*denom));
+        const lo = Math.max(0, (theta - 1.96*se)*100), hi = Math.min(100, (theta + 1.96*se)*100);
+        document.getElementById('l4-out').innerHTML =
+          `Raw judge pass rate: <strong>${(p*100).toFixed(1)}%</strong><br>` +
+          `Adjusted true human rate (θ̂): <strong>${(theta*100).toFixed(1)}%</strong><br>` +
+          `Honest 95% error range: <strong>[${lo.toFixed(1)}% , ${hi.toFixed(1)}%]</strong> (width ${(hi-lo).toFixed(1)} pts)`;
+      }
+
+      // Lab 5: Waiting / Funnel Alignment
+      function runL5(){
+        const k = +document.getElementById('l5-k').value;
+        const align = +document.getElementById('l5-align').value / 100;
+        document.getElementById('l5-k-v').textContent = k;
+        document.getElementById('l5-align-v').textContent = Math.round(align*100)+'%';
+        const survival = Math.min(99, 100 * (1 - Math.exp(-align * (k/140) * 1.45)));
+        const dropped = 100 - survival;
+        document.getElementById('l5-bars').innerHTML =
+          barRow('Best final-goal items surviving pre-filter', survival, '#0891b2', `${survival.toFixed(1)}%`) +
+          barRow('Lost at early hand-off (invisible to final picker)', dropped, '#ea580c', `${dropped.toFixed(1)}%`);
+        document.getElementById('l5-out').innerHTML = `No matter how smart your final picker is, it can never rescue the <strong>${dropped.toFixed(1)}%</strong> of top items cut upstream.`;
+      }
+
+      // Lab 6: Proxy Gap / Uplift vs Likely Buyers
+      function runL6(){
+        const sure = +document.getElementById('l6-sure').value / 100;
+        const disc = +document.getElementById('l6-disc').value;
+        const marg = +document.getElementById('l6-marg').value;
+        document.getElementById('l6-sure-v').textContent = Math.round(sure*100)+'%';
+        document.getElementById('l6-disc-v').textContent = '$'+disc;
+        document.getElementById('l6-marg-v').textContent = '$'+marg;
+        const n = 1000;
+        // Likely buyers: sure% would buy anyway (lose disc), 12% persuaded (gain marg-disc)
+        const persuadableA = Math.max(0.05, (1 - sure) * 0.4);
+        const netLikely = n * (persuadableA * (marg - disc) - sure * disc);
+        // Uplift targeting: 20% sure-things, 42% persuadable
+        const netUplift = n * (0.42 * (marg - disc) - 0.20 * disc);
+        const scaleMax = Math.max(1000, Math.abs(netLikely), Math.abs(netUplift));
+        document.getElementById('l6-bars').innerHTML =
+          barRow('Target Likely Buyers (Net Profit Impact)', Math.max(4, (netLikely/scaleMax)*100), netLikely>=0?'#ca8a04':'#dc2626', `${netLikely>=0?'+':''}$${Math.round(netLikely).toLocaleString()}`) +
+          barRow('Target Mind-Changers / Uplift (Net Profit Impact)', Math.max(4, (netUplift/scaleMax)*100), '#16a34a', `${netUplift>=0?'+':''}$${Math.round(netUplift).toLocaleString()}`);
+        document.getElementById('l6-out').innerHTML = `Targeting likely buyers gives away <strong>$${Math.round(n*sure*disc).toLocaleString()}</strong> to people who were already buying.`;
+      }
+
+      ['l1-churn','l1-ref','l1-trait'].forEach(id=>document.getElementById(id).addEventListener('input',runL1));
+      ['l2-boost','l2-speed','l2-fam'].forEach(id=>document.getElementById(id).addEventListener('input',runL2));
+      ['l3-tight','l3-edge','l3-true'].forEach(id=>document.getElementById(id).addEventListener('input',runL3));
+      ['l4-p','l4-q1','l4-q0','l4-m'].forEach(id=>document.getElementById(id).addEventListener('input',runL4));
+      ['l5-k','l5-align'].forEach(id=>document.getElementById(id).addEventListener('input',runL5));
+      ['l6-sure','l6-disc','l6-marg'].forEach(id=>document.getElementById(id).addEventListener('input',runL6));
+      runL1(); runL2(); runL3(); runL4(); runL5(); runL6();
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

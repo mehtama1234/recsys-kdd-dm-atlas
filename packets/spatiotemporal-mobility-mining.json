@@ -6,7 +6,7 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/time-series-spatiotemporal-anomaly.md",
-    "sha256": "7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8",
+    "sha256": "d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22",
     "inspection_scope": "selected_sections_read",
     "sections_inspected": "Pillar overview and 'Spatio-Temporal & Mobility Mining' section in reports/pillars/time-series-spatiotemporal-anomaly.md (109 records, Mature, Academia-Led)."
   },
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Spatio-Temporal & Mobility Mining: 109 records (96 academia, 10 industry track, 3 industrial lab, 0 engineering blog); share shifted from 1.02% (2022–23) to 1.44% (2025–26) (1.39x velocity, 11.9% industry share, Mature, Academia-Led).",
+          "Unified 2022–2026 atlas counts for Spatio-Temporal & Mobility Mining: 109 records (96 academia, 10 industry track, 3 industrial lab, 0 engineering blog); share shifted from 1.02% (2022–23) to 1.43% (2025–26) (1.38x velocity, 11.9% industry share, Mature, Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation (KDD 2026, deep_essay); Towards Rare Social Event Prediction via Mediator Learning (WWW 2026, deep_essay); Language Disparities in Moderation Workforce Allocation by Social Media Platforms (FAccT 2026, abstract).",
           "Academic frontier exemplars in source dossier: TRACE: Trajectory Recovery with State Propagation Diffusion for Urban Mobility (WWW 2026, deep_essay); LLM-Enhanced Web-Centric Spatio-Temporal Intelligence: Methods, Applications, and Frontier Research (WWW 2026, deep_essay); Incident-Guided Spatiotemporal Traffic Forecasting (KDD 2026, deep_essay)."
         ],

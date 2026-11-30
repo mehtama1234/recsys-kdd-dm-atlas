@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/data-graphs-representations.md`
-- **SHA-256:** `691a5df0ba7a5caab41e3e85b3b5c83881326e394c952cd5737e839f9eaf2c15`
+- **SHA-256:** `55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Entity Resolution & Data Quality' section in reports/pillars/data-graphs-representations.md (55 records, Plateauing, Academia-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Entity Resolution & Data Quality: 55 records (50 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.64% (2025–26) (0.46x velocity, 9.1% industry share, Plateauing, Academia-Led).
+- Unified 2022–2026 atlas counts for Entity Resolution & Data Quality: 55 records (50 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.63% (2025–26) (0.45x velocity, 9.1% industry share, Plateauing, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: Shift-Resilient Diffusive Imputation for Variable Subset Forecasting (WWW 2026, deep_essay); A Deployed Cohort-Aware Counterfactual Imputation Pipeline for Measuring Staggered Rollouts Under Extreme Seasonality: Evidence from Affirm's BNPL Platform (KDD 2026, title); Causal Effect Estimation under Informative Censoring: A Multiple-Imputation Approach with Shadow Calibration (KDD 2026, title).
 - Academic frontier exemplars in source dossier: Not All Imputations are Trustworthy: An Uncertainty-aware Multi-modal Entity Alignment Framework (SIGIR 2026, deep_essay); SynSym: A Synthetic Data Generation Framework for Psychiatric Symptom Identification (KDD 2026, deep_essay); FSDI: Frequency-Shaped Diffusion For Time-Series Imputation (WWW 2026, deep_essay).
 

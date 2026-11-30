@@ -1,5 +1,5 @@
 {
-  "total_records": 7799,
+  "total_records": 7867,
   "years": [
     2022,
     2023,
@@ -12,7 +12,7 @@
     "2023": 345,
     "2024": 516,
     "2025": 1367,
-    "2026": 5231
+    "2026": 5299
   },
   "venue_totals": {
     "KDD": 1652,
@@ -27,22 +27,22 @@
     "ICDM": 179,
     "UMAP": 111,
     "ECML-PKDD": 95,
+    "EngineeringBlog": 71,
     "ECIR": 54,
     "SDM": 52,
     "ICML": 4,
     "NeurIPS": 4,
-    "EngineeringBlog": 3,
     "ICLR": 1
   },
   "source_totals": {
     "academia": 6623,
     "industrial_lab": 787,
-    "industry_track": 386,
-    "engineering_blog": 3
+    "engineering_blog": 71,
+    "industry_track": 386
   },
   "depth_totals": {
-    "title": 3618,
-    "abstract": 2609,
+    "title": 3634,
+    "abstract": 2661,
     "full_paper_review": 20,
     "deep_essay": 1534,
     "deployed_system": 18
@@ -54,23 +54,23 @@
       "short": "Graphs & Data",
       "color": "#2563eb",
       "description": "How structured entities, graphs, knowledge bases, tables, and multimodal signals are represented as learnable structures.",
-      "total": 1307,
+      "total": 1308,
       "year_counts": {
         "2022": 78,
         "2023": 56,
         "2024": 57,
         "2025": 325,
-        "2026": 791
+        "2026": 792
       },
       "year_shares_pct": {
         "2022": 22.94,
         "2023": 16.23,
         "2024": 11.05,
         "2025": 23.77,
-        "2026": 15.12
+        "2026": 14.95
       },
       "early_share_pct": 19.56,
-      "late_share_pct": 16.91,
+      "late_share_pct": 16.76,
       "velocity": 0.86,
       "maturity": "Mature",
       "lead_signal": "Co-Evolving",
@@ -78,7 +78,7 @@
         "academia": 1169,
         "industry_track": 35,
         "industrial_lab": 103,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
       "industry_share_pct": 10.6,
       "deployed_systems": 1,
@@ -200,13 +200,13 @@
           "pillar_id": "data-graphs-representations",
           "pillar_name": "Data, Graphs & Representations",
           "definition": "Knowledge graph completion, multi-hop reasoning, schema induction, and KG-grounded inference.",
-          "total": 115,
+          "total": 116,
           "year_counts": {
             "2022": 5,
             "2023": 7,
             "2024": 4,
             "2025": 39,
-            "2026": 60
+            "2026": 61
           },
           "year_shares_pct": {
             "2022": 1.47,
@@ -224,9 +224,9 @@
             "academia": 110,
             "industry_track": 1,
             "industrial_lab": 4,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 4.3,
+          "industry_share_pct": 5.2,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -251,6 +251,10 @@
             }
           ],
           "top_orgs": [
+            {
+              "org": "Netflix",
+              "count": 1
+            },
             {
               "org": "Amazon",
               "count": 1
@@ -292,10 +296,10 @@
             "2023": 8.12,
             "2024": 5.04,
             "2025": 13.83,
-            "2026": 6.82
+            "2026": 6.74
           },
           "early_share_pct": 9.93,
-          "late_share_pct": 8.28,
+          "late_share_pct": 8.19,
           "velocity": 0.83,
           "maturity": "Mature",
           "lead_signal": "Academia-Led",
@@ -375,10 +379,10 @@
             "2023": 1.16,
             "2024": 1.74,
             "2025": 1.17,
-            "2026": 0.8
+            "2026": 0.79
           },
           "early_share_pct": 2.04,
-          "late_share_pct": 0.88,
+          "late_share_pct": 0.87,
           "velocity": 0.44,
           "maturity": "Plateauing",
           "lead_signal": "Co-Evolving",
@@ -458,11 +462,11 @@
             "2023": 0.87,
             "2024": 0.58,
             "2025": 0.44,
-            "2026": 0.69
+            "2026": 0.68
           },
           "early_share_pct": 1.46,
-          "late_share_pct": 0.64,
-          "velocity": 0.46,
+          "late_share_pct": 0.63,
+          "velocity": 0.45,
           "maturity": "Plateauing",
           "lead_signal": "Academia-Led",
           "source_split": {
@@ -529,11 +533,11 @@
             "2023": 3.77,
             "2024": 2.33,
             "2025": 5.05,
-            "2026": 5.31
+            "2026": 5.25
           },
           "early_share_pct": 4.09,
-          "late_share_pct": 5.26,
-          "velocity": 1.28,
+          "late_share_pct": 5.21,
+          "velocity": 1.27,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Co-Evolving",
           "source_split": {
@@ -601,33 +605,33 @@
       "short": "Search & Retrieval",
       "color": "#0891b2",
       "description": "Finding and ordering the most relevant candidates from large corpora under strict latency budgets.",
-      "total": 512,
+      "total": 514,
       "year_counts": {
         "2022": 28,
         "2023": 28,
         "2024": 20,
         "2025": 67,
-        "2026": 369
+        "2026": 371
       },
       "year_shares_pct": {
         "2022": 8.24,
         "2023": 8.12,
         "2024": 3.88,
         "2025": 4.9,
-        "2026": 7.05
+        "2026": 7.0
       },
       "early_share_pct": 8.18,
-      "late_share_pct": 6.61,
-      "velocity": 0.81,
+      "late_share_pct": 6.57,
+      "velocity": 0.8,
       "maturity": "Mature",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 436,
         "industry_track": 29,
         "industrial_lab": 46,
-        "engineering_blog": 1
+        "engineering_blog": 3
       },
-      "industry_share_pct": 14.8,
+      "industry_share_pct": 15.2,
       "deployed_systems": 3,
       "top_venues": [
         {
@@ -697,11 +701,11 @@
             "2023": 4.06,
             "2024": 0.78,
             "2025": 0.88,
-            "2026": 1.7
+            "2026": 1.68
           },
           "early_share_pct": 3.5,
-          "late_share_pct": 1.53,
-          "velocity": 0.45,
+          "late_share_pct": 1.52,
+          "velocity": 0.44,
           "maturity": "Plateauing",
           "lead_signal": "Academia-Led",
           "source_split": {
@@ -767,13 +771,13 @@
           "pillar_id": "retrieval-search-ranking",
           "pillar_name": "Retrieval, Search & Ranking",
           "definition": "Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.",
-          "total": 123,
+          "total": 124,
           "year_counts": {
             "2022": 11,
             "2023": 11,
             "2024": 7,
             "2025": 19,
-            "2026": 75
+            "2026": 76
           },
           "year_shares_pct": {
             "2022": 3.24,
@@ -783,7 +787,7 @@
             "2026": 1.43
           },
           "early_share_pct": 3.21,
-          "late_share_pct": 1.42,
+          "late_share_pct": 1.43,
           "velocity": 0.45,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
@@ -791,9 +795,9 @@
             "academia": 96,
             "industry_track": 13,
             "industrial_lab": 14,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 22.0,
+          "industry_share_pct": 22.6,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -839,7 +843,7 @@
               "count": 2
             },
             {
-              "org": "JD",
+              "org": "NVIDIA",
               "count": 1
             }
           ]
@@ -850,33 +854,33 @@
           "pillar_id": "retrieval-search-ranking",
           "pillar_name": "Retrieval, Search & Ranking",
           "definition": "Combining external retrieval with generative models for grounded, up-to-date answers.",
-          "total": 176,
+          "total": 177,
           "year_counts": {
             "2022": 3,
             "2023": 0,
             "2024": 7,
             "2025": 28,
-            "2026": 138
+            "2026": 139
           },
           "year_shares_pct": {
             "2022": 0.88,
             "2023": 0.0,
             "2024": 1.36,
             "2025": 2.05,
-            "2026": 2.64
+            "2026": 2.62
           },
           "early_share_pct": 0.44,
-          "late_share_pct": 2.52,
-          "velocity": 5.24,
+          "late_share_pct": 2.51,
+          "velocity": 5.22,
           "maturity": "Breakout",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 152,
             "industry_track": 6,
             "industrial_lab": 17,
-            "engineering_blog": 1
+            "engineering_blog": 2
           },
-          "industry_share_pct": 13.6,
+          "industry_share_pct": 14.1,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -946,7 +950,7 @@
             "2023": 0.29,
             "2024": 0.0,
             "2025": 0.22,
-            "2026": 0.31
+            "2026": 0.3
           },
           "early_share_pct": 0.44,
           "late_share_pct": 0.29,
@@ -1096,7 +1100,7 @@
             "2023": 0.0,
             "2024": 0.19,
             "2025": 0.22,
-            "2026": 0.76
+            "2026": 0.75
           },
           "early_share_pct": 0.0,
           "late_share_pct": 0.65,
@@ -1148,23 +1152,23 @@
       "short": "RecSys",
       "color": "#7c3aed",
       "description": "Predicting and shaping personalized item slates, sequences, and interactive experiences.",
-      "total": 1475,
+      "total": 1480,
       "year_counts": {
         "2022": 86,
         "2023": 112,
         "2024": 202,
         "2025": 318,
-        "2026": 757
+        "2026": 762
       },
       "year_shares_pct": {
         "2022": 25.29,
         "2023": 32.46,
         "2024": 39.15,
         "2025": 23.26,
-        "2026": 14.47
+        "2026": 14.38
       },
       "early_share_pct": 28.91,
-      "late_share_pct": 16.29,
+      "late_share_pct": 16.2,
       "velocity": 0.56,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
@@ -1172,9 +1176,9 @@
         "academia": 1103,
         "industry_track": 126,
         "industrial_lab": 245,
-        "engineering_blog": 1
+        "engineering_blog": 6
       },
-      "industry_share_pct": 25.2,
+      "industry_share_pct": 25.5,
       "deployed_systems": 6,
       "top_venues": [
         {
@@ -1205,7 +1209,7 @@
         },
         {
           "org": "Meta",
-          "count": 44
+          "count": 45
         },
         {
           "org": "Google",
@@ -1231,20 +1235,20 @@
           "pillar_id": "recommender-systems-personalization",
           "pillar_name": "Recommender Systems & Personalization",
           "definition": "Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.",
-          "total": 135,
+          "total": 136,
           "year_counts": {
             "2022": 0,
             "2023": 1,
             "2024": 6,
             "2025": 17,
-            "2026": 111
+            "2026": 112
           },
           "year_shares_pct": {
             "2022": 0.0,
             "2023": 0.29,
             "2024": 1.16,
             "2025": 1.24,
-            "2026": 2.12
+            "2026": 2.11
           },
           "early_share_pct": 0.15,
           "late_share_pct": 1.94,
@@ -1255,9 +1259,9 @@
             "academia": 59,
             "industry_track": 16,
             "industrial_lab": 60,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 56.3,
+          "industry_share_pct": 56.6,
           "deployed_systems": 4,
           "top_venues": [
             {
@@ -1296,7 +1300,7 @@
             },
             {
               "org": "Spotify",
-              "count": 6
+              "count": 7
             },
             {
               "org": "Meituan",
@@ -1327,10 +1331,10 @@
             "2023": 2.61,
             "2024": 2.71,
             "2025": 2.05,
-            "2026": 1.3
+            "2026": 1.28
           },
           "early_share_pct": 2.19,
-          "late_share_pct": 1.45,
+          "late_share_pct": 1.44,
           "velocity": 0.67,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Co-Evolving",
@@ -1410,7 +1414,7 @@
             "2023": 0.29,
             "2024": 0.97,
             "2025": 0.44,
-            "2026": 0.48
+            "2026": 0.47
           },
           "early_share_pct": 0.15,
           "late_share_pct": 0.47,
@@ -1493,7 +1497,7 @@
             "2023": 2.03,
             "2024": 1.94,
             "2025": 1.24,
-            "2026": 0.88
+            "2026": 0.87
           },
           "early_share_pct": 1.17,
           "late_share_pct": 0.95,
@@ -1563,33 +1567,33 @@
           "pillar_id": "recommender-systems-personalization",
           "pillar_name": "Recommender Systems & Personalization",
           "definition": "Dialogue-driven, proactive, and LLM-agent recommendation workflows.",
-          "total": 293,
+          "total": 297,
           "year_counts": {
             "2022": 12,
             "2023": 13,
             "2024": 24,
             "2025": 50,
-            "2026": 194
+            "2026": 198
           },
           "year_shares_pct": {
             "2022": 3.53,
             "2023": 3.77,
             "2024": 4.65,
             "2025": 3.66,
-            "2026": 3.71
+            "2026": 3.74
           },
           "early_share_pct": 3.65,
-          "late_share_pct": 3.7,
-          "velocity": 1.01,
-          "maturity": "Mature",
+          "late_share_pct": 3.72,
+          "velocity": 1.02,
+          "maturity": "Scaling / Productionizing",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 237,
             "industry_track": 19,
             "industrial_lab": 37,
-            "engineering_blog": 0
+            "engineering_blog": 4
           },
-          "industry_share_pct": 19.1,
+          "industry_share_pct": 20.2,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -1627,15 +1631,15 @@
               "count": 6
             },
             {
+              "org": "Meta",
+              "count": 5
+            },
+            {
               "org": "Amazon",
               "count": 5
             },
             {
-              "org": "LinkedIn",
-              "count": 4
-            },
-            {
-              "org": "Meta",
+              "org": "Netflix",
               "count": 4
             }
           ]
@@ -1659,10 +1663,10 @@
             "2023": 23.48,
             "2024": 27.71,
             "2025": 14.63,
-            "2026": 5.98
+            "2026": 5.91
           },
           "early_share_pct": 21.61,
-          "late_share_pct": 7.78,
+          "late_share_pct": 7.7,
           "velocity": 0.36,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
@@ -1731,23 +1735,23 @@
       "short": "LLMs & Agents",
       "color": "#db2777",
       "description": "Large language models, post-training, autonomous tool-using agents, and structured reasoning.",
-      "total": 1537,
+      "total": 1552,
       "year_counts": {
         "2022": 23,
         "2023": 37,
         "2024": 82,
         "2025": 272,
-        "2026": 1123
+        "2026": 1138
       },
       "year_shares_pct": {
         "2022": 6.76,
         "2023": 10.72,
         "2024": 15.89,
         "2025": 19.9,
-        "2026": 21.47
+        "2026": 21.48
       },
       "early_share_pct": 8.76,
-      "late_share_pct": 21.14,
+      "late_share_pct": 21.15,
       "velocity": 2.41,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
@@ -1755,9 +1759,9 @@
         "academia": 1281,
         "industry_track": 67,
         "industrial_lab": 189,
-        "engineering_blog": 0
+        "engineering_blog": 15
       },
-      "industry_share_pct": 16.7,
+      "industry_share_pct": 17.5,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -1787,12 +1791,12 @@
           "count": 41
         },
         {
-          "org": "Meta",
-          "count": 29
+          "org": "Amazon",
+          "count": 34
         },
         {
-          "org": "Amazon",
-          "count": 26
+          "org": "Meta",
+          "count": 30
         },
         {
           "org": "Tencent",
@@ -1814,33 +1818,33 @@
           "pillar_id": "foundation-models-agents-reasoning",
           "pillar_name": "Foundation Models, Agents & Reasoning",
           "definition": "Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptation of LLMs.",
-          "total": 1049,
+          "total": 1053,
           "year_counts": {
             "2022": 7,
             "2023": 17,
             "2024": 70,
             "2025": 200,
-            "2026": 755
+            "2026": 759
           },
           "year_shares_pct": {
             "2022": 2.06,
             "2023": 4.93,
             "2024": 13.57,
             "2025": 14.63,
-            "2026": 14.43
+            "2026": 14.32
           },
           "early_share_pct": 3.5,
-          "late_share_pct": 14.47,
-          "velocity": 4.09,
+          "late_share_pct": 14.39,
+          "velocity": 4.07,
           "maturity": "Breakout",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 854,
             "industry_track": 51,
             "industrial_lab": 144,
-            "engineering_blog": 0
+            "engineering_blog": 4
           },
-          "industry_share_pct": 18.6,
+          "industry_share_pct": 18.9,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -1870,12 +1874,12 @@
               "count": 28
             },
             {
-              "org": "Meta",
-              "count": 23
+              "org": "Amazon",
+              "count": 24
             },
             {
-              "org": "Amazon",
-              "count": 22
+              "org": "Meta",
+              "count": 24
             },
             {
               "org": "Tencent",
@@ -1897,33 +1901,33 @@
           "pillar_id": "foundation-models-agents-reasoning",
           "pillar_name": "Foundation Models, Agents & Reasoning",
           "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
-          "total": 47,
+          "total": 51,
           "year_counts": {
             "2022": 0,
             "2023": 1,
             "2024": 0,
             "2025": 3,
-            "2026": 43
+            "2026": 47
           },
           "year_shares_pct": {
             "2022": 0.0,
             "2023": 0.29,
             "2024": 0.0,
             "2025": 0.22,
-            "2026": 0.82
+            "2026": 0.89
           },
           "early_share_pct": 0.15,
-          "late_share_pct": 0.7,
-          "velocity": 3.75,
+          "late_share_pct": 0.75,
+          "velocity": 4.0,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
           "source_split": {
             "academia": 34,
             "industry_track": 5,
             "industrial_lab": 8,
-            "engineering_blog": 0
+            "engineering_blog": 4
           },
-          "industry_share_pct": 27.7,
+          "industry_share_pct": 33.3,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -1939,15 +1943,19 @@
               "count": 8
             },
             {
-              "venue": "CHI",
-              "count": 3
+              "venue": "EngineeringBlog",
+              "count": 4
             },
             {
-              "venue": "CIKM",
+              "venue": "CHI",
               "count": 3
             }
           ],
           "top_orgs": [
+            {
+              "org": "Amazon",
+              "count": 2
+            },
             {
               "org": "Tencent",
               "count": 2
@@ -1957,19 +1965,15 @@
               "count": 2
             },
             {
+              "org": "Pinterest",
+              "count": 1
+            },
+            {
+              "org": "NVIDIA",
+              "count": 1
+            },
+            {
               "org": "Huawei",
-              "count": 1
-            },
-            {
-              "org": "Meituan",
-              "count": 1
-            },
-            {
-              "org": "Baidu",
-              "count": 1
-            },
-            {
-              "org": "Alibaba",
               "count": 1
             }
           ]
@@ -1993,7 +1997,7 @@
             "2023": 0.0,
             "2024": 0.0,
             "2025": 0.15,
-            "2026": 0.75
+            "2026": 0.74
           },
           "early_share_pct": 0.15,
           "late_share_pct": 0.62,
@@ -2047,33 +2051,33 @@
           "pillar_id": "foundation-models-agents-reasoning",
           "pillar_name": "Foundation Models, Agents & Reasoning",
           "definition": "Chain-of-thought, mathematical/logical reasoning, complex QA, and hallucination reduction.",
-          "total": 240,
+          "total": 245,
           "year_counts": {
             "2022": 10,
             "2023": 11,
             "2024": 8,
             "2025": 33,
-            "2026": 178
+            "2026": 183
           },
           "year_shares_pct": {
             "2022": 2.94,
             "2023": 3.19,
             "2024": 1.55,
             "2025": 2.41,
-            "2026": 3.4
+            "2026": 3.45
           },
           "early_share_pct": 3.07,
-          "late_share_pct": 3.2,
-          "velocity": 1.04,
+          "late_share_pct": 3.24,
+          "velocity": 1.05,
           "maturity": "Mature",
-          "lead_signal": "Academia-Led",
+          "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 212,
             "industry_track": 7,
             "industrial_lab": 21,
-            "engineering_blog": 0
+            "engineering_blog": 5
           },
-          "industry_share_pct": 11.7,
+          "industry_share_pct": 13.5,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -2099,6 +2103,10 @@
           ],
           "top_orgs": [
             {
+              "org": "Amazon",
+              "count": 6
+            },
+            {
               "org": "Alibaba",
               "count": 5
             },
@@ -2117,10 +2125,6 @@
             {
               "org": "ByteDance",
               "count": 2
-            },
-            {
-              "org": "Amazon",
-              "count": 2
             }
           ]
         },
@@ -2130,33 +2134,33 @@
           "pillar_id": "foundation-models-agents-reasoning",
           "pillar_name": "Foundation Models, Agents & Reasoning",
           "definition": "Foundation models specialized for science, healthcare, finance, code, and web ecosystems.",
-          "total": 159,
+          "total": 161,
           "year_counts": {
             "2022": 5,
             "2023": 8,
             "2024": 4,
             "2025": 34,
-            "2026": 108
+            "2026": 110
           },
           "year_shares_pct": {
             "2022": 1.47,
             "2023": 2.32,
             "2024": 0.78,
             "2025": 2.49,
-            "2026": 2.06
+            "2026": 2.08
           },
           "early_share_pct": 1.9,
-          "late_share_pct": 2.15,
+          "late_share_pct": 2.16,
           "velocity": 1.13,
           "maturity": "Mature",
-          "lead_signal": "Academia-Led",
+          "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 141,
             "industry_track": 3,
             "industrial_lab": 15,
-            "engineering_blog": 0
+            "engineering_blog": 2
           },
-          "industry_share_pct": 11.3,
+          "industry_share_pct": 12.4,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -2215,23 +2219,23 @@
       "short": "Time Series & Fraud",
       "color": "#ea580c",
       "description": "Modeling temporal dynamics, geographic mobility, streaming drift, and rare adversarial anomalies.",
-      "total": 562,
+      "total": 565,
       "year_counts": {
         "2022": 26,
         "2023": 32,
         "2024": 28,
         "2025": 90,
-        "2026": 386
+        "2026": 389
       },
       "year_shares_pct": {
         "2022": 7.65,
         "2023": 9.28,
         "2024": 5.43,
         "2025": 6.58,
-        "2026": 7.38
+        "2026": 7.34
       },
       "early_share_pct": 8.47,
-      "late_share_pct": 7.21,
+      "late_share_pct": 7.19,
       "velocity": 0.85,
       "maturity": "Mature",
       "lead_signal": "Academia-Led",
@@ -2239,9 +2243,9 @@
         "academia": 515,
         "industry_track": 23,
         "industrial_lab": 24,
-        "engineering_blog": 0
+        "engineering_blog": 3
       },
-      "industry_share_pct": 8.4,
+      "industry_share_pct": 8.8,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -2283,11 +2287,11 @@
           "count": 4
         },
         {
-          "org": "Meituan",
+          "org": "NVIDIA",
           "count": 3
         },
         {
-          "org": "Tencent",
+          "org": "Meituan",
           "count": 3
         }
       ],
@@ -2298,23 +2302,23 @@
           "pillar_id": "time-series-spatiotemporal-anomaly",
           "pillar_name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
           "definition": "Multivariate forecasting, temporal representation learning, and pre-trained time-series models.",
-          "total": 281,
+          "total": 282,
           "year_counts": {
             "2022": 16,
             "2023": 16,
             "2024": 12,
             "2025": 55,
-            "2026": 182
+            "2026": 183
           },
           "year_shares_pct": {
             "2022": 4.71,
             "2023": 4.64,
             "2024": 2.33,
             "2025": 4.02,
-            "2026": 3.48
+            "2026": 3.45
           },
           "early_share_pct": 4.67,
-          "late_share_pct": 3.59,
+          "late_share_pct": 3.57,
           "velocity": 0.77,
           "maturity": "Plateauing",
           "lead_signal": "Academia-Led",
@@ -2322,9 +2326,9 @@
             "academia": 265,
             "industry_track": 5,
             "industrial_lab": 11,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 5.7,
+          "industry_share_pct": 6.0,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -2358,6 +2362,10 @@
               "count": 2
             },
             {
+              "org": "NVIDIA",
+              "count": 1
+            },
+            {
               "org": "Meituan",
               "count": 1
             },
@@ -2367,10 +2375,6 @@
             },
             {
               "org": "ByteDance",
-              "count": 1
-            },
-            {
-              "org": "Microsoft",
               "count": 1
             }
           ]
@@ -2394,11 +2398,11 @@
             "2023": 1.16,
             "2024": 1.36,
             "2025": 0.95,
-            "2026": 1.57
+            "2026": 1.55
           },
           "early_share_pct": 1.02,
-          "late_share_pct": 1.44,
-          "velocity": 1.39,
+          "late_share_pct": 1.43,
+          "velocity": 1.38,
           "maturity": "Mature",
           "lead_signal": "Academia-Led",
           "source_split": {
@@ -2477,11 +2481,11 @@
             "2023": 1.74,
             "2024": 0.78,
             "2025": 0.95,
-            "2026": 0.75
+            "2026": 0.74
           },
           "early_share_pct": 1.75,
-          "late_share_pct": 0.79,
-          "velocity": 0.47,
+          "late_share_pct": 0.78,
+          "velocity": 0.46,
           "maturity": "Plateauing",
           "lead_signal": "Academia-Led",
           "source_split": {
@@ -2552,11 +2556,11 @@
             "2023": 1.16,
             "2024": 0.39,
             "2025": 0.51,
-            "2026": 0.78
+            "2026": 0.77
           },
           "early_share_pct": 0.58,
-          "late_share_pct": 0.73,
-          "velocity": 1.24,
+          "late_share_pct": 0.72,
+          "velocity": 1.22,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Co-Evolving",
           "source_split": {
@@ -2614,33 +2618,33 @@
           "pillar_id": "time-series-spatiotemporal-anomaly",
           "pillar_name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
           "definition": "Root-cause analysis, distributed trace mining, cloud QoS, and telemetry monitoring.",
-          "total": 50,
+          "total": 52,
           "year_counts": {
             "2022": 1,
             "2023": 2,
             "2024": 3,
             "2025": 2,
-            "2026": 42
+            "2026": 44
           },
           "year_shares_pct": {
             "2022": 0.29,
             "2023": 0.58,
             "2024": 0.58,
             "2025": 0.15,
-            "2026": 0.8
+            "2026": 0.83
           },
           "early_share_pct": 0.44,
-          "late_share_pct": 0.67,
-          "velocity": 1.47,
+          "late_share_pct": 0.69,
+          "velocity": 1.51,
           "maturity": "Mature",
           "lead_signal": "Academia-Led",
           "source_split": {
             "academia": 47,
             "industry_track": 1,
             "industrial_lab": 2,
-            "engineering_blog": 0
+            "engineering_blog": 2
           },
-          "industry_share_pct": 6.0,
+          "industry_share_pct": 9.6,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -2665,6 +2669,10 @@
             }
           ],
           "top_orgs": [
+            {
+              "org": "NVIDIA",
+              "count": 2
+            },
             {
               "org": "Google",
               "count": 2
@@ -2691,33 +2699,33 @@
       "short": "Causal, Ads & Markets",
       "color": "#ca8a04",
       "description": "Decision-making under intervention, online advertising auctions, pricing, and marketplace equilibrium.",
-      "total": 475,
+      "total": 484,
       "year_counts": {
         "2022": 27,
         "2023": 19,
         "2024": 39,
         "2025": 70,
-        "2026": 320
+        "2026": 329
       },
       "year_shares_pct": {
         "2022": 7.94,
         "2023": 5.51,
         "2024": 7.56,
         "2025": 5.12,
-        "2026": 6.12
+        "2026": 6.21
       },
       "early_share_pct": 6.72,
-      "late_share_pct": 5.91,
-      "velocity": 0.88,
+      "late_share_pct": 5.99,
+      "velocity": 0.89,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 364,
         "industry_track": 43,
         "industrial_lab": 68,
-        "engineering_blog": 0
+        "engineering_blog": 9
       },
-      "industry_share_pct": 23.4,
+      "industry_share_pct": 24.8,
       "deployed_systems": 3,
       "top_venues": [
         {
@@ -2747,6 +2755,10 @@
           "count": 23
         },
         {
+          "org": "Meta",
+          "count": 10
+        },
+        {
           "org": "Tencent",
           "count": 10
         },
@@ -2755,16 +2767,12 @@
           "count": 9
         },
         {
+          "org": "Amazon",
+          "count": 8
+        },
+        {
           "org": "Meituan",
           "count": 7
-        },
-        {
-          "org": "LinkedIn",
-          "count": 6
-        },
-        {
-          "org": "Meta",
-          "count": 6
         }
       ],
       "subthemes": [
@@ -2774,33 +2782,33 @@
           "pillar_id": "causal-auctions-ads-marketplaces",
           "pillar_name": "Causal Inference, Auctions, Ads & Marketplaces",
           "definition": "Estimating treatment effects, causal graphs, instrumental variables, and uplift targeting.",
-          "total": 116,
+          "total": 118,
           "year_counts": {
             "2022": 4,
             "2023": 5,
             "2024": 6,
             "2025": 15,
-            "2026": 86
+            "2026": 88
           },
           "year_shares_pct": {
             "2022": 1.18,
             "2023": 1.45,
             "2024": 1.16,
             "2025": 1.1,
-            "2026": 1.64
+            "2026": 1.66
           },
           "early_share_pct": 1.31,
-          "late_share_pct": 1.53,
-          "velocity": 1.16,
+          "late_share_pct": 1.55,
+          "velocity": 1.18,
           "maturity": "Mature",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 102,
             "industry_track": 4,
             "industrial_lab": 10,
-            "engineering_blog": 0
+            "engineering_blog": 2
           },
-          "industry_share_pct": 12.1,
+          "industry_share_pct": 13.6,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -2830,6 +2838,10 @@
               "count": 4
             },
             {
+              "org": "Amazon",
+              "count": 2
+            },
+            {
               "org": "LinkedIn",
               "count": 2
             },
@@ -2844,10 +2856,6 @@
             {
               "org": "Alibaba",
               "count": 1
-            },
-            {
-              "org": "Meta",
-              "count": 1
             }
           ]
         },
@@ -2857,33 +2865,33 @@
           "pillar_id": "causal-auctions-ads-marketplaces",
           "pillar_name": "Causal Inference, Auctions, Ads & Marketplaces",
           "definition": "Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad allocation.",
-          "total": 110,
+          "total": 115,
           "year_counts": {
             "2022": 7,
             "2023": 1,
             "2024": 8,
             "2025": 19,
-            "2026": 75
+            "2026": 80
           },
           "year_shares_pct": {
             "2022": 2.06,
             "2023": 0.29,
             "2024": 1.55,
             "2025": 1.39,
-            "2026": 1.43
+            "2026": 1.51
           },
           "early_share_pct": 1.17,
-          "late_share_pct": 1.42,
-          "velocity": 1.2,
+          "late_share_pct": 1.49,
+          "velocity": 1.26,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
           "source_split": {
             "academia": 70,
             "industry_track": 12,
             "industrial_lab": 28,
-            "engineering_blog": 0
+            "engineering_blog": 5
           },
-          "industry_share_pct": 36.4,
+          "industry_share_pct": 39.1,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -2913,6 +2921,10 @@
               "count": 9
             },
             {
+              "org": "Meta",
+              "count": 7
+            },
+            {
               "org": "Kuaishou",
               "count": 5
             },
@@ -2926,10 +2938,6 @@
             },
             {
               "org": "Google",
-              "count": 3
-            },
-            {
-              "org": "Baidu",
               "count": 3
             }
           ]
@@ -2953,11 +2961,11 @@
             "2023": 1.16,
             "2024": 0.97,
             "2025": 0.37,
-            "2026": 1.13
+            "2026": 1.11
           },
           "early_share_pct": 0.88,
-          "late_share_pct": 0.97,
-          "velocity": 1.1,
+          "late_share_pct": 0.96,
+          "velocity": 1.09,
           "maturity": "Mature",
           "lead_signal": "Co-Evolving",
           "source_split": {
@@ -3023,33 +3031,33 @@
           "pillar_id": "causal-auctions-ads-marketplaces",
           "pillar_name": "Causal Inference, Auctions, Ads & Marketplaces",
           "definition": "Dynamic pricing, conversion modeling, demand forecasting, and e-commerce merchandising.",
-          "total": 112,
+          "total": 114,
           "year_counts": {
             "2022": 7,
             "2023": 6,
             "2024": 13,
             "2025": 19,
-            "2026": 67
+            "2026": 69
           },
           "year_shares_pct": {
             "2022": 2.06,
             "2023": 1.74,
             "2024": 2.52,
             "2025": 1.39,
-            "2026": 1.28
+            "2026": 1.3
           },
           "early_share_pct": 1.9,
-          "late_share_pct": 1.3,
-          "velocity": 0.69,
+          "late_share_pct": 1.32,
+          "velocity": 0.7,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
           "source_split": {
             "academia": 80,
             "industry_track": 15,
             "industrial_lab": 17,
-            "engineering_blog": 0
+            "engineering_blog": 2
           },
-          "industry_share_pct": 28.6,
+          "industry_share_pct": 29.8,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -3087,15 +3095,15 @@
               "count": 3
             },
             {
+              "org": "NVIDIA",
+              "count": 2
+            },
+            {
               "org": "Huawei",
               "count": 2
             },
             {
               "org": "Microsoft",
-              "count": 1
-            },
-            {
-              "org": "Kuaishou",
               "count": 1
             }
           ]
@@ -3119,7 +3127,7 @@
             "2023": 0.87,
             "2024": 1.36,
             "2025": 0.88,
-            "2026": 0.63
+            "2026": 0.62
           },
           "early_share_pct": 1.46,
           "late_share_pct": 0.68,
@@ -3191,33 +3199,33 @@
       "short": "Evaluation & A/B",
       "color": "#16a34a",
       "description": "Measuring real impact reliably across offline benchmarks, causal estimators, and live A/B tests.",
-      "total": 448,
+      "total": 459,
       "year_counts": {
         "2022": 21,
         "2023": 21,
         "2024": 27,
         "2025": 71,
-        "2026": 308
+        "2026": 319
       },
       "year_shares_pct": {
         "2022": 6.18,
         "2023": 6.09,
         "2024": 5.23,
         "2025": 5.19,
-        "2026": 5.89
+        "2026": 6.02
       },
       "early_share_pct": 6.13,
-      "late_share_pct": 5.74,
-      "velocity": 0.94,
+      "late_share_pct": 5.85,
+      "velocity": 0.95,
       "maturity": "Mature",
-      "lead_signal": "Academia-Led",
+      "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 397,
         "industry_track": 17,
         "industrial_lab": 34,
-        "engineering_blog": 0
+        "engineering_blog": 11
       },
-      "industry_share_pct": 11.4,
+      "industry_share_pct": 13.5,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -3244,7 +3252,7 @@
       "top_orgs": [
         {
           "org": "Amazon",
-          "count": 10
+          "count": 15
         },
         {
           "org": "Meta",
@@ -3255,16 +3263,16 @@
           "count": 4
         },
         {
+          "org": "NVIDIA",
+          "count": 3
+        },
+        {
+          "org": "Pinterest",
+          "count": 3
+        },
+        {
           "org": "LinkedIn",
           "count": 3
-        },
-        {
-          "org": "Microsoft",
-          "count": 3
-        },
-        {
-          "org": "Tencent",
-          "count": 2
         }
       ],
       "subthemes": [
@@ -3274,33 +3282,33 @@
           "pillar_id": "evaluation-experimentation-offline-online",
           "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
           "definition": "Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.",
-          "total": 11,
+          "total": 12,
           "year_counts": {
             "2022": 0,
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 11
+            "2026": 12
           },
           "year_shares_pct": {
             "2022": 0.0,
             "2023": 0.0,
             "2024": 0.0,
             "2025": 0.0,
-            "2026": 0.21
+            "2026": 0.23
           },
           "early_share_pct": 0.0,
-          "late_share_pct": 0.17,
-          "velocity": 4.4,
+          "late_share_pct": 0.18,
+          "velocity": 4.6,
           "maturity": "Scaling / Productionizing",
           "lead_signal": "Industry-Led",
           "source_split": {
             "academia": 6,
             "industry_track": 2,
             "industrial_lab": 3,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 45.5,
+          "industry_share_pct": 50.0,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -3312,11 +3320,19 @@
               "count": 5
             },
             {
+              "venue": "EngineeringBlog",
+              "count": 1
+            },
+            {
               "venue": "RecSys",
               "count": 1
             }
           ],
           "top_orgs": [
+            {
+              "org": "Spotify",
+              "count": 1
+            },
             {
               "org": "Airbnb",
               "count": 1
@@ -3341,33 +3357,33 @@
           "pillar_id": "evaluation-experimentation-offline-online",
           "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
           "definition": "IPS, doubly robust estimators, and unbiased offline evaluation from logged interaction data.",
-          "total": 101,
+          "total": 104,
           "year_counts": {
             "2022": 8,
             "2023": 9,
             "2024": 4,
             "2025": 15,
-            "2026": 65
+            "2026": 68
           },
           "year_shares_pct": {
             "2022": 2.35,
             "2023": 2.61,
             "2024": 0.78,
             "2025": 1.1,
-            "2026": 1.24
+            "2026": 1.28
           },
           "early_share_pct": 2.48,
-          "late_share_pct": 1.21,
-          "velocity": 0.5,
+          "late_share_pct": 1.25,
+          "velocity": 0.51,
           "maturity": "Plateauing",
-          "lead_signal": "Academia-Led",
+          "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 91,
             "industry_track": 4,
             "industrial_lab": 6,
-            "engineering_blog": 0
+            "engineering_blog": 3
           },
-          "industry_share_pct": 9.9,
+          "industry_share_pct": 12.5,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -3392,6 +3408,10 @@
             }
           ],
           "top_orgs": [
+            {
+              "org": "NVIDIA",
+              "count": 3
+            },
             {
               "org": "Meta",
               "count": 2
@@ -3420,33 +3440,33 @@
           "pillar_id": "evaluation-experimentation-offline-online",
           "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
           "definition": "Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.",
-          "total": 15,
+          "total": 16,
           "year_counts": {
             "2022": 0,
             "2023": 0,
             "2024": 1,
             "2025": 2,
-            "2026": 12
+            "2026": 13
           },
           "year_shares_pct": {
             "2022": 0.0,
             "2023": 0.0,
             "2024": 0.19,
             "2025": 0.15,
-            "2026": 0.23
+            "2026": 0.25
           },
           "early_share_pct": 0.0,
-          "late_share_pct": 0.21,
-          "velocity": 5.2,
+          "late_share_pct": 0.23,
+          "velocity": 5.6,
           "maturity": "Mature",
-          "lead_signal": "Academia-Led",
+          "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 14,
             "industry_track": 0,
             "industrial_lab": 1,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 6.7,
+          "industry_share_pct": 12.5,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -3466,11 +3486,15 @@
               "count": 2
             },
             {
-              "venue": "FAccT",
+              "venue": "EngineeringBlog",
               "count": 1
             }
           ],
           "top_orgs": [
+            {
+              "org": "Amazon",
+              "count": 1
+            },
             {
               "org": "Meta",
               "count": 1
@@ -3496,7 +3520,7 @@
             "2023": 0.29,
             "2024": 0.0,
             "2025": 0.15,
-            "2026": 0.31
+            "2026": 0.3
           },
           "early_share_pct": 0.29,
           "late_share_pct": 0.27,
@@ -3550,33 +3574,33 @@
           "pillar_id": "evaluation-experimentation-offline-online",
           "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
           "definition": "Evaluation methodology, reproducibility, leakage audits, and offline-to-online metric gaps.",
-          "total": 301,
+          "total": 307,
           "year_counts": {
             "2022": 12,
             "2023": 11,
             "2024": 22,
             "2025": 52,
-            "2026": 204
+            "2026": 210
           },
           "year_shares_pct": {
             "2022": 3.53,
             "2023": 3.19,
             "2024": 4.26,
             "2025": 3.8,
-            "2026": 3.9
+            "2026": 3.96
           },
           "early_share_pct": 3.36,
-          "late_share_pct": 3.88,
-          "velocity": 1.15,
+          "late_share_pct": 3.93,
+          "velocity": 1.17,
           "maturity": "Mature",
-          "lead_signal": "Academia-Led",
+          "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 268,
             "industry_track": 11,
             "industrial_lab": 22,
-            "engineering_blog": 0
+            "engineering_blog": 6
           },
-          "industry_share_pct": 11.0,
+          "industry_share_pct": 12.7,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -3603,11 +3627,15 @@
           "top_orgs": [
             {
               "org": "Amazon",
-              "count": 8
+              "count": 12
             },
             {
               "org": "Meta",
               "count": 5
+            },
+            {
+              "org": "Pinterest",
+              "count": 3
             },
             {
               "org": "Alibaba",
@@ -3620,10 +3648,6 @@
             {
               "org": "Huawei",
               "count": 2
-            },
-            {
-              "org": "Baidu",
-              "count": 1
             }
           ]
         }
@@ -3635,33 +3659,33 @@
       "short": "Trust, Safety & Privacy",
       "color": "#dc2626",
       "description": "Protecting users, providers, and data against bias, manipulation, leakage, and societal harms.",
-      "total": 1073,
+      "total": 1074,
       "year_counts": {
         "2022": 34,
         "2023": 28,
         "2024": 33,
         "2025": 92,
-        "2026": 886
+        "2026": 887
       },
       "year_shares_pct": {
         "2022": 10.0,
         "2023": 8.12,
         "2024": 6.4,
         "2025": 6.73,
-        "2026": 16.94
+        "2026": 16.74
       },
       "early_share_pct": 9.05,
-      "late_share_pct": 14.82,
-      "velocity": 1.63,
+      "late_share_pct": 14.69,
+      "velocity": 1.62,
       "maturity": "Breakout",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 1033,
         "industry_track": 6,
         "industrial_lab": 34,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 3.7,
+      "industry_share_pct": 3.8,
       "deployed_systems": 2,
       "top_venues": [
         {
@@ -3703,11 +3727,11 @@
           "count": 4
         },
         {
-          "org": "Huawei",
-          "count": 3
+          "org": "Amazon",
+          "count": 4
         },
         {
-          "org": "Alibaba",
+          "org": "Huawei",
           "count": 3
         }
       ],
@@ -3731,7 +3755,7 @@
             "2023": 1.45,
             "2024": 0.39,
             "2025": 0.44,
-            "2026": 0.29
+            "2026": 0.28
           },
           "early_share_pct": 1.02,
           "late_share_pct": 0.32,
@@ -3789,33 +3813,33 @@
           "pillar_id": "trust-safety-privacy-fairness",
           "pillar_name": "Trust, Safety, Privacy, Fairness & Governance",
           "definition": "Algorithmic fairness, participatory design, transparency, explainability, and governance.",
-          "total": 704,
+          "total": 705,
           "year_counts": {
             "2022": 10,
             "2023": 8,
             "2024": 14,
             "2025": 26,
-            "2026": 646
+            "2026": 647
           },
           "year_shares_pct": {
             "2022": 2.94,
             "2023": 2.32,
             "2024": 2.71,
             "2025": 1.9,
-            "2026": 12.35
+            "2026": 12.21
           },
           "early_share_pct": 2.63,
-          "late_share_pct": 10.18,
-          "velocity": 3.82,
+          "late_share_pct": 10.1,
+          "velocity": 3.79,
           "maturity": "Breakout",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 684,
             "industry_track": 3,
             "industrial_lab": 17,
-            "engineering_blog": 0
+            "engineering_blog": 1
           },
-          "industry_share_pct": 2.8,
+          "industry_share_pct": 3.0,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -3854,7 +3878,7 @@
             },
             {
               "org": "Amazon",
-              "count": 3
+              "count": 4
             },
             {
               "org": "Microsoft",
@@ -3885,11 +3909,11 @@
             "2023": 1.74,
             "2024": 0.97,
             "2025": 2.41,
-            "2026": 1.64
+            "2026": 1.62
           },
           "early_share_pct": 1.75,
-          "late_share_pct": 1.8,
-          "velocity": 1.03,
+          "late_share_pct": 1.79,
+          "velocity": 1.02,
           "maturity": "Mature",
           "lead_signal": "Co-Evolving",
           "source_split": {
@@ -3960,7 +3984,7 @@
             "2023": 0.58,
             "2024": 0.78,
             "2025": 0.22,
-            "2026": 0.52
+            "2026": 0.51
           },
           "early_share_pct": 1.61,
           "late_share_pct": 0.45,
@@ -4023,11 +4047,11 @@
             "2023": 2.03,
             "2024": 1.55,
             "2025": 1.76,
-            "2026": 2.14
+            "2026": 2.11
           },
           "early_share_pct": 2.04,
-          "late_share_pct": 2.06,
-          "velocity": 1.01,
+          "late_share_pct": 2.04,
+          "velocity": 1.0,
           "maturity": "Mature",
           "lead_signal": "Academia-Led",
           "source_split": {
@@ -4095,33 +4119,33 @@
       "short": "Systems & Scaling",
       "color": "#475569",
       "description": "Making large-scale data mining, search, and recommendation fast, affordable, and reliable in production.",
-      "total": 410,
+      "total": 431,
       "year_counts": {
         "2022": 17,
         "2023": 12,
         "2024": 28,
         "2025": 62,
-        "2026": 291
+        "2026": 312
       },
       "year_shares_pct": {
         "2022": 5.0,
         "2023": 3.48,
         "2024": 5.43,
         "2025": 4.54,
-        "2026": 5.56
+        "2026": 5.89
       },
       "early_share_pct": 4.23,
-      "late_share_pct": 5.35,
-      "velocity": 1.26,
+      "late_share_pct": 5.61,
+      "velocity": 1.32,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 325,
         "industry_track": 40,
         "industrial_lab": 44,
-        "engineering_blog": 1
+        "engineering_blog": 22
       },
-      "industry_share_pct": 20.7,
+      "industry_share_pct": 24.6,
       "deployed_systems": 3,
       "top_venues": [
         {
@@ -4147,8 +4171,12 @@
       ],
       "top_orgs": [
         {
+          "org": "NVIDIA",
+          "count": 15
+        },
+        {
           "org": "Meta",
-          "count": 11
+          "count": 13
         },
         {
           "org": "ByteDance",
@@ -4159,16 +4187,12 @@
           "count": 9
         },
         {
+          "org": "Pinterest",
+          "count": 8
+        },
+        {
           "org": "Alibaba",
           "count": 7
-        },
-        {
-          "org": "LinkedIn",
-          "count": 7
-        },
-        {
-          "org": "Pinterest",
-          "count": 5
         }
       ],
       "subthemes": [
@@ -4191,7 +4215,7 @@
             "2023": 0.58,
             "2024": 0.58,
             "2025": 0.88,
-            "2026": 0.63
+            "2026": 0.62
           },
           "early_share_pct": 0.44,
           "late_share_pct": 0.68,
@@ -4274,7 +4298,7 @@
             "2023": 0.0,
             "2024": 0.19,
             "2025": 0.22,
-            "2026": 0.27
+            "2026": 0.26
           },
           "early_share_pct": 0.44,
           "late_share_pct": 0.26,
@@ -4332,13 +4356,13 @@
           "pillar_id": "systems-scaling-production-infra",
           "pillar_name": "Systems, Scaling & Production Infrastructure",
           "definition": "Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.",
-          "total": 179,
+          "total": 181,
           "year_counts": {
             "2022": 4,
             "2023": 7,
             "2024": 11,
             "2025": 27,
-            "2026": 130
+            "2026": 132
           },
           "year_shares_pct": {
             "2022": 1.18,
@@ -4348,17 +4372,17 @@
             "2026": 2.49
           },
           "early_share_pct": 1.61,
-          "late_share_pct": 2.38,
-          "velocity": 1.46,
+          "late_share_pct": 2.39,
+          "velocity": 1.47,
           "maturity": "Breakout",
           "lead_signal": "Co-Evolving",
           "source_split": {
             "academia": 156,
             "industry_track": 9,
             "industrial_lab": 14,
-            "engineering_blog": 0
+            "engineering_blog": 2
           },
-          "industry_share_pct": 12.8,
+          "industry_share_pct": 13.8,
           "deployed_systems": 0,
           "top_venues": [
             {
@@ -4415,33 +4439,33 @@
           "pillar_id": "systems-scaling-production-infra",
           "pillar_name": "Systems, Scaling & Production Infrastructure",
           "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
-          "total": 146,
+          "total": 165,
           "year_counts": {
             "2022": 7,
             "2023": 3,
             "2024": 13,
             "2025": 20,
-            "2026": 103
+            "2026": 122
           },
           "year_shares_pct": {
             "2022": 2.06,
             "2023": 0.87,
             "2024": 2.52,
             "2025": 1.46,
-            "2026": 1.97
+            "2026": 2.3
           },
           "early_share_pct": 1.46,
-          "late_share_pct": 1.86,
-          "velocity": 1.26,
+          "late_share_pct": 2.13,
+          "velocity": 1.44,
           "maturity": "Scaling / Productionizing",
-          "lead_signal": "Co-Evolving",
+          "lead_signal": "Industry-Led",
           "source_split": {
             "academia": 119,
             "industry_track": 12,
             "industrial_lab": 14,
-            "engineering_blog": 1
+            "engineering_blog": 20
           },
-          "industry_share_pct": 18.5,
+          "industry_share_pct": 27.9,
           "deployed_systems": 1,
           "top_venues": [
             {
@@ -4453,22 +4477,34 @@
               "count": 26
             },
             {
+              "venue": "EngineeringBlog",
+              "count": 20
+            },
+            {
               "venue": "RecSys",
               "count": 16
             },
             {
               "venue": "CIKM",
               "count": 15
-            },
-            {
-              "venue": "CHI",
-              "count": 14
             }
           ],
           "top_orgs": [
             {
+              "org": "NVIDIA",
+              "count": 12
+            },
+            {
               "org": "LinkedIn",
               "count": 5
+            },
+            {
+              "org": "Pinterest",
+              "count": 4
+            },
+            {
+              "org": "Meta",
+              "count": 4
             },
             {
               "org": "Google",
@@ -4477,18 +4513,6 @@
             {
               "org": "Alibaba",
               "count": 3
-            },
-            {
-              "org": "Microsoft",
-              "count": 2
-            },
-            {
-              "org": "Pinterest",
-              "count": 2
-            },
-            {
-              "org": "Meta",
-              "count": 2
             }
           ]
         },
@@ -4586,7 +4610,7 @@
         "2023": 0.0,
         "2024": 0.19,
         "2025": 0.22,
-        "2026": 0.76
+        "2026": 0.75
       },
       "early_share_pct": 0.0,
       "late_share_pct": 0.65,
@@ -4636,20 +4660,20 @@
       "pillar_id": "recommender-systems-personalization",
       "pillar_name": "Recommender Systems & Personalization",
       "definition": "Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.",
-      "total": 135,
+      "total": 136,
       "year_counts": {
         "2022": 0,
         "2023": 1,
         "2024": 6,
         "2025": 17,
-        "2026": 111
+        "2026": 112
       },
       "year_shares_pct": {
         "2022": 0.0,
         "2023": 0.29,
         "2024": 1.16,
         "2025": 1.24,
-        "2026": 2.12
+        "2026": 2.11
       },
       "early_share_pct": 0.15,
       "late_share_pct": 1.94,
@@ -4660,9 +4684,9 @@
         "academia": 59,
         "industry_track": 16,
         "industrial_lab": 60,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 56.3,
+      "industry_share_pct": 56.6,
       "deployed_systems": 4,
       "top_venues": [
         {
@@ -4701,7 +4725,7 @@
         },
         {
           "org": "Spotify",
-          "count": 6
+          "count": 7
         },
         {
           "org": "Meituan",
@@ -4714,38 +4738,105 @@
       ]
     },
     {
+      "id": "llm-as-a-judge-automated-eval",
+      "name": "LLM-as-a-Judge & Automated Evaluation",
+      "pillar_id": "evaluation-experimentation-offline-online",
+      "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
+      "definition": "Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.",
+      "total": 16,
+      "year_counts": {
+        "2022": 0,
+        "2023": 0,
+        "2024": 1,
+        "2025": 2,
+        "2026": 13
+      },
+      "year_shares_pct": {
+        "2022": 0.0,
+        "2023": 0.0,
+        "2024": 0.19,
+        "2025": 0.15,
+        "2026": 0.25
+      },
+      "early_share_pct": 0.0,
+      "late_share_pct": 0.23,
+      "velocity": 5.6,
+      "maturity": "Mature",
+      "lead_signal": "Co-Evolving",
+      "source_split": {
+        "academia": 14,
+        "industry_track": 0,
+        "industrial_lab": 1,
+        "engineering_blog": 1
+      },
+      "industry_share_pct": 12.5,
+      "deployed_systems": 0,
+      "top_venues": [
+        {
+          "venue": "SIGIR",
+          "count": 6
+        },
+        {
+          "venue": "CHI",
+          "count": 2
+        },
+        {
+          "venue": "RecSys",
+          "count": 2
+        },
+        {
+          "venue": "CIKM",
+          "count": 2
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 1
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Amazon",
+          "count": 1
+        },
+        {
+          "org": "Meta",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "retrieval-augmented-generation",
       "name": "Retrieval-Augmented Generation (RAG)",
       "pillar_id": "retrieval-search-ranking",
       "pillar_name": "Retrieval, Search & Ranking",
       "definition": "Combining external retrieval with generative models for grounded, up-to-date answers.",
-      "total": 176,
+      "total": 177,
       "year_counts": {
         "2022": 3,
         "2023": 0,
         "2024": 7,
         "2025": 28,
-        "2026": 138
+        "2026": 139
       },
       "year_shares_pct": {
         "2022": 0.88,
         "2023": 0.0,
         "2024": 1.36,
         "2025": 2.05,
-        "2026": 2.64
+        "2026": 2.62
       },
       "early_share_pct": 0.44,
-      "late_share_pct": 2.52,
-      "velocity": 5.24,
+      "late_share_pct": 2.51,
+      "velocity": 5.22,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 152,
         "industry_track": 6,
         "industrial_lab": 17,
-        "engineering_blog": 1
+        "engineering_blog": 2
       },
-      "industry_share_pct": 13.6,
+      "industry_share_pct": 14.1,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -4797,101 +4888,38 @@
       ]
     },
     {
-      "id": "llm-as-a-judge-automated-eval",
-      "name": "LLM-as-a-Judge & Automated Evaluation",
-      "pillar_id": "evaluation-experimentation-offline-online",
-      "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
-      "definition": "Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.",
-      "total": 15,
-      "year_counts": {
-        "2022": 0,
-        "2023": 0,
-        "2024": 1,
-        "2025": 2,
-        "2026": 12
-      },
-      "year_shares_pct": {
-        "2022": 0.0,
-        "2023": 0.0,
-        "2024": 0.19,
-        "2025": 0.15,
-        "2026": 0.23
-      },
-      "early_share_pct": 0.0,
-      "late_share_pct": 0.21,
-      "velocity": 5.2,
-      "maturity": "Mature",
-      "lead_signal": "Academia-Led",
-      "source_split": {
-        "academia": 14,
-        "industry_track": 0,
-        "industrial_lab": 1,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 6.7,
-      "deployed_systems": 0,
-      "top_venues": [
-        {
-          "venue": "SIGIR",
-          "count": 6
-        },
-        {
-          "venue": "CHI",
-          "count": 2
-        },
-        {
-          "venue": "RecSys",
-          "count": 2
-        },
-        {
-          "venue": "CIKM",
-          "count": 2
-        },
-        {
-          "venue": "FAccT",
-          "count": 1
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Meta",
-          "count": 1
-        }
-      ]
-    },
-    {
       "id": "online-ab-testing-variance-reduction",
       "name": "Online A/B Testing & Variance Reduction",
       "pillar_id": "evaluation-experimentation-offline-online",
       "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
       "definition": "Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.",
-      "total": 11,
+      "total": 12,
       "year_counts": {
         "2022": 0,
         "2023": 0,
         "2024": 0,
         "2025": 0,
-        "2026": 11
+        "2026": 12
       },
       "year_shares_pct": {
         "2022": 0.0,
         "2023": 0.0,
         "2024": 0.0,
         "2025": 0.0,
-        "2026": 0.21
+        "2026": 0.23
       },
       "early_share_pct": 0.0,
-      "late_share_pct": 0.17,
-      "velocity": 4.4,
+      "late_share_pct": 0.18,
+      "velocity": 4.6,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 6,
         "industry_track": 2,
         "industrial_lab": 3,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 45.5,
+      "industry_share_pct": 50.0,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -4903,11 +4931,19 @@
           "count": 5
         },
         {
+          "venue": "EngineeringBlog",
+          "count": 1
+        },
+        {
           "venue": "RecSys",
           "count": 1
         }
       ],
       "top_orgs": [
+        {
+          "org": "Spotify",
+          "count": 1
+        },
         {
           "org": "Airbnb",
           "count": 1
@@ -4932,33 +4968,33 @@
       "pillar_id": "foundation-models-agents-reasoning",
       "pillar_name": "Foundation Models, Agents & Reasoning",
       "definition": "Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptation of LLMs.",
-      "total": 1049,
+      "total": 1053,
       "year_counts": {
         "2022": 7,
         "2023": 17,
         "2024": 70,
         "2025": 200,
-        "2026": 755
+        "2026": 759
       },
       "year_shares_pct": {
         "2022": 2.06,
         "2023": 4.93,
         "2024": 13.57,
         "2025": 14.63,
-        "2026": 14.43
+        "2026": 14.32
       },
       "early_share_pct": 3.5,
-      "late_share_pct": 14.47,
-      "velocity": 4.09,
+      "late_share_pct": 14.39,
+      "velocity": 4.07,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 854,
         "industry_track": 51,
         "industrial_lab": 144,
-        "engineering_blog": 0
+        "engineering_blog": 4
       },
-      "industry_share_pct": 18.6,
+      "industry_share_pct": 18.9,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -4988,12 +5024,12 @@
           "count": 28
         },
         {
-          "org": "Meta",
-          "count": 23
+          "org": "Amazon",
+          "count": 24
         },
         {
-          "org": "Amazon",
-          "count": 22
+          "org": "Meta",
+          "count": 24
         },
         {
           "org": "Tencent",
@@ -5010,38 +5046,121 @@
       ]
     },
     {
+      "id": "tool-using-analytical-agents",
+      "name": "Tool-Using & Analytical Agents",
+      "pillar_id": "foundation-models-agents-reasoning",
+      "pillar_name": "Foundation Models, Agents & Reasoning",
+      "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
+      "total": 51,
+      "year_counts": {
+        "2022": 0,
+        "2023": 1,
+        "2024": 0,
+        "2025": 3,
+        "2026": 47
+      },
+      "year_shares_pct": {
+        "2022": 0.0,
+        "2023": 0.29,
+        "2024": 0.0,
+        "2025": 0.22,
+        "2026": 0.89
+      },
+      "early_share_pct": 0.15,
+      "late_share_pct": 0.75,
+      "velocity": 4.0,
+      "maturity": "Scaling / Productionizing",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 34,
+        "industry_track": 5,
+        "industrial_lab": 8,
+        "engineering_blog": 4
+      },
+      "industry_share_pct": 33.3,
+      "deployed_systems": 0,
+      "top_venues": [
+        {
+          "venue": "KDD",
+          "count": 19
+        },
+        {
+          "venue": "SIGIR",
+          "count": 9
+        },
+        {
+          "venue": "WWW",
+          "count": 8
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 4
+        },
+        {
+          "venue": "CHI",
+          "count": 3
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Amazon",
+          "count": 2
+        },
+        {
+          "org": "Tencent",
+          "count": 2
+        },
+        {
+          "org": "Meta",
+          "count": 2
+        },
+        {
+          "org": "Pinterest",
+          "count": 1
+        },
+        {
+          "org": "NVIDIA",
+          "count": 1
+        },
+        {
+          "org": "Huawei",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "fairness-multi-stakeholder-accountability",
       "name": "Fairness & Multi-Stakeholder Accountability",
       "pillar_id": "trust-safety-privacy-fairness",
       "pillar_name": "Trust, Safety, Privacy, Fairness & Governance",
       "definition": "Algorithmic fairness, participatory design, transparency, explainability, and governance.",
-      "total": 704,
+      "total": 705,
       "year_counts": {
         "2022": 10,
         "2023": 8,
         "2024": 14,
         "2025": 26,
-        "2026": 646
+        "2026": 647
       },
       "year_shares_pct": {
         "2022": 2.94,
         "2023": 2.32,
         "2024": 2.71,
         "2025": 1.9,
-        "2026": 12.35
+        "2026": 12.21
       },
       "early_share_pct": 2.63,
-      "late_share_pct": 10.18,
-      "velocity": 3.82,
+      "late_share_pct": 10.1,
+      "velocity": 3.79,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 684,
         "industry_track": 3,
         "industrial_lab": 17,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 2.8,
+      "industry_share_pct": 3.0,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -5080,7 +5199,7 @@
         },
         {
           "org": "Amazon",
-          "count": 3
+          "count": 4
         },
         {
           "org": "Microsoft",
@@ -5088,89 +5207,6 @@
         },
         {
           "org": "LinkedIn",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "id": "tool-using-analytical-agents",
-      "name": "Tool-Using & Analytical Agents",
-      "pillar_id": "foundation-models-agents-reasoning",
-      "pillar_name": "Foundation Models, Agents & Reasoning",
-      "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
-      "total": 47,
-      "year_counts": {
-        "2022": 0,
-        "2023": 1,
-        "2024": 0,
-        "2025": 3,
-        "2026": 43
-      },
-      "year_shares_pct": {
-        "2022": 0.0,
-        "2023": 0.29,
-        "2024": 0.0,
-        "2025": 0.22,
-        "2026": 0.82
-      },
-      "early_share_pct": 0.15,
-      "late_share_pct": 0.7,
-      "velocity": 3.75,
-      "maturity": "Scaling / Productionizing",
-      "lead_signal": "Industry-Led",
-      "source_split": {
-        "academia": 34,
-        "industry_track": 5,
-        "industrial_lab": 8,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 27.7,
-      "deployed_systems": 0,
-      "top_venues": [
-        {
-          "venue": "KDD",
-          "count": 19
-        },
-        {
-          "venue": "SIGIR",
-          "count": 9
-        },
-        {
-          "venue": "WWW",
-          "count": 8
-        },
-        {
-          "venue": "CHI",
-          "count": 3
-        },
-        {
-          "venue": "CIKM",
-          "count": 3
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Tencent",
-          "count": 2
-        },
-        {
-          "org": "Meta",
-          "count": 2
-        },
-        {
-          "org": "Huawei",
-          "count": 1
-        },
-        {
-          "org": "Meituan",
-          "count": 1
-        },
-        {
-          "org": "Baidu",
-          "count": 1
-        },
-        {
-          "org": "Alibaba",
           "count": 1
         }
       ]
@@ -5194,7 +5230,7 @@
         "2023": 0.0,
         "2024": 0.0,
         "2025": 0.15,
-        "2026": 0.75
+        "2026": 0.74
       },
       "early_share_pct": 0.15,
       "late_share_pct": 0.62,
@@ -5261,7 +5297,7 @@
         "2023": 0.29,
         "2024": 0.97,
         "2025": 0.44,
-        "2026": 0.48
+        "2026": 0.47
       },
       "early_share_pct": 0.15,
       "late_share_pct": 0.47,
@@ -5326,6 +5362,85 @@
       ]
     },
     {
+      "id": "industrial-aiops-log-trace",
+      "name": "Industrial & AIOps Log/Trace Mining",
+      "pillar_id": "time-series-spatiotemporal-anomaly",
+      "pillar_name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
+      "definition": "Root-cause analysis, distributed trace mining, cloud QoS, and telemetry monitoring.",
+      "total": 52,
+      "year_counts": {
+        "2022": 1,
+        "2023": 2,
+        "2024": 3,
+        "2025": 2,
+        "2026": 44
+      },
+      "year_shares_pct": {
+        "2022": 0.29,
+        "2023": 0.58,
+        "2024": 0.58,
+        "2025": 0.15,
+        "2026": 0.83
+      },
+      "early_share_pct": 0.44,
+      "late_share_pct": 0.69,
+      "velocity": 1.51,
+      "maturity": "Mature",
+      "lead_signal": "Academia-Led",
+      "source_split": {
+        "academia": 47,
+        "industry_track": 1,
+        "industrial_lab": 2,
+        "engineering_blog": 2
+      },
+      "industry_share_pct": 9.6,
+      "deployed_systems": 0,
+      "top_venues": [
+        {
+          "venue": "CHI",
+          "count": 12
+        },
+        {
+          "venue": "WWW",
+          "count": 11
+        },
+        {
+          "venue": "KDD",
+          "count": 9
+        },
+        {
+          "venue": "FAccT",
+          "count": 7
+        },
+        {
+          "venue": "SIGIR",
+          "count": 6
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "NVIDIA",
+          "count": 2
+        },
+        {
+          "org": "Google",
+          "count": 2
+        },
+        {
+          "org": "Alibaba",
+          "count": 1
+        },
+        {
+          "org": "Baidu",
+          "count": 1
+        },
+        {
+          "org": "Microsoft",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "scaling-laws-recsys-ir",
       "name": "Scaling Laws for RecSys & IR",
       "pillar_id": "systems-scaling-production-infra",
@@ -5344,7 +5459,7 @@
         "2023": 0.58,
         "2024": 0.58,
         "2025": 0.88,
-        "2026": 0.63
+        "2026": 0.62
       },
       "early_share_pct": 0.44,
       "late_share_pct": 0.68,
@@ -5409,93 +5524,18 @@
       ]
     },
     {
-      "id": "industrial-aiops-log-trace",
-      "name": "Industrial & AIOps Log/Trace Mining",
-      "pillar_id": "time-series-spatiotemporal-anomaly",
-      "pillar_name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
-      "definition": "Root-cause analysis, distributed trace mining, cloud QoS, and telemetry monitoring.",
-      "total": 50,
-      "year_counts": {
-        "2022": 1,
-        "2023": 2,
-        "2024": 3,
-        "2025": 2,
-        "2026": 42
-      },
-      "year_shares_pct": {
-        "2022": 0.29,
-        "2023": 0.58,
-        "2024": 0.58,
-        "2025": 0.15,
-        "2026": 0.8
-      },
-      "early_share_pct": 0.44,
-      "late_share_pct": 0.67,
-      "velocity": 1.47,
-      "maturity": "Mature",
-      "lead_signal": "Academia-Led",
-      "source_split": {
-        "academia": 47,
-        "industry_track": 1,
-        "industrial_lab": 2,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 6.0,
-      "deployed_systems": 0,
-      "top_venues": [
-        {
-          "venue": "CHI",
-          "count": 12
-        },
-        {
-          "venue": "WWW",
-          "count": 11
-        },
-        {
-          "venue": "KDD",
-          "count": 9
-        },
-        {
-          "venue": "FAccT",
-          "count": 7
-        },
-        {
-          "venue": "SIGIR",
-          "count": 6
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Google",
-          "count": 2
-        },
-        {
-          "org": "Alibaba",
-          "count": 1
-        },
-        {
-          "org": "Baidu",
-          "count": 1
-        },
-        {
-          "org": "Microsoft",
-          "count": 1
-        }
-      ]
-    },
-    {
       "id": "compression-quantization-distillation",
       "name": "Compression, Quantization & Distillation",
       "pillar_id": "systems-scaling-production-infra",
       "pillar_name": "Systems, Scaling & Production Infrastructure",
       "definition": "Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.",
-      "total": 179,
+      "total": 181,
       "year_counts": {
         "2022": 4,
         "2023": 7,
         "2024": 11,
         "2025": 27,
-        "2026": 130
+        "2026": 132
       },
       "year_shares_pct": {
         "2022": 1.18,
@@ -5505,17 +5545,17 @@
         "2026": 2.49
       },
       "early_share_pct": 1.61,
-      "late_share_pct": 2.38,
-      "velocity": 1.46,
+      "late_share_pct": 2.39,
+      "velocity": 1.47,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 156,
         "industry_track": 9,
         "industrial_lab": 14,
-        "engineering_blog": 0
+        "engineering_blog": 2
       },
-      "industry_share_pct": 12.8,
+      "industry_share_pct": 13.8,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -5567,6 +5607,89 @@
       ]
     },
     {
+      "id": "low-latency-gpu-edge-serving",
+      "name": "Low-Latency GPU, Cloud & Edge Serving",
+      "pillar_id": "systems-scaling-production-infra",
+      "pillar_name": "Systems, Scaling & Production Infrastructure",
+      "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
+      "total": 165,
+      "year_counts": {
+        "2022": 7,
+        "2023": 3,
+        "2024": 13,
+        "2025": 20,
+        "2026": 122
+      },
+      "year_shares_pct": {
+        "2022": 2.06,
+        "2023": 0.87,
+        "2024": 2.52,
+        "2025": 1.46,
+        "2026": 2.3
+      },
+      "early_share_pct": 1.46,
+      "late_share_pct": 2.13,
+      "velocity": 1.44,
+      "maturity": "Scaling / Productionizing",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 119,
+        "industry_track": 12,
+        "industrial_lab": 14,
+        "engineering_blog": 20
+      },
+      "industry_share_pct": 27.9,
+      "deployed_systems": 1,
+      "top_venues": [
+        {
+          "venue": "WWW",
+          "count": 36
+        },
+        {
+          "venue": "KDD",
+          "count": 26
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 20
+        },
+        {
+          "venue": "RecSys",
+          "count": 16
+        },
+        {
+          "venue": "CIKM",
+          "count": 15
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "NVIDIA",
+          "count": 12
+        },
+        {
+          "org": "LinkedIn",
+          "count": 5
+        },
+        {
+          "org": "Pinterest",
+          "count": 4
+        },
+        {
+          "org": "Meta",
+          "count": 4
+        },
+        {
+          "org": "Google",
+          "count": 4
+        },
+        {
+          "org": "Alibaba",
+          "count": 3
+        }
+      ]
+    },
+    {
       "id": "spatiotemporal-mobility-mining",
       "name": "Spatio-Temporal & Mobility Mining",
       "pillar_id": "time-series-spatiotemporal-anomaly",
@@ -5585,11 +5708,11 @@
         "2023": 1.16,
         "2024": 1.36,
         "2025": 0.95,
-        "2026": 1.57
+        "2026": 1.55
       },
       "early_share_pct": 1.02,
-      "late_share_pct": 1.44,
-      "velocity": 1.39,
+      "late_share_pct": 1.43,
+      "velocity": 1.38,
       "maturity": "Mature",
       "lead_signal": "Academia-Led",
       "source_split": {
@@ -5648,89 +5771,6 @@
           "count": 1
         }
       ]
-    },
-    {
-      "id": "multimodal-cross-modal-representations",
-      "name": "Multimodal & Cross-Modal Representations",
-      "pillar_id": "data-graphs-representations",
-      "pillar_name": "Data, Graphs & Representations",
-      "definition": "Joint text, image, video, audio, and structured-item encoders and contrastive alignment.",
-      "total": 387,
-      "year_counts": {
-        "2022": 15,
-        "2023": 13,
-        "2024": 12,
-        "2025": 69,
-        "2026": 278
-      },
-      "year_shares_pct": {
-        "2022": 4.41,
-        "2023": 3.77,
-        "2024": 2.33,
-        "2025": 5.05,
-        "2026": 5.31
-      },
-      "early_share_pct": 4.09,
-      "late_share_pct": 5.26,
-      "velocity": 1.28,
-      "maturity": "Scaling / Productionizing",
-      "lead_signal": "Co-Evolving",
-      "source_split": {
-        "academia": 331,
-        "industry_track": 11,
-        "industrial_lab": 45,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 14.5,
-      "deployed_systems": 1,
-      "top_venues": [
-        {
-          "venue": "KDD",
-          "count": 114
-        },
-        {
-          "venue": "WWW",
-          "count": 80
-        },
-        {
-          "venue": "CIKM",
-          "count": 65
-        },
-        {
-          "venue": "SIGIR",
-          "count": 58
-        },
-        {
-          "venue": "WSDM",
-          "count": 16
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Alibaba",
-          "count": 7
-        },
-        {
-          "org": "Meta",
-          "count": 7
-        },
-        {
-          "org": "Google",
-          "count": 6
-        },
-        {
-          "org": "Amazon",
-          "count": 5
-        },
-        {
-          "org": "Meituan",
-          "count": 5
-        },
-        {
-          "org": "Kuaishou",
-          "count": 4
-        }
-      ]
     }
   ],
   "subthemes_ranked_volume": [
@@ -5740,33 +5780,33 @@
       "pillar_id": "foundation-models-agents-reasoning",
       "pillar_name": "Foundation Models, Agents & Reasoning",
       "definition": "Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptation of LLMs.",
-      "total": 1049,
+      "total": 1053,
       "year_counts": {
         "2022": 7,
         "2023": 17,
         "2024": 70,
         "2025": 200,
-        "2026": 755
+        "2026": 759
       },
       "year_shares_pct": {
         "2022": 2.06,
         "2023": 4.93,
         "2024": 13.57,
         "2025": 14.63,
-        "2026": 14.43
+        "2026": 14.32
       },
       "early_share_pct": 3.5,
-      "late_share_pct": 14.47,
-      "velocity": 4.09,
+      "late_share_pct": 14.39,
+      "velocity": 4.07,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 854,
         "industry_track": 51,
         "industrial_lab": 144,
-        "engineering_blog": 0
+        "engineering_blog": 4
       },
-      "industry_share_pct": 18.6,
+      "industry_share_pct": 18.9,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -5796,12 +5836,12 @@
           "count": 28
         },
         {
-          "org": "Meta",
-          "count": 23
+          "org": "Amazon",
+          "count": 24
         },
         {
-          "org": "Amazon",
-          "count": 22
+          "org": "Meta",
+          "count": 24
         },
         {
           "org": "Tencent",
@@ -5836,10 +5876,10 @@
         "2023": 23.48,
         "2024": 27.71,
         "2025": 14.63,
-        "2026": 5.98
+        "2026": 5.91
       },
       "early_share_pct": 21.61,
-      "late_share_pct": 7.78,
+      "late_share_pct": 7.7,
       "velocity": 0.36,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
@@ -5906,33 +5946,33 @@
       "pillar_id": "trust-safety-privacy-fairness",
       "pillar_name": "Trust, Safety, Privacy, Fairness & Governance",
       "definition": "Algorithmic fairness, participatory design, transparency, explainability, and governance.",
-      "total": 704,
+      "total": 705,
       "year_counts": {
         "2022": 10,
         "2023": 8,
         "2024": 14,
         "2025": 26,
-        "2026": 646
+        "2026": 647
       },
       "year_shares_pct": {
         "2022": 2.94,
         "2023": 2.32,
         "2024": 2.71,
         "2025": 1.9,
-        "2026": 12.35
+        "2026": 12.21
       },
       "early_share_pct": 2.63,
-      "late_share_pct": 10.18,
-      "velocity": 3.82,
+      "late_share_pct": 10.1,
+      "velocity": 3.79,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 684,
         "industry_track": 3,
         "industrial_lab": 17,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 2.8,
+      "industry_share_pct": 3.0,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -5971,7 +6011,7 @@
         },
         {
           "org": "Amazon",
-          "count": 3
+          "count": 4
         },
         {
           "org": "Microsoft",
@@ -6002,10 +6042,10 @@
         "2023": 8.12,
         "2024": 5.04,
         "2025": 13.83,
-        "2026": 6.82
+        "2026": 6.74
       },
       "early_share_pct": 9.93,
-      "late_share_pct": 8.28,
+      "late_share_pct": 8.19,
       "velocity": 0.83,
       "maturity": "Mature",
       "lead_signal": "Academia-Led",
@@ -6085,11 +6125,11 @@
         "2023": 3.77,
         "2024": 2.33,
         "2025": 5.05,
-        "2026": 5.31
+        "2026": 5.25
       },
       "early_share_pct": 4.09,
-      "late_share_pct": 5.26,
-      "velocity": 1.28,
+      "late_share_pct": 5.21,
+      "velocity": 1.27,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Co-Evolving",
       "source_split": {
@@ -6155,33 +6195,33 @@
       "pillar_id": "evaluation-experimentation-offline-online",
       "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
       "definition": "Evaluation methodology, reproducibility, leakage audits, and offline-to-online metric gaps.",
-      "total": 301,
+      "total": 307,
       "year_counts": {
         "2022": 12,
         "2023": 11,
         "2024": 22,
         "2025": 52,
-        "2026": 204
+        "2026": 210
       },
       "year_shares_pct": {
         "2022": 3.53,
         "2023": 3.19,
         "2024": 4.26,
         "2025": 3.8,
-        "2026": 3.9
+        "2026": 3.96
       },
       "early_share_pct": 3.36,
-      "late_share_pct": 3.88,
-      "velocity": 1.15,
+      "late_share_pct": 3.93,
+      "velocity": 1.17,
       "maturity": "Mature",
-      "lead_signal": "Academia-Led",
+      "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 268,
         "industry_track": 11,
         "industrial_lab": 22,
-        "engineering_blog": 0
+        "engineering_blog": 6
       },
-      "industry_share_pct": 11.0,
+      "industry_share_pct": 12.7,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -6208,11 +6248,15 @@
       "top_orgs": [
         {
           "org": "Amazon",
-          "count": 8
+          "count": 12
         },
         {
           "org": "Meta",
           "count": 5
+        },
+        {
+          "org": "Pinterest",
+          "count": 3
         },
         {
           "org": "Alibaba",
@@ -6225,10 +6269,6 @@
         {
           "org": "Huawei",
           "count": 2
-        },
-        {
-          "org": "Baidu",
-          "count": 1
         }
       ]
     },
@@ -6238,33 +6278,33 @@
       "pillar_id": "recommender-systems-personalization",
       "pillar_name": "Recommender Systems & Personalization",
       "definition": "Dialogue-driven, proactive, and LLM-agent recommendation workflows.",
-      "total": 293,
+      "total": 297,
       "year_counts": {
         "2022": 12,
         "2023": 13,
         "2024": 24,
         "2025": 50,
-        "2026": 194
+        "2026": 198
       },
       "year_shares_pct": {
         "2022": 3.53,
         "2023": 3.77,
         "2024": 4.65,
         "2025": 3.66,
-        "2026": 3.71
+        "2026": 3.74
       },
       "early_share_pct": 3.65,
-      "late_share_pct": 3.7,
-      "velocity": 1.01,
-      "maturity": "Mature",
+      "late_share_pct": 3.72,
+      "velocity": 1.02,
+      "maturity": "Scaling / Productionizing",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 237,
         "industry_track": 19,
         "industrial_lab": 37,
-        "engineering_blog": 0
+        "engineering_blog": 4
       },
-      "industry_share_pct": 19.1,
+      "industry_share_pct": 20.2,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -6302,15 +6342,15 @@
           "count": 6
         },
         {
+          "org": "Meta",
+          "count": 5
+        },
+        {
           "org": "Amazon",
           "count": 5
         },
         {
-          "org": "LinkedIn",
-          "count": 4
-        },
-        {
-          "org": "Meta",
+          "org": "Netflix",
           "count": 4
         }
       ]
@@ -6321,23 +6361,23 @@
       "pillar_id": "time-series-spatiotemporal-anomaly",
       "pillar_name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
       "definition": "Multivariate forecasting, temporal representation learning, and pre-trained time-series models.",
-      "total": 281,
+      "total": 282,
       "year_counts": {
         "2022": 16,
         "2023": 16,
         "2024": 12,
         "2025": 55,
-        "2026": 182
+        "2026": 183
       },
       "year_shares_pct": {
         "2022": 4.71,
         "2023": 4.64,
         "2024": 2.33,
         "2025": 4.02,
-        "2026": 3.48
+        "2026": 3.45
       },
       "early_share_pct": 4.67,
-      "late_share_pct": 3.59,
+      "late_share_pct": 3.57,
       "velocity": 0.77,
       "maturity": "Plateauing",
       "lead_signal": "Academia-Led",
@@ -6345,9 +6385,9 @@
         "academia": 265,
         "industry_track": 5,
         "industrial_lab": 11,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 5.7,
+      "industry_share_pct": 6.0,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -6381,6 +6421,10 @@
           "count": 2
         },
         {
+          "org": "NVIDIA",
+          "count": 1
+        },
+        {
           "org": "Meituan",
           "count": 1
         },
@@ -6391,10 +6435,6 @@
         {
           "org": "ByteDance",
           "count": 1
-        },
-        {
-          "org": "Microsoft",
-          "count": 1
         }
       ]
     },
@@ -6404,33 +6444,33 @@
       "pillar_id": "foundation-models-agents-reasoning",
       "pillar_name": "Foundation Models, Agents & Reasoning",
       "definition": "Chain-of-thought, mathematical/logical reasoning, complex QA, and hallucination reduction.",
-      "total": 240,
+      "total": 245,
       "year_counts": {
         "2022": 10,
         "2023": 11,
         "2024": 8,
         "2025": 33,
-        "2026": 178
+        "2026": 183
       },
       "year_shares_pct": {
         "2022": 2.94,
         "2023": 3.19,
         "2024": 1.55,
         "2025": 2.41,
-        "2026": 3.4
+        "2026": 3.45
       },
       "early_share_pct": 3.07,
-      "late_share_pct": 3.2,
-      "velocity": 1.04,
+      "late_share_pct": 3.24,
+      "velocity": 1.05,
       "maturity": "Mature",
-      "lead_signal": "Academia-Led",
+      "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 212,
         "industry_track": 7,
         "industrial_lab": 21,
-        "engineering_blog": 0
+        "engineering_blog": 5
       },
-      "industry_share_pct": 11.7,
+      "industry_share_pct": 13.5,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -6456,6 +6496,10 @@
       ],
       "top_orgs": [
         {
+          "org": "Amazon",
+          "count": 6
+        },
+        {
           "org": "Alibaba",
           "count": 5
         },
@@ -6474,10 +6518,6 @@
         {
           "org": "ByteDance",
           "count": 2
-        },
-        {
-          "org": "Amazon",
-          "count": 2
         }
       ]
     },
@@ -6487,13 +6527,13 @@
       "pillar_id": "systems-scaling-production-infra",
       "pillar_name": "Systems, Scaling & Production Infrastructure",
       "definition": "Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.",
-      "total": 179,
+      "total": 181,
       "year_counts": {
         "2022": 4,
         "2023": 7,
         "2024": 11,
         "2025": 27,
-        "2026": 130
+        "2026": 132
       },
       "year_shares_pct": {
         "2022": 1.18,
@@ -6503,17 +6543,17 @@
         "2026": 2.49
       },
       "early_share_pct": 1.61,
-      "late_share_pct": 2.38,
-      "velocity": 1.46,
+      "late_share_pct": 2.39,
+      "velocity": 1.47,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 156,
         "industry_track": 9,
         "industrial_lab": 14,
-        "engineering_blog": 0
+        "engineering_blog": 2
       },
-      "industry_share_pct": 12.8,
+      "industry_share_pct": 13.8,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -6570,33 +6610,33 @@
       "pillar_id": "retrieval-search-ranking",
       "pillar_name": "Retrieval, Search & Ranking",
       "definition": "Combining external retrieval with generative models for grounded, up-to-date answers.",
-      "total": 176,
+      "total": 177,
       "year_counts": {
         "2022": 3,
         "2023": 0,
         "2024": 7,
         "2025": 28,
-        "2026": 138
+        "2026": 139
       },
       "year_shares_pct": {
         "2022": 0.88,
         "2023": 0.0,
         "2024": 1.36,
         "2025": 2.05,
-        "2026": 2.64
+        "2026": 2.62
       },
       "early_share_pct": 0.44,
-      "late_share_pct": 2.52,
-      "velocity": 5.24,
+      "late_share_pct": 2.51,
+      "velocity": 5.22,
       "maturity": "Breakout",
       "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 152,
         "industry_track": 6,
         "industrial_lab": 17,
-        "engineering_blog": 1
+        "engineering_blog": 2
       },
-      "industry_share_pct": 13.6,
+      "industry_share_pct": 14.1,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -6648,38 +6688,121 @@
       ]
     },
     {
+      "id": "low-latency-gpu-edge-serving",
+      "name": "Low-Latency GPU, Cloud & Edge Serving",
+      "pillar_id": "systems-scaling-production-infra",
+      "pillar_name": "Systems, Scaling & Production Infrastructure",
+      "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
+      "total": 165,
+      "year_counts": {
+        "2022": 7,
+        "2023": 3,
+        "2024": 13,
+        "2025": 20,
+        "2026": 122
+      },
+      "year_shares_pct": {
+        "2022": 2.06,
+        "2023": 0.87,
+        "2024": 2.52,
+        "2025": 1.46,
+        "2026": 2.3
+      },
+      "early_share_pct": 1.46,
+      "late_share_pct": 2.13,
+      "velocity": 1.44,
+      "maturity": "Scaling / Productionizing",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 119,
+        "industry_track": 12,
+        "industrial_lab": 14,
+        "engineering_blog": 20
+      },
+      "industry_share_pct": 27.9,
+      "deployed_systems": 1,
+      "top_venues": [
+        {
+          "venue": "WWW",
+          "count": 36
+        },
+        {
+          "venue": "KDD",
+          "count": 26
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 20
+        },
+        {
+          "venue": "RecSys",
+          "count": 16
+        },
+        {
+          "venue": "CIKM",
+          "count": 15
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "NVIDIA",
+          "count": 12
+        },
+        {
+          "org": "LinkedIn",
+          "count": 5
+        },
+        {
+          "org": "Pinterest",
+          "count": 4
+        },
+        {
+          "org": "Meta",
+          "count": 4
+        },
+        {
+          "org": "Google",
+          "count": 4
+        },
+        {
+          "org": "Alibaba",
+          "count": 3
+        }
+      ]
+    },
+    {
       "id": "domain-foundation-models",
       "name": "Domain & Scientific Foundation Models",
       "pillar_id": "foundation-models-agents-reasoning",
       "pillar_name": "Foundation Models, Agents & Reasoning",
       "definition": "Foundation models specialized for science, healthcare, finance, code, and web ecosystems.",
-      "total": 159,
+      "total": 161,
       "year_counts": {
         "2022": 5,
         "2023": 8,
         "2024": 4,
         "2025": 34,
-        "2026": 108
+        "2026": 110
       },
       "year_shares_pct": {
         "2022": 1.47,
         "2023": 2.32,
         "2024": 0.78,
         "2025": 2.49,
-        "2026": 2.06
+        "2026": 2.08
       },
       "early_share_pct": 1.9,
-      "late_share_pct": 2.15,
+      "late_share_pct": 2.16,
       "velocity": 1.13,
       "maturity": "Mature",
-      "lead_signal": "Academia-Led",
+      "lead_signal": "Co-Evolving",
       "source_split": {
         "academia": 141,
         "industry_track": 3,
         "industrial_lab": 15,
-        "engineering_blog": 0
+        "engineering_blog": 2
       },
-      "industry_share_pct": 11.3,
+      "industry_share_pct": 12.4,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -6749,11 +6872,11 @@
         "2023": 2.03,
         "2024": 1.55,
         "2025": 1.76,
-        "2026": 2.14
+        "2026": 2.11
       },
       "early_share_pct": 2.04,
-      "late_share_pct": 2.06,
-      "velocity": 1.01,
+      "late_share_pct": 2.04,
+      "velocity": 1.0,
       "maturity": "Mature",
       "lead_signal": "Academia-Led",
       "source_split": {
@@ -6814,185 +6937,25 @@
       ]
     },
     {
-      "id": "low-latency-gpu-edge-serving",
-      "name": "Low-Latency GPU, Cloud & Edge Serving",
-      "pillar_id": "systems-scaling-production-infra",
-      "pillar_name": "Systems, Scaling & Production Infrastructure",
-      "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
-      "total": 146,
-      "year_counts": {
-        "2022": 7,
-        "2023": 3,
-        "2024": 13,
-        "2025": 20,
-        "2026": 103
-      },
-      "year_shares_pct": {
-        "2022": 2.06,
-        "2023": 0.87,
-        "2024": 2.52,
-        "2025": 1.46,
-        "2026": 1.97
-      },
-      "early_share_pct": 1.46,
-      "late_share_pct": 1.86,
-      "velocity": 1.26,
-      "maturity": "Scaling / Productionizing",
-      "lead_signal": "Co-Evolving",
-      "source_split": {
-        "academia": 119,
-        "industry_track": 12,
-        "industrial_lab": 14,
-        "engineering_blog": 1
-      },
-      "industry_share_pct": 18.5,
-      "deployed_systems": 1,
-      "top_venues": [
-        {
-          "venue": "WWW",
-          "count": 36
-        },
-        {
-          "venue": "KDD",
-          "count": 26
-        },
-        {
-          "venue": "RecSys",
-          "count": 16
-        },
-        {
-          "venue": "CIKM",
-          "count": 15
-        },
-        {
-          "venue": "CHI",
-          "count": 14
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "LinkedIn",
-          "count": 5
-        },
-        {
-          "org": "Google",
-          "count": 4
-        },
-        {
-          "org": "Alibaba",
-          "count": 3
-        },
-        {
-          "org": "Microsoft",
-          "count": 2
-        },
-        {
-          "org": "Pinterest",
-          "count": 2
-        },
-        {
-          "org": "Meta",
-          "count": 2
-        }
-      ]
-    },
-    {
-      "id": "privacy-federated-unlearning",
-      "name": "Privacy, Federated Learning & Unlearning",
-      "pillar_id": "trust-safety-privacy-fairness",
-      "pillar_name": "Trust, Safety, Privacy, Fairness & Governance",
-      "definition": "Differential privacy, federated recsys/DM, machine unlearning, and membership inference defense.",
-      "total": 136,
-      "year_counts": {
-        "2022": 6,
-        "2023": 6,
-        "2024": 5,
-        "2025": 33,
-        "2026": 86
-      },
-      "year_shares_pct": {
-        "2022": 1.76,
-        "2023": 1.74,
-        "2024": 0.97,
-        "2025": 2.41,
-        "2026": 1.64
-      },
-      "early_share_pct": 1.75,
-      "late_share_pct": 1.8,
-      "velocity": 1.03,
-      "maturity": "Mature",
-      "lead_signal": "Co-Evolving",
-      "source_split": {
-        "academia": 131,
-        "industry_track": 1,
-        "industrial_lab": 4,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 3.7,
-      "deployed_systems": 1,
-      "top_venues": [
-        {
-          "venue": "WWW",
-          "count": 44
-        },
-        {
-          "venue": "CIKM",
-          "count": 26
-        },
-        {
-          "venue": "KDD",
-          "count": 19
-        },
-        {
-          "venue": "CHI",
-          "count": 12
-        },
-        {
-          "venue": "WSDM",
-          "count": 8
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Meta",
-          "count": 2
-        },
-        {
-          "org": "Netflix",
-          "count": 1
-        },
-        {
-          "org": "NVIDIA",
-          "count": 1
-        },
-        {
-          "org": "Snap",
-          "count": 1
-        }
-      ]
-    }
-  ],
-  "subthemes_industry_led": [
-    {
       "id": "generative-recommendation-semantic-ids",
       "name": "Generative Recommendation & Semantic IDs",
       "pillar_id": "recommender-systems-personalization",
       "pillar_name": "Recommender Systems & Personalization",
       "definition": "Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.",
-      "total": 135,
+      "total": 136,
       "year_counts": {
         "2022": 0,
         "2023": 1,
         "2024": 6,
         "2025": 17,
-        "2026": 111
+        "2026": 112
       },
       "year_shares_pct": {
         "2022": 0.0,
         "2023": 0.29,
         "2024": 1.16,
         "2025": 1.24,
-        "2026": 2.12
+        "2026": 2.11
       },
       "early_share_pct": 0.15,
       "late_share_pct": 1.94,
@@ -7003,9 +6966,9 @@
         "academia": 59,
         "industry_track": 16,
         "industrial_lab": 60,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 56.3,
+      "industry_share_pct": 56.6,
       "deployed_systems": 4,
       "top_venues": [
         {
@@ -7044,7 +7007,92 @@
         },
         {
           "org": "Spotify",
+          "count": 7
+        },
+        {
+          "org": "Meituan",
           "count": 6
+        },
+        {
+          "org": "Alibaba",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "subthemes_industry_led": [
+    {
+      "id": "generative-recommendation-semantic-ids",
+      "name": "Generative Recommendation & Semantic IDs",
+      "pillar_id": "recommender-systems-personalization",
+      "pillar_name": "Recommender Systems & Personalization",
+      "definition": "Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.",
+      "total": 136,
+      "year_counts": {
+        "2022": 0,
+        "2023": 1,
+        "2024": 6,
+        "2025": 17,
+        "2026": 112
+      },
+      "year_shares_pct": {
+        "2022": 0.0,
+        "2023": 0.29,
+        "2024": 1.16,
+        "2025": 1.24,
+        "2026": 2.11
+      },
+      "early_share_pct": 0.15,
+      "late_share_pct": 1.94,
+      "velocity": 9.95,
+      "maturity": "Breakout",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 59,
+        "industry_track": 16,
+        "industrial_lab": 60,
+        "engineering_blog": 1
+      },
+      "industry_share_pct": 56.6,
+      "deployed_systems": 4,
+      "top_venues": [
+        {
+          "venue": "RecSys",
+          "count": 31
+        },
+        {
+          "venue": "arXiv",
+          "count": 30
+        },
+        {
+          "venue": "KDD",
+          "count": 28
+        },
+        {
+          "venue": "SIGIR",
+          "count": 20
+        },
+        {
+          "venue": "WWW",
+          "count": 12
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Kuaishou",
+          "count": 18
+        },
+        {
+          "org": "Google",
+          "count": 15
+        },
+        {
+          "org": "Meta",
+          "count": 9
+        },
+        {
+          "org": "Spotify",
+          "count": 7
         },
         {
           "org": "Meituan",
@@ -7075,7 +7123,7 @@
         "2023": 0.58,
         "2024": 0.58,
         "2025": 0.88,
-        "2026": 0.63
+        "2026": 0.62
       },
       "early_share_pct": 0.44,
       "late_share_pct": 0.68,
@@ -7145,33 +7193,33 @@
       "pillar_id": "evaluation-experimentation-offline-online",
       "pillar_name": "Evaluation, Experimentation & Offline-to-Online",
       "definition": "Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.",
-      "total": 11,
+      "total": 12,
       "year_counts": {
         "2022": 0,
         "2023": 0,
         "2024": 0,
         "2025": 0,
-        "2026": 11
+        "2026": 12
       },
       "year_shares_pct": {
         "2022": 0.0,
         "2023": 0.0,
         "2024": 0.0,
         "2025": 0.0,
-        "2026": 0.21
+        "2026": 0.23
       },
       "early_share_pct": 0.0,
-      "late_share_pct": 0.17,
-      "velocity": 4.4,
+      "late_share_pct": 0.18,
+      "velocity": 4.6,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 6,
         "industry_track": 2,
         "industrial_lab": 3,
-        "engineering_blog": 0
+        "engineering_blog": 1
       },
-      "industry_share_pct": 45.5,
+      "industry_share_pct": 50.0,
       "deployed_systems": 0,
       "top_venues": [
         {
@@ -7183,11 +7231,19 @@
           "count": 5
         },
         {
+          "venue": "EngineeringBlog",
+          "count": 1
+        },
+        {
           "venue": "RecSys",
           "count": 1
         }
       ],
       "top_orgs": [
+        {
+          "org": "Spotify",
+          "count": 1
+        },
         {
           "org": "Airbnb",
           "count": 1
@@ -7225,7 +7281,7 @@
         "2023": 0.29,
         "2024": 0.97,
         "2025": 0.44,
-        "2026": 0.48
+        "2026": 0.47
       },
       "early_share_pct": 0.15,
       "late_share_pct": 0.47,
@@ -7308,7 +7364,7 @@
         "2023": 0.29,
         "2024": 0.0,
         "2025": 0.22,
-        "2026": 0.31
+        "2026": 0.3
       },
       "early_share_pct": 0.44,
       "late_share_pct": 0.29,
@@ -7378,33 +7434,33 @@
       "pillar_id": "causal-auctions-ads-marketplaces",
       "pillar_name": "Causal Inference, Auctions, Ads & Marketplaces",
       "definition": "Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad allocation.",
-      "total": 110,
+      "total": 115,
       "year_counts": {
         "2022": 7,
         "2023": 1,
         "2024": 8,
         "2025": 19,
-        "2026": 75
+        "2026": 80
       },
       "year_shares_pct": {
         "2022": 2.06,
         "2023": 0.29,
         "2024": 1.55,
         "2025": 1.39,
-        "2026": 1.43
+        "2026": 1.51
       },
       "early_share_pct": 1.17,
-      "late_share_pct": 1.42,
-      "velocity": 1.2,
+      "late_share_pct": 1.49,
+      "velocity": 1.26,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 70,
         "industry_track": 12,
         "industrial_lab": 28,
-        "engineering_blog": 0
+        "engineering_blog": 5
       },
-      "industry_share_pct": 36.4,
+      "industry_share_pct": 39.1,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -7434,6 +7490,10 @@
           "count": 9
         },
         {
+          "org": "Meta",
+          "count": 7
+        },
+        {
           "org": "Kuaishou",
           "count": 5
         },
@@ -7448,10 +7508,89 @@
         {
           "org": "Google",
           "count": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-using-analytical-agents",
+      "name": "Tool-Using & Analytical Agents",
+      "pillar_id": "foundation-models-agents-reasoning",
+      "pillar_name": "Foundation Models, Agents & Reasoning",
+      "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
+      "total": 51,
+      "year_counts": {
+        "2022": 0,
+        "2023": 1,
+        "2024": 0,
+        "2025": 3,
+        "2026": 47
+      },
+      "year_shares_pct": {
+        "2022": 0.0,
+        "2023": 0.29,
+        "2024": 0.0,
+        "2025": 0.22,
+        "2026": 0.89
+      },
+      "early_share_pct": 0.15,
+      "late_share_pct": 0.75,
+      "velocity": 4.0,
+      "maturity": "Scaling / Productionizing",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 34,
+        "industry_track": 5,
+        "industrial_lab": 8,
+        "engineering_blog": 4
+      },
+      "industry_share_pct": 33.3,
+      "deployed_systems": 0,
+      "top_venues": [
+        {
+          "venue": "KDD",
+          "count": 19
         },
         {
-          "org": "Baidu",
+          "venue": "SIGIR",
+          "count": 9
+        },
+        {
+          "venue": "WWW",
+          "count": 8
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 4
+        },
+        {
+          "venue": "CHI",
           "count": 3
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Amazon",
+          "count": 2
+        },
+        {
+          "org": "Tencent",
+          "count": 2
+        },
+        {
+          "org": "Meta",
+          "count": 2
+        },
+        {
+          "org": "Pinterest",
+          "count": 1
+        },
+        {
+          "org": "NVIDIA",
+          "count": 1
+        },
+        {
+          "org": "Huawei",
+          "count": 1
         }
       ]
     },
@@ -7532,33 +7671,33 @@
       "pillar_id": "causal-auctions-ads-marketplaces",
       "pillar_name": "Causal Inference, Auctions, Ads & Marketplaces",
       "definition": "Dynamic pricing, conversion modeling, demand forecasting, and e-commerce merchandising.",
-      "total": 112,
+      "total": 114,
       "year_counts": {
         "2022": 7,
         "2023": 6,
         "2024": 13,
         "2025": 19,
-        "2026": 67
+        "2026": 69
       },
       "year_shares_pct": {
         "2022": 2.06,
         "2023": 1.74,
         "2024": 2.52,
         "2025": 1.39,
-        "2026": 1.28
+        "2026": 1.3
       },
       "early_share_pct": 1.9,
-      "late_share_pct": 1.3,
-      "velocity": 0.69,
+      "late_share_pct": 1.32,
+      "velocity": 0.7,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
         "academia": 80,
         "industry_track": 15,
         "industrial_lab": 17,
-        "engineering_blog": 0
+        "engineering_blog": 2
       },
-      "industry_share_pct": 28.6,
+      "industry_share_pct": 29.8,
       "deployed_systems": 1,
       "top_venues": [
         {
@@ -7596,99 +7735,99 @@
           "count": 3
         },
         {
+          "org": "NVIDIA",
+          "count": 2
+        },
+        {
           "org": "Huawei",
           "count": 2
         },
         {
           "org": "Microsoft",
           "count": 1
-        },
-        {
-          "org": "Kuaishou",
-          "count": 1
         }
       ]
     },
     {
-      "id": "tool-using-analytical-agents",
-      "name": "Tool-Using & Analytical Agents",
-      "pillar_id": "foundation-models-agents-reasoning",
-      "pillar_name": "Foundation Models, Agents & Reasoning",
-      "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
-      "total": 47,
+      "id": "low-latency-gpu-edge-serving",
+      "name": "Low-Latency GPU, Cloud & Edge Serving",
+      "pillar_id": "systems-scaling-production-infra",
+      "pillar_name": "Systems, Scaling & Production Infrastructure",
+      "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
+      "total": 165,
       "year_counts": {
-        "2022": 0,
-        "2023": 1,
-        "2024": 0,
-        "2025": 3,
-        "2026": 43
+        "2022": 7,
+        "2023": 3,
+        "2024": 13,
+        "2025": 20,
+        "2026": 122
       },
       "year_shares_pct": {
-        "2022": 0.0,
-        "2023": 0.29,
-        "2024": 0.0,
-        "2025": 0.22,
-        "2026": 0.82
+        "2022": 2.06,
+        "2023": 0.87,
+        "2024": 2.52,
+        "2025": 1.46,
+        "2026": 2.3
       },
-      "early_share_pct": 0.15,
-      "late_share_pct": 0.7,
-      "velocity": 3.75,
+      "early_share_pct": 1.46,
+      "late_share_pct": 2.13,
+      "velocity": 1.44,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
       "source_split": {
-        "academia": 34,
-        "industry_track": 5,
-        "industrial_lab": 8,
-        "engineering_blog": 0
+        "academia": 119,
+        "industry_track": 12,
+        "industrial_lab": 14,
+        "engineering_blog": 20
       },
-      "industry_share_pct": 27.7,
-      "deployed_systems": 0,
+      "industry_share_pct": 27.9,
+      "deployed_systems": 1,
       "top_venues": [
         {
-          "venue": "KDD",
-          "count": 19
-        },
-        {
-          "venue": "SIGIR",
-          "count": 9
-        },
-        {
           "venue": "WWW",
-          "count": 8
+          "count": 36
         },
         {
-          "venue": "CHI",
-          "count": 3
+          "venue": "KDD",
+          "count": 26
+        },
+        {
+          "venue": "EngineeringBlog",
+          "count": 20
+        },
+        {
+          "venue": "RecSys",
+          "count": 16
         },
         {
           "venue": "CIKM",
-          "count": 3
+          "count": 15
         }
       ],
       "top_orgs": [
         {
-          "org": "Tencent",
-          "count": 2
+          "org": "NVIDIA",
+          "count": 12
+        },
+        {
+          "org": "LinkedIn",
+          "count": 5
+        },
+        {
+          "org": "Pinterest",
+          "count": 4
         },
         {
           "org": "Meta",
-          "count": 2
+          "count": 4
         },
         {
-          "org": "Huawei",
-          "count": 1
-        },
-        {
-          "org": "Meituan",
-          "count": 1
-        },
-        {
-          "org": "Baidu",
-          "count": 1
+          "org": "Google",
+          "count": 4
         },
         {
           "org": "Alibaba",
-          "count": 1
+          "count": 3
         }
       ]
     },
@@ -7711,7 +7850,7 @@
         "2023": 0.87,
         "2024": 1.36,
         "2025": 0.88,
-        "2026": 0.63
+        "2026": 0.62
       },
       "early_share_pct": 1.46,
       "late_share_pct": 0.68,
@@ -7794,7 +7933,7 @@
         "2023": 2.03,
         "2024": 1.94,
         "2025": 1.24,
-        "2026": 0.88
+        "2026": 0.87
       },
       "early_share_pct": 1.17,
       "late_share_pct": 0.95,
@@ -7859,6 +7998,89 @@
       ]
     },
     {
+      "id": "neural-llm-reranking",
+      "name": "Neural & LLM Reranking",
+      "pillar_id": "retrieval-search-ranking",
+      "pillar_name": "Retrieval, Search & Ranking",
+      "definition": "Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.",
+      "total": 124,
+      "year_counts": {
+        "2022": 11,
+        "2023": 11,
+        "2024": 7,
+        "2025": 19,
+        "2026": 76
+      },
+      "year_shares_pct": {
+        "2022": 3.24,
+        "2023": 3.19,
+        "2024": 1.36,
+        "2025": 1.39,
+        "2026": 1.43
+      },
+      "early_share_pct": 3.21,
+      "late_share_pct": 1.43,
+      "velocity": 0.45,
+      "maturity": "Scaling / Productionizing",
+      "lead_signal": "Industry-Led",
+      "source_split": {
+        "academia": 96,
+        "industry_track": 13,
+        "industrial_lab": 14,
+        "engineering_blog": 1
+      },
+      "industry_share_pct": 22.6,
+      "deployed_systems": 1,
+      "top_venues": [
+        {
+          "venue": "SIGIR",
+          "count": 45
+        },
+        {
+          "venue": "KDD",
+          "count": 16
+        },
+        {
+          "venue": "RecSys",
+          "count": 14
+        },
+        {
+          "venue": "CIKM",
+          "count": 13
+        },
+        {
+          "venue": "WSDM",
+          "count": 11
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Alibaba",
+          "count": 3
+        },
+        {
+          "org": "Meituan",
+          "count": 3
+        },
+        {
+          "org": "Google",
+          "count": 2
+        },
+        {
+          "org": "Meta",
+          "count": 2
+        },
+        {
+          "org": "Kuaishou",
+          "count": 2
+        },
+        {
+          "org": "NVIDIA",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "session-context-collaborative-filtering",
       "name": "Session, Context & Collaborative Filtering",
       "pillar_id": "recommender-systems-personalization",
@@ -7877,10 +8099,10 @@
         "2023": 23.48,
         "2024": 27.71,
         "2025": 14.63,
-        "2026": 5.98
+        "2026": 5.91
       },
       "early_share_pct": 21.61,
-      "late_share_pct": 7.78,
+      "late_share_pct": 7.7,
       "velocity": 0.36,
       "maturity": "Scaling / Productionizing",
       "lead_signal": "Industry-Led",
@@ -7940,92 +8162,54 @@
           "count": 14
         }
       ]
-    },
-    {
-      "id": "neural-llm-reranking",
-      "name": "Neural & LLM Reranking",
-      "pillar_id": "retrieval-search-ranking",
-      "pillar_name": "Retrieval, Search & Ranking",
-      "definition": "Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.",
-      "total": 123,
-      "year_counts": {
-        "2022": 11,
-        "2023": 11,
-        "2024": 7,
-        "2025": 19,
-        "2026": 75
-      },
-      "year_shares_pct": {
-        "2022": 3.24,
-        "2023": 3.19,
-        "2024": 1.36,
-        "2025": 1.39,
-        "2026": 1.43
-      },
-      "early_share_pct": 3.21,
-      "late_share_pct": 1.42,
-      "velocity": 0.45,
-      "maturity": "Scaling / Productionizing",
-      "lead_signal": "Industry-Led",
-      "source_split": {
-        "academia": 96,
-        "industry_track": 13,
-        "industrial_lab": 14,
-        "engineering_blog": 0
-      },
-      "industry_share_pct": 22.0,
-      "deployed_systems": 1,
-      "top_venues": [
-        {
-          "venue": "SIGIR",
-          "count": 45
-        },
-        {
-          "venue": "KDD",
-          "count": 16
-        },
-        {
-          "venue": "RecSys",
-          "count": 14
-        },
-        {
-          "venue": "CIKM",
-          "count": 13
-        },
-        {
-          "venue": "WSDM",
-          "count": 11
-        }
-      ],
-      "top_orgs": [
-        {
-          "org": "Alibaba",
-          "count": 3
-        },
-        {
-          "org": "Meituan",
-          "count": 3
-        },
-        {
-          "org": "Google",
-          "count": 2
-        },
-        {
-          "org": "Meta",
-          "count": 2
-        },
-        {
-          "org": "Kuaishou",
-          "count": 2
-        },
-        {
-          "org": "JD",
-          "count": 1
-        }
-      ]
     }
   ],
   "lab_profiles": [
+    {
+      "org": "Meta",
+      "total_records": 150,
+      "deployed_count": 1,
+      "top_pillars": [
+        {
+          "pillar": "recommender-systems-personalization",
+          "count": 45
+        },
+        {
+          "pillar": "foundation-models-agents-reasoning",
+          "count": 30
+        },
+        {
+          "pillar": "data-graphs-representations",
+          "count": 21
+        }
+      ],
+      "top_subthemes": [
+        {
+          "subtheme": "llm-post-training-alignment",
+          "count": 24
+        },
+        {
+          "subtheme": "session-context-collaborative-filtering",
+          "count": 20
+        },
+        {
+          "subtheme": "heterogeneous-dynamic-graphs",
+          "count": 10
+        },
+        {
+          "subtheme": "generative-recommendation-semantic-ids",
+          "count": 9
+        }
+      ],
+      "deployed_systems": [
+        {
+          "title": "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU)",
+          "year": 2024,
+          "venue": "ICML",
+          "subtheme": "generative-recommendation-semantic-ids"
+        }
+      ]
+    },
     {
       "org": "Alibaba",
       "total_records": 143,
@@ -8078,72 +8262,27 @@
       ]
     },
     {
-      "org": "Meta",
-      "total_records": 142,
+      "org": "Amazon",
+      "total_records": 112,
       "deployed_count": 1,
       "top_pillars": [
-        {
-          "pillar": "recommender-systems-personalization",
-          "count": 44
-        },
         {
           "pillar": "foundation-models-agents-reasoning",
-          "count": 29
+          "count": 34
         },
-        {
-          "pillar": "data-graphs-representations",
-          "count": 21
-        }
-      ],
-      "top_subthemes": [
-        {
-          "subtheme": "llm-post-training-alignment",
-          "count": 23
-        },
-        {
-          "subtheme": "session-context-collaborative-filtering",
-          "count": 20
-        },
-        {
-          "subtheme": "heterogeneous-dynamic-graphs",
-          "count": 10
-        },
-        {
-          "subtheme": "generative-recommendation-semantic-ids",
-          "count": 9
-        }
-      ],
-      "deployed_systems": [
-        {
-          "title": "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU)",
-          "year": 2024,
-          "venue": "ICML",
-          "subtheme": "generative-recommendation-semantic-ids"
-        }
-      ]
-    },
-    {
-      "org": "Amazon",
-      "total_records": 95,
-      "deployed_count": 1,
-      "top_pillars": [
         {
           "pillar": "recommender-systems-personalization",
           "count": 30
         },
         {
-          "pillar": "foundation-models-agents-reasoning",
-          "count": 26
-        },
-        {
-          "pillar": "data-graphs-representations",
-          "count": 11
+          "pillar": "evaluation-experimentation-offline-online",
+          "count": 15
         }
       ],
       "top_subthemes": [
         {
           "subtheme": "llm-post-training-alignment",
-          "count": 22
+          "count": 24
         },
         {
           "subtheme": "session-context-collaborative-filtering",
@@ -8151,11 +8290,11 @@
         },
         {
           "subtheme": "benchmark-validity-metric-alignment",
-          "count": 8
+          "count": 12
         },
         {
-          "subtheme": "multimodal-cross-modal-representations",
-          "count": 5
+          "subtheme": "structured-reasoning-qa",
+          "count": 6
         }
       ],
       "deployed_systems": [
@@ -8482,13 +8621,58 @@
       ]
     },
     {
-      "org": "Spotify",
-      "total_records": 38,
+      "org": "Pinterest",
+      "total_records": 41,
       "deployed_count": 1,
       "top_pillars": [
         {
           "pillar": "recommender-systems-personalization",
-          "count": 24
+          "count": 16
+        },
+        {
+          "pillar": "systems-scaling-production-infra",
+          "count": 8
+        },
+        {
+          "pillar": "causal-auctions-ads-marketplaces",
+          "count": 6
+        }
+      ],
+      "top_subthemes": [
+        {
+          "subtheme": "session-context-collaborative-filtering",
+          "count": 10
+        },
+        {
+          "subtheme": "low-latency-gpu-edge-serving",
+          "count": 4
+        },
+        {
+          "subtheme": "autobidding-pacing-ad-auctions",
+          "count": 4
+        },
+        {
+          "subtheme": "llm-post-training-alignment",
+          "count": 3
+        }
+      ],
+      "deployed_systems": [
+        {
+          "title": "PinSage & Visual-Language Multimodal Representation Learning at Pinterest",
+          "year": 2024,
+          "venue": "KDD",
+          "subtheme": "multimodal-cross-modal-representations"
+        }
+      ]
+    },
+    {
+      "org": "Spotify",
+      "total_records": 40,
+      "deployed_count": 1,
+      "top_pillars": [
+        {
+          "pillar": "recommender-systems-personalization",
+          "count": 25
         },
         {
           "pillar": "foundation-models-agents-reasoning",
@@ -8510,7 +8694,7 @@
         },
         {
           "subtheme": "generative-recommendation-semantic-ids",
-          "count": 6
+          "count": 7
         },
         {
           "subtheme": "llm-post-training-alignment",
@@ -8572,66 +8756,21 @@
       ]
     },
     {
-      "org": "Pinterest",
+      "org": "Netflix",
       "total_records": 34,
       "deployed_count": 1,
       "top_pillars": [
         {
           "pillar": "recommender-systems-personalization",
-          "count": 16
-        },
-        {
-          "pillar": "causal-auctions-ads-marketplaces",
-          "count": 6
+          "count": 19
         },
         {
           "pillar": "systems-scaling-production-infra",
-          "count": 5
-        }
-      ],
-      "top_subthemes": [
-        {
-          "subtheme": "session-context-collaborative-filtering",
-          "count": 10
-        },
-        {
-          "subtheme": "autobidding-pacing-ad-auctions",
           "count": 4
-        },
-        {
-          "subtheme": "scaling-laws-recsys-ir",
-          "count": 3
-        },
-        {
-          "subtheme": "multi-objective-slate-ranking",
-          "count": 2
-        }
-      ],
-      "deployed_systems": [
-        {
-          "title": "PinSage & Visual-Language Multimodal Representation Learning at Pinterest",
-          "year": 2024,
-          "venue": "KDD",
-          "subtheme": "multimodal-cross-modal-representations"
-        }
-      ]
-    },
-    {
-      "org": "Netflix",
-      "total_records": 30,
-      "deployed_count": 1,
-      "top_pillars": [
-        {
-          "pillar": "recommender-systems-personalization",
-          "count": 17
         },
         {
           "pillar": "foundation-models-agents-reasoning",
           "count": 4
-        },
-        {
-          "pillar": "systems-scaling-production-infra",
-          "count": 3
         }
       ],
       "top_subthemes": [
@@ -8640,15 +8779,15 @@
           "count": 11
         },
         {
+          "subtheme": "conversational-agentic-recsys",
+          "count": 4
+        },
+        {
           "subtheme": "llm-post-training-alignment",
           "count": 4
         },
         {
-          "subtheme": "conversational-agentic-recsys",
-          "count": 2
-        },
-        {
-          "subtheme": "sequential-long-horizon-modeling",
+          "subtheme": "low-latency-gpu-edge-serving",
           "count": 2
         }
       ],
@@ -8658,6 +8797,51 @@
           "year": 2025,
           "venue": "EngineeringBlog",
           "subtheme": "sequential-long-horizon-modeling"
+        }
+      ]
+    },
+    {
+      "org": "NVIDIA",
+      "total_records": 31,
+      "deployed_count": 1,
+      "top_pillars": [
+        {
+          "pillar": "systems-scaling-production-infra",
+          "count": 15
+        },
+        {
+          "pillar": "time-series-spatiotemporal-anomaly",
+          "count": 3
+        },
+        {
+          "pillar": "evaluation-experimentation-offline-online",
+          "count": 3
+        }
+      ],
+      "top_subthemes": [
+        {
+          "subtheme": "low-latency-gpu-edge-serving",
+          "count": 12
+        },
+        {
+          "subtheme": "off-policy-evaluation-debiasing",
+          "count": 3
+        },
+        {
+          "subtheme": "industrial-aiops-log-trace",
+          "count": 2
+        },
+        {
+          "subtheme": "pricing-assortment-ecommerce",
+          "count": 2
+        }
+      ],
+      "deployed_systems": [
+        {
+          "title": "NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys",
+          "year": 2024,
+          "venue": "EngineeringBlog",
+          "subtheme": "low-latency-gpu-edge-serving"
         }
       ]
     },
@@ -8745,6 +8929,51 @@
       ]
     },
     {
+      "org": "Airbnb",
+      "total_records": 13,
+      "deployed_count": 1,
+      "top_pillars": [
+        {
+          "pillar": "data-graphs-representations",
+          "count": 3
+        },
+        {
+          "pillar": "causal-auctions-ads-marketplaces",
+          "count": 2
+        },
+        {
+          "pillar": "foundation-models-agents-reasoning",
+          "count": 2
+        }
+      ],
+      "top_subthemes": [
+        {
+          "subtheme": "heterogeneous-dynamic-graphs",
+          "count": 3
+        },
+        {
+          "subtheme": "low-latency-gpu-edge-serving",
+          "count": 2
+        },
+        {
+          "subtheme": "autobidding-pacing-ad-auctions",
+          "count": 1
+        },
+        {
+          "subtheme": "domain-foundation-models",
+          "count": 1
+        }
+      ],
+      "deployed_systems": [
+        {
+          "title": "Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion",
+          "year": 2024,
+          "venue": "KDD",
+          "subtheme": "pricing-assortment-ecommerce"
+        }
+      ]
+    },
+    {
       "org": "JD",
       "total_records": 11,
       "deployed_count": 0,
@@ -8781,96 +9010,6 @@
         }
       ],
       "deployed_systems": []
-    },
-    {
-      "org": "Airbnb",
-      "total_records": 8,
-      "deployed_count": 1,
-      "top_pillars": [
-        {
-          "pillar": "data-graphs-representations",
-          "count": 3
-        },
-        {
-          "pillar": "evaluation-experimentation-offline-online",
-          "count": 1
-        },
-        {
-          "pillar": "recommender-systems-personalization",
-          "count": 1
-        }
-      ],
-      "top_subthemes": [
-        {
-          "subtheme": "heterogeneous-dynamic-graphs",
-          "count": 3
-        },
-        {
-          "subtheme": "online-ab-testing-variance-reduction",
-          "count": 1
-        },
-        {
-          "subtheme": "session-context-collaborative-filtering",
-          "count": 1
-        },
-        {
-          "subtheme": "neural-llm-reranking",
-          "count": 1
-        }
-      ],
-      "deployed_systems": [
-        {
-          "title": "Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion",
-          "year": 2024,
-          "venue": "KDD",
-          "subtheme": "pricing-assortment-ecommerce"
-        }
-      ]
-    },
-    {
-      "org": "NVIDIA",
-      "total_records": 6,
-      "deployed_count": 1,
-      "top_pillars": [
-        {
-          "pillar": "systems-scaling-production-infra",
-          "count": 3
-        },
-        {
-          "pillar": "causal-auctions-ads-marketplaces",
-          "count": 1
-        },
-        {
-          "pillar": "trust-safety-privacy-fairness",
-          "count": 1
-        }
-      ],
-      "top_subthemes": [
-        {
-          "subtheme": "scaling-laws-recsys-ir",
-          "count": 2
-        },
-        {
-          "subtheme": "reinforcement-learning-long-term-value",
-          "count": 1
-        },
-        {
-          "subtheme": "privacy-federated-unlearning",
-          "count": 1
-        },
-        {
-          "subtheme": "heterogeneous-dynamic-graphs",
-          "count": 1
-        }
-      ],
-      "deployed_systems": [
-        {
-          "title": "NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys",
-          "year": 2024,
-          "venue": "EngineeringBlog",
-          "subtheme": "low-latency-gpu-edge-serving"
-        }
-      ]
     },
     {
       "org": "DoorDash",

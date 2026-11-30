@@ -14,6 +14,7 @@ INPUT_PATHS = [
     ROOT / "data" / "upstream_merged.jsonl",
     ROOT / "data" / "multiyear_baselines.jsonl",
     ROOT / "data" / "industrial_labs.jsonl",
+    ROOT / "data" / "engineering_blogs.jsonl",
 ]
 CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
 AUDIT_PATH = ROOT / "audits" / "ontology_coverage.json"
@@ -123,6 +124,8 @@ def classify_record(rec: dict, tax: dict, subtheme_index: list[tuple[str, str, l
             scores[("retrieval-search-ranking", "query-understanding-intent")] += 0.5
         elif venue in ("KDD", "SDM", "ECML-PKDD", "CIKM", "ICDM"):
             scores[("data-graphs-representations", "heterogeneous-dynamic-graphs")] += 0.5
+        elif venue == "EngineeringBlog":
+            scores[("systems-scaling-production-infra", "low-latency-gpu-edge-serving")] += 0.5
 
     if not scores:
         return ("unclassified", "unclassified", [], 0.0)

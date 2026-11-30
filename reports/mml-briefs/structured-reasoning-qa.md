@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
-- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **SHA-256:** `d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Structured Reasoning & QA' section in reports/pillars/foundation-models-agents-reasoning.md (240 records, Mature, Academia-Led).
+- **Sections inspected:** Pillar overview and 'Structured Reasoning & QA' section in reports/pillars/foundation-models-agents-reasoning.md (245 records, Mature, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Structured Reasoning & QA: 240 records (212 academia, 7 industry track, 21 industrial lab, 0 engineering blog); share shifted from 3.07% (2022–23) to 3.2% (2025–26) (1.04x velocity, 11.7% industry share, Mature, Academia-Led).
+- Unified 2022–2026 atlas counts for Structured Reasoning & QA: 245 records (212 academia, 7 industry track, 21 industrial lab, 5 engineering blog); share shifted from 3.07% (2022–23) to 3.24% (2025–26) (1.05x velocity, 13.5% industry share, Mature, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Retain to Refine: Adaptive Online Question Answering via Query Routing and Long-Short Memory (KDD 2026, deep_essay); Click-to-Ask: An AI Live Streaming Assistant with Offline Copywriting and Online Interactive QA (WWW 2026, deep_essay); Peerispect: Claim Verification in Scientific Peer Reviews (SIGIR 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Matrix as Plan: Structured Logical Reasoning with Feedback-Driven Replanning (WWW 2026, deep_essay); Reasoning in Trees: Improving Retrieval-Augmented Generation for Multi-Hop Question Answering (WWW 2026, deep_essay); SciCheck: Reasoning Distillation for Biomedical Claim Verification (SIGIR 2026, deep_essay).
 

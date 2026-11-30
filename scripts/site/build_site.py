@@ -5,12 +5,17 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import workshop_pages as WP
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
 TRENDS_PATH = ROOT / "data" / "trends.json"
 DOSSIERS_PATH = ROOT / "data" / "dossiers.json"
+RADAR_PATH = ROOT / "data" / "radar.json"
 COVERAGE_PATH = ROOT / "audits" / "coverage.json"
 ONT_AUDIT_PATH = ROOT / "audits" / "ontology_coverage.json"
 PACKETS_DIR = ROOT / "packets"
@@ -261,11 +266,15 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
     prefix = "../" * depth
     nav_items = [
         ("index.html", "Landscape", "index"),
-        ("trends.html", "Trends (2022–26)", "trends"),
-        ("mml.html", "First Principles (86 MML)", "mml"),
-        ("industry.html", "Industry & Labs", "industry"),
-        ("explorer.html", "Corpus Explorer", "explorer"),
-        ("methodology.html", "Methodology & Bounds", "methodology"),
+        ("trends.html", "Trends", "trends"),
+        ("mml.html", "86 Guides", "mml"),
+        ("labs.html", "6 Live Labs", "labs"),
+        ("studio.html", "Practice & Review", "studio"),
+        ("advisor.html", "What to Build?", "advisor"),
+        ("radar.html", "Weekly Radar", "radar"),
+        ("industry.html", "Industry", "industry"),
+        ("explorer.html", "Explorer", "explorer"),
+        ("methodology.html", "Bounds", "methodology"),
     ]
     nav_html = "".join(
         f'<a href="{prefix}{href}" class="{"active" if key == active else ""}">{esc(label)}</a>'
@@ -906,6 +915,8 @@ def main() -> None:
             for pf in sorted((PACKETS_DIR / "papers").glob("*.json")):
                 paper_packets.append(json.loads(pf.read_text(encoding="utf-8")))
 
+    radar = json.loads(RADAR_PATH.read_text(encoding="utf-8")) if RADAR_PATH.exists() else {}
+
     PUBLISH_DIR.mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / "pillars").mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / ".nojekyll").write_text("", encoding="utf-8")
@@ -914,9 +925,18 @@ def main() -> None:
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")
     (PUBLISH_DIR / "mml.html").write_text(build_mml_index(trends, packets, system_packets, paper_packets), encoding="utf-8")
+    (PUBLISH_DIR / "labs.html").write_text(WP.build_labs_page(page_shell, esc), encoding="utf-8")
+    (PUBLISH_DIR / "studio.html").write_text(WP.build_studio_page(page_shell, esc), encoding="utf-8")
+    (PUBLISH_DIR / "advisor.html").write_text(WP.build_advisor_page(page_shell, esc), encoding="utf-8")
+    (PUBLISH_DIR / "radar.html").write_text(WP.build_radar_page(page_shell, esc, radar), encoding="utf-8")
     (PUBLISH_DIR / "industry.html").write_text(build_industry(trends, records), encoding="utf-8")
     (PUBLISH_DIR / "explorer.html").write_text(build_explorer(trends), encoding="utf-8")
     (PUBLISH_DIR / "methodology.html").write_text(build_methodology(trends, coverage, ont), encoding="utf-8")
+
+    all_mml_bundle = list(packets.values()) + system_packets + paper_packets
+    (PUBLISH_DIR / "mml-packets.json").write_text(
+        json.dumps(all_mml_bundle, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
+    )
 
     for p in dossiers["pillars"]:
         (PUBLISH_DIR / "pillars" / f"{p['id']}.html").write_text(build_pillar_page(p, packets), encoding="utf-8")

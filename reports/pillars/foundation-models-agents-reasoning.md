@@ -2,26 +2,26 @@
 
 > Large language models, post-training, autonomous tool-using agents, and structured reasoning.
 
-- **Total records:** 1537 · **Maturity:** Breakout · **Lead signal:** Co-Evolving · **Industry share:** 16.7% · **Velocity (2025–26 vs 2022–23):** 2.41x
+- **Total records:** 1552 · **Maturity:** Breakout · **Lead signal:** Co-Evolving · **Industry share:** 17.5% · **Velocity (2025–26 vs 2022–23):** 2.41x
 - **Top venues:** KDD (339), WWW (306), SIGIR (226), CIKM (202), FAccT (101)
-- **Top industrial labs:** Alibaba (41), Meta (29), Amazon (26), Tencent (21), Google (20), Huawei (17)
+- **Top industrial labs:** Alibaba (41), Amazon (34), Meta (30), Tencent (21), Google (20), Huawei (17)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| LLM Post-Training & Alignment | 1049 | 3.5% | 14.47% | 4.09x | 18.6% | Breakout | Co-Evolving |
-| Tool-Using & Analytical Agents | 47 | 0.15% | 0.7% | 3.75x | 27.7% | Scaling / Productionizing | Industry-Led |
+| LLM Post-Training & Alignment | 1053 | 3.5% | 14.39% | 4.07x | 18.9% | Breakout | Co-Evolving |
+| Tool-Using & Analytical Agents | 51 | 0.15% | 0.75% | 4.0x | 33.3% | Scaling / Productionizing | Industry-Led |
 | Multi-Agent Coordination & Simulation | 42 | 0.15% | 0.62% | 3.35x | 4.8% | Mature | Academia-Led |
-| Structured Reasoning & QA | 240 | 3.07% | 3.2% | 1.04x | 11.7% | Mature | Academia-Led |
-| Domain & Scientific Foundation Models | 159 | 1.9% | 2.15% | 1.13x | 11.3% | Mature | Academia-Led |
+| Structured Reasoning & QA | 245 | 3.07% | 3.24% | 1.05x | 13.5% | Mature | Co-Evolving |
+| Domain & Scientific Foundation Models | 161 | 1.9% | 2.16% | 1.13x | 12.4% | Mature | Co-Evolving |
 
 ## LLM Post-Training & Alignment
 
 Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptation of LLMs.
 
-- **Counts:** 1049 total (854 academia, 51 industry track, 144 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.5% (2022–23) → 14.47% (2025–26) · **Breakout** · **Co-Evolving**
+- **Counts:** 1053 total (854 academia, 51 industry track, 144 industrial lab, 4 engineering blog)
+- **Trajectory:** 3.5% (2022–23) → 14.39% (2025–26) · **Breakout** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **AIGP: An LLM-Based Framework for Long-Term Value Alignment in E-Commerce Pricing** (KDD 2026 [Alibaba], `full_paper_review`)
@@ -49,8 +49,8 @@ Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptat
 
 LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.
 
-- **Counts:** 47 total (34 academia, 5 industry track, 8 industrial lab, 0 engineering blog)
-- **Trajectory:** 0.15% (2022–23) → 0.7% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Counts:** 51 total (34 academia, 5 industry track, 8 industrial lab, 4 engineering blog)
+- **Trajectory:** 0.15% (2022–23) → 0.75% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data** (KDD 2026 [Huawei], `full_paper_review`)
@@ -97,8 +97,8 @@ Multi-agent debate, collaboration, role-playing, and emergent social/economic si
 
 Chain-of-thought, mathematical/logical reasoning, complex QA, and hallucination reduction.
 
-- **Counts:** 240 total (212 academia, 7 industry track, 21 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.07% (2022–23) → 3.2% (2025–26) · **Mature** · **Academia-Led**
+- **Counts:** 245 total (212 academia, 7 industry track, 21 industrial lab, 5 engineering blog)
+- **Trajectory:** 3.07% (2022–23) → 3.24% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Retain to Refine: Adaptive Online Question Answering via Query Routing and Long-Short Memory** (KDD 2026 [Baidu], `deep_essay`)
@@ -128,8 +128,8 @@ Chain-of-thought, mathematical/logical reasoning, complex QA, and hallucination 
 
 Foundation models specialized for science, healthcare, finance, code, and web ecosystems.
 
-- **Counts:** 159 total (141 academia, 3 industry track, 15 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.9% (2022–23) → 2.15% (2025–26) · **Mature** · **Academia-Led**
+- **Counts:** 161 total (141 academia, 3 industry track, 15 industrial lab, 2 engineering blog)
+- **Trajectory:** 1.9% (2022–23) → 2.16% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Balanced Anomaly-guided Ego-graph Diffusion Model for Inductive Graph Anomaly Detection** (KDD 2026 [Microsoft], `deep_essay`)
@@ -137,7 +137,8 @@ Foundation models specialized for science, healthcare, finance, code, and web ec
   - *Limits:* The ego-graph diffusion model assumes anomalous nodes have consistent local structure; if anomalies are heterogeneous or context-dependent, the model cannot generalize. Curriculum learning introduces hyperparameters—when
 - **Mapping Emerging Climate Misinformation Playbooks in the Global South** (FAccT 2026 [Google], `abstract`)
 - **Can Open-Weight Models Compete on Financial Text Comprehension?** (arXiv 2026 [Alibaba], `abstract`)
-- **Exploring Forum Post Retrieval with Generative Modeling** (arXiv 2026 [Meta], `abstract`)
+- **Connecting Energy Use to Scientific Output with Science per Joule** (EngineeringBlog 2026 [NVIDIA], `abstract`)
+  - *Limits:* Engineering blog post; metrics and architectures are company-reported without independent replication.
 
 ### Academic Frontier Exemplars
 - **BeLink: Biomedical Entity Linking meets Generative Re-Ranking** (SIGIR 2026, `deep_essay`)

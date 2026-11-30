@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice &amp; Review Studio — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends</a><a href="mml.html" class="">86 Guides</a><a href="labs.html" class="">6 Live Labs</a><a href="studio.html" class="active">Practice &amp; Review</a><a href="advisor.html" class="">What to Build?</a><a href="radar.html" class="">Weekly Radar</a><a href="industry.html" class="">Industry</a><a href="explorer.html" class="">Explorer</a><a href="methodology.html" class="">Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>Practice &amp; Meaning-Review Studio (All 86 Guides)</h1>
+    <p class="lead">Test your understanding on real transfer puzzles, or review draft guides (<code>Accept / Revise / Reject</code>) and export your signed review ledger JSON. Everything saves automatically in your browser.</p>
+
+    <div class="kpi-grid" id="st-kpis">
+      <div class="kpi"><div class="kpi-val" id="k-total">86</div><div class="kpi-lbl">Total validated guides</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-practiced">0</div><div class="kpi-lbl">Puzzles practiced</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-strong">0</div><div class="kpi-lbl">Self-graded Strong</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-reviewed">0</div><div class="kpi-lbl">Human Meaning-Reviewed</div></div>
+    </div>
+
+    <div class="controls">
+      <select id="st-mode">
+        <option value="practice">Mode: Transfer Puzzle Practice</option>
+        <option value="review">Mode: Human Meaning-Review Sign-Off</option>
+      </select>
+      <select id="st-kind">
+        <option value="">All 86 Guides</option>
+        <option value="conference_topic">48 Subthemes</option>
+        <option value="deployed_system">18 Deployed Industrial Systems</option>
+        <option value="research_paper">20 Audited Full-Paper Reviews</option>
+      </select>
+      <select id="st-limit">
+        <option value="">All 6 Fundamental Limits</option>
+        <option value="information">information</option>
+        <option value="waiting_or_movement">waiting_or_movement</option>
+        <option value="feedback_or_delay">feedback_or_delay</option>
+        <option value="sample_support">sample_support</option>
+        <option value="boundary_constraint">boundary_constraint</option>
+        <option value="incentive_or_proxy_gap">incentive_or_proxy_gap</option>
+      </select>
+      <button id="st-next" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;">Next Unfinished →</button>
+      <button id="st-export" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);font-weight:600;cursor:pointer;">Export Review Ledger JSON</button>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: 320px 1fr;">
+      <aside class="card" style="max-height:680px;overflow-y:auto;padding:0.75rem;">
+        <div class="meta" style="margin-bottom:0.4rem;">Pick a guide (<span id="st-list-cnt">86</span>)</div>
+        <div id="st-list" style="display:grid;gap:0.35rem;"></div>
+      </aside>
+      <section class="card" id="st-stage">
+        <div class="meta">Loading all 86 validated packets...</div>
+      </section>
+    </div>
+
+    <script>
+    (async function(){
+      const packets = await (await fetch('mml-packets.json')).json();
+      const STORAGE_KEY = 'recsys_kdd_dm_studio_v1';
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e){ state = {}; }
+      function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateKpis(); }
+
+      const modeEl = document.getElementById('st-mode'), kindEl = document.getElementById('st-kind'),
+            limitEl = document.getElementById('st-limit'), listEl = document.getElementById('st-list'),
+            stageEl = document.getElementById('st-stage');
+      let currentId = packets[0]?.id || '';
+
+      function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+      function filtered(){
+        return packets.filter(p =>
+          (!kindEl.value || p.kind === kindEl.value) &&
+          (!limitEl.value || p.why_ladder.fundamental_limit === limitEl.value)
+        );
+      }
+      function updateKpis(){
+        const vals = Object.values(state);
+        document.getElementById('k-total').textContent = packets.length;
+        document.getElementById('k-practiced').textContent = vals.filter(v => v.grade).length;
+        document.getElementById('k-strong').textContent = vals.filter(v => v.grade === 'strong').length;
+        document.getElementById('k-reviewed').textContent = vals.filter(v => v.decision).length;
+      }
+      function renderList(){
+        const items = filtered();
+        document.getElementById('st-list-cnt').textContent = items.length;
+        listEl.innerHTML = items.map(p => {
+          const st = state[p.id] || {};
+          const tag = st.decision ? `[${st.decision}]` : (st.grade ? `[${st.grade}]` : '');
+          const active = p.id === currentId ? 'background:var(--accent-soft);border-color:var(--accent);' : '';
+          return `<button type="button" data-id="${esc(p.id)}" style="text-align:left;padding:0.45rem 0.6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;${active}">
+            <div style="font-weight:600;font-size:0.84rem;color:var(--ink);">${esc(p.title)}</div>
+            <div class="meta" style="font-size:0.74rem;">${esc(p.why_ladder.fundamental_limit)} ${esc(tag)}</div>
+          </button>`;
+        }).join('');
+        listEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { currentId = b.dataset.id; renderList(); renderStage(); }));
+      }
+      function renderStage(){
+        const p = packets.find(x => x.id === currentId) || filtered()[0];
+        if(!p){ stageEl.innerHTML = '<div class="meta">No guides match this filter.</div>'; return; }
+        currentId = p.id;
+        const st = state[p.id] || {};
+        const wl = p.why_ladder, l1 = p.mml.layer_1, l2 = p.mml.layer_2, l3 = p.mml.layer_3;
+
+        if(modeEl.value === 'practice'){
+          stageEl.innerHTML = `
+            <div class="badge-row">
+              <span class="badge scaling">${esc(wl.fundamental_limit)}</span>
+              <span class="badge">${esc(p.kind)}</span>
+              ${st.grade ? `<span class="badge breakout">Last grade: ${esc(st.grade)}</span>` : ''}
+            </div>
+            <h2 style="margin:0.3rem 0 0.5rem;border:none;padding:0;">${esc(p.title)}</h2>
+            <div style="background:var(--surface-alt);padding:0.9rem;border-radius:8px;margin-bottom:0.8rem;">
+              <div class="meta" style="font-weight:700;">Transfer Puzzle (Try answering in your own words first):</div>
+              <p style="margin:0.4rem 0 0;">${esc(l2.transfer.puzzle)}</p>
+            </div>
+            <textarea id="st-ans" rows="4" placeholder="Write your reasoning here before revealing the rubric..." style="width:100%;padding:0.65rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.9rem;">${esc(st.answer || '')}</textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.7rem 0;">
+              <button id="st-reveal" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;">Reveal Rubric &amp; Plain Answer</button>
+              <button class="grade-btn" data-g="strong" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #16a34a;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Self-Grade: Strong</button>
+              <button class="grade-btn" data-g="partial" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #ca8a04;background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Partial</button>
+              <button class="grade-btn" data-g="missed" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #dc2626;background:#fef2f2;color:#dc2626;font-weight:600;cursor:pointer;">Missed</button>
+            </div>
+            <div id="st-rubric" style="display:none;border-top:1px solid var(--line);padding-top:0.8rem;font-size:0.9rem;">
+              <p><strong>Strong:</strong> ${esc(l2.transfer.rubric.strong)}</p>
+              <p><strong>Partial:</strong> ${esc(l2.transfer.rubric.partial)}</p>
+              <p><strong>Misconception:</strong> ${esc(l2.transfer.rubric.misconception)}</p>
+              <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;">
+              <p><strong>Plain Answer (Layer 1):</strong> ${esc(l1.layer_1_plain_answer)}</p>
+              <p><strong>When it changes:</strong> ${esc(l1.answer_changing_condition)}</p>
+              <p><strong>Simple Picture:</strong> ${esc(wl.simple_picture)}</p>
+            </div>
+          `;
+          document.getElementById('st-ans').addEventListener('input', e => {
+            state[p.id] = { ...(state[p.id]||{}), answer: e.target.value }; save();
+          });
+          document.getElementById('st-reveal').addEventListener('click', () => {
+            document.getElementById('st-rubric').style.display = 'block';
+          });
+          stageEl.querySelectorAll('.grade-btn').forEach(btn => btn.addEventListener('click', () => {
+            state[p.id] = { ...(state[p.id]||{}), grade: btn.dataset.g, graded_at: new Date().toISOString() };
+            save(); renderList(); renderStage();
+          }));
+        } else {
+          stageEl.innerHTML = `
+            <div class="badge-row">
+              <span class="badge plateau">${esc(p.review_status)}</span>
+              <span class="badge scaling">${esc(wl.fundamental_limit)}</span>
+              ${st.decision ? `<span class="badge breakout">Your decision: ${esc(st.decision)}</span>` : ''}
+            </div>
+            <h2 style="margin:0.3rem 0 0.5rem;border:none;padding:0;">${esc(p.title)}</h2>
+            <div class="meta">Source: <code>${esc(p.provenance.source)}</code> · SHA-256 <code>${esc(p.provenance.sha256.slice(0,12))}</code></div>
+            <p><strong>1. What changed:</strong> ${esc(wl.what_changed)}</p>
+            <p><strong>2. Why it helps:</strong> ${esc(wl.why_it_helps)}</p>
+            <p><strong>3. Fundamental limit (${esc(wl.fundamental_limit)}):</strong> ${esc(wl.why_that_matters)}</p>
+            <p><strong>4. Simple picture:</strong> ${esc(wl.simple_picture)}</p>
+            <p><strong>5. Disproof test:</strong> ${esc(wl.disproof_test)}</p>
+            <p><strong>Layer 1 Plain Answer:</strong> ${esc(l1.layer_1_plain_answer)} <em>(${esc(l1.answer_changing_condition)})</em></p>
+            <p><strong>Analogy &amp; Boundary:</strong> ${esc(l2.familiar_situation)} — <em>Does not preserve: ${esc(l2.what_analogy_does_not_preserve)}</em></p>
+            <textarea id="st-note" rows="2" placeholder="Optional human review note..." style="width:100%;padding:0.55rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.88rem;">${esc(st.note || '')}</textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;">
+              <button class="dec-btn" data-d="accept" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #16a34a;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Accept (Approve Meaning)</button>
+              <button class="dec-btn" data-d="revise" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #ca8a04;background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Needs Revision</button>
+              <button class="dec-btn" data-d="reject" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #dc2626;background:#fef2f2;color:#dc2626;font-weight:600;cursor:pointer;">Reject</button>
+            </div>
+          `;
+          document.getElementById('st-note').addEventListener('input', e => {
+            state[p.id] = { ...(state[p.id]||{}), note: e.target.value }; save();
+          });
+          stageEl.querySelectorAll('.dec-btn').forEach(btn => btn.addEventListener('click', () => {
+            state[p.id] = { ...(state[p.id]||{}), decision: btn.dataset.d, reviewed_at: new Date().toISOString() };
+            save(); renderList(); renderStage();
+          }));
+        }
+      }
+
+      document.getElementById('st-next').addEventListener('click', () => {
+        const items = filtered();
+        const isRev = modeEl.value === 'review';
+        const next = items.find(p => isRev ? !(state[p.id]?.decision) : !(state[p.id]?.grade));
+        if(next){ currentId = next.id; renderList(); renderStage(); }
+      });
+      document.getElementById('st-export').addEventListener('click', () => {
+        const payload = {
+          exported_at_utc: new Date().toISOString(),
+          total_packets: packets.length,
+          decisions: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'meaning_review_ledger.json';
+        a.click();
+      });
+
+      [modeEl, kindEl, limitEl].forEach(el => el.addEventListener('input', () => { renderList(); renderStage(); }));
+      updateKpis(); renderList(); renderStage();
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

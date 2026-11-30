@@ -2,9 +2,9 @@
 
 > Making large-scale data mining, search, and recommendation fast, affordable, and reliable in production.
 
-- **Total records:** 410 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 20.7% · **Velocity (2025–26 vs 2022–23):** 1.26x
+- **Total records:** 431 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 24.6% · **Velocity (2025–26 vs 2022–23):** 1.32x
 - **Top venues:** KDD (79), WWW (79), SIGIR (64), RecSys (50), CIKM (35)
-- **Top industrial labs:** Meta (11), ByteDance (9), Google (9), Alibaba (7), LinkedIn (7), Pinterest (5)
+- **Top industrial labs:** NVIDIA (15), Meta (13), ByteDance (9), Google (9), Pinterest (8), Alibaba (7)
 
 ## Subtheme Overview
 
@@ -12,8 +12,8 @@
 |---|---:|---:|---:|---:|---:|---|---|
 | Scaling Laws for RecSys & IR | 51 | 0.44% | 0.68% | 1.49x | 52.9% | Scaling / Productionizing | Industry-Led |
 | Feature Stores, Embeddings & Vector Indexes | 21 | 0.44% | 0.26% | 0.63x | 19.0% | Plateauing | Co-Evolving |
-| Compression, Quantization & Distillation | 179 | 1.61% | 2.38% | 1.46x | 12.8% | Breakout | Co-Evolving |
-| Low-Latency GPU, Cloud & Edge Serving | 146 | 1.46% | 1.86% | 1.26x | 18.5% | Scaling / Productionizing | Co-Evolving |
+| Compression, Quantization & Distillation | 181 | 1.61% | 2.39% | 1.47x | 13.8% | Breakout | Co-Evolving |
+| Low-Latency GPU, Cloud & Edge Serving | 165 | 1.46% | 2.13% | 1.44x | 27.9% | Scaling / Productionizing | Industry-Led |
 | Continuous Training, Freshness & Feedback Loops | 13 | 0.29% | 0.17% | 0.65x | 30.8% | Scaling / Productionizing | Industry-Led |
 
 ## Scaling Laws for RecSys & IR
@@ -71,8 +71,8 @@ Embedding table compression, hash/ID tables, HNSW/IVF vector indexes, and distri
 
 Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.
 
-- **Counts:** 179 total (156 academia, 9 industry track, 14 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.61% (2022–23) → 2.38% (2025–26) · **Breakout** · **Co-Evolving**
+- **Counts:** 181 total (156 academia, 9 industry track, 14 industrial lab, 2 engineering blog)
+- **Trajectory:** 1.61% (2022–23) → 2.39% (2025–26) · **Breakout** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Accelerating Generative Recommendation via Simple Categorical User Sequence Compression** (WSDM 2026 [Meta], `deep_essay`)
@@ -102,8 +102,8 @@ Knowledge distillation, pruning, quantization, and small-model transfer for serv
 
 Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.
 
-- **Counts:** 146 total (119 academia, 12 industry track, 14 industrial lab, 1 engineering blog)
-- **Trajectory:** 1.46% (2022–23) → 1.86% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
+- **Counts:** 165 total (119 academia, 12 industry track, 14 industrial lab, 20 engineering blog)
+- **Trajectory:** 1.46% (2022–23) → 2.13% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys** (EngineeringBlog 2024 [NVIDIA], `deployed_system`)

@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/trust-safety-privacy-fairness.md`
-- **SHA-256:** `8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f`
+- **SHA-256:** `29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Privacy, Federated Learning & Unlearning' section in reports/pillars/trust-safety-privacy-fairness.md (136 records, Mature, Co-Evolving).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Privacy, Federated Learning & Unlearning: 136 records (131 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.8% (2025–26) (1.03x velocity, 3.7% industry share, Mature, Co-Evolving).
+- Unified 2022–2026 atlas counts for Privacy, Federated Learning & Unlearning: 136 records (131 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.79% (2025–26) (1.02x velocity, 3.7% industry share, Mature, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints (UMAP 2025, deployed_system); FedUMM: A General Framework for Federated Learning with Unified Multimodal Models (WWW 2026, deep_essay); Does Ad-Free Mean Less Data Collection? An Empirical Study of Platform Data Practices and User Expectations (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: DIARY: Differentially Private Recovery with Adaptive Privacy Budgets in Federated Unlearning (WWW 2026, deep_essay); WinFLoRA: Incentivizing Client-Adaptive Aggregation in Federated LoRA under Privacy Heterogeneity (WWW 2026, deep_essay); CelebCaption: A Benchmark Dataset for Identity-Sensitive Unlearning in Image Captioning (WSDM 2026, deep_essay).
 

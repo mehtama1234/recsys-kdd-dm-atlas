@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/evaluation-experimentation-offline-online.md`
-- **SHA-256:** `3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f`
+- **SHA-256:** `a2a0f7afcd36ed9bf16db90d69e4b3ed02fbeb71a45663afee503815e449d626`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Off-Policy Evaluation (OPE) & Debiasing' section in reports/pillars/evaluation-experimentation-offline-online.md (101 records, Plateauing, Academia-Led).
+- **Sections inspected:** Pillar overview and 'Off-Policy Evaluation (OPE) & Debiasing' section in reports/pillars/evaluation-experimentation-offline-online.md (104 records, Plateauing, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Off-Policy Evaluation (OPE) & Debiasing: 101 records (91 academia, 4 industry track, 6 industrial lab, 0 engineering blog); share shifted from 2.48% (2022–23) to 1.21% (2025–26) (0.5x velocity, 9.9% industry share, Plateauing, Academia-Led).
+- Unified 2022–2026 atlas counts for Off-Policy Evaluation (OPE) & Debiasing: 104 records (91 academia, 4 industry track, 6 industrial lab, 3 engineering blog); share shifted from 2.48% (2022–23) to 1.25% (2025–26) (0.51x velocity, 12.5% industry share, Plateauing, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Debiased Recommendation Beyond the Positive Propensity Assumption (SIGIR 2026, deep_essay); AHA: Scalable Alternative History Analysis for Operational Timeseries Applications (KDD 2026, deep_essay); OpenDigger: A Practical Framework for Assessing Community Health and Sustainability in Open Source Collaboration Platforms (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Breaking Determinism: Stochastic Modeling for Reliable Off-Policy Evaluation in Ad Auctions (WSDM 2026, full_paper_review); Concordia: Enabling Low-Conflict Distributed Transaction Scheduling in Sharding Blockchain via Cooperative Perception (WWW 2026, deep_essay); Hyena Operator for Fast Sequential Recommendation (WWW 2026, deep_essay).
 

@@ -2,7 +2,7 @@
 
 > Finding and ordering the most relevant candidates from large corpora under strict latency budgets.
 
-- **Total records:** 512 · **Maturity:** Mature · **Lead signal:** Industry-Led · **Industry share:** 14.8% · **Velocity (2025–26 vs 2022–23):** 0.81x
+- **Total records:** 514 · **Maturity:** Mature · **Lead signal:** Industry-Led · **Industry share:** 15.2% · **Velocity (2025–26 vs 2022–23):** 0.8x
 - **Top venues:** SIGIR (197), WWW (91), KDD (64), CIKM (53), WSDM (33)
 - **Top industrial labs:** Meta (9), Alibaba (9), LinkedIn (6), Huawei (5), Kuaishou (5), Google (5)
 
@@ -10,9 +10,9 @@
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| Dense & Hybrid Retrieval | 129 | 3.5% | 1.53% | 0.45x | 10.1% | Plateauing | Academia-Led |
-| Neural & LLM Reranking | 123 | 3.21% | 1.42% | 0.45x | 22.0% | Scaling / Productionizing | Industry-Led |
-| Retrieval-Augmented Generation (RAG) | 176 | 0.44% | 2.52% | 5.24x | 13.6% | Breakout | Co-Evolving |
+| Dense & Hybrid Retrieval | 129 | 3.5% | 1.52% | 0.44x | 10.1% | Plateauing | Academia-Led |
+| Neural & LLM Reranking | 124 | 3.21% | 1.43% | 0.45x | 22.6% | Scaling / Productionizing | Industry-Led |
+| Retrieval-Augmented Generation (RAG) | 177 | 0.44% | 2.51% | 5.22x | 14.1% | Breakout | Co-Evolving |
 | Multi-Stage Cascade Ranking | 22 | 0.44% | 0.29% | 0.69x | 40.9% | Scaling / Productionizing | Industry-Led |
 | Conversational & Interactive Search | 18 | 0.58% | 0.2% | 0.4x | 11.1% | Plateauing | Academia-Led |
 | Query Understanding & Intent | 44 | 0.0% | 0.65% | 14.0x | 2.3% | Mature | Academia-Led |
@@ -22,7 +22,7 @@
 Bi-encoders, learned sparse retrieval, late interaction, and hybrid lexical-dense search.
 
 - **Counts:** 129 total (116 academia, 2 industry track, 11 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.5% (2022–23) → 1.53% (2025–26) · **Plateauing** · **Academia-Led**
+- **Trajectory:** 3.5% (2022–23) → 1.52% (2025–26) · **Plateauing** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching for Industrial Music Search** (SIGIR 2026 [Amazon], `deep_essay`)
@@ -46,8 +46,8 @@ Bi-encoders, learned sparse retrieval, late interaction, and hybrid lexical-dens
 
 Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.
 
-- **Counts:** 123 total (96 academia, 13 industry track, 14 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.21% (2022–23) → 1.42% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Counts:** 124 total (96 academia, 13 industry track, 14 industrial lab, 1 engineering blog)
+- **Trajectory:** 3.21% (2022–23) → 1.43% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search** (SIGIR 2024 [Microsoft], `deployed_system`)
@@ -73,8 +73,8 @@ Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.
 
 Combining external retrieval with generative models for grounded, up-to-date answers.
 
-- **Counts:** 176 total (152 academia, 6 industry track, 17 industrial lab, 1 engineering blog)
-- **Trajectory:** 0.44% (2022–23) → 2.52% (2025–26) · **Breakout** · **Co-Evolving**
+- **Counts:** 177 total (152 academia, 6 industry track, 17 industrial lab, 2 engineering blog)
+- **Trajectory:** 0.44% (2022–23) → 2.51% (2025–26) · **Breakout** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants** (EngineeringBlog 2025 [Amazon], `deployed_system`)

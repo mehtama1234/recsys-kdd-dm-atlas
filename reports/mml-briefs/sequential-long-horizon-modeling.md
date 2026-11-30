@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/recommender-systems-personalization.md`
-- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **SHA-256:** `124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Sequential & Long-Horizon Modeling' section in reports/pillars/recommender-systems-personalization.md (125 records, Scaling / Productionizing, Co-Evolving).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Sequential & Long-Horizon Modeling: 125 records (99 academia, 7 industry track, 18 industrial lab, 1 engineering blog); share shifted from 2.19% (2022–23) to 1.45% (2025–26) (0.67x velocity, 20.8% industry share, Scaling / Productionizing, Co-Evolving).
+- Unified 2022–2026 atlas counts for Sequential & Long-Horizon Modeling: 125 records (99 academia, 7 industry track, 18 industrial lab, 1 engineering blog); share shifted from 2.19% (2022–23) to 1.44% (2025–26) (0.67x velocity, 20.8% industry share, Scaling / Productionizing, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Foundation Models for Personalized Recommendations at Netflix (EngineeringBlog 2025, deployed_system); Countering Interest Over-Smoothing: Distilling Latent Factors via Diffusion for Multi-Interest Retrieval (SIGIR 2026, deep_essay); Purifying Interaction Sequences: Topology-Aware Spectral Denoising for Side-Information Integrated Sequential Recommendation (RecSys 2026, abstract).
 - Academic frontier exemplars in source dossier: Lifelong Sequential Recommendation with Adaptive Subsequence Compression and Contextual Fusion (WWW 2026, deep_essay); An Analysis of Attribute Utilization in Side Information-integrated Sequential Recommendation (SIGIR 2026, deep_essay); Temporal-Series-Aware Adaptive Positional Encoding for Transformer-based Sequential Recommendation (WWW 2026, deep_essay).
 

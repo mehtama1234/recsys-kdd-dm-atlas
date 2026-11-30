@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/systems-scaling-production-infra.md`
-- **SHA-256:** `dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115`
+- **SHA-256:** `5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Low-Latency GPU, Cloud & Edge Serving' section in reports/pillars/systems-scaling-production-infra.md (146 records, Scaling / Productionizing, Co-Evolving).
+- **Sections inspected:** Pillar overview and 'Low-Latency GPU, Cloud & Edge Serving' section in reports/pillars/systems-scaling-production-infra.md (165 records, Scaling / Productionizing, Industry-Led).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Low-Latency GPU, Cloud & Edge Serving: 146 records (119 academia, 12 industry track, 14 industrial lab, 1 engineering blog); share shifted from 1.46% (2022–23) to 1.86% (2025–26) (1.26x velocity, 18.5% industry share, Scaling / Productionizing, Co-Evolving).
+- Unified 2022–2026 atlas counts for Low-Latency GPU, Cloud & Edge Serving: 165 records (119 academia, 12 industry track, 14 industrial lab, 20 engineering blog); share shifted from 1.46% (2022–23) to 2.13% (2025–26) (1.44x velocity, 27.9% industry share, Scaling / Productionizing, Industry-Led).
 - Industrial-lab & industry-track exemplars in source dossier: NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys (EngineeringBlog 2024, deployed_system); Camel: Frame-Level Bandwidth Estimation for Low-Latency Live Streaming under Video Bitrate Undershooting (WWW 2026, deep_essay); DTransKT: A Dual Transferable Knowledge Tracing Framework for Cross-Disciplinary Self-Adaptation (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: LaTune: Lightweight and Adaptive Configuration Tuning for LLM Inference on Edge Devices (WWW 2026, deep_essay); Blind-QEM: A Privacy-Preserving Framework for Quantum Error Mitigation via Zero-Knowledge Proofs (WWW 2026, deep_essay); Causality with Knowledge Graphs: Semantics and Inference (WSDM 2026, deep_essay).
 

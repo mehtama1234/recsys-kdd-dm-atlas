@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/evaluation-experimentation-offline-online.md",
-    "sha256": "3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f",
+    "sha256": "a2a0f7afcd36ed9bf16db90d69e4b3ed02fbeb71a45663afee503815e449d626",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'LLM-as-a-Judge & Automated Evaluation' section in reports/pillars/evaluation-experimentation-offline-online.md (15 records, Mature, Academia-Led)."
+    "sections_inspected": "Pillar overview and 'LLM-as-a-Judge & Automated Evaluation' section in reports/pillars/evaluation-experimentation-offline-online.md (16 records, Mature, Co-Evolving)."
   },
   "why_ladder": {
     "what_changed": "Evaluation pipelines use calibrated LLMs or VLMs with structured rubrics and human-anchor audits to score relevance and quality at scale instead of relying only on tiny human-labeled sets or raw string overlap.",
@@ -64,14 +64,15 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for LLM-as-a-Judge & Automated Evaluation: 15 records (14 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.0% (2022–23) to 0.21% (2025–26) (5.2x velocity, 6.7% industry share, Mature, Academia-Led).",
-          "Industrial-lab & industry-track exemplars in source dossier: Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG Systems (SIGIR 2026, deep_essay).",
+          "Unified 2022–2026 atlas counts for LLM-as-a-Judge & Automated Evaluation: 16 records (14 academia, 0 industry track, 1 industrial lab, 1 engineering blog); share shifted from 0.0% (2022–23) to 0.23% (2025–26) (5.6x velocity, 12.5% industry share, Mature, Co-Evolving).",
+          "Industrial-lab & industry-track exemplars in source dossier: Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG Systems (SIGIR 2026, deep_essay); When LLM judges agree, should we believe them? (EngineeringBlog 2026, abstract).",
           "Academic frontier exemplars in source dossier: Formalized Information Needs Improve Large-Language-Model Relevance Judgments (SIGIR 2026, deep_essay); How Variability Influences Podcast Search: Queries, Transcriptions, and Judges (SIGIR 2026, deep_essay); LLM-as-a-Judge for Evaluating System Responses in Conversational Music Recommendation (RecSys 2026, abstract)."
         ],
         "boundaries_and_limits": [
           "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
-          "Recorded exemplar limit (Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges ): The ground truth depends on human raters who may themselves have biases, disagreements, or inconsistent judgment criteria. Correlation on one dataset does not guarantee performance on others; judges trained or calibrated"
+          "Recorded exemplar limit (Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges ): The ground truth depends on human raters who may themselves have biases, disagreements, or inconsistent judgment criteria. Correlation on one dataset does not guarantee performance on others; judges trained or calibrated",
+          "Recorded exemplar limit (When LLM judges agree, should we believe them?): Engineering blog post; metrics and architectures are company-reported without independent replication."
         ]
       }
     }

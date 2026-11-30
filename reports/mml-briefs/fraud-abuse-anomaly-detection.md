@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/time-series-spatiotemporal-anomaly.md`
-- **SHA-256:** `7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8`
+- **SHA-256:** `d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Fraud, Abuse & Anomaly Detection' section in reports/pillars/time-series-spatiotemporal-anomaly.md (68 records, Plateauing, Academia-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Fraud, Abuse & Anomaly Detection: 68 records (63 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 0.79% (2025–26) (0.47x velocity, 7.4% industry share, Plateauing, Academia-Led).
+- Unified 2022–2026 atlas counts for Fraud, Abuse & Anomaly Detection: 68 records (63 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 0.78% (2025–26) (0.46x velocity, 7.4% industry share, Plateauing, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: Real or Rogue? Detecting Malicious Miniapps with Deceptive Reporting Interface (WWW 2026, deep_essay); Unveiling the Underground Phishing Ecosystem: A 12-Year Longitudinal Study of Deep and Dark Web Forums (WWW 2026, deep_essay); Rethinking Weak Supervision in Anomaly Detection: A Comprehensive Benchmark (KDD 2026, abstract).
 - Academic frontier exemplars in source dossier: Netting Phish in the IPFS Ocean: Real-Time Monitoring and Characterization of Decentralized Phishing Campaigns (WWW 2026, deep_essay); Revisiting Graph-Level Anomaly Detection: From Partially to Fully Unsupervised Learning (WWW 2026, deep_essay); Collusion-Aware Set-level Learning Framework for Detecting Spamming Activities (WWW 2026, deep_essay).
 

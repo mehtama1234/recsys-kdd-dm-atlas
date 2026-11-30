@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/systems-scaling-production-infra.md",
-    "sha256": "dfe2cf992f854540206106600b706c94dcbe5c16a184afc0aaf6ae53243c4115",
+    "sha256": "5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Compression, Quantization & Distillation' section in reports/pillars/systems-scaling-production-infra.md (179 records, Breakout, Co-Evolving)."
+    "sections_inspected": "Pillar overview and 'Compression, Quantization & Distillation' section in reports/pillars/systems-scaling-production-infra.md (181 records, Breakout, Co-Evolving)."
   },
   "why_ladder": {
     "what_changed": "Serving pipelines distill large teacher models into compact student rankers/verifiers and apply FP8/INT8 quantization and pruning instead of serving raw billion-parameter models directly on every request.",
@@ -64,7 +64,7 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Compression, Quantization & Distillation: 179 records (156 academia, 9 industry track, 14 industrial lab, 0 engineering blog); share shifted from 1.61% (2022–23) to 2.38% (2025–26) (1.46x velocity, 12.8% industry share, Breakout, Co-Evolving).",
+          "Unified 2022–2026 atlas counts for Compression, Quantization & Distillation: 181 records (156 academia, 9 industry track, 14 industrial lab, 2 engineering blog); share shifted from 1.61% (2022–23) to 2.39% (2025–26) (1.47x velocity, 13.8% industry share, Breakout, Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Accelerating Generative Recommendation via Simple Categorical User Sequence Compression (WSDM 2026, deep_essay); HyFunc: Accelerating LLM-based Function Calls for Agentic AI through Hybrid-Model Cascade and Dynamic Templating (KDD 2026, deep_essay); HybridSparse: An End-to-End Hybrid Framework for Efficient Large-Scale Retrieval (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Efficient Sparse Retrieval with Lightweight Superblock Pruning (SIGIR 2026, deep_essay); jina-embeddings-v5-text: Compact and Robust Text Embedding Models using Task-Targeted Distillation (SIGIR 2026, deep_essay); Layer-wise Token Compression for Efficient Document Reranking (SIGIR 2026, deep_essay)."
         ],

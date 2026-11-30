@@ -6,9 +6,9 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/evaluation-experimentation-offline-online.md",
-    "sha256": "3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f",
+    "sha256": "a2a0f7afcd36ed9bf16db90d69e4b3ed02fbeb71a45663afee503815e449d626",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Pillar overview and 'Online A/B Testing & Variance Reduction' section in reports/pillars/evaluation-experimentation-offline-online.md (11 records, Scaling / Productionizing, Industry-Led)."
+    "sections_inspected": "Pillar overview and 'Online A/B Testing & Variance Reduction' section in reports/pillars/evaluation-experimentation-offline-online.md (12 records, Scaling / Productionizing, Industry-Led)."
   },
   "why_ladder": {
     "what_changed": "Experimentation platforms apply pre-experiment covariate adjustment (CUPED), cluster/graph randomization, and surrogate metrics instead of relying on raw unadjusted difference-in-means over user splits.",
@@ -64,8 +64,8 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Online A/B Testing & Variance Reduction: 11 records (6 academia, 2 industry track, 3 industrial lab, 0 engineering blog); share shifted from 0.0% (2022–23) to 0.17% (2025–26) (4.4x velocity, 45.5% industry share, Scaling / Productionizing, Industry-Led).",
-          "Industrial-lab & industry-track exemplars in source dossier: Precision at Scale: An End-to-End Graph-based Framework for Mitigating Network Interference in TikTok A/B Tests (SIGIR 2026, deep_essay); Towards Reliable Social A/B Testing: Spillover-Contained Clustering with Robust Post-Experiment Analysis (RecSys 2026, abstract); Experimentation Accelerator: Interpretable Insights and Creative Recommendations for A/B Testing with Content-Aware ranking (KDD 2026, title).",
+          "Unified 2022–2026 atlas counts for Online A/B Testing & Variance Reduction: 12 records (6 academia, 2 industry track, 3 industrial lab, 1 engineering blog); share shifted from 0.0% (2022–23) to 0.18% (2025–26) (4.6x velocity, 50.0% industry share, Scaling / Productionizing, Industry-Led).",
+          "Industrial-lab & industry-track exemplars in source dossier: Precision at Scale: An End-to-End Graph-based Framework for Mitigating Network Interference in TikTok A/B Tests (SIGIR 2026, deep_essay); Towards Reliable Social A/B Testing: Spillover-Contained Clustering with Robust Post-Experiment Analysis (RecSys 2026, abstract); When Can You Ship on Offline Evals Alone? (EngineeringBlog 2026, abstract).",
           "Academic frontier exemplars in source dossier: Variance Reduction for Heavy-Tailed Monetization Metrics in Ranking Experiments via Post-Stratification (SIGIR 2026, deep_essay); How Trendyol Enables Trustworthy A/B Testing at E-Commerce Scale Through Integrated Statistical Methodologies (SIGIR 2026, deep_essay); Efficient Multi-Cohort Inference for Long-Term Effects and Lifetime Value in A/B Testing with User Learning (SIGIR 2026, title)."
         ],
         "boundaries_and_limits": [

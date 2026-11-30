@@ -2,26 +2,26 @@
 
 > Predicting and shaping personalized item slates, sequences, and interactive experiences.
 
-- **Total records:** 1475 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 25.2% · **Velocity (2025–26 vs 2022–23):** 0.56x
+- **Total records:** 1480 · **Maturity:** Scaling / Productionizing · **Lead signal:** Industry-Led · **Industry share:** 25.5% · **Velocity (2025–26 vs 2022–23):** 0.56x
 - **Top venues:** RecSys (503), SIGIR (187), KDD (175), CIKM (165), WWW (115)
-- **Top industrial labs:** Kuaishou (51), Meta (44), Google (34), Amazon (30), Alibaba (29), Tencent (28)
+- **Top industrial labs:** Kuaishou (51), Meta (45), Google (34), Amazon (30), Alibaba (29), Tencent (28)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
-| Generative Recommendation & Semantic IDs | 135 | 0.15% | 1.94% | 9.95x | 56.3% | Breakout | Industry-Led |
-| Sequential & Long-Horizon Modeling | 125 | 2.19% | 1.45% | 0.67x | 20.8% | Scaling / Productionizing | Co-Evolving |
+| Generative Recommendation & Semantic IDs | 136 | 0.15% | 1.94% | 9.95x | 56.6% | Breakout | Industry-Led |
+| Sequential & Long-Horizon Modeling | 125 | 2.19% | 1.44% | 0.67x | 20.8% | Scaling / Productionizing | Co-Evolving |
 | Multi-Objective & Slate Ranking | 37 | 0.15% | 0.47% | 2.6x | 43.2% | Scaling / Productionizing | Industry-Led |
 | Cold-Start & Cross-Domain Transfer | 81 | 1.17% | 0.95% | 0.82x | 23.5% | Scaling / Productionizing | Industry-Led |
-| Conversational & Agentic RecSys | 293 | 3.65% | 3.7% | 1.01x | 19.1% | Mature | Co-Evolving |
-| Session, Context & Collaborative Filtering | 804 | 21.61% | 7.78% | 0.36x | 22.3% | Scaling / Productionizing | Industry-Led |
+| Conversational & Agentic RecSys | 297 | 3.65% | 3.72% | 1.02x | 20.2% | Scaling / Productionizing | Co-Evolving |
+| Session, Context & Collaborative Filtering | 804 | 21.61% | 7.7% | 0.36x | 22.3% | Scaling / Productionizing | Industry-Led |
 
 ## Generative Recommendation & Semantic IDs
 
 Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.
 
-- **Counts:** 135 total (59 academia, 16 industry track, 60 industrial lab, 0 engineering blog)
+- **Counts:** 136 total (59 academia, 16 industry track, 60 industrial lab, 1 engineering blog)
 - **Trajectory:** 0.15% (2022–23) → 1.94% (2025–26) · **Breakout** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
@@ -53,7 +53,7 @@ Autoregressive or diffusion-based recommendation generating item tokens or seman
 User behavior sequence modeling, lifelong histories, transformers, and state-space recsys.
 
 - **Counts:** 125 total (99 academia, 7 industry track, 18 industrial lab, 1 engineering blog)
-- **Trajectory:** 2.19% (2022–23) → 1.45% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
+- **Trajectory:** 2.19% (2022–23) → 1.44% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Foundation Models for Personalized Recommendations at Netflix** (EngineeringBlog 2025 [Netflix], `deployed_system`)
@@ -134,8 +134,8 @@ Generalizing recommendations to new users, new items, or across domains and moda
 
 Dialogue-driven, proactive, and LLM-agent recommendation workflows.
 
-- **Counts:** 293 total (237 academia, 19 industry track, 37 industrial lab, 0 engineering blog)
-- **Trajectory:** 3.65% (2022–23) → 3.7% (2025–26) · **Mature** · **Co-Evolving**
+- **Counts:** 297 total (237 academia, 19 industry track, 37 industrial lab, 4 engineering blog)
+- **Trajectory:** 3.65% (2022–23) → 3.72% (2025–26) · **Scaling / Productionizing** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Conversational & Proactive Music Discovery Agents at Spotify** (RecSys 2026 [Spotify], `deployed_system`)
@@ -166,7 +166,7 @@ Dialogue-driven, proactive, and LLM-agent recommendation workflows.
 Collaborative filtering, matrix factorization, session-based, POI, and context-aware recsys.
 
 - **Counts:** 804 total (625 academia, 69 industry track, 110 industrial lab, 0 engineering blog)
-- **Trajectory:** 21.61% (2022–23) → 7.78% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
+- **Trajectory:** 21.61% (2022–23) → 7.7% (2025–26) · **Scaling / Productionizing** · **Industry-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **ONeRec: Towards Openness-Aware and Adaptive Proactive News Recommendation** (WWW 2026 [Kuaishou], `deep_essay`)

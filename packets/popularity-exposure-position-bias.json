@@ -6,7 +6,7 @@
   "claims_allowed": false,
   "provenance": {
     "source": "reports/pillars/trust-safety-privacy-fairness.md",
-    "sha256": "8373f5f61c6e38406203bc3693fd5767278d9c28181cc899c58d0f9576dbd97f",
+    "sha256": "29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562",
     "inspection_scope": "selected_sections_read",
     "sections_inspected": "Pillar overview and 'Popularity, Exposure & Position Bias' section in reports/pillars/trust-safety-privacy-fairness.md (30 records, Plateauing, Academia-Led)."
   },

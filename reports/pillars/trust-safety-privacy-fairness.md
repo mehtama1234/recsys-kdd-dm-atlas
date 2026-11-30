@@ -2,19 +2,19 @@
 
 > Protecting users, providers, and data against bias, manipulation, leakage, and societal harms.
 
-- **Total records:** 1073 · **Maturity:** Breakout · **Lead signal:** Industry-Led · **Industry share:** 3.7% · **Velocity (2025–26 vs 2022–23):** 1.63x
+- **Total records:** 1074 · **Maturity:** Breakout · **Lead signal:** Industry-Led · **Industry share:** 3.8% · **Velocity (2025–26 vs 2022–23):** 1.62x
 - **Top venues:** CHI (459), WWW (166), FAccT (124), KDD (86), CIKM (74)
-- **Top industrial labs:** Meta (10), Google (7), ByteDance (7), Microsoft (4), Huawei (3), Alibaba (3)
+- **Top industrial labs:** Meta (10), Google (7), ByteDance (7), Microsoft (4), Amazon (4), Huawei (3)
 
 ## Subtheme Overview
 
 | Subtheme | Records | 2022–23 Share | 2025–26 Share | Velocity | Industry % | Maturity | Lead |
 |---|---:|---:|---:|---:|---:|---|---|
 | Popularity, Exposure & Position Bias | 30 | 1.02% | 0.32% | 0.35x | 10.0% | Plateauing | Academia-Led |
-| Fairness & Multi-Stakeholder Accountability | 704 | 2.63% | 10.18% | 3.82x | 2.8% | Breakout | Co-Evolving |
-| Privacy, Federated Learning & Unlearning | 136 | 1.75% | 1.8% | 1.03x | 3.7% | Mature | Co-Evolving |
+| Fairness & Multi-Stakeholder Accountability | 705 | 2.63% | 10.1% | 3.79x | 3.0% | Breakout | Co-Evolving |
+| Privacy, Federated Learning & Unlearning | 136 | 1.75% | 1.79% | 1.02x | 3.7% | Mature | Co-Evolving |
 | Misinformation, Manipulation & Social Dynamics | 45 | 1.61% | 0.45% | 0.3x | 4.4% | Plateauing | Academia-Led |
-| Adversarial Robustness & Security | 158 | 2.04% | 2.06% | 1.01x | 6.3% | Mature | Academia-Led |
+| Adversarial Robustness & Security | 158 | 2.04% | 2.04% | 1.0x | 6.3% | Mature | Academia-Led |
 
 ## Popularity, Exposure & Position Bias
 
@@ -44,8 +44,8 @@ Diagnosing and mitigating popularity amplification, filter bubbles, drift, and e
 
 Algorithmic fairness, participatory design, transparency, explainability, and governance.
 
-- **Counts:** 704 total (684 academia, 3 industry track, 17 industrial lab, 0 engineering blog)
-- **Trajectory:** 2.63% (2022–23) → 10.18% (2025–26) · **Breakout** · **Co-Evolving**
+- **Counts:** 705 total (684 academia, 3 industry track, 17 industrial lab, 1 engineering blog)
+- **Trajectory:** 2.63% (2022–23) → 10.1% (2025–26) · **Breakout** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **LinkedIn Feed & Job Search: Multi-Stakeholder Fairness, Graph Retrieval & LLM Reranking** (KDD 2025 [LinkedIn], `deployed_system`)
@@ -76,7 +76,7 @@ Algorithmic fairness, participatory design, transparency, explainability, and go
 Differential privacy, federated recsys/DM, machine unlearning, and membership inference defense.
 
 - **Counts:** 136 total (131 academia, 1 industry track, 4 industrial lab, 0 engineering blog)
-- **Trajectory:** 1.75% (2022–23) → 1.8% (2025–26) · **Mature** · **Co-Evolving**
+- **Trajectory:** 1.75% (2022–23) → 1.79% (2025–26) · **Mature** · **Co-Evolving**
 
 ### Industrial Lab & Deployed Production Evidence
 - **Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints** (UMAP 2025 [Snap], `deployed_system`)
@@ -126,7 +126,7 @@ Fact verification, rumor/fake-news detection, influence maximization, and social
 Data poisoning, shilling attacks, jailbreaks, prompt injection, and watermarking/provenance.
 
 - **Counts:** 158 total (148 academia, 0 industry track, 10 industrial lab, 0 engineering blog)
-- **Trajectory:** 2.04% (2022–23) → 2.06% (2025–26) · **Mature** · **Academia-Led**
+- **Trajectory:** 2.04% (2022–23) → 2.04% (2025–26) · **Mature** · **Academia-Led**
 
 ### Industrial Lab & Deployed Production Evidence
 - **SEW: Strengthening Robustness of Black-box DNN Watermarking via Specificity Enhancement** (KDD 2026 [Alibaba], `deep_essay`)

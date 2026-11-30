@@ -5,7 +5,7 @@
 ## Provenance
 
 - **Source:** `reports/pillars/recommender-systems-personalization.md`
-- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **SHA-256:** `124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3`
 - **Inspection scope:** `selected_sections_read`
 - **Sections inspected:** Pillar overview and 'Session, Context & Collaborative Filtering' section in reports/pillars/recommender-systems-personalization.md (804 records, Scaling / Productionizing, Industry-Led).
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Session, Context & Collaborative Filtering: 804 records (625 academia, 69 industry track, 110 industrial lab, 0 engineering blog); share shifted from 21.61% (2022–23) to 7.78% (2025–26) (0.36x velocity, 22.3% industry share, Scaling / Productionizing, Industry-Led).
+- Unified 2022–2026 atlas counts for Session, Context & Collaborative Filtering: 804 records (625 academia, 69 industry track, 110 industrial lab, 0 engineering blog); share shifted from 21.61% (2022–23) to 7.7% (2025–26) (0.36x velocity, 22.3% industry share, Scaling / Productionizing, Industry-Led).
 - Industrial-lab & industry-track exemplars in source dossier: ONeRec: Towards Openness-Aware and Adaptive Proactive News Recommendation (WWW 2026, deep_essay); An Action-Aware Generative Sequence Modeling for Short Video Recommendation (SIGIR 2026, deep_essay); From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation (KDD 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Unleashing the Potential of Neighbors: Diffusion-based Latent Neighbor Generation for Session-based Recommendation (KDD 2026, deep_essay); ZoRRO: A Zero-Weight Personalized Recommender System for Scalable News Recommendation (SIGIR 2026, deep_essay); Multi-Perspective Driven Expected Location Preferences for Next POI Recommendations (SIGIR 2026, deep_essay).
 

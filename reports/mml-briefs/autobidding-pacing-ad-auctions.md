@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/causal-auctions-ads-marketplaces.md`
-- **SHA-256:** `21764fed3049177909e7ee74e50c1ab43604a3750963bc82f3d9d56251c45955`
+- **SHA-256:** `33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Autobidding, Pacing & Ad Auctions' section in reports/pillars/causal-auctions-ads-marketplaces.md (110 records, Scaling / Productionizing, Industry-Led).
+- **Sections inspected:** Pillar overview and 'Autobidding, Pacing & Ad Auctions' section in reports/pillars/causal-auctions-ads-marketplaces.md (115 records, Scaling / Productionizing, Industry-Led).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Autobidding, Pacing & Ad Auctions: 110 records (70 academia, 12 industry track, 28 industrial lab, 0 engineering blog); share shifted from 1.17% (2022–23) to 1.42% (2025–26) (1.2x velocity, 36.4% industry share, Scaling / Productionizing, Industry-Led).
+- Unified 2022–2026 atlas counts for Autobidding, Pacing & Ad Auctions: 115 records (70 academia, 12 industry track, 28 industrial lab, 5 engineering blog); share shifted from 1.17% (2022–23) to 1.49% (2025–26) (1.26x velocity, 39.1% industry share, Scaling / Productionizing, Industry-Led).
 - Industrial-lab & industry-track exemplars in source dossier: AIGB / Generative Auto-Bidding in Online Advertising Auctions (NeurIPS 2024, deployed_system); Generative Auto-Bidding with Unified Modeling and Exploration (SIGIR 2026, deep_essay); Q-Regularized Generative Auto-Bidding: From Suboptimal Trajectories to Optimal Policies (KDD 2026, deep_essay).
 - Academic frontier exemplars in source dossier: TAR: Generative Auto-Bidding and Budget Pacing via Multi-Scale Trajectory Modeling (SIGIR 2026, deep_essay); LBM: Hierarchical Large Auto-Bidding Model via Reasoning and Acting (WWW 2026, deep_essay); AHBid: An Adaptable Hierarchical Bidding Framework for Cross-Channel Advertising (WWW 2026, deep_essay).
 

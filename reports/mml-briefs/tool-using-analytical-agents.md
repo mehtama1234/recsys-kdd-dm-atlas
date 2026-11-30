@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/foundation-models-agents-reasoning.md`
-- **SHA-256:** `85db899e9f3457e1df198745daf3566a20e15371d012de3bfe823f7e792a4e1d`
+- **SHA-256:** `d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Tool-Using & Analytical Agents' section in reports/pillars/foundation-models-agents-reasoning.md (47 records, Scaling / Productionizing, Industry-Led).
+- **Sections inspected:** Pillar overview and 'Tool-Using & Analytical Agents' section in reports/pillars/foundation-models-agents-reasoning.md (51 records, Scaling / Productionizing, Industry-Led).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Tool-Using & Analytical Agents: 47 records (34 academia, 5 industry track, 8 industrial lab, 0 engineering blog); share shifted from 0.15% (2022–23) to 0.7% (2025–26) (3.75x velocity, 27.7% industry share, Scaling / Productionizing, Industry-Led).
+- Unified 2022–2026 atlas counts for Tool-Using & Analytical Agents: 51 records (34 academia, 5 industry track, 8 industrial lab, 4 engineering blog); share shifted from 0.15% (2022–23) to 0.75% (2025–26) (4.0x velocity, 33.3% industry share, Scaling / Productionizing, Industry-Led).
 - Industrial-lab & industry-track exemplars in source dossier: FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data (KDD 2026, full_paper_review); SOMIN: Agentic AI for Automating Professional Visibility and Countering Content Homogenization (SIGIR 2026, deep_essay); ATVG: Agentic System for Factually Grounded Travel Advertisement Video Generation (SIGIR 2026, deep_essay).
 - Academic frontier exemplars in source dossier: Bridging the Language Gap in Text-to-SQL: Adapting LLMs for Chichewa in a Low-Resource Setting (SIGIR 2026, deep_essay); Tool-Star: Empowering Multi-Tool Collaborative Web Agent via Reinforcement Learning (SIGIR 2026, deep_essay); SQL-Checker: Error Detection and Labeling for Text-to-SQL with Interpretability Analysis (WWW 2026, deep_essay).
 

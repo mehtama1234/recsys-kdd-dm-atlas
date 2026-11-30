@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/recommender-systems-personalization.md`
-- **SHA-256:** `d41dde3d597f8053a7784b41c5fe9a14d4ff2ef238c347ea32de20e41658b1ea`
+- **SHA-256:** `124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Conversational & Agentic RecSys' section in reports/pillars/recommender-systems-personalization.md (293 records, Mature, Co-Evolving).
+- **Sections inspected:** Pillar overview and 'Conversational & Agentic RecSys' section in reports/pillars/recommender-systems-personalization.md (297 records, Scaling / Productionizing, Co-Evolving).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Conversational & Agentic RecSys: 293 records (237 academia, 19 industry track, 37 industrial lab, 0 engineering blog); share shifted from 3.65% (2022–23) to 3.7% (2025–26) (1.01x velocity, 19.1% industry share, Mature, Co-Evolving).
+- Unified 2022–2026 atlas counts for Conversational & Agentic RecSys: 297 records (237 academia, 19 industry track, 37 industrial lab, 4 engineering blog); share shifted from 3.65% (2022–23) to 3.72% (2025–26) (1.02x velocity, 20.2% industry share, Scaling / Productionizing, Co-Evolving).
 - Industrial-lab & industry-track exemplars in source dossier: Conversational & Proactive Music Discovery Agents at Spotify (RecSys 2026, deployed_system); HumanLLM: Towards Personalized Understanding and Simulation of Human Nature (KDD 2026, deep_essay); PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework (WWW 2026, deep_essay).
 - Academic frontier exemplars in source dossier: AgenticShop: Benchmarking Agentic Product Curation for Personalized Web Shopping (WWW 2026, deep_essay); Exploring and Improving Cross- and Multi-Domain Personalized Question Answering via a Dual Retrieval Augmentation Approach (SIGIR 2026, deep_essay); Not All Information Brings Benefits: Personalization-Driven Agent Debate for Conversational Recommendation (WWW 2026, deep_essay).
 

@@ -1,0 +1,78 @@
+{
+  "fetched_at_utc": "2026-11-30T02:57:12Z",
+  "feeds_attempted": 10,
+  "feeds_succeeded": 7,
+  "total_matched_posts": 68,
+  "feeds": [
+    {
+      "org": "Netflix",
+      "url": "https://netflixtechblog.com/feed",
+      "status": "ok",
+      "matched_posts": 4,
+      "error": ""
+    },
+    {
+      "org": "Spotify",
+      "url": "https://engineering.atspotify.com/feed/",
+      "status": "ok",
+      "matched_posts": 2,
+      "error": ""
+    },
+    {
+      "org": "Pinterest",
+      "url": "https://medium.com/feed/pinterest-engineering",
+      "status": "ok",
+      "matched_posts": 7,
+      "error": ""
+    },
+    {
+      "org": "Airbnb",
+      "url": "https://medium.com/feed/airbnb-engineering",
+      "status": "ok",
+      "matched_posts": 5,
+      "error": ""
+    },
+    {
+      "org": "DoorDash",
+      "url": "https://careersatdoordash.com/blog/feed/",
+      "status": "unreachable",
+      "matched_posts": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "org": "Meta",
+      "url": "https://engineering.fb.com/feed/",
+      "status": "ok",
+      "matched_posts": 8,
+      "error": ""
+    },
+    {
+      "org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "status": "ok",
+      "matched_posts": 25,
+      "error": ""
+    },
+    {
+      "org": "Uber",
+      "url": "https://www.uber.com/blog/engineering/rss/",
+      "status": "unreachable",
+      "matched_posts": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "org": "LinkedIn",
+      "url": "https://www.linkedin.com/blog/engineering/rss",
+      "status": "unreachable",
+      "matched_posts": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "org": "Amazon",
+      "url": "https://www.amazon.science/index.rss",
+      "status": "ok",
+      "matched_posts": 17,
+      "error": ""
+    }
+  ]
+}

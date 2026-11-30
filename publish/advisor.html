@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Should I Build? Picker — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends</a><a href="mml.html" class="">86 Guides</a><a href="labs.html" class="">6 Live Labs</a><a href="studio.html" class="">Practice &amp; Review</a><a href="advisor.html" class="active">What to Build?</a><a href="radar.html" class="">Weekly Radar</a><a href="industry.html" class="">Industry</a><a href="explorer.html" class="">Explorer</a><a href="methodology.html" class="">Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>"What Should I Build?" Picker</h1>
+    <p class="lead">Pick your real situation below. Get a plain-English starting stack, a list of big-tech tricks you should <strong>skip</strong>, and the first 3 tests to run before launch.</p>
+
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;">
+      <label class="meta">1. How big is your catalog?<br>
+        <select id="ad-cat" style="width:100%;margin-top:0.25rem;">
+          <option value="small">Small (&lt; 100k items)</option>
+          <option value="medium" selected>Medium (100k – 10M items)</option>
+          <option value="giant">Giant (10M+ items)</option>
+        </select>
+      </label>
+      <label class="meta">2. How fast do items go stale?<br>
+        <select id="ad-churn" style="width:100%;margin-top:0.25rem;">
+          <option value="slow">Slow (months — books, gear)</option>
+          <option value="medium" selected>Medium (days — retail, news)</option>
+          <option value="fast">Fast (minutes/hours — short video)</option>
+        </select>
+      </label>
+      <label class="meta">3. Speed deadline per request?<br>
+        <select id="ad-lat" style="width:100%;margin-top:0.25rem;">
+          <option value="strict" selected>Strict live (&lt; 30 ms)</option>
+          <option value="relaxed">Relaxed (100 – 300 ms)</option>
+          <option value="async">Background / cached OK</option>
+        </select>
+      </label>
+      <label class="meta">4. Shared physical supply? (drivers, rooms, kitchens)<br>
+        <select id="ad-sup" style="width:100%;margin-top:0.25rem;">
+          <option value="no" selected>No (unlimited digital copies)</option>
+          <option value="yes">Yes (scarce shared supply)</option>
+        </select>
+      </label>
+      <label class="meta">5. Team &amp; compute size?<br>
+        <select id="ad-team" style="width:100%;margin-top:0.25rem;">
+          <option value="small" selected>Small team (1–10 engineers)</option>
+          <option value="mid">Mid-size org</option>
+          <option value="hyper">Hyperscaler lab</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid-3" id="ad-out"></div>
+
+    <script>
+    (function(){
+      function render(){
+        const cat = document.getElementById('ad-cat').value;
+        const churn = document.getElementById('ad-churn').value;
+        const lat = document.getElementById('ad-lat').value;
+        const sup = document.getElementById('ad-sup').value;
+        const team = document.getElementById('ad-team').value;
+
+        const use = [], skip = [], tests = [];
+
+        // Retrieval & representations
+        if(cat === 'small'){
+          use.push('<strong>Exact + simple meaning lookup:</strong> Plain in-memory tables + hybrid lexical/dense search (BM25 + compact vectors).');
+          skip.push('<strong>Skip trillion-parameter scaling (Meta HSTU):</strong> With under 100k items, data size — not model size — is your ceiling.');
+          skip.push('<strong>Skip collisionless Cuckoo tables (Monolith):</strong> Your full catalog fits cleanly in plain RAM with zero hash collisions.');
+        } else if(cat === 'medium'){
+          use.push('<strong>Hybrid lexical + dense index (HNSW/IVF):</strong> Catches both exact product codes and loose wording in milliseconds.');
+          use.push('<strong>Two-stage funnel with calibrated pre-filter:</strong> Keep the early filter aligned with your final business goal.');
+        } else {
+          use.push('<strong>Multi-stage funnel + Semantic IDs (TIGER / FORGE):</strong> Shared prefix codes help brand-new items from day one.');
+          use.push('<strong>Collisionless / filtered ID tables (Monolith) + GPU serving (Merlin):</strong> Prevents rare items from getting overwritten.');
+        }
+
+        // Freshness & training cadence
+        if(churn === 'fast'){
+          use.push('<strong>Fast streaming updates + live event filtering:</strong> Catch viral items before their window closes.');
+          tests.push('<strong>21-day feedback-loop check:</strong> Verify daily/hourly retraining does not undo your variety boosts (YouTube Music lesson).');
+          if(cat === 'giant') skip.push('<strong>Never freeze a Semantic ID codebook:</strong> Under hourly churn, stale codebooks silently misfile new uploads.');
+        } else if(churn === 'slow'){
+          use.push('<strong>Clean daily or weekly batch updates:</strong> Far simpler, steadier, and less prone to feedback loops.');
+          skip.push('<strong>Skip minute-by-minute live training (Monolith):</strong> Adds heavy ops risk with almost zero gain on slow catalogs.');
+        } else {
+          use.push('<strong>Daily model refresh + live session/inventory filter:</strong> Fresh enough for daily turnover without tight feedback-loop wobble.');
+        }
+
+        // Latency
+        if(lat === 'strict'){
+          use.push('<strong>Distilled fast scorer + shared user-history pass (MTGR style):</strong> Compute user history once per request and score candidates in parallel.');
+          skip.push('<strong>Skip synchronous LLM decoding on the critical path:</strong> Even FORGE runs 200ms generative retrieval asynchronously into a cache.');
+        } else if(lat === 'async'){
+          use.push('<strong>Asynchronous background retrieval (FORGE style) + cached foundation profiles (Netflix style):</strong> Pre-compute rich picks right after clicks.');
+        } else {
+          use.push('<strong>Fast retriever + compact cross-encoder reranker:</strong> Deep side-by-side comparison on top 20–50 picks fits comfortably.');
+        }
+
+        // Physical supply
+        if(sup === 'yes'){
+          use.push('<strong>Two-sided marketplace ranking + Switchback A/B tests (DoorDash / Uber style):</strong> Balance consumer demand with live driver/kitchen load.');
+          skip.push('<strong>Skip standard user-level A/B tests for dispatch/supply changes:</strong> Treatment users simply steal couriers from control, faking a +10% lift.');
+          tests.push('<strong>Switchback vs. User-A/B check:</strong> Confirm any lift survives whole-area time-flip testing.');
+        } else {
+          use.push('<strong>User-level A/B testing with before-test baseline adjustment (CUPED):</strong> Cuts noise so you spot real 0.5% gains faster.');
+        }
+
+        // Team scale
+        if(team === 'small'){
+          use.push('<strong>Strong simple baselines first:</strong> Gradient-boosted trees / compact two-tower + clean chronological offline splits.');
+          skip.push('<strong>Skip custom GPU kernels and end-to-end generative recsys v1:</strong> High engineering tax before basic funnel and evaluation hygiene are nailed.');
+        }
+
+        // Universal tests
+        tests.push('<strong>Strict time-split + full-catalog offline check:</strong> Never trust random leave-one-out or 99-decoy benchmarks (ReDial &amp; Convergent Validity lessons).');
+        tests.push('<strong>Human-anchored check if using LLM judges:</strong> Adjust raw judge pass rates with Rogan–Gladen error bars on ≥150 human labels.');
+
+        document.getElementById('ad-out').innerHTML = `
+          <article class="card" style="border-top:3px solid #16a34a;">
+            <h3 style="margin:0;">What to Build</h3>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${use.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
+          </article>
+          <article class="card" style="border-top:3px solid #dc2626;">
+            <h3 style="margin:0;">Big-Tech Tricks to Skip</h3>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${skip.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('') || '<li>At hyperscaler scale with fast churn, most industrial patterns apply — still guard against codebook drift and feedback loops.</li>'}</ul>
+          </article>
+          <article class="card" style="border-top:3px solid #1d4ed8;">
+            <h3 style="margin:0;">First Tests Before Launch</h3>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${tests.slice(0,4).map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
+            <div class="meta" style="margin-top:auto;"><a href="labs.html">Try these limits in the 6 Live Toy Experiments →</a></div>
+          </article>
+        `;
+      }
+      ['ad-cat','ad-churn','ad-lat','ad-sup','ad-team'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+      render();
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

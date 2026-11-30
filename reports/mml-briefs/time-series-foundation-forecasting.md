@@ -5,9 +5,9 @@
 ## Provenance
 
 - **Source:** `reports/pillars/time-series-spatiotemporal-anomaly.md`
-- **SHA-256:** `7b4676e93e21638dbcf31f00372c1e64371065eeb7e5e8864fb9ced15c495fa8`
+- **SHA-256:** `d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22`
 - **Inspection scope:** `selected_sections_read`
-- **Sections inspected:** Pillar overview and 'Time-Series Foundation Models & Forecasting' section in reports/pillars/time-series-spatiotemporal-anomaly.md (281 records, Plateauing, Academia-Led).
+- **Sections inspected:** Pillar overview and 'Time-Series Foundation Models & Forecasting' section in reports/pillars/time-series-spatiotemporal-anomaly.md (282 records, Plateauing, Academia-Led).
 
 ## 5-Rung Why-Ladder
 
@@ -49,7 +49,7 @@
 
 ### Supported Evidence (Pinned to Source)
 
-- Unified 2022–2026 atlas counts for Time-Series Foundation Models & Forecasting: 281 records (265 academia, 5 industry track, 11 industrial lab, 0 engineering blog); share shifted from 4.67% (2022–23) to 3.59% (2025–26) (0.77x velocity, 5.7% industry share, Plateauing, Academia-Led).
+- Unified 2022–2026 atlas counts for Time-Series Foundation Models & Forecasting: 282 records (265 academia, 5 industry track, 11 industrial lab, 1 engineering blog); share shifted from 4.67% (2022–23) to 3.57% (2025–26) (0.77x velocity, 6.0% industry share, Plateauing, Academia-Led).
 - Industrial-lab & industry-track exemplars in source dossier: Macro-Micro Collaborative Learning for Logical Data Center Microservice Indicators Forecasting (WWW 2026, deep_essay); Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Coverage Mapping using Dynamic Graph Attention Networks (WWW 2026, deep_essay); Aura: Universal Multi-dimensional Exogenous Integration for Aviation Time Series (KDD 2026, abstract).
 - Academic frontier exemplars in source dossier: QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting (WWW 2026, full_paper_review); Stationarity-Aware Retrieval-Augmented Time Series Forecasting (KDD 2026, full_paper_review); GFMixer: Decoupled Temporal Gradient and Fourier-Aware Attention for Time Series Forecasting (WWW 2026, deep_essay).
 

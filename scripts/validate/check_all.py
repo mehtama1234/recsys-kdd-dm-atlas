@@ -81,8 +81,16 @@ def main() -> None:
 
     # 3. Validate publish/ HTML pages, internal links, anchors, and zero external assets
     html_files = sorted(PUBLISH_DIR.rglob("*.html"))
-    if len(html_files) < 14:
-        errors.append(f"Expected >=14 HTML pages in publish/, found {len(html_files)}")
+    if len(html_files) < 19:
+        errors.append(f"Expected >=19 HTML pages in publish/, found {len(html_files)}")
+    for req_page in ("labs.html", "studio.html", "advisor.html", "radar.html", "mml.html", "mml-packets.json"):
+        if not (PUBLISH_DIR / req_page).exists():
+            errors.append(f"Missing required workshop deliverable: publish/{req_page}")
+    mml_bundle_path = PUBLISH_DIR / "mml-packets.json"
+    if mml_bundle_path.exists():
+        bundle = json.loads(mml_bundle_path.read_text(encoding="utf-8"))
+        if len(bundle) < 86:
+            errors.append(f"publish/mml-packets.json has {len(bundle)} packets < 86")
 
     ids_by_file: dict[Path, set[str]] = {}
     parsed_links: list[tuple[Path, str]] = []
