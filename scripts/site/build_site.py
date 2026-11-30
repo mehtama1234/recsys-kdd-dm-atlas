@@ -10,12 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import workshop_pages as WP
+import extra_pages as EP
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
 TRENDS_PATH = ROOT / "data" / "trends.json"
 DOSSIERS_PATH = ROOT / "data" / "dossiers.json"
 RADAR_PATH = ROOT / "data" / "radar.json"
+PROOFS_PATH = ROOT / "data" / "proofs.json"
+CROSS_FIELD_PATH = ROOT / "data" / "cross_field.json"
 COVERAGE_PATH = ROOT / "audits" / "coverage.json"
 ONT_AUDIT_PATH = ROOT / "audits" / "ontology_coverage.json"
 PACKETS_DIR = ROOT / "packets"
@@ -268,10 +271,13 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
         ("index.html", "Landscape", "index"),
         ("trends.html", "Trends", "trends"),
         ("mml.html", "86 Guides", "mml"),
-        ("labs.html", "6 Live Labs", "labs"),
-        ("studio.html", "Practice & Review", "studio"),
-        ("advisor.html", "What to Build?", "advisor"),
-        ("radar.html", "Weekly Radar", "radar"),
+        ("labs.html", "6 Labs", "labs"),
+        ("compare.html", "Compare", "compare"),
+        ("tracks.html", "Tracks", "tracks"),
+        ("studio.html", "Practice", "studio"),
+        ("advisor.html", "Build Picker", "advisor"),
+        ("radar.html", "Radar", "radar"),
+        ("hub.html", "AI Hub", "hub"),
         ("industry.html", "Industry", "industry"),
         ("explorer.html", "Explorer", "explorer"),
         ("methodology.html", "Bounds", "methodology"),
@@ -916,6 +922,8 @@ def main() -> None:
                 paper_packets.append(json.loads(pf.read_text(encoding="utf-8")))
 
     radar = json.loads(RADAR_PATH.read_text(encoding="utf-8")) if RADAR_PATH.exists() else {}
+    proofs = json.loads(PROOFS_PATH.read_text(encoding="utf-8")) if PROOFS_PATH.exists() else {}
+    cross_field = json.loads(CROSS_FIELD_PATH.read_text(encoding="utf-8")) if CROSS_FIELD_PATH.exists() else {}
 
     PUBLISH_DIR.mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / "pillars").mkdir(parents=True, exist_ok=True)
@@ -925,10 +933,13 @@ def main() -> None:
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")
     (PUBLISH_DIR / "mml.html").write_text(build_mml_index(trends, packets, system_packets, paper_packets), encoding="utf-8")
-    (PUBLISH_DIR / "labs.html").write_text(WP.build_labs_page(page_shell, esc), encoding="utf-8")
+    (PUBLISH_DIR / "labs.html").write_text(WP.build_labs_page(page_shell, esc, proofs), encoding="utf-8")
+    (PUBLISH_DIR / "compare.html").write_text(EP.build_compare_page(page_shell, esc), encoding="utf-8")
+    (PUBLISH_DIR / "tracks.html").write_text(EP.build_tracks_page(page_shell, esc), encoding="utf-8")
     (PUBLISH_DIR / "studio.html").write_text(WP.build_studio_page(page_shell, esc), encoding="utf-8")
     (PUBLISH_DIR / "advisor.html").write_text(WP.build_advisor_page(page_shell, esc), encoding="utf-8")
     (PUBLISH_DIR / "radar.html").write_text(WP.build_radar_page(page_shell, esc, radar), encoding="utf-8")
+    (PUBLISH_DIR / "hub.html").write_text(EP.build_hub_page(page_shell, esc, cross_field), encoding="utf-8")
     (PUBLISH_DIR / "industry.html").write_text(build_industry(trends, records), encoding="utf-8")
     (PUBLISH_DIR / "explorer.html").write_text(build_explorer(trends), encoding="utf-8")
     (PUBLISH_DIR / "methodology.html").write_text(build_methodology(trends, coverage, ont), encoding="utf-8")

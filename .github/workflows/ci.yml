@@ -31,8 +31,9 @@ jobs:
           python3 scripts/ingest/fetch_industrial_labs.py
           python3 scripts/classify/assign_ontology.py
 
-      - name: Recompute trends, dossiers, radar, MML SHA-256 sync, and static site
+      - name: Recompute proofs, trends, dossiers, radar, MML SHA-256 sync, and static site
         run: |
+          python3 scripts/proofs/run_all_proofs.py
           python3 scripts/analyze/compute_trends.py
           python3 scripts/analyze/build_dossiers.py
           python3 scripts/analyze/build_radar.py

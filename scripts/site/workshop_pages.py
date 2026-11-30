@@ -10,10 +10,31 @@ from __future__ import annotations
 from typing import Callable
 
 
-def build_labs_page(page_shell: Callable, esc: Callable) -> str:
+def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = None) -> str:
+    proof_rows = "".join(
+        f"""
+        <tr>
+          <td><strong>{esc(p['title'])}</strong><div class="badge-row" style="margin-top:0.25rem;"><span class="badge scaling">{esc(p['limit'])}</span></div></td>
+          <td>{esc(p['takeaway'])}</td>
+          <td><code>{esc(p['command'])}</code></td>
+        </tr>
+        """
+        for p in ((proofs or {}).get("proofs") or [])
+    )
+    proof_section = f"""
+    <h2>Real Measured Python Proof Pack (Zero-GPU, CI-Verified)</h2>
+    <p class="lead">Every interactive toy experiment above is also backed by a real, deterministic Python simulation run on every push in GitHub Actions (<code>python3 scripts/proofs/run_all_proofs.py</code>):</p>
+    <div class="table-wrap" style="margin-bottom:2rem;">
+      <table>
+        <thead><tr><th>Runnable Experiment &amp; Limit</th><th>Measured Output (Seed 42)</th><th>Reproduce Locally</th></tr></thead>
+        <tbody>{proof_rows}</tbody>
+      </table>
+    </div>
+    """ if proof_rows else ""
+
     body = """
-    <h1>6 Live Toy Experiments (Play With the 6 Fundamental Limits)</h1>
-    <p class="lead">Move the sliders to see each fundamental limit in action — no server, no GPU, pure deterministic math right in your browser.</p>
+    <h1>6 Live Toy Experiments &amp; Runnable Python Proof Pack</h1>
+    <p class="lead">Move the sliders to play with each of the 6 fundamental limits right in your browser, or scroll down to inspect the real measured Python simulation outputs verified in CI.</p>
 
     <div class="grid-2">
       <!-- LAB 1: INFORMATION -->
@@ -297,7 +318,7 @@ def build_labs_page(page_shell: Callable, esc: Callable) -> str:
     })();
     </script>
     """
-    return page_shell("6 Live Toy Experiments", "labs", body)
+    return page_shell("6 Live Toy Experiments & Proof Pack", "labs", body + proof_section)
 
 
 def build_studio_page(page_shell: Callable, esc: Callable) -> str:

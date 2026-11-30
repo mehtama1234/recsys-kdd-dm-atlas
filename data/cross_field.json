@@ -1,0 +1,110 @@
+{
+  "ecosystems": [
+    {
+      "field": "RecSys · KDD · Data Mining (Unified Hub)",
+      "repo": "mehtama1234/recsys-kdd-dm-atlas",
+      "url": "https://mehtama1234.github.io/recsys-kdd-dm-atlas/",
+      "venues": "RecSys, KDD, WWW, WSDM, SIGIR, CIKM, ICDM, UMAP, ECML-PKDD, ECIR, CHI, SDM, FAccT + Industrial Labs",
+      "scale": "7,867 records · 86 MML guides · 6 runnable proofs · weekly RSS radar",
+      "key_ideas": ["Generative RecSys & Semantic IDs", "Multi-stage cascade calibration", "Continuous retraining loops", "Switchback marketplace A/B", "Rogan-Gladen LLM judges"]
+    },
+    {
+      "field": "Data Mining & Web/IR 2026 (Deep Essays)",
+      "repo": "mehtama1234/data-mining-conferences-2026",
+      "url": "https://mehtama1234.github.io/data-mining-conferences-2026/",
+      "venues": "WWW, WSDM, SIGIR, KDD",
+      "scale": "1,802 ingested papers · 1,537 10-part deep essays · 11 math concepts",
+      "key_ideas": ["Six-stage field journey", "RAG & hybrid search", "Graph learning", "Plain-language course spine"]
+    },
+    {
+      "field": "Computer Vision (CVPR 2026)",
+      "repo": "mehtama1234/cvpr-2026-site",
+      "url": "https://mehtama1234.github.io/cvpr-2026-site/",
+      "venues": "CVPR 2026 (+ ICCV / ECCV in cv-conference-analysis)",
+      "scale": "404 generated site pages",
+      "key_ideas": ["Vision-language foundation models", "Diffusion & flow matching", "3D Gaussian splatting", "Multimodal visual tokenizers"]
+    },
+    {
+      "field": "Computer Graphics (SIGGRAPH 2026)",
+      "repo": "mehtama1234/siggraph-2026-analysis",
+      "url": "https://mehtama1234.github.io/siggraph-2026-analysis/",
+      "venues": "SIGGRAPH 2026",
+      "scale": "29 analysis pages",
+      "key_ideas": ["Neural rendering & radiance fields", "Physics-aware simulation", "Real-time GPU kernels", "Differentiable geometry"]
+    },
+    {
+      "field": "Speech & Audio (2026)",
+      "repo": "mehtama1234/speech-conferences-2026",
+      "url": "https://mehtama1234.github.io/speech-conferences-2026/",
+      "venues": "ICASSP, Interspeech, ASRU",
+      "scale": "44 site pages",
+      "key_ideas": ["Discrete neural audio codecs (RVQ)", "Streaming low-latency synthesis", "Spoken dialogue agents", "Hallucination & alignment"]
+    },
+    {
+      "field": "Robotics (ICRA + IROS 2025)",
+      "repo": "mehtama1234/robotics-2025-site",
+      "url": "https://mehtama1234.github.io/robotics-2025-site/",
+      "venues": "ICRA 2025, IROS 2025",
+      "scale": "4,551 generated pages",
+      "key_ideas": ["Vision-language-action (VLA) models", "Sim-to-real transfer & world models", "Diffusion policies", "Real-time edge control loops"]
+    },
+    {
+      "field": "General ML Conference Hub",
+      "repo": "mehtama1234/conference-publications-pages",
+      "url": "https://mehtama1234.github.io/conference-publications-pages/",
+      "venues": "NeurIPS, ICML, ICLR",
+      "scale": "73 atlas pages",
+      "key_ideas": ["Scaling laws & post-training", "Reasoning & agents", "Safety & evaluation", "Data systems"]
+    }
+  ],
+  "cross_field_transfers": [
+    {
+      "idea": "Hierarchical Discrete Tokens (RVQ / Semantic IDs)",
+      "limit": "information",
+      "origin": "Speech (SoundStream / EnCodec RVQ) & Vision (VQ-VAE)",
+      "recsys_kdd": "Google TIGER, Kuaishou OneRec, FORGE, DIGER — shared item prefixes solve cold-start ID sparsity",
+      "other_fields": "Robotics action tokenization (VLA), Speech audio tokens, Multimodal VQ codebooks",
+      "shared_failure": "Codebook collapse and drift when the underlying domain distribution shifts."
+    },
+    {
+      "idea": "Predictable Compute Scaling Laws",
+      "limit": "boundary_constraint",
+      "origin": "General ML / LLMs (NeurIPS / ICML)",
+      "recsys_kdd": "Meta HSTU & ULTRA-HSTU, Meituan MTGR — moving from memory-bound DLRM tables to compute-scalable sequence layers",
+      "other_fields": "Vision DiT scaling (CVPR), Speech foundation models, VLA robotics scaling",
+      "shared_failure": "Offline loss keeps improving even when downstream real-world utility or serving economics plateau."
+    },
+    {
+      "idea": "Diffusion & Flow-Matching Trajectory Planning",
+      "limit": "boundary_constraint",
+      "origin": "Computer Vision & Graphics (CVPR / SIGGRAPH)",
+      "recsys_kdd": "Alibaba AIGB generative auto-bidding & multi-interest diffusion retrieval",
+      "other_fields": "Robotics Diffusion Policy (ICRA/IROS), Speech audio synthesis",
+      "shared_failure": "Multi-step denoising latency vs. strict millisecond control/serving deadlines."
+    },
+    {
+      "idea": "Sim-to-Real Simulators & World Models",
+      "limit": "information",
+      "origin": "Robotics (ICRA/IROS) & Graphics (SIGGRAPH)",
+      "recsys_kdd": "LLM User Simulators & Synthetic Eval environments for multi-turn search/recsys",
+      "other_fields": "Autonomous driving & manipulation physics simulators",
+      "shared_failure": "Policies overfit simulator quirks (e.g., overly patient simulated users or simplified friction) and fail live."
+    },
+    {
+      "idea": "Multimodal Vision-Language Grounding",
+      "limit": "information",
+      "origin": "Computer Vision (CVPR) & General ML",
+      "recsys_kdd": "Pinterest PinSage/VLM, Amazon Rufus hybrid catalog RAG, multimodal feed encoders",
+      "other_fields": "Robotics VLA perception, Graphics text-to-3D, Speech-vision grounding",
+      "shared_failure": "Fluent cross-modal hallucination when visual/spec evidence is missing or noisy."
+    },
+    {
+      "idea": "Hardware-Aware Low-Latency Serving & Quantization",
+      "limit": "waiting_or_movement",
+      "origin": "Graphics GPU Kernels (SIGGRAPH) & Edge Robotics",
+      "recsys_kdd": "NVIDIA Merlin/HugeCTR, OD-LLM compression, FORGE 200ms async caching, eBPF QoS",
+      "other_fields": "Real-time neural rendering (SIGGRAPH), on-device speech ASR, 50Hz robot control loops",
+      "shared_failure": "Compression preserves average benchmarks while quietly breaking rare tail or safety-critical edge cases."
+    }
+  ]
+}

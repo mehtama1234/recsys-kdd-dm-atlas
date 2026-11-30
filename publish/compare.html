@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Any Two — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends</a><a href="mml.html" class="">86 Guides</a><a href="labs.html" class="">6 Labs</a><a href="compare.html" class="active">Compare</a><a href="tracks.html" class="">Tracks</a><a href="studio.html" class="">Practice</a><a href="advisor.html" class="">Build Picker</a><a href="radar.html" class="">Radar</a><a href="hub.html" class="">AI Hub</a><a href="industry.html" class="">Industry</a><a href="explorer.html" class="">Explorer</a><a href="methodology.html" class="">Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>Compare Any Two Systems, Papers, or Subthemes</h1>
+    <p class="lead">Pick any two of the <strong>86 validated guides</strong> side by side to compare what changed, which fundamental limit they hit, reported outcomes, and where each one breaks.</p>
+
+    <div class="badge-row" style="margin-bottom:0.9rem;">
+      <span class="meta" style="font-weight:700;">Quick comparisons:</span>
+      <button type="button" class="badge preset-btn" data-a="deployed_system:meta-hstu" data-b="deployed_system:kuaishou-onerec" style="cursor:pointer;">Meta HSTU vs. Kuaishou OneRec</button>
+      <button type="button" class="badge preset-btn" data-a="deployed_system:meituan-mtgr" data-b="deployed_system:meta-hstu" style="cursor:pointer;">Meituan MTGR vs. Meta HSTU</button>
+      <button type="button" class="badge preset-btn" data-a="deployed_system:google-tiger" data-b="deployed_system:bytedance-monolith" style="cursor:pointer;">Google TIGER vs. ByteDance Monolith</button>
+      <button type="button" class="badge preset-btn" data-a="research_paper:judge-reporting" data-b="research_paper:true" style="cursor:pointer;">Judge Reporting vs. TRUE</button>
+      <button type="button" class="badge preset-btn" data-a="deployed_system:doordash-uber-marketplace" data-b="deployed_system:airbnb-search-ranking" style="cursor:pointer;">DoorDash/Uber vs. Airbnb</button>
+    </div>
+
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+      <label class="meta">Item A<br><select id="cmp-a" style="width:100%;margin-top:0.25rem;"></select></label>
+      <label class="meta">Item B<br><select id="cmp-b" style="width:100%;margin-top:0.25rem;"></select></label>
+    </div>
+
+    <div class="table-wrap" id="cmp-table">
+      <div class="meta">Loading 86 guides...</div>
+    </div>
+
+    <script>
+    (async function(){
+      const packets = await (await fetch('mml-packets.json')).json();
+      const selA = document.getElementById('cmp-a'), selB = document.getElementById('cmp-b'), out = document.getElementById('cmp-table');
+      function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+      const kindLabel = {conference_topic:'Subtheme', deployed_system:'Deployed System', research_paper:'Full Paper'};
+      const opts = packets.map(p => `<option value="${esc(p.id)}">[${kindLabel[p.kind]||p.kind}] ${esc(p.title)}</option>`).join('');
+      selA.innerHTML = opts; selB.innerHTML = opts;
+      selA.value = 'deployed_system:meta-hstu';
+      selB.value = 'deployed_system:kuaishou-onerec';
+
+      function render(){
+        const a = packets.find(p => p.id === selA.value) || packets[0];
+        const b = packets.find(p => p.id === selB.value) || packets[1];
+        const rows = [
+          ['Type', kindLabel[a.kind]||a.kind, kindLabel[b.kind]||b.kind],
+          ['Fundamental Limit', `<code>${esc(a.why_ladder.fundamental_limit)}</code>`, `<code>${esc(b.why_ladder.fundamental_limit)}</code>`],
+          ['Everyday Question', esc(a.mml.layer_1.question_and_purpose), esc(b.mml.layer_1.question_and_purpose)],
+          ['Plain Answer (Layer 1)', esc(a.mml.layer_1.layer_1_plain_answer), esc(b.mml.layer_1.layer_1_plain_answer)],
+          ['When It Changes', esc(a.mml.layer_1.answer_changing_condition), esc(b.mml.layer_1.answer_changing_condition)],
+          ['1. What Changed', esc(a.why_ladder.what_changed), esc(b.why_ladder.what_changed)],
+          ['2. Why It Helps', esc(a.why_ladder.why_it_helps), esc(b.why_ladder.why_it_helps)],
+          ['4. Simple Picture', esc(a.why_ladder.simple_picture), esc(b.why_ladder.simple_picture)],
+          ['5. Disproof Test', esc(a.why_ladder.disproof_test), esc(b.why_ladder.disproof_test)],
+          ['Reported Evidence', (a.mml.layer_3.evidence.supported_claims||[]).map(x=>`• ${esc(x)}`).join('<br>'), (b.mml.layer_3.evidence.supported_claims||[]).map(x=>`• ${esc(x)}`).join('<br>')],
+          ['Known Limits', (a.mml.layer_3.evidence.boundaries_and_limits||[]).map(x=>`• ${esc(x)}`).join('<br>'), (b.mml.layer_3.evidence.boundaries_and_limits||[]).map(x=>`• ${esc(x)}`).join('<br>')],
+        ];
+        out.innerHTML = `<table>
+          <thead><tr><th style="width:18%;">Dimension</th><th style="width:41%;">${esc(a.title)}</th><th style="width:41%;">${esc(b.title)}</th></tr></thead>
+          <tbody>${rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
+        </table>`;
+      }
+      selA.addEventListener('change', render);
+      selB.addEventListener('change', render);
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+        selA.value = btn.dataset.a; selB.value = btn.dataset.b; render();
+      }));
+      render();
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>
