@@ -1,0 +1,69 @@
+{
+  "baseline_source": "export.arxiv.org (cs.IR, cs.LG, cs.SI, cs.DB)",
+  "years_fetched": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "venues_fetched": [
+    "RecSys",
+    "KDD",
+    "WWW",
+    "WSDM",
+    "SIGIR",
+    "CIKM",
+    "ICDM"
+  ],
+  "max_per_venue_year": 60,
+  "deduplicated_baseline_records": 1362,
+  "by_year": {
+    "2022": 340,
+    "2023": 344,
+    "2024": 331,
+    "2025": 347
+  },
+  "by_venue": {
+    "KDD": 238,
+    "SIGIR": 238,
+    "CIKM": 238,
+    "RecSys": 235,
+    "WSDM": 180,
+    "ICDM": 179,
+    "WWW": 54
+  },
+  "buckets": {
+    "RecSys-2022": 55,
+    "RecSys-2023": 60,
+    "RecSys-2024": 60,
+    "RecSys-2025": 60,
+    "KDD-2022": 60,
+    "KDD-2023": 60,
+    "KDD-2024": 60,
+    "KDD-2025": 60,
+    "WWW-2022": 20,
+    "WWW-2023": 8,
+    "WWW-2024": 19,
+    "WWW-2025": 9,
+    "WSDM-2022": 44,
+    "WSDM-2023": 58,
+    "WSDM-2024": 43,
+    "WSDM-2025": 42,
+    "SIGIR-2022": 60,
+    "SIGIR-2023": 60,
+    "SIGIR-2024": 60,
+    "SIGIR-2025": 60,
+    "CIKM-2022": 60,
+    "CIKM-2023": 60,
+    "CIKM-2024": 60,
+    "CIKM-2025": 60,
+    "ICDM-2022": 45,
+    "ICDM-2023": 41,
+    "ICDM-2024": 34,
+    "ICDM-2025": 60
+  },
+  "notes": [
+    "DBLP (HTTP 202) and OpenAlex/Crossref/Semantic Scholar (HTTP 429) were rate-limited from the build environment; export.arxiv.org provided clean open 2022-2025 baselines.",
+    "2022-2025 records represent arXiv-indexed venue baselines (capped at 60/venue/year) used for share-of-corpus trend trajectories rather than exhaustive proceedings censuses."
+  ]
+}

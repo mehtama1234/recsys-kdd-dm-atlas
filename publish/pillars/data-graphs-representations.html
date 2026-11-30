@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, Graphs &amp; Representations — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Data, Graphs &amp; Representations</h1>
+    <p class="lead">How structured entities, graphs, knowledge bases, tables, and multimodal signals are represented as learnable structures.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">1,307 total records</span>
+      <span class="badge">Mature (0.86x)</span>
+      <span class="badge">Co-Evolving (10.6% industry)</span>
+    </div>
+    <h2>Subthemes (6)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#graph-foundation-models"><strong>Graph Foundation Models</strong></a></td>
+              <td class="num">29</td>
+              <td class="num">0.29% → 0.36%</td>
+              <td class="num">1.21x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,14.0 29.5,14.0 55.0,4.0 80.5,8.8 106.0,12.3"/><circle cx="106.0" cy="12.3" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">3.4%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#knowledge-graphs-reasoning"><strong>Knowledge Graphs &amp; Reasoning</strong></a></td>
+              <td class="num">115</td>
+              <td class="num">1.75% → 1.5%</td>
+              <td class="num">0.86x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,13.7 29.5,9.8 55.0,18.5 80.5,4.0 106.0,15.9"/><circle cx="106.0" cy="15.9" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">4.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#heterogeneous-dynamic-graphs"><strong>Heterogeneous &amp; Dynamic Graphs</strong></a></td>
+              <td class="num">640</td>
+              <td class="num">9.93% → 8.28%</td>
+              <td class="num">0.83x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,7.0 29.5,12.3 55.0,16.7 80.5,4.0 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">8.6%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#tabular-learning-foundation-models"><strong>Tabular Learning &amp; Foundation Models</strong></a></td>
+              <td class="num">81</td>
+              <td class="num">2.04% → 0.88%</td>
+              <td class="num">0.44x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,4.0 29.5,16.1 55.0,12.2 80.5,16.0 106.0,18.6"/><circle cx="106.0" cy="18.6" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">19.8%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#entity-resolution-data-quality"><strong>Entity Resolution &amp; Data Quality</strong></a></td>
+              <td class="num">55</td>
+              <td class="num">1.46% → 0.64%</td>
+              <td class="num">0.46x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,18.4 80.5,19.7 106.0,17.3"/><circle cx="106.0" cy="17.3" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">9.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#multimodal-cross-modal-representations"><strong>Multimodal &amp; Cross-Modal Representations</strong></a></td>
+              <td class="num">387</td>
+              <td class="num">4.09% → 5.26%</td>
+              <td class="num">1.28x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,7.4 29.5,9.8 55.0,15.2 80.5,5.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#2563eb"/></svg></td>
+              <td class="num">14.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="graph-foundation-models">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Graph Foundation Models</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Pre-trained or transferable graph neural architectures generalizing across tasks and graph domains.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,14.0 29.5,14.0 55.0,4.0 80.5,8.8 106.0,12.3"/><circle cx="106.0" cy="12.3" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">29 records</span>
+                <span class="badge">Mature (1.21x)</span>
+                <span class="badge">Academia-Led (3.4% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Neighbor-enhanced Graph Pre-training and Prompt Learning Framework for Fraud Detection</strong></div>
+                  <div class="meta">CIKM 2025 · Tencent · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Text-attributed Graph Condensation via Text Selection and Attribute Matching</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Compress both the text and connections by picking key text pieces and matching similar connections, shrinking datasets to 1% size without losing learning accuracy.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Towards Graph Foundation Model: Node Feature Transfer Invariant Modeling on General Graphs</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> They identified what stays the same about node features across all graphs and trained a foundation model that transforms any graph into a shared format for knowledge transfer.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>ParaFormer: A Generalized PageRank Graph Transformer for Graph Representation Learning</strong></div>
+                  <div class="meta">WSDM 2025 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Dynamic Graph Transformer with Correlated Spatial-Temporal Positional Encoding</strong></div>
+                  <div class="meta">WSDM 2024 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="knowledge-graphs-reasoning">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Knowledge Graphs &amp; Reasoning</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Knowledge graph completion, multi-hop reasoning, schema induction, and KG-grounded inference.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,13.7 29.5,9.8 55.0,18.5 80.5,4.0 106.0,15.9"/><circle cx="106.0" cy="15.9" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">115 records</span>
+                <span class="badge">Mature (0.86x)</span>
+                <span class="badge">Academia-Led (4.3% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings</strong></div>
+                  <div class="meta">KDD 2026 · Amazon, Meituan · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is accurate prediction of enzyme-substrate interactions for new reactions. Metabolic engineers can screen computationally-predicted pairs before expensive wet-lab experiments, prioritizing high-confidence candidates and reducing costs. This accelera</div><div class='meta'><strong>Limits:</strong> The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The </div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations</strong></div>
+                  <div class="meta">KDD 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Knowledge Graph-Enhanced Long-CoT for Complex Biomolecular Reasoning</strong></div>
+                  <div class="meta">KDD 2026 · Alibaba · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>GOProteinGNN: Leveraging Protein Knowledge Graphs for Protein Representation Learning</strong></div>
+                  <div class="meta">CIKM 2025 · Meta · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>CompTox Ontology: Leveraging Knowledge Graphs for PFAS Monitoring and Decision-Making</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a structured catalog of these chemicals with their properties, names in multiple languages, and links to safety data so anyone can search and compare.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>DSTAG: A Semantic Tag-Enhanced Dual-Graph Convolutional Network for Temporal Knowledge Graph Completion</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Add descriptive labels to facts using an AI system that reads text, then build a double system—one tracks how relations change, and feeds that into another that tracks how items change, together.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>OntoEL: Neuro-Symbolic Biomedical Entity Linking with Differentiable Fuzzy EL&amp;#8869; Reasoning</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Add medical rules into the AI&#x27;s thinking so it can say &#x27;No, that&#x27;s the wrong disease&#x27; when similar words could match multiple diseases.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>SSR: Structured Subgraph Retrieval for Temporal Knowledge Graph Question Answering with LLMs</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Parse what time span the question covers, extract a small structured subgraph of only relevant facts with their dates, then feed that cleaner input to the AI.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="heterogeneous-dynamic-graphs">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Heterogeneous &amp; Dynamic Graphs</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Graph mining, GNNs, hypergraphs, clustering, and representation learning on evolving or multi-typed networks.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,7.0 29.5,12.3 55.0,16.7 80.5,4.0 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">640 records</span>
+                <span class="badge">Mature (0.83x)</span>
+                <span class="badge">Academia-Led (8.6% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>IACLR: Intention Alignment via Contrastive Learning for Bipartite Graph Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a recommender that is less dependent on direct observed edges. The abstract reports that IACLR outperforms strong graph-based methods on benchmark datasets including Amazon-books and Yelp, and presents the method as useful for academic paper reco</div><div class='meta'><strong>Limits:</strong> Several assumptions must hold. The added intent nodes must correspond to real shared behavioral or semantic patterns, not just convenient clusters created by the training process. The multiple data views must preserve th</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>DIGEST: Dynamic Graph Refinement with Dual Contrastive Semantic Transfer for Multimodal Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is more accurate recommendations because the system uses multiple information sources while filtering out noise. For an e-commerce platform, this means users see items they are more likely to purchase. The system is also more robust to sparse intera</div><div class='meta'><strong>Limits:</strong> The method assumes that noisy edges can be identified by whether they lead to prediction errors; if an edge is noisy but still leads to correct predictions, it will not be downweighted. The approach assumes that interact</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Pre-training Language Model for Friend Recommendation: A Case Study of Large Social Graph</strong></div>
+                  <div class="meta">WSDM 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a friend recommendation system that can use richer evidence inside a massive social network while staying close to production needs. The abstract says the model captures both local structure and semantic content within second-degree connections, </div><div class='meta'><strong>Limits:</strong> The abstract leaves several assumptions open. It does not specify which PYMK features are used, how candidates are sampled, what labels define successful training, or how much of the gain comes from semantic content vers</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Advanced Global Wildfire Activity Modeling with Hierarchical Graph ODE</strong></div>
+                  <div class="meta">KDD 2026 · Tencent · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is fire forecasting systems that can predict regional fire seasons two to three months ahead, long enough for resource mobilization. Fire agencies can position firefighting resources before fire season peaks. Governments can issue public warnings an</div><div class='meta'><strong>Limits:</strong> The method assumes that fires follow predictable atmospheric patterns and are not substantially driven by unobserved variables like arson or logging. The paper is tested on the SeasFire Cube dataset; generalization to re</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>TDHGNN: A Temporal Directed Hypergraph Neural Network for Bitcoin Fraud Detection</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a system that learns patterns from how accounts interact over time, treating each interaction as part of a larger web of connections.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Heterophily-Agnostic Hypergraph Neural Networks with Riemannian Local Exchanger</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use curved geometry to let the system adjust its learning method depending on the local area, working equally well whether similar or dissimilar things sit next to each other.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Invariant Learning on Heterogeneous Graphs via Subgraph Environment Inference</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Spot hidden sub-patterns within the graph that cause false correlations, then blend multiple experts to find rules that hold true across different situations and data sources.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>GNN-based Anchor Embedding for Efficient Subgraph Retrieval</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Pre-index small pattern pieces offline, use AI to score candidates, then grow matches incrementally—trading storage for speed.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="tabular-learning-foundation-models">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Tabular Learning &amp; Foundation Models</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Supervised, in-context, and foundation models for structured relational and tabular datasets.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,4.0 29.5,16.1 55.0,12.2 80.5,16.0 106.0,18.6"/><circle cx="106.0" cy="18.6" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">81 records</span>
+                <span class="badge plateau">Plateauing (0.44x)</span>
+                <span class="badge">Co-Evolving (19.8% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Deep Situation-Aware Interaction Network for Click-Through Rate Prediction</strong></div>
+                  <div class="meta">arXiv 2026 · Meituan · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Topology-Masked Unified Backbone for Joint Feature Interaction and Multi-Domain Sequence Modeling</strong></div>
+                  <div class="meta">arXiv 2026 · Tencent · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>UniCon: A Unified Context-Centric Modeling Paradigm for CTR Prediction</strong></div>
+                  <div class="meta">arXiv 2026 · Meituan · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Modeling Long-term User Behaviors with Diffusion-driven Multi-interest Network for CTR Prediction</strong></div>
+                  <div class="meta">RecSys 2025 · Meituan · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>MultiTab: A Comprehensive Benchmark Suite for Multi-Dimensional Evaluation in Tabular Domains</strong></div>
+                  <div class="meta">KDD 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> MultiTab supports regime-aware benchmarking, with limits from data selection, preprocessing, heuristic subgroup thresholds, HPO choices, and model vintage. Appendix F acknowledges missing dimensions including temporal drift and label noise.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>HE-DeepFM: An FHE Inference System for CTR Prediction with Efficient FM Interactions</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use mathematical encryption so predictions happen on secret encrypted data, with no one able to read the user information—keeping both accuracy and privacy.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Multi-Branch Cooperation Networks for Enhanced Click-Through Rate Prediction in Large-Scale E-Commerce Search</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use multiple separate neural networks that each learn different patterns, then have them teach and correct each other to work together and predict clicks better.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>DGNet: Enhancing Parallel CTR Prediction Models via Decoupled Gated Network: Enhancing Parallel CTR Prediction Models via Decoupled Gated Network</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Give each model its own customized features and filter noise layer-by-layer, letting them capture different signals without interfering.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="entity-resolution-data-quality">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Entity Resolution &amp; Data Quality</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Data cleaning, deduplication, entity alignment, missing-data imputation, and dataset curation.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,18.4 80.5,19.7 106.0,17.3"/><circle cx="106.0" cy="17.3" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">55 records</span>
+                <span class="badge plateau">Plateauing (0.46x)</span>
+                <span class="badge">Academia-Led (9.1% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Shift-Resilient Diffusive Imputation for Variable Subset Forecasting</strong></div>
+                  <div class="meta">WWW 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a forecasting system that can operate when real web-scale data collection is incomplete and changing. The abstract reports experiments on four datasets and says SRDI outperforms existing methods. The practical capability is more specific than gen</div><div class='meta'><strong>Limits:</strong> The claims depend on the decomposition being meaningful: there must be some stable pattern to reuse and some variant pattern that can be learned from the available window. If every relationship among variables changes un</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>A Deployed Cohort-Aware Counterfactual Imputation Pipeline for Measuring Staggered Rollouts Under Extreme Seasonality: Evidence from Affirm&#x27;s BNPL Platform</strong></div>
+                  <div class="meta">KDD 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Causal Effect Estimation under Informative Censoring: A Multiple-Imputation Approach with Shadow Calibration</strong></div>
+                  <div class="meta">KDD 2026 · Alibaba · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>MUSTANG: Multi-Variable Spatio-Temporal Meta-Learning for Water Data Imputation</strong></div>
+                  <div class="meta">KDD 2026 · Meta · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Not All Imputations are Trustworthy: An Uncertainty-aware Multi-modal Entity Alignment Framework</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Estimate how trustworthy each guess is, then use that confidence to weight the guess—ignoring dubious guesses and trusting obvious ones when matching people.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>SynSym: A Synthetic Data Generation Framework for Psychiatric Symptom Identification</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use LLMs to generate synthetic training data with clinical plausibility: expand symptoms into sub-concepts, vary linguistic style, and respect co-occurrence patterns.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>FSDI: Frequency-Shaped Diffusion For Time-Series Imputation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Instead of injecting noise uniformly, we adjust the noise strength separately for each frequency so it matches how energy is actually distributed in the real data.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Tail-Aware Data Augmentation for Long-Tail Sequential Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Carefully add fake interactions for rare items that relate to popular ones, boosting tail learning while keeping the system good at popular picks.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="multimodal-cross-modal-representations">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Multimodal &amp; Cross-Modal Representations</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Joint text, image, video, audio, and structured-item encoders and contrastive alignment.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="4.0,7.4 29.5,9.8 55.0,15.2 80.5,5.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#2563eb"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">387 records</span>
+                <span class="badge scaling">Scaling / Productionizing (1.28x)</span>
+                <span class="badge">Co-Evolving (14.5% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>PinSage &amp; Visual-Language Multimodal Representation Learning at Pinterest</strong></div>
+                  <div class="meta">KDD 2024 · Pinterest · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Pinterest reported improved retrieval recall, cold-start coverage, and lower minimum detectable effects using VLM-augmented evaluation.</div><div class='meta'><strong>Limits:</strong> Embedding refresh cost and judge-calibration drift require periodic human-labeled anchor audits.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Structural and Disentangled Adaptation of Large Vision Language Models for Multimodal Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> On real recommendation benchmarks, the method improves hit rate (whether the correct item appears in the top-k results) by 6.15% and ranking quality (NDCG, discounted cumulative gain normalized) by 8.64% compared to baselines. On long-tail items—products with </div><div class='meta'><strong>Limits:</strong> The method assumes intra-modal structure is stable and predictive of ranking quality. If images and text communicate different signals (e.g., an image is misleading while text is accurate), using intra-modal structure as</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>1st Workshop on Applied AI and Multimodal Visualization Technologies (AAIMVT 2026)</strong></div>
+                  <div class="meta">WWW 2026 · Google · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a clearer research agenda for applied AI systems that must be used through the web and understood by humans. The abstract reports six concrete contribution areas: privacy-preserving speech synthesis, cybersecurity ontology visualization, harmful-</div><div class='meta'><strong>Limits:</strong> The abstract supports the workshop&#x27;s scope and examples, but it does not prove that any individual system is accurate, private, usable, or reliable in deployment. Because this is a workshop paper, many details remain out</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>An Interpretable Agentic Framework for Multimodal Hate Video Analysis with Explicit Evidence Attribution</strong></div>
+                  <div class="meta">WWW 2026 · Google · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a hateful-video analysis system whose output can be inspected. Instead of only returning a prediction, it can expose the objects, on-screen text, transcripts, toxicity cues, named entities, retrieved context, and cross-modal agreements or conflic</div><div class='meta'><strong>Limits:</strong> The approach assumes the extractors are reliable enough: object detection, on-screen text reading, speech transcription, toxicity scoring, named-entity extraction, and retrieval can all make mistakes. A fixed offline cor</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Label-Free Contrastive Learning for Open-World Multimodal Social Event Detection</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build stronger photo-text pairs from raw social media by describing what the photos show and what events they depict, then learn without labels.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Breaking Cross-modal Alignment in Embodied Intelligence: A Multimodal Adversarial Attack Framework for Vision-Language-Action Models</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Inject careful, hard-to-spot changes into images that break how the AI links vision to instructions, while keeping the tampering invisible to humans.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>MCRec: Few-Shot Multimodal Cover Recommendation via User Interest Profiles</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use vision and language systems together to understand what pictures appeal to each person, then pick covers that fit their taste.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Vistar: Enhancing the Perception Capability of LLMs under Imprecise IMU-Text Alignment</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use cross-modal contrastive learning (anchored by vision) offline, then retrieval-augmented generation online to bridge IMU and language.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Inference, Auctions, Ads &amp; Marketplaces — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Causal Inference, Auctions, Ads &amp; Marketplaces</h1>
+    <p class="lead">Decision-making under intervention, online advertising auctions, pricing, and marketplace equilibrium.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">475 total records</span>
+      <span class="badge scaling">Scaling / Productionizing (0.88x)</span>
+      <span class="badge industry">Industry-Led (23.4% industry)</span>
+    </div>
+    <h2>Subthemes (5)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#causal-discovery-uplift"><strong>Causal Discovery &amp; Uplift Modeling</strong></a></td>
+              <td class="num">116</td>
+              <td class="num">1.31% → 1.53%</td>
+              <td class="num">1.16x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,9.6 29.5,6.3 55.0,9.9 80.5,10.6 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#ca8a04"/></svg></td>
+              <td class="num">12.1%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#autobidding-pacing-ad-auctions"><strong>Autobidding, Pacing &amp; Ad Auctions</strong></a></td>
+              <td class="num">110</td>
+              <td class="num">1.17% → 1.42%</td>
+              <td class="num">1.2x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,4.0 29.5,21.2 55.0,9.0 80.5,10.5 106.0,10.1"/><circle cx="106.0" cy="10.1" r="2.6" fill="#ca8a04"/></svg></td>
+              <td class="num">36.4%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#two-sided-marketplaces-creator-economics"><strong>Two-Sided Marketplaces &amp; Creator Economics</strong></a></td>
+              <td class="num">75</td>
+              <td class="num">0.88% → 0.97%</td>
+              <td class="num">1.1x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,13.8 29.5,4.0 55.0,7.3 80.5,17.6 106.0,4.5"/><circle cx="106.0" cy="4.5" r="2.6" fill="#ca8a04"/></svg></td>
+              <td class="num">13.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#pricing-assortment-ecommerce"><strong>Pricing, Assortment &amp; E-Commerce Conversion</strong></a></td>
+              <td class="num">112</td>
+              <td class="num">1.9% → 1.3%</td>
+              <td class="num">0.69x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,7.7 29.5,10.2 55.0,4.0 80.5,13.0 106.0,13.8"/><circle cx="106.0" cy="13.8" r="2.6" fill="#ca8a04"/></svg></td>
+              <td class="num">28.6%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#reinforcement-learning-long-term-value"><strong>RL &amp; Long-Term Value Optimization</strong></a></td>
+              <td class="num">62</td>
+              <td class="num">1.46% → 0.68%</td>
+              <td class="num">0.48x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,10.8 80.5,15.5 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#ca8a04"/></svg></td>
+              <td class="num">24.2%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="causal-discovery-uplift">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Causal Discovery &amp; Uplift Modeling</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Estimating treatment effects, causal graphs, instrumental variables, and uplift targeting.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,9.6 29.5,6.3 55.0,9.9 80.5,10.6 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#ca8a04"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">116 records</span>
+                <span class="badge">Mature (1.16x)</span>
+                <span class="badge">Co-Evolving (12.1% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Optimizing Marketing Subsidies via Counterfactual Learning with Asymmetric Reward Function</strong></div>
+                  <div class="meta">SIGIR 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The practical benefit is higher profit from subsidy allocation. By optimizing for actual profit rather than treatment effect accuracy, companies allocate subsidies to the items where they move customer decisions most profitably. This reduces wasted subsidy on </div><div class='meta'><strong>Limits:</strong> The method assumes that historical subsidy allocations provide sufficient signal to estimate optimal subsidies, which may not hold if past policies were poorly designed. The asymmetric loss requires knowing profit margin</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>MCLMR: A Model-Agnostic Causal Learning Framework for Multi-Behavior Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a plug-in way to make existing multi-behavior recommenders less dependent on biased action logs. The abstract claims MCLMR can be integrated into various multi-behavior architectures, uses causal intervention for unbiased preference estimation, d</div><div class='meta'><strong>Limits:</strong> The abstract does not specify the exact causal graph, the intervention formula, the datasets, the target behaviors, or the size of the reported gains. The method depends on the causal assumptions being approximately righ</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>TRACE: A Conversational Framework for Sustainable Tourism Recommendation with Agentic Counterfactual Explanations</strong></div>
+                  <div class="meta">SIGIR 2026 · Google · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Users report higher satisfaction with their overall travel plans and report greater reflection on environmental impact of their choices. The system successfully recommends greener alternatives that users actually select at meaningful rates. Real deployment sho</div><div class='meta'><strong>Limits:</strong> The method assumes that users will reflect on sustainability and adjust their choices when alternatives are presented; some users may ignore sustainability entirely regardless. Counterfactual explanations are only useful</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Enhancing Multi-Valued Treatment Uplift Modeling with Knowledge Sharing and RCT Data</strong></div>
+                  <div class="meta">SIGIR 2026 · Kuaishou · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The system was deployed at Kuaishou, a major platform serving tens of millions of users. Large-scale online A/B tests showed consistent gains in personalized treatment decisions compared to baselines. This means the system can reliably identify, for each user,</div><div class='meta'><strong>Limits:</strong> The codebook representation might miss important user heterogeneity if codebook size is too small; if the codebook is too large, stability gains are lost. Cross-Treatment Self-Attention assumes treatments are related sem</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Counterfactual Augmented Causal Reasoning for Aspect-Based Sentiment Analysis</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> They create fake examples showing what happens if a shortcut word changes, then train the model to ignore those shortcuts.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Beyond Semantic Relevance: Counterfactual Risk Minimization for Robust Retrieval-Augmented Generation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Simulate user biases during training to teach the system what evidence actually convinces the AI to give the right answer despite biased prompts.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>From Sold-Out to Sales Uplift: Causal Inference for Intelligent Inventory Management on Online Travel Platforms</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use statistical causality math to predict which inventory additions would genuinely increase the platform&#x27;s total revenue, and check hotel acceptance odds and room scarcity before acting.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>To Search or Not to Search: Aligning the Decision Boundary of Deep Search Agents via Causal Intervention</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use logic to find when the agent&#x27;s stopping point is wrong, then retrain it to know the right moment to answer instead of searching more.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="autobidding-pacing-ad-auctions">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Autobidding, Pacing &amp; Ad Auctions</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad allocation.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,4.0 29.5,21.2 55.0,9.0 80.5,10.5 106.0,10.1"/><circle cx="106.0" cy="10.1" r="2.6" fill="#ca8a04"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">110 records</span>
+                <span class="badge scaling">Scaling / Productionizing (1.2x)</span>
+                <span class="badge industry">Industry-Led (36.4% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>AIGB / Generative Auto-Bidding in Online Advertising Auctions</strong></div>
+                  <div class="meta">NeurIPS 2024 · Alibaba · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Alibaba reported improved GMV and ROI constraint satisfaction in live e-commerce ad auctions.</div><div class='meta'><strong>Limits:</strong> Offline-to-online market equilibrium shifts when multiple advertisers adopt generative bidders simultaneously.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Generative Auto-Bidding with Unified Modeling and Exploration</strong></div>
+                  <div class="meta">SIGIR 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The concrete payoffs from this approach are measurable and significant. On standard benchmarks, this approach outperforms simpler alternatives. The improvements come from better structure handling and reasoning. Real deployments benefit from the system&#x27;s relia</div><div class='meta'><strong>Limits:</strong> This approach has limitations that should be understood. It assumes certain properties of input data that may not always hold. It depends on quality of structure and relationships being correctly extracted. If source inf</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Q-Regularized Generative Auto-Bidding: From Suboptimal Trajectories to Optimal Policies</strong></div>
+                  <div class="meta">KDD 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Advertisers can now optimize spending automatically, achieving better ROI without expensive manual bidding or extensive hyperparameter tuning. The system learns from historical data and safely explores better policies without deploying untested strategies to l</div><div class='meta'><strong>Limits:</strong> The paper assumes historical data contains diverse enough examples for Q-learning to generalize; if history is narrow, Q-estimates are unreliable. The Decision Transformer assumes sequential decision structure; some auct</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Beyond Single Slot: Joint Optimization for Multi-Slot Guaranteed Display Advertising</strong></div>
+                  <div class="meta">SIGIR 2026 · Meituan · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is twofold: platforms see higher revenue per page because slots are filled more efficiently without redundant duplicate exposure, and merchants see better contract fulfillment with predictable spread across pages and time. Users see fewer duplicate </div><div class='meta'><strong>Limits:</strong> The method assumes contract imbalance is mild—no single contract dominates all inventory—and that merchant scores are stable within a page view. If the merchant pool is very small or if contracts are extremely diverse in</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>TAR: Generative Auto-Bidding and Budget Pacing via Multi-Scale Trajectory Modeling</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Generate sequences of bids and budgets at coarse time scales where feedback is dense, then refine them at finer scales, so the AI learns from clear, timely signals and can make stable long-term plans.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>LBM: Hierarchical Large Auto-Bidding Model via Reasoning and Acting</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use an AI system that reads and writes language to think through the economics first, then make specific bid decisions, bringing human reasoning to automated auctions.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>AHBid: An Adaptable Hierarchical Bidding Framework for Cross-Channel Advertising</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a system that plans budget changes from historical patterns, then adjusts moment-by-moment when reality shifts from the plan.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>ZIPBid: Hierarchical Zero-shot Incremental Spend Planning for Auto-bidding</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Combined AI reading ad text and trends for daily budget plans with a real-time control system adjusting bids minute-by-minute.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="two-sided-marketplaces-creator-economics">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Two-Sided Marketplaces &amp; Creator Economics</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Matching supply and demand, creator incentives, ridesharing/delivery dispatch, and equilibrium.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,13.8 29.5,4.0 55.0,7.3 80.5,17.6 106.0,4.5"/><circle cx="106.0" cy="4.5" r="2.6" fill="#ca8a04"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">75 records</span>
+                <span class="badge">Mature (1.1x)</span>
+                <span class="badge">Co-Evolving (13.3% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Two-Sided Marketplace Ranking &amp; Real-Time Dispatch Optimization at DoorDash and Uber</strong></div>
+                  <div class="meta">KDD 2024 · DoorDash, Uber · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Reported reductions in late deliveries and interference bias compared to naive user-level randomization.</div><div class='meta'><strong>Limits:</strong> Switchback experiments have lower statistical power and require careful geographic/temporal clustering.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenue in Ranking-Dependent DeFi</strong></div>
+                  <div class="meta">WWW 2026 · Huawei · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The abstract presents LiquidityPool as a fund-aggregation protocol and reports a multi-leader/multi-follower game analysis, a critical asymmetry threshold, convergence toward concentration under the stated conditions, and validation with real Ethereum data. It</div><div class='meta'><strong>Limits:</strong> The available abstract does not provide the payoff equation, leader/follower timing, information assumptions, stability proof details, Ethereum sample period, pool fees, governance, withdrawal rules, or the definition of</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Quantum-Safe, Efficient, and AI-Enhanced Blockchains for the Web: A Cooperative Tutorial on Quantum Computing, Blockchain Applications, and Data Standards</strong></div>
+                  <div class="meta">WWW 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The abstract presents a cooperative tutorial and roadmap covering quantum computing, post-quantum and quantum-assisted cryptography, blockchain architecture, privacy, governance, and data standards. It also includes hands-on comparison of cloud quantum backend</div><div class='meta'><strong>Limits:</strong> The available abstract does not identify a selected post-quantum algorithm, formal threat model, migration schedule, benchmark workload, consensus design, or quantum-backend result. A quantum computer that demonstrates a</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Determinants and Effects of Buy Box Suppression on Amazon</strong></div>
+                  <div class="meta">WWW 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a clearer account of a marketplace control that was underexplored despite shaping most Amazon sales. The paper provides a high-frequency dataset and open-source collection code, so other researchers can inspect suppression rather than relying onl</div><div class='meta'><strong>Limits:</strong> The evidence is strong for the observed products, period, and measures, but it is not unlimited. The dataset covers 17,754 products over eight weeks in 2024, so rules could differ across categories, seasons, countries, o</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Alzo: Auto-Tuning with Reinforcement Learning for DAG-based Blockchains</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use trial-and-reward learning to automatically adjust the most critical settings in real time, watching performance at each stage to stay fast and stable under any load.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Decentralized Video Provenance at the Edge: Blockchain-Assisted Integrity for Security Camera Streams</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use blockchain—a tamper-proof ledger—to record when footage was captured and unchanged, making fake-detection possible without trusting one authority.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>ZABAPAD 2026: 1st Workshop on Zero-knowledge Proof and Blockchain for WEB 4.0: Advancing the Post-quantum and Decentralized Era</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> A workshop explores zero-knowledge proofs (ways to prove facts without showing the data) and blockchain for secure, decentralized identity.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>AbFlow: End-to-end Paratope-Centric Antibody Design by Interaction Enhanced Flow Matching</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use flow-matching with equivariant surface encoders to end-to-end design antibodies, leveraging antigen interaction data to refine CDR-H3 and global structure.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="pricing-assortment-ecommerce">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Pricing, Assortment &amp; E-Commerce Conversion</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Dynamic pricing, conversion modeling, demand forecasting, and e-commerce merchandising.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,7.7 29.5,10.2 55.0,4.0 80.5,13.0 106.0,13.8"/><circle cx="106.0" cy="13.8" r="2.6" fill="#ca8a04"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">112 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.69x)</span>
+                <span class="badge industry">Industry-Led (28.6% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity &amp; Marketplace Conversion</strong></div>
+                  <div class="meta">KDD 2024 · Airbnb · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Airbnb reported sustained booking conversion gains and higher trip-quality scores in live search.</div><div class='meta'><strong>Limits:</strong> Long booking-to-stay lag delays ground-truth satisfaction feedback by weeks or months.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Beyond Item-Level Prediction: Fine-Grained CVR Modeling with Price SKU in E-Commerce Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The abstract reports that PSKU4Rec reduces sparsity by six times, improves offline CVR accuracy and price consistency on Taobao App data, and passes online A/B testing. It also describes a PSKU-aware prediction network and an application module for estimated t</div><div class='meta'><strong>Limits:</strong> The abstract does not specify the price-grouping rule, feature set, dataset size, category breakdown, A/B sample size, or which outcome each online test measures. Grouping by price can discard size, color, bundle, brand,</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Cheaper is Better: A Discount-Aware Network for Conversion Rate Prediction in E-commerce Recommendation System</strong></div>
+                  <div class="meta">SIGIR 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is measured in improved conversion prediction: offline AUC improved by 1.61%, and in online A/B tests, the model achieved 3.63% improvement in post-click conversion rate and 2.23% improvement in Gross Merchandise Value. These improvements directly i</div><div class='meta'><strong>Limits:</strong> The method assumes Fourier decomposition accurately captures discount patterns, but if discount behavior is chaotic or driven by external shocks (e.g., competitor pricing), the frequency components may not generalize. Th</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>ChorusCVR: Chorus Supervision for Entire Space Post-Click Conversion Rate Modeling</strong></div>
+                  <div class="meta">WSDM 2026 · Kuaishou · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a CVR model that can be trained for the population it will actually score online, while using negative examples more carefully. Grounded in the abstract, ChorusCVR offers a debiased entire-space CVR approach and adds a Negative sample Discriminat</div><div class='meta'><strong>Limits:</strong> The abstract is truncated, so several details cannot be checked here: the exact auxiliary tasks, loss functions, datasets, and measured gains are not available in the input. The approach assumes the module can reliably d</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>MMRM: A Multiplex Multimodal Representation Model for Product Ranking in E-commerce Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a system that processes photos and text through one AI model using multiple learning tasks at once, so rankings improve without slowing down.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>TemporalExpertNet: Cross-Temporal Knowledge Reuse for Promotion-Aware CVR Prediction</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a model with stable parts and promotion-sensitive parts that adjust separately, then learn which parts to use for each sale period.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Using Brand Knowledge Bases and LLM Agents to Enhance E-commerce Retailers&#x27; Catalog Quality</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use brand reference data and an AI system to automatically fix and match product information at the same time instead of separately.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Demand-Calibrated Facet Diversification with Deployable Soft Quotas for E-Commerce Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Measure what variety shoppers actually want by watching their behavior, then gently adjust rankings to hit that diversity goal without slowing search.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="reinforcement-learning-long-term-value">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">RL &amp; Long-Term Value Optimization</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Bandits, offline RL, and sequential decision optimization for cumulative user/business value.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#ca8a04" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,10.8 80.5,15.5 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#ca8a04"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">62 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.48x)</span>
+                <span class="badge industry">Industry-Led (24.2% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Effective Online 3D Bin Packing with Lookahead Parcels Using Monte Carlo Tree Search</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is robust packing performance even as item distributions change substantially. Real deployments see 4% average improvement in online settings and over 10% gains under significant distributional shifts, meaning more items fit in each container, fewer</div><div class='meta'><strong>Limits:</strong> The method assumes that lookahead information is accurate and available, which may not hold if items are mislabeled or if the queue is disrupted by rush orders. If lookahead is unavailable or too short for the method to </div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>A Long-term Value Prediction Framework In Video Ranking</strong></div>
+                  <div class="meta">WWW 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is long-term value estimation at ranking time for billion-scale short-video platforms. In practical terms, the system buys a cleaner decision under the pressure named by the paper: scale, delay, privacy, scarcity, attack, energy, explanation, or cou</div><div class='meta'><strong>Limits:</strong> The main assumptions are that the evidence preserved by the method is the evidence that really matters, and that the measured patterns continue outside the reported setting. the abstract says the current focus is the aut</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>CC-OR-Net: A Unified Framework for LTV Prediction through Structural Decoupling</strong></div>
+                  <div class="meta">WWW 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a lifetime value predictor designed for commercial use rather than only average numerical neatness. The abstract says CC-OR-Net was evaluated on real-world datasets with more than 300 million users and achieved a better tradeoff across key busine</div><div class='meta'><strong>Limits:</strong> Several assumptions must hold. The customer value tiers must be meaningful enough that an ordered decomposition helps rather than forcing artificial boundaries. The input data must contain signals that distinguish future</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>High Fidelity Textual User Representation over Heterogeneous Sources via Reinforcement Learning</strong></div>
+                  <div class="meta">arXiv 2026 · LinkedIn · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Revisiting IPS-based Algorithms for Off-Policy Evaluation of Contextual Bandits</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Analyzed why offline tests give unstable answers and found that logging behavior, seed values, and dataset size all shift rankings unpredictably, so teams need more robust evaluation practices.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Toward Generalized Web Agent Training: A Deep Dive into Entropy-Balanced Reinforcement Learning</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Balance exploration by pre-checking uncertainty before each step and penalizing too many risky tool calls in a row, while updating the policy to learn from high-risk moments.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Anonymous Linear Bandits for Multi-User Systems</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a method that picks the best choice for each person while keeping their identity hidden throughout the whole process.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>ReSuMe: Retriever-Summarizer Mutual Enhancement via Reinforcement Learning</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Train a summarizer to write summaries the search tool loves, and retrain the search tool on those summaries, swapping back and forth until they fit.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

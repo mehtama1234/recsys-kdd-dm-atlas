@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus Explorer — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends (2022–26)</a><a href="industry.html" class="">Industry &amp; Labs</a><a href="explorer.html" class="active">Corpus Explorer</a><a href="methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>Unified Corpus Explorer</h1>
+    <p class="lead">Search and filter across all <strong>7,799</strong> deduplicated records spanning academia, industry tracks, industrial labs, and deployed production systems.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search title, org, subtheme...">
+      <select id="fp"><option value="">All Pillars</option><option value="data-graphs-representations">Data, Graphs &amp; Representations</option><option value="retrieval-search-ranking">Retrieval, Search &amp; Ranking</option><option value="recommender-systems-personalization">Recommender Systems &amp; Personalization</option><option value="foundation-models-agents-reasoning">Foundation Models, Agents &amp; Reasoning</option><option value="time-series-spatiotemporal-anomaly">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</option><option value="causal-auctions-ads-marketplaces">Causal Inference, Auctions, Ads &amp; Marketplaces</option><option value="evaluation-experimentation-offline-online">Evaluation, Experimentation &amp; Offline-to-Online</option><option value="trust-safety-privacy-fairness">Trust, Safety, Privacy, Fairness &amp; Governance</option><option value="systems-scaling-production-infra">Systems, Scaling &amp; Production Infrastructure</option></select>
+      <select id="fv"><option value="">All Venues</option><option value="KDD">KDD (1,652)</option><option value="WWW">WWW (1,180)</option><option value="CIKM">CIKM (1,025)</option><option value="SIGIR">SIGIR (969)</option><option value="RecSys">RecSys (862)</option><option value="CHI">CHI (716)</option><option value="WSDM">WSDM (372)</option><option value="FAccT">FAccT (325)</option><option value="arXiv">arXiv (195)</option><option value="ICDM">ICDM (179)</option><option value="UMAP">UMAP (111)</option><option value="ECML-PKDD">ECML-PKDD (95)</option><option value="ECIR">ECIR (54)</option><option value="SDM">SDM (52)</option><option value="ICML">ICML (4)</option><option value="NeurIPS">NeurIPS (4)</option><option value="EngineeringBlog">EngineeringBlog (3)</option><option value="ICLR">ICLR (1)</option></select>
+      <select id="fy"><option value="">All Years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select>
+      <select id="fs">
+        <option value="">All Source Types</option>
+        <option value="academia">Academia</option>
+        <option value="industry_track">Industry Track</option>
+        <option value="industrial_lab">Industrial Lab</option>
+        <option value="engineering_blog">Engineering Blog</option>
+      </select>
+      <select id="fd">
+        <option value="">All Evidence Depths</option>
+        <option value="deployed_system">Deployed System</option>
+        <option value="full_paper_review">Full Paper Review</option>
+        <option value="deep_essay">Deep Essay</option>
+        <option value="abstract">Abstract</option>
+        <option value="title">Title Only</option>
+      </select>
+    </div>
+    <div id="status" class="meta" style="margin-bottom:0.8rem;">Loading unified corpus...</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Year</th><th>Venue</th><th>Source</th><th>Depth</th><th>Subtheme</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <script>
+    (async function(){
+      const data = await (await fetch('explorer-data.json')).json();
+      const q=document.getElementById('q'), fp=document.getElementById('fp'), fv=document.getElementById('fv'),
+            fy=document.getElementById('fy'), fs=document.getElementById('fs'), fd=document.getElementById('fd'),
+            tbody=document.getElementById('rows'), status=document.getElementById('status');
+      function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+      function render(){
+        const t = q.value.trim().toLowerCase();
+        const filtered = data.filter(r =>
+          (!fp.value || r.p===fp.value) &&
+          (!fv.value || r.v===fv.value) &&
+          (!fy.value || String(r.y)===fy.value) &&
+          (!fs.value || r.st===fs.value) &&
+          (!fd.value || r.d===fd.value) &&
+          (!t || r.t.toLowerCase().includes(t) || r.s.includes(t) || (r.o||'').toLowerCase().includes(t))
+        );
+        status.textContent = `Showing ${Math.min(200, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()} matching records (total corpus: ${data.length.toLocaleString()})`;
+        tbody.innerHTML = filtered.slice(0, 200).map(r => `
+          <tr>
+            <td><strong>${esc(r.t)}</strong>${r.o ? `<div class="meta">${esc(r.o)}</div>` : ''}</td>
+            <td>${r.y || ''}</td>
+            <td>${esc(r.v)}</td>
+            <td><span class="badge">${esc(r.st)}</span></td>
+            <td><code>${esc(r.d)}</code></td>
+            <td><a href="pillars/${esc(r.p)}.html#${esc(r.s)}">${esc(r.s)}</a></td>
+          </tr>
+        `).join('');
+      }
+      [q,fp,fv,fy,fs,fd].forEach(el=>el.addEventListener('input', render));
+      render();
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

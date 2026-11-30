@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology &amp; Coverage — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="">Trends (2022–26)</a><a href="industry.html" class="">Industry &amp; Labs</a><a href="explorer.html" class="">Corpus Explorer</a><a href="methodology.html" class="active">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>Methodology, Coverage &amp; Evidence Boundaries</h1>
+    <p class="lead">This atlas keeps discovery, abstract-only, deep-essay, full-paper review, and deployed-system evidence strictly separated so volume trends never masquerade as replicated production guarantees.</p>
+    <h2>Data Sources &amp; Deduplication</h2>
+    <ul>
+      <li><strong>Upstream Repository 1 (<code>recsys-kdd-research</code>):</strong> 4,396 canonical catalog records (185 reviews including 20 full-paper reviews) + 1,352 six-conference expansion records (UMAP, ECML-PKDD, ECIR, CHI, SDM, FAccT).</li>
+      <li><strong>Upstream Repository 2 (<code>data-mining-conferences-2026</code>):</strong> 1,938 papers across WWW, WSDM, SIGIR, and KDD (including 1,537 deep 10-field essays).</li>
+      <li><strong>2022–2025 Multi-Year Baselines:</strong> 1,362 arXiv-indexed records across RecSys, KDD, WWW, WSDM, SIGIR, CIKM, and ICDM.</li>
+      <li><strong>Industrial Lab &amp; Production Registry:</strong> Curated deployed systems across 15+ labs plus org-tagged arXiv system papers (2023–2026).</li>
+      <li><strong>Ontology Coverage:</strong> 7,799 deduplicated records classified across all 48/48 subthemes (0.0% unclassified).</li>
+    </ul>
+    <h2>Known Scope &amp; Rate-Limit Boundaries</h2>
+    <ul><li>DBLP (HTTP 202) and OpenAlex/Crossref/Semantic Scholar (HTTP 429) were rate-limited from the build environment; export.arxiv.org provided clean open 2022-2025 baselines.</li><li>2022-2025 records represent arXiv-indexed venue baselines (capped at 60/venue/year) used for share-of-corpus trend trajectories rather than exhaustive proceedings censuses.</li></ul>
+    <h2>Venue Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Venue</th><th class="num">Deduplicated Records</th></tr></thead>
+        <tbody><tr><td>KDD</td><td class='num'>1,652</td></tr><tr><td>WWW</td><td class='num'>1,180</td></tr><tr><td>CIKM</td><td class='num'>1,025</td></tr><tr><td>SIGIR</td><td class='num'>969</td></tr><tr><td>RecSys</td><td class='num'>862</td></tr><tr><td>CHI</td><td class='num'>716</td></tr><tr><td>WSDM</td><td class='num'>372</td></tr><tr><td>FAccT</td><td class='num'>325</td></tr><tr><td>arXiv</td><td class='num'>195</td></tr><tr><td>ICDM</td><td class='num'>179</td></tr><tr><td>UMAP</td><td class='num'>111</td></tr><tr><td>ECML-PKDD</td><td class='num'>95</td></tr><tr><td>ECIR</td><td class='num'>54</td></tr><tr><td>SDM</td><td class='num'>52</td></tr><tr><td>ICML</td><td class='num'>4</td></tr><tr><td>NeurIPS</td><td class='num'>4</td></tr><tr><td>EngineeringBlog</td><td class='num'>3</td></tr><tr><td>ICLR</td><td class='num'>1</td></tr></tbody>
+      </table>
+    </div>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

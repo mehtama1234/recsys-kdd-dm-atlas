@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommender Systems &amp; Personalization — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Recommender Systems &amp; Personalization</h1>
+    <p class="lead">Predicting and shaping personalized item slates, sequences, and interactive experiences.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">1,475 total records</span>
+      <span class="badge scaling">Scaling / Productionizing (0.56x)</span>
+      <span class="badge industry">Industry-Led (25.2% industry)</span>
+    </div>
+    <h2>Subthemes (6)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#generative-recommendation-semantic-ids"><strong>Generative Recommendation &amp; Semantic IDs</strong></a></td>
+              <td class="num">135</td>
+              <td class="num">0.15% → 1.94%</td>
+              <td class="num">9.95x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,24.0 29.5,21.3 55.0,13.1 80.5,12.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">56.3%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#sequential-long-horizon-modeling"><strong>Sequential &amp; Long-Horizon Modeling</strong></a></td>
+              <td class="num">125</td>
+              <td class="num">2.19% → 1.45%</td>
+              <td class="num">0.67x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,11.0 29.5,4.7 55.0,4.0 80.5,8.9 106.0,14.4"/><circle cx="106.0" cy="14.4" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">20.8%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#multi-objective-slate-ranking"><strong>Multi-Objective &amp; Slate Ranking</strong></a></td>
+              <td class="num">37</td>
+              <td class="num">0.15% → 0.47%</td>
+              <td class="num">2.6x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,24.0 29.5,18.0 55.0,4.0 80.5,14.9 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">43.2%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#cold-start-cross-domain-transfer"><strong>Cold-Start &amp; Cross-Domain Transfer</strong></a></td>
+              <td class="num">81</td>
+              <td class="num">1.17% → 0.95%</td>
+              <td class="num">0.82x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,21.1 29.5,4.0 55.0,4.9 80.5,11.8 106.0,15.3"/><circle cx="106.0" cy="15.3" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">23.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#conversational-agentic-recsys"><strong>Conversational &amp; Agentic RecSys</strong></a></td>
+              <td class="num">293</td>
+              <td class="num">3.65% → 3.7%</td>
+              <td class="num">1.01x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,8.8 29.5,7.8 55.0,4.0 80.5,8.3 106.0,8.0"/><circle cx="106.0" cy="8.0" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">19.1%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#session-context-collaborative-filtering"><strong>Session, Context &amp; Collaborative Filtering</strong></a></td>
+              <td class="num">804</td>
+              <td class="num">21.61% → 7.78%</td>
+              <td class="num">0.36x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,9.8 29.5,7.1 55.0,4.0 80.5,13.4 106.0,19.7"/><circle cx="106.0" cy="19.7" r="2.6" fill="#7c3aed"/></svg></td>
+              <td class="num">22.3%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="generative-recommendation-semantic-ids">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Generative Recommendation &amp; Semantic IDs</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,24.0 29.5,21.3 55.0,13.1 80.5,12.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">135 records</span>
+                <span class="badge breakout">Breakout (9.95x)</span>
+                <span class="badge industry">Industry-Led (56.3% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>MTGR / Scaling Industrial Generative Recommendation with Heterogeneous Features</strong></div>
+                  <div class="meta">arXiv 2025 · Meituan · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Meituan reported online CTR/CVR gains and compute-scaling benefits in high-QPS local-services ranking.</div><div class='meta'><strong>Limits:</strong> Hybridizing cross features with generative tokens increases sequence length and serving memory footprint.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>OneRec: Unifying Retrieve and Rank with Generative Recommender and Iterative Preference Alignment</strong></div>
+                  <div class="meta">arXiv 2025 · Kuaishou · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Kuaishou reported online watch-time gains (+1.68% to +6.56% across short-video feeds) while consolidating serving architecture.</div><div class='meta'><strong>Limits:</strong> Semantic codebook drift under rapid short-video churn and cold-start item onboarding remain operationally demanding.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU)</strong></div>
+                  <div class="meta">ICML 2024 · Meta · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Meta reported scaling laws across orders of magnitude of compute and 12.4% online metric improvements in production deployment across large-scale surfaces.</div><div class='meta'><strong>Limits:</strong> Requires massive unified event logging, custom GPU kernels, and substantial training compute; transfer to small-catalog or low-traffic settings is unproven.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>TIGER: Recommender Systems with Generative Retrieval (Semantic IDs via RQ-VAE)</strong></div>
+                  <div class="meta">NeurIPS 2023 · Google · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Established the Semantic ID paradigm widely adopted in subsequent YouTube, Google, Kuaishou, and Alibaba generative retrieval systems.</div><div class='meta'><strong>Limits:</strong> Requires periodic codebook retraining as catalogs evolve and constrained beam search to avoid invalid IDs.</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Differentiable Semantic ID for Generative Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Controlled Gumbel exploration and soft updates improve the reported two-stage reference while avoiding naive STE collapse. Evaluation uses three datasets, leave-one-out splits and a small T5-style generator; most comparison scores are impor</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Beyond Fixed Depths and Widths: Optimizing Textual Decoding Tries in LLM-based Generative Recommendation</strong></div>
+                  <div class="meta">RecSys 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full-paper card: papers/bonsai-review.md. Same-keyword GRLM reorganization supports decoder-structure importance. Global/local optimality results concern an idealized branching-only survival model with restrictive assumptions; fixed-depth s</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Token-level Collaborative Alignment for LLM-based Generative Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full review in papers/tca4rec-review.md. Prefix-conditioned CF probabilities supply token targets, but the printed loss is a negative log dot product, not conventional soft-label cross-entropy or distribution matching. Tables show metric-sp</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Uncertainty-aware Generative Recommendation</strong></div>
+                  <div class="meta">KDD 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> UGR makes uncertainty operational through training and selection, but the most defensible claim is better relative ordering in the tested setting. Its favorable SID comparison and the scaling-view paper&#x27;s text-generation advantage concern d</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="sequential-long-horizon-modeling">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Sequential &amp; Long-Horizon Modeling</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">User behavior sequence modeling, lifelong histories, transformers, and state-space recsys.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,11.0 29.5,4.7 55.0,4.0 80.5,8.9 106.0,14.4"/><circle cx="106.0" cy="14.4" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">125 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.67x)</span>
+                <span class="badge">Co-Evolving (20.8% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Foundation Models for Personalized Recommendations at Netflix</strong></div>
+                  <div class="meta">EngineeringBlog 2025 · Netflix · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Netflix reported consistent offline and online gains across multiple member surfaces from a single shared foundation backbone.</div><div class='meta'><strong>Limits:</strong> Latency budgets still require distilling or caching foundation representations rather than running full autoregressive decoding per request.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Countering Interest Over-Smoothing: Distilling Latent Factors via Diffusion for Multi-Interest Retrieval</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The benefit is more targeted and precise recommendations that match specific interests rather than bland middle-ground suggestions. A user sees cooking content when they engage with cooking interests, and fitness content when they engage with fitness interests</div><div class='meta'><strong>Limits:</strong> The method assumes that interests are genuinely disentangled in user behavior, which may not hold if interests are correlated or overlapping. A cooking enthusiast might also be interested in nutrition, and these interest</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Purifying Interaction Sequences: Topology-Aware Spectral Denoising for Side-Information Integrated Sequential Recommendation</strong></div>
+                  <div class="meta">RecSys 2026 · Amazon · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>SIREN: Unified Multi-Granularity Semantic Interaction for Multi-Modal Lifelong User Interest Modeling</strong></div>
+                  <div class="meta">arXiv 2026 · Tencent · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Lifelong Sequential Recommendation with Adaptive Subsequence Compression and Contextual Fusion</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Compress your long history into a few smart summaries, keeping only the moments that truly shaped your tastes, so the computer can guess fast without throwing away what matters.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>An Analysis of Attribute Utilization in Side Information-integrated Sequential Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Shuffle the category labels on items and measure how much the recommendation breaks, revealing whether the system truly uses categories or ignores them.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Temporal-Series-Aware Adaptive Positional Encoding for Transformer-based Sequential Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> They improved prediction by having the AI track the pattern of time gaps between your actions, not just the gaps themselves, so it better understands your interests and mood.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Mamba Hawkes Process for Event Sequence Modeling</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a fast neural model that processes events one at a time, remembers long histories efficiently, and learns different time scales for different event types.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="multi-objective-slate-ranking">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Multi-Objective &amp; Slate Ranking</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Balancing relevance, diversity, novelty, freshness, retention, and whole-page/slate layouts.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,24.0 29.5,18.0 55.0,4.0 80.5,14.9 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">37 records</span>
+                <span class="badge scaling">Scaling / Productionizing (2.6x)</span>
+                <span class="badge industry">Industry-Led (43.2% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Holistic Data Scheduler for LLM Pre-training via Multi-Objective Reinforcement Learning</strong></div>
+                  <div class="meta">KDD 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is faster LLM pre-training with better efficiency. By reaching comparable final model quality with 44% fewer tokens (and thus 44% less computation), the method saves enormous computational cost and environmental impact for large-scale model training</div><div class='meta'><strong>Limits:</strong> The method assumes that the three objectives (quality, cross-domain influence, stability) can be measured accurately during training. If these signals are noisy or biased, the agent might make poor mix adjustments. The S</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Orthogonal Meta-learning Boosted Bayesian Optimization for Uncertain Multi-Objective Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a recommender that can act less like a one-size-fits-all ranking machine and more like a user-specific assistant balancing several goals. Grounded in the abstract, the paper offers a five-level autonomy framing for recommender systems and a metho</div><div class='meta'><strong>Limits:</strong> The input abstract is truncated before the empirical details finish, so the provided evidence does not show datasets, metrics, baselines, or the full reported result. The approach assumes that user needs can be observed </div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Dart: Adaptive Tweedie Likelihood Mitigates the σ Escape Route in Cross-Platform Popularity Prediction</strong></div>
+                  <div class="meta">RecSys 2026 · Meta · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Dart: Adaptive Tweedie Objective Mitigates the $sigma$ Escape Route in Cross-Platform Popularity Prediction</strong></div>
+                  <div class="meta">RecSys 2026 · Meta · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>M&amp;#178;GR: Generative User Interest Modeling via Multi-Granularity Multi-Objective CoT for Industrial Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build interest predictions in layers: first guess broad categories like brand and price, then narrow down to the exact item, then predict what they&#x27;ll order.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Analyzing the Impact of Image Novelty and Text Emotion on Meme Engagement: Evidence from Roe vs. Wade Verdict</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Measure how fresh each image looks and analyze word emotion, then find which combinations get the most shares and likes.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>TSMOO: Solving Multi-Objective Experimentation with Constrained Thompson Sampling</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  <div class='meta'><strong>Approach:</strong> TSMOO retains treatments while allocating traffic according to uncertain multi-constraint feasibility. Results are simulations replaying historical experiment patterns, not new live A/B trials. Inspect shared temporal effects, uncertainty c</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>The Illusion of Control: Commensurability, Concentration, and Correlation in Multi-Objective Recommendation</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="cold-start-cross-domain-transfer">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Cold-Start &amp; Cross-Domain Transfer</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Generalizing recommendations to new users, new items, or across domains and modalities.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,21.1 29.5,4.0 55.0,4.9 80.5,11.8 106.0,15.3"/><circle cx="106.0" cy="15.3" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">81 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.82x)</span>
+                <span class="badge industry">Industry-Led (23.5% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>GenHAR: Generalizing Cross-domain Human Activity Recognition for Last-mile Delivery</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a deployment-ready activity recognition system that works across the company&#x27;s cities without retraining. The system can detect 2.15 billion real activities across cities, enabling accurate tracking of worker productivity. Improved accuracy means</div><div class='meta'><strong>Limits:</strong> The method assumes that activities have consistent temporal structure across cities and sensors. If an activity is performed very differently in different regions (e.g., local traffic rules change how workers navigate), </div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Set-Based Cross-Domain Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The practical payoff is better recommendations in sparse data scenarios. A music service can improve recommendations for users with few music ratings by using their movie preferences. A bookstore can recommend books to users with few book ratings by considerin</div><div class='meta'><strong>Limits:</strong> The paper does not establish that permutation-invariant architectures outperform simpler methods (like concatenating domain-specific embeddings) on standard benchmarks. The domain indicator is a simple binary tag; more c</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Meta-Learning Driven Few-Shot Knowledge Transfer with Dual-Stage Adaptive Data Replay for Cross-Domain Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a cross-domain recommender that can work with few shared clues and avoid some of the damage caused by rigid transfer. According to the abstract, MFACDR is designed to handle diverse cross-domain scenarios by using overlapping parts as anchors and</div><div class='meta'><strong>Limits:</strong> The method assumes the overlapping parts are meaningful anchors. If the overlap is tiny, biased, stale, or not representative of the non-overlapping users and items, the learned alignment can confidently transfer the wro</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Learning Cross-Domain Media Similarity from Amazon Reviews</strong></div>
+                  <div class="meta">arXiv 2026 · Amazon · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Sharpness-Consistent Cross-Domain Recommendation for Cold-Start Items</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a technique that smooths out uneven training across new and popular items so the system generalizes better, sharing lessons across related categories.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>DDIREC: Domain-Disentanglement on Item Representations for Cross-Domain Recommendation</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Automatically sort item descriptions into three buckets: words unique to one domain, shared words, and universal words; transfer knowledge only where safe.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Bridging Time and Domains: A Time-aware Framework for Cross-Domain Sequential Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Track when interactions actually happened, use that timing to guess what someone wants, and borrow hints from the person&#x27;s behavior on other platforms.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Cross-Domain Interest Representation Learning for Scenario- and Task-Aware Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Extract cross-app interests while honoring that each app has different recommendation scenarios and user behaviors, then align images and IDs for consistent features.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="conversational-agentic-recsys">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Conversational &amp; Agentic RecSys</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Dialogue-driven, proactive, and LLM-agent recommendation workflows.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,8.8 29.5,7.8 55.0,4.0 80.5,8.3 106.0,8.0"/><circle cx="106.0" cy="8.0" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">293 records</span>
+                <span class="badge">Mature (1.01x)</span>
+                <span class="badge">Co-Evolving (19.1% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Conversational &amp; Proactive Music Discovery Agents at Spotify</strong></div>
+                  <div class="meta">RecSys 2026 · Spotify · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Spotify reported online engagement lifts over session-refinement baselines on conversational discovery surfaces.</div><div class='meta'><strong>Limits:</strong> Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>HumanLLM: Towards Personalized Understanding and Simulation of Human Nature</strong></div>
+                  <div class="meta">KDD 2026 · Amazon, Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Researchers can simulate populations of individual agents for social science experiments without human participants, enabling faster hypothesis testing. Businesses can predict customer behavior at an individual level, personalizing experiences and recommendati</div><div class='meta'><strong>Limits:</strong> The paper assumes public platform data accurately represents individual thinking; people present different selves on different platforms, and public posts are filtered versions. The dataset covers only users on specific </div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework</strong></div>
+                  <div class="meta">WWW 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a retrieval stage that keeps item-based collaborative filtering usable at large scale while making it more personal. The abstract reports that PI2I outperforms traditional collaborative filtering methods in offline experiments on large real-world</div><div class='meta'><strong>Limits:</strong> The paper&#x27;s claims depend on the recorded interactions being a useful guide to future shopping intent. Clicks and purchases can reflect exposure, discounts, habit, or previous recommender choices, not only preference. Re</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>When &amp;#38; How to Write for Personalized Demand-aware Query Rewriting in Video Search</strong></div>
+                  <div class="meta">SIGIR 2026 · Tencent · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Deployed at WeChat (1+ billion monthly active users) in the main video search scene, WeWrite achieved +1.07% improvement in long-form video viewing (&gt;10 seconds), indicating users watched longer and more engaged videos, and reduced query reformulation rate by </div><div class='meta'><strong>Limits:</strong> The approach assumes personalizing queries based on user history improves retrieval, but if history is biased toward existing rankings rather than true preferences, the system learns from biased data. The GRPO reward sig</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>AgenticShop: Benchmarking Agentic Product Curation for Personalized Web Shopping</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> AgenticShop evaluates open-web product curation with varied shopping scenarios, user profiles and verifiable personalization checklists. The abstract claims current agents are insufficient without listing model scores or task counts. Checkl</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Exploring and Improving Cross- and Multi-Domain Personalized Question Answering via a Dual Retrieval Augmentation Approach</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> When the system can&#x27;t find enough facts about you in the right field, it also looks up public knowledge, combining both sources to give better answers.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Not All Information Brings Benefits: Personalization-Driven Agent Debate for Conversational Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Have two virtual debaters decide which past conversations truly help and which hurt, then use only the helpful ones when deciding what to suggest next.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>APPNet: Automatic Feature Partitioning-Based Parameter Personalized Network for Conversion Prediction in E-commerce</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Automatically split features into two groups: some help predict who buys, others help customize the math separately per shopper type.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="session-context-collaborative-filtering">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Session, Context &amp; Collaborative Filtering</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Collaborative filtering, matrix factorization, session-based, POI, and context-aware recsys.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#7c3aed" stroke-width="2" points="4.0,9.8 29.5,7.1 55.0,4.0 80.5,13.4 106.0,19.7"/><circle cx="106.0" cy="19.7" r="2.6" fill="#7c3aed"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">804 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.36x)</span>
+                <span class="badge industry">Industry-Led (22.3% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>ONeRec: Towards Openness-Aware and Adaptive Proactive News Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · Kuaishou · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a news recommender that can actively reduce the passivity of history-only recommendation. Instead of repeatedly serving articles that mirror past reading, it can choose intermediate news items that are both currently relevant and pointed toward a</div><div class='meta'><strong>Limits:</strong> Several assumptions have to hold. Reading history must actually reveal openness to novelty, not just reflect what the site previously exposed or what happened to be available. The target news direction must be chosen res</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>An Action-Aware Generative Sequence Modeling for Short Video Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · Kuaishou · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The benefit is more nuanced recommendations that match users&#x27; fine-grained interests within videos. A user who likes comedic openings but serious content can receive videos tailored to that combination. Recommendations become explainable: the system can say &#x27;y</div><div class='meta'><strong>Limits:</strong> The method assumes that action sequences are predictable from historical sequences, which may not hold if user behavior is highly exploratory or influenced by external factors. The model requires rich action histories to</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation</strong></div>
+                  <div class="meta">KDD 2026 · Kuaishou · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The concrete payoff is better recommendations on multi-behavior sequences. Platforms with diverse user interactions (clicks, purchases, comments, shares) can now predict target behavior more accurately. The generative approach enables diversity: instead of rec</div><div class='meta'><strong>Limits:</strong> The method assumes the MBAE can learn a meaningful shared latent space. If behaviors are truly independent (user&#x27;s clicking preferences differ fundamentally from purchase preferences), forcing them into a shared space mi</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>CATS: Cluster-Aware Thompson Sampling for Negative Mining in Sequential Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a better way to train sequential recommenders over very large item collections without checking every possible item. The abstract reports that CATS consistently beats standard and advanced negative-sampling baselines when used with SASRec, BERT4R</div><div class='meta'><strong>Limits:</strong> The method depends on the item clusters being meaningful for preference. If the learned item map groups items by a surface property that does not match what users care about, same-cluster and neighboring-cluster risk wil</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Unleashing the Potential of Neighbors: Diffusion-based Latent Neighbor Generation for Session-based Recommendation</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> DiffSBR generates latent neighbor sessions using retrieval-augmented and self-augmented diffusion modules to synthesize high-quality augmented data.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>ZoRRO: A Zero-Weight Personalized Recommender System for Scalable News Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a fast, no-training system using just user and article statistics, delivering recommendations 600 times faster with quality nearly as good.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Multi-Perspective Driven Expected Location Preferences for Next POI Recommendations</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Separate your real preferences from forced external choices by looking at your behavior patterns and the distance between where you expected to go versus where you actually went.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>VK-LSVD: A Large-Scale Industrial Dataset for Short-Video Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Release a public dataset with 40 billion real user interactions from a major platform, so researchers can build and test new recommendation ideas fairly.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

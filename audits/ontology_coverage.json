@@ -1,0 +1,23 @@
+{
+  "loaded_sources": {
+    "upstream_merged.jsonl": 6309,
+    "multiyear_baselines.jsonl": 1362,
+    "industrial_labs.jsonl": 252
+  },
+  "total_records": 7799,
+  "unclassified_count": 0,
+  "unclassified_pct": 0.0,
+  "pillar_counts": {
+    "foundation-models-agents-reasoning": 1537,
+    "recommender-systems-personalization": 1475,
+    "data-graphs-representations": 1307,
+    "trust-safety-privacy-fairness": 1073,
+    "time-series-spatiotemporal-anomaly": 562,
+    "retrieval-search-ranking": 512,
+    "causal-auctions-ads-marketplaces": 475,
+    "evaluation-experimentation-offline-online": 448,
+    "systems-scaling-production-infra": 410
+  },
+  "subthemes_populated": 48,
+  "total_defined_subthemes": 48
+}

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval, Search &amp; Ranking — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Retrieval, Search &amp; Ranking</h1>
+    <p class="lead">Finding and ordering the most relevant candidates from large corpora under strict latency budgets.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">512 total records</span>
+      <span class="badge">Mature (0.81x)</span>
+      <span class="badge industry">Industry-Led (14.8% industry)</span>
+    </div>
+    <h2>Subthemes (6)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#dense-hybrid-retrieval"><strong>Dense &amp; Hybrid Retrieval</strong></a></td>
+              <td class="num">129</td>
+              <td class="num">3.5% → 1.53%</td>
+              <td class="num">0.45x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,9.5 29.5,4.0 55.0,20.2 80.5,19.7 106.0,15.6"/><circle cx="106.0" cy="15.6" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">10.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#neural-llm-reranking"><strong>Neural &amp; LLM Reranking</strong></a></td>
+              <td class="num">123</td>
+              <td class="num">3.21% → 1.42%</td>
+              <td class="num">0.45x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,15.6 80.5,15.4 106.0,15.2"/><circle cx="106.0" cy="15.2" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">22.0%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#retrieval-augmented-generation"><strong>Retrieval-Augmented Generation (RAG)</strong></a></td>
+              <td class="num">176</td>
+              <td class="num">0.44% → 2.52%</td>
+              <td class="num">5.24x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,17.3 29.5,24.0 55.0,13.7 80.5,8.5 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">13.6%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#multi-stage-cascade-ranking"><strong>Multi-Stage Cascade Ranking</strong></a></td>
+              <td class="num">22</td>
+              <td class="num">0.44% → 0.29%</td>
+              <td class="num">0.69x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,14.2 55.0,24.0 80.5,16.5 106.0,13.5"/><circle cx="106.0" cy="13.5" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">40.9%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#conversational-interactive-search"><strong>Conversational &amp; Interactive Search</strong></a></td>
+              <td class="num">18</td>
+              <td class="num">0.58% → 0.2%</td>
+              <td class="num">0.4x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,17.6 80.5,18.9 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">11.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#query-understanding-intent"><strong>Query Understanding &amp; Intent</strong></a></td>
+              <td class="num">44</td>
+              <td class="num">0.0% → 0.65%</td>
+              <td class="num">14.0x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,19.0 80.5,18.2 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#0891b2"/></svg></td>
+              <td class="num">2.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="dense-hybrid-retrieval">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Dense &amp; Hybrid Retrieval</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Bi-encoders, learned sparse retrieval, late interaction, and hybrid lexical-dense search.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,9.5 29.5,4.0 55.0,20.2 80.5,19.7 106.0,15.6"/><circle cx="106.0" cy="15.6" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">129 records</span>
+                <span class="badge plateau">Plateauing (0.45x)</span>
+                <span class="badge">Academia-Led (10.1% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching for Industrial Music Search</strong></div>
+                  <div class="meta">SIGIR 2026 · Amazon · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is very fast music search with high recall and low latency overhead. The system achieves 91.4% recall@10 (finding the right song in the top 10 results 91% of the time) on 6 million songs with zero latency overhead for encoding. This is better than t</div><div class='meta'><strong>Limits:</strong> The approach depends on having a good domain-specific tokenization strategy for music. If applied to a different domain (books, movies), the tokenization must be redesigned. The pre-computed term expansions can only expa</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Semantic Search At LinkedIn</strong></div>
+                  <div class="meta">arXiv 2026 · LinkedIn · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Multilingual Semantic Retrieval for Apple Music Search</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Music Information Retrieval on Representative Mexican Folk Vocal Melodies Through MIDI Feature Extraction</strong></div>
+                  <div class="meta">arXiv 2025 · Spotify · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Semantic Recall for Vector Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Measure only whether the system finds the items that truly matter semantically, ignoring false penalties for missing irrelevant neighbors.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Recasting Web-Scale Query Suggestion as dense retrieval: Efficient, Up-to-Date, and Context-Aware Suggestions</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Treat suggestions as looking up old queries most similar to the current session, updating the list whenever the search database refreshes.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Scalable Anomaly Detection for Temporal Web Streams via Approximate Nearest Neighbor Search</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a fast nearest-neighbor index and score each observation by how unlike its neighbors it is, updating the index as new patterns emerge.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Revisiting BM25 Feedback Models using HyDE</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Combine an old, fast search method with a new AI trick: the AI writes fake documents that could answer you, then the fast method learns which terms matter most in those fake answers.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="neural-llm-reranking">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Neural &amp; LLM Reranking</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,15.6 80.5,15.4 106.0,15.2"/><circle cx="106.0" cy="15.2" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">123 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.45x)</span>
+                <span class="badge industry">Industry-Led (22.0% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Microsoft Bing &amp; Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking &amp; Grounded Search</strong></div>
+                  <div class="meta">SIGIR 2024 · Microsoft · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Productionized across Bing/Copilot search surfaces with measurable gains in complex query satisfaction.</div><div class='meta'><strong>Limits:</strong> Citation faithfulness under multi-document synthesis remains an active failure mode.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Diagnosing Identifiability in Two-Tower Models for Unbiased Learning to Rank</strong></div>
+                  <div class="meta">SIGIR 2026 · Baidu · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a diagnostic tool for practitioners who use two-tower models to correct position bias in learning to rank. It tells them which bias parameters are actually determined by their data and which can vary without hurting click prediction. The abstract</div><div class='meta'><strong>Limits:</strong> The method assumes that prediction loss is a meaningful test of whether a shifted parameter has damaged the model&#x27;s explanation of clicks. It also depends on how retraining is done after a shift; if the retraining proced</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>A Unified Generative Re-ranking Framework with Adaptive Multi-objective Fusion</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>From M Passes to One: A MapReduce-Style Bootstrap for Pointwise Off-Policy Evaluation in Production Recommenders</strong></div>
+                  <div class="meta">RecSys 2026 · LinkedIn · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>LongRanker: Efficient One-Pass Document Reranking with Long-Context Large Language Models</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a system that reads all results at once by inventing a clever position encoding for long lists and pruning which documents the AI actually needs to pay attention to.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>One Pass, Any Order: Position-Invariant Listwise Reranking for LLM-Based Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Redesign how the AI looks at items so order becomes irrelevant; score all items together in a way that ignores position and produces the same ranking no matter how you sort the input.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>LTRR: Learning To Rank Retrievers for LLMs</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Teach a system to rank fact-lookup methods by how well they&#x27;ll help answer each specific question, then pick the best one automatically.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>CRED: Calibrated Relational Enhanced Distillation for LLM-Based Pointwise Reranking</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Teach a small AI by learning from a large one, but fix how the large one assigns scores on hard cases and make the small one learn from the differences between good and bad documents.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="retrieval-augmented-generation">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Retrieval-Augmented Generation (RAG)</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Combining external retrieval with generative models for grounded, up-to-date answers.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,17.3 29.5,24.0 55.0,13.7 80.5,8.5 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">176 records</span>
+                <span class="badge breakout">Breakout (5.24x)</span>
+                <span class="badge">Co-Evolving (13.6% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Amazon Rufus &amp; E-Commerce Hybrid Retrieval-Augmented Shopping Assistants</strong></div>
+                  <div class="meta">EngineeringBlog 2025 · Amazon · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Deployed across Amazon shopping surfaces to answer product Q&amp;A and comparative queries at retail scale.</div><div class='meta'><strong>Limits:</strong> Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Learning to Trust: Dynamic Utilization of Retrieval-Augmented Generation for E-commerce Search Relevance</strong></div>
+                  <div class="meta">SIGIR 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is better ranking at scale with maintained speed. Products that should rank high now rank higher. Improvements are most visible on noise-sensitive queries—long-tail or edge cases where external context is valuable but noisy. In A/B testing, this sho</div><div class='meta'><strong>Limits:</strong> The method assumes that comparative signals (with vs. without context) are available during training, which requires either user clicks or explicit relevance labels. It does not establish how well the policy transfers to</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Agentic Multi-Source Grounding for Enhanced Query Intent Understanding: A DoorDash Case Study</strong></div>
+                  <div class="meta">SIGIR 2026 · DoorDash · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Marketplace routing becomes more accurate and never hallucinates. Users searching for ambiguous terms get sensible options, not dead ends. Real-world impact: on DoorDash, a +10.9 percentage point improvement over ungrounded LLM baselines means more successful </div><div class='meta'><strong>Limits:</strong> The approach depends on catalog quality: if merchants or items are mislabeled or missing descriptions, retrieval fails. Cold-start queries require web search, which adds latency and depends on search engine availability.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>The Powerless Noise: How Experimental Settings Shape the Reported Power of Noise</strong></div>
+                  <div class="meta">SIGIR 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> For teams building RAG systems, this paper says: don&#x27;t rely on models to filter noise. Invest in retrieval quality instead. Better retrieval is more reliable than hoping large models are robust. This justifies the engineering effort spent on dense retrieval an</div><div class='meta'><strong>Limits:</strong> The study tests a specific set of models and prompts; other models or prompt styles might behave differently. The paper doesn&#x27;t test on real-world questions where the answer is ambiguous or requires synthesis across mult</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build a structured map of image-and-text facts that shows how concepts connect, then search through that map instead of loose documents.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Instead of parsing text, show visual crops from retrieved documents with precise bounding boxes so users see exactly which diagrams or text the AI relied on.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Dynamically find self-contained clusters of connected facts based on each question, then look up the most relevant chunk at each detail level, cutting waste.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>EasyRAG: A Beginner-friendly and Interactive Framework for Retrieval-Augmented Generation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Teach the idea layer-by-layer, starting with a simple version that borrows from search APIs, then showing three real methods that build on each other so you grasp the tradeoffs.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="multi-stage-cascade-ranking">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Multi-Stage Cascade Ranking</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Co-optimizing retrieval, pre-ranking, ranking, and reranking stages in production funnels.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,14.2 55.0,24.0 80.5,16.5 106.0,13.5"/><circle cx="106.0" cy="13.5" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">22 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.69x)</span>
+                <span class="badge industry">Industry-Led (40.9% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Large-Scale Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment</strong></div>
+                  <div class="meta">KDD 2025 · Alibaba, Tencent · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Production cascade systems reported higher end-to-end recall and revenue without increasing full-ranker latency.</div><div class='meta'><strong>Limits:</strong> Calibrated proxies must be re-fit whenever retrieval or final ranking objectives change.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Alignment + Accuracy: The Cascade Reward Representation for Preranking</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>PinEqualizer: Full Funnel Content Exploration and Debiasing System at Pinterest</strong></div>
+                  <div class="meta">KDD 2026 · Pinterest · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>LIFT: A Lifecycle-aware Interaction Factorization Transformer for Unified Retrieval and Ranking</strong></div>
+                  <div class="meta">arXiv 2026 · Alibaba · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Not All Candidates are Created Equal: A Heterogeneity-Aware Approach to Pre-ranking in Recommender Systems</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Separate easy and hard items, use lightweight ranking for obvious ones, and deploy stronger methods only where choices truly matter, balancing speed and accuracy.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Query-Attention Dual-Stream Framework with Cross-Category Transfer for Efficient Fine-Grained Interest Pre-Ranking</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Split user behavior into strong and weak signals, process them in parallel with a simpler attention method, and borrow patterns from crowded categories to help sparse ones.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Many Hands Make Light Work: Group-based Information Diffusion Prediction over Long-Context Cascades</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Group people by shared interests instead, then model how groups influence groups, making predictions 100x faster while handling videos and chains with tens of thousands of people.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Democratizing News Recommenders: Modeling Multiple Perspectives for News Candidate Generation with VQ-VAE</strong></div>
+                  <div class="meta">FAccT 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="conversational-interactive-search">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Conversational &amp; Interactive Search</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Multi-turn search, clarification, exploratory search, and interactive IR interfaces.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,17.6 80.5,18.9 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">18 records</span>
+                <span class="badge plateau">Plateauing (0.4x)</span>
+                <span class="badge">Academia-Led (11.1% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Can LLMs Really Help Query Understanding In Web Search? A Practical Perspective</strong></div>
+                  <div class="meta">CIKM 2025 · Tencent · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Leveraging Generative Models for Real-Time Query-Driven Text Summarization in Large-Scale Web Search</strong></div>
+                  <div class="meta">CIKM 2025 · Baidu · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>(Everything You Never Knew You Needed To Know About) Rank-Biased Measurement For Web Search</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a mathematical model of how people browse results to assign weights: pages near the top matter more, and the weights follow a well-understood pattern.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Cognitive Style Shapes Search Behaviours: An fNIRS Study of Exploratory Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Measure how different thinking styles affect what people click and where they look, then design search pages that match each person&#x27;s thinking style.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Evaluating Proactivity in Conversational Search through Anticipatory Retrieval</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Teach a conversational search system to predict what the user will want to search for next and proactively show relevant suggestions before they have to ask.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Orcheo: A Modular Full-Stack Platform for Conversational Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Release an open platform with 45 ready-made modules for understanding questions, ranking results, and generating answers, so researchers can quickly assemble and test full systems.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="query-understanding-intent">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Query Understanding &amp; Intent</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Query expansion, rewriting, classification, spell/intent modeling, and web document understanding.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#0891b2" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,19.0 80.5,18.2 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#0891b2"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">44 records</span>
+                <span class="badge">Mature (14.0x)</span>
+                <span class="badge">Academia-Led (2.3% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Powering Job Search at Scale: LLM-Enhanced Query Understanding in Job Matching Systems</strong></div>
+                  <div class="meta">CIKM 2025 · LinkedIn · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>AdaQE-CG: Adaptive Query Expansion for Web-Scale Generative AI Model and Data Card Generation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Automatically hunt through papers for details by asking more specific follow-up questions, and borrow information from similar models to fill in gaps and complete the documentation.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Intent-Aware Neural Query Reformulation for Behavior-Aligned Product Search</strong></div>
+                  <div class="meta">SIGIR 2025 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>BOND: Bootstrapping From-Scratch Name Disambiguation with Multi-task Promoting</strong></div>
+                  <div class="meta">WWW 2024 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>From Tabs to Structures: Understanding and Supporting Web Page Management</strong></div>
+                  <div class="meta">CHI 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

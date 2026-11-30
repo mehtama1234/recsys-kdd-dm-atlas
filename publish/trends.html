@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Year Trends — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="index.html" class="">Landscape</a><a href="trends.html" class="active">Trends (2022–26)</a><a href="industry.html" class="">Industry &amp; Labs</a><a href="explorer.html" class="">Corpus Explorer</a><a href="methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <h1>Multi-Year Trend Atlas (2022–2026)</h1>
+    <p class="lead">All 48 canonical subthemes ranked by share velocity from 2022–2023 baselines to 2025–2026, paired with industry participation and lead signals.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter subthemes...">
+      <select id="fp"><option value="">All 9 Pillars</option><option value="data-graphs-representations">Data, Graphs &amp; Representations</option><option value="retrieval-search-ranking">Retrieval, Search &amp; Ranking</option><option value="recommender-systems-personalization">Recommender Systems &amp; Personalization</option><option value="foundation-models-agents-reasoning">Foundation Models, Agents &amp; Reasoning</option><option value="time-series-spatiotemporal-anomaly">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</option><option value="causal-auctions-ads-marketplaces">Causal Inference, Auctions, Ads &amp; Marketplaces</option><option value="evaluation-experimentation-offline-online">Evaluation, Experimentation &amp; Offline-to-Online</option><option value="trust-safety-privacy-fairness">Trust, Safety, Privacy, Fairness &amp; Governance</option><option value="systems-scaling-production-infra">Systems, Scaling &amp; Production Infrastructure</option></select>
+      <select id="fm">
+        <option value="">All Maturity Tiers</option>
+        <option>Breakout</option><option>Scaling / Productionizing</option><option>Mature</option><option>Plateauing</option>
+      </select>
+      <select id="fl">
+        <option value="">All Lead Signals</option>
+        <option>Industry-Led</option><option>Co-Evolving</option><option>Academia-Led</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="trend-table">
+        <thead>
+          <tr>
+            <th>Subtheme</th><th class="num">Total</th>
+            <th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th>
+            <th>Share Curve</th><th class="num">Velocity</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/retrieval-search-ranking.html#query-understanding-intent"><strong>Query Understanding &amp; Intent</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">44</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">3</td>
+              <td class="num">40</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,19.0 80.5,18.2 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">14.0x</td>
+              <td class="num">2.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Breakout" data-lead="Industry-Led">
+              <td><a href="pillars/recommender-systems-personalization.html#generative-recommendation-semantic-ids"><strong>Generative Recommendation &amp; Semantic IDs</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">135</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">6</td>
+              <td class="num">17</td>
+              <td class="num">111</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,21.3 55.0,13.1 80.5,12.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">9.95x</td>
+              <td class="num">56.3%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Breakout" data-lead="Co-Evolving">
+              <td><a href="pillars/retrieval-search-ranking.html#retrieval-augmented-generation"><strong>Retrieval-Augmented Generation (RAG)</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">176</td>
+              <td class="num">3</td>
+              <td class="num">0</td>
+              <td class="num">7</td>
+              <td class="num">28</td>
+              <td class="num">138</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,17.3 29.5,24.0 55.0,13.7 80.5,8.5 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">5.24x</td>
+              <td class="num">13.6%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="evaluation-experimentation-offline-online" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/evaluation-experimentation-offline-online.html#llm-as-a-judge-automated-eval"><strong>LLM-as-a-Judge &amp; Automated Evaluation</strong></a><div class="meta">Evaluation, Experimentation &amp; Offline-to-Online</div></td>
+              <td class="num">15</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">2</td>
+              <td class="num">12</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,7.5 80.5,11.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">5.2x</td>
+              <td class="num">6.7%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="evaluation-experimentation-offline-online" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/evaluation-experimentation-offline-online.html#online-ab-testing-variance-reduction"><strong>Online A/B Testing &amp; Variance Reduction</strong></a><div class="meta">Evaluation, Experimentation &amp; Offline-to-Online</div></td>
+              <td class="num">11</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">11</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">4.4x</td>
+              <td class="num">45.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="foundation-models-agents-reasoning" data-maturity="Breakout" data-lead="Co-Evolving">
+              <td><a href="pillars/foundation-models-agents-reasoning.html#llm-post-training-alignment"><strong>LLM Post-Training &amp; Alignment</strong></a><div class="meta">Foundation Models, Agents &amp; Reasoning</div></td>
+              <td class="num">1,049</td>
+              <td class="num">7</td>
+              <td class="num">17</td>
+              <td class="num">70</td>
+              <td class="num">200</td>
+              <td class="num">755</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,21.2 29.5,17.3 55.0,5.4 80.5,4.0 106.0,4.3"/><circle cx="106.0" cy="4.3" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">4.09x</td>
+              <td class="num">18.6%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="trust-safety-privacy-fairness" data-maturity="Breakout" data-lead="Co-Evolving">
+              <td><a href="pillars/trust-safety-privacy-fairness.html#fairness-multi-stakeholder-accountability"><strong>Fairness &amp; Multi-Stakeholder Accountability</strong></a><div class="meta">Trust, Safety, Privacy, Fairness &amp; Governance</div></td>
+              <td class="num">704</td>
+              <td class="num">10</td>
+              <td class="num">8</td>
+              <td class="num">14</td>
+              <td class="num">26</td>
+              <td class="num">646</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,19.2 29.5,20.2 55.0,19.6 80.5,20.9 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">3.82x</td>
+              <td class="num">2.8%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="foundation-models-agents-reasoning" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/foundation-models-agents-reasoning.html#tool-using-analytical-agents"><strong>Tool-Using &amp; Analytical Agents</strong></a><div class="meta">Foundation Models, Agents &amp; Reasoning</div></td>
+              <td class="num">47</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">3</td>
+              <td class="num">43</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,16.9 55.0,24.0 80.5,18.6 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">3.75x</td>
+              <td class="num">27.7%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="foundation-models-agents-reasoning" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/foundation-models-agents-reasoning.html#multi-agent-simulation-coordination"><strong>Multi-Agent Coordination &amp; Simulation</strong></a><div class="meta">Foundation Models, Agents &amp; Reasoning</div></td>
+              <td class="num">42</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">2</td>
+              <td class="num">39</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,16.3 29.5,24.0 55.0,24.0 80.5,20.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">3.35x</td>
+              <td class="num">4.8%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/recommender-systems-personalization.html#multi-objective-slate-ranking"><strong>Multi-Objective &amp; Slate Ranking</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">37</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">5</td>
+              <td class="num">6</td>
+              <td class="num">25</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,18.0 55.0,4.0 80.5,14.9 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">2.6x</td>
+              <td class="num">43.2%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="systems-scaling-production-infra" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/systems-scaling-production-infra.html#scaling-laws-recsys-ir"><strong>Scaling Laws for RecSys &amp; IR</strong></a><div class="meta">Systems, Scaling &amp; Production Infrastructure</div></td>
+              <td class="num">51</td>
+              <td class="num">1</td>
+              <td class="num">2</td>
+              <td class="num">3</td>
+              <td class="num">12</td>
+              <td class="num">33</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,17.4 29.5,10.8 55.0,10.8 80.5,4.0 106.0,9.7"/><circle cx="106.0" cy="9.7" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.49x</td>
+              <td class="num">52.9%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="time-series-spatiotemporal-anomaly" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/time-series-spatiotemporal-anomaly.html#industrial-aiops-log-trace"><strong>Industrial &amp; AIOps Log/Trace Mining</strong></a><div class="meta">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</div></td>
+              <td class="num">50</td>
+              <td class="num">1</td>
+              <td class="num">2</td>
+              <td class="num">3</td>
+              <td class="num">2</td>
+              <td class="num">42</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,16.8 29.5,9.5 55.0,9.5 80.5,20.2 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.47x</td>
+              <td class="num">6.0%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="systems-scaling-production-infra" data-maturity="Breakout" data-lead="Co-Evolving">
+              <td><a href="pillars/systems-scaling-production-infra.html#compression-quantization-distillation"><strong>Compression, Quantization &amp; Distillation</strong></a><div class="meta">Systems, Scaling &amp; Production Infrastructure</div></td>
+              <td class="num">179</td>
+              <td class="num">4</td>
+              <td class="num">7</td>
+              <td class="num">11</td>
+              <td class="num">27</td>
+              <td class="num">130</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,14.5 29.5,7.7 55.0,6.9 80.5,8.1 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.46x</td>
+              <td class="num">12.8%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="time-series-spatiotemporal-anomaly" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/time-series-spatiotemporal-anomaly.html#spatiotemporal-mobility-mining"><strong>Spatio-Temporal &amp; Mobility Mining</strong></a><div class="meta">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</div></td>
+              <td class="num">109</td>
+              <td class="num">3</td>
+              <td class="num">4</td>
+              <td class="num">7</td>
+              <td class="num">13</td>
+              <td class="num">82</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,12.8 29.5,9.2 55.0,6.7 80.5,11.9 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.39x</td>
+              <td class="num">11.9%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Scaling / Productionizing" data-lead="Co-Evolving">
+              <td><a href="pillars/data-graphs-representations.html#multimodal-cross-modal-representations"><strong>Multimodal &amp; Cross-Modal Representations</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">387</td>
+              <td class="num">15</td>
+              <td class="num">13</td>
+              <td class="num">12</td>
+              <td class="num">69</td>
+              <td class="num">278</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,7.4 29.5,9.8 55.0,15.2 80.5,5.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.28x</td>
+              <td class="num">14.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="systems-scaling-production-infra" data-maturity="Scaling / Productionizing" data-lead="Co-Evolving">
+              <td><a href="pillars/systems-scaling-production-infra.html#low-latency-gpu-edge-serving"><strong>Low-Latency GPU, Cloud &amp; Edge Serving</strong></a><div class="meta">Systems, Scaling &amp; Production Infrastructure</div></td>
+              <td class="num">146</td>
+              <td class="num">7</td>
+              <td class="num">3</td>
+              <td class="num">13</td>
+              <td class="num">20</td>
+              <td class="num">103</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,7.7 29.5,17.1 55.0,4.0 80.5,12.4 106.0,8.4"/><circle cx="106.0" cy="8.4" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.26x</td>
+              <td class="num">18.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="time-series-spatiotemporal-anomaly" data-maturity="Scaling / Productionizing" data-lead="Co-Evolving">
+              <td><a href="pillars/time-series-spatiotemporal-anomaly.html#streaming-drift-detection"><strong>Streaming &amp; Concept Drift</strong></a><div class="meta">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</div></td>
+              <td class="num">54</td>
+              <td class="num">0</td>
+              <td class="num">4</td>
+              <td class="num">2</td>
+              <td class="num">7</td>
+              <td class="num">41</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,24.0 29.5,4.0 55.0,17.3 80.5,15.2 106.0,10.6"/><circle cx="106.0" cy="10.6" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.24x</td>
+              <td class="num">18.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/data-graphs-representations.html#graph-foundation-models"><strong>Graph Foundation Models</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">29</td>
+              <td class="num">1</td>
+              <td class="num">1</td>
+              <td class="num">3</td>
+              <td class="num">6</td>
+              <td class="num">18</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,14.0 29.5,14.0 55.0,4.0 80.5,8.8 106.0,12.3"/><circle cx="106.0" cy="12.3" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.21x</td>
+              <td class="num">3.4%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="causal-auctions-ads-marketplaces" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/causal-auctions-ads-marketplaces.html#autobidding-pacing-ad-auctions"><strong>Autobidding, Pacing &amp; Ad Auctions</strong></a><div class="meta">Causal Inference, Auctions, Ads &amp; Marketplaces</div></td>
+              <td class="num">110</td>
+              <td class="num">7</td>
+              <td class="num">1</td>
+              <td class="num">8</td>
+              <td class="num">19</td>
+              <td class="num">75</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,21.2 55.0,9.0 80.5,10.5 106.0,10.1"/><circle cx="106.0" cy="10.1" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.2x</td>
+              <td class="num">36.4%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="causal-auctions-ads-marketplaces" data-maturity="Mature" data-lead="Co-Evolving">
+              <td><a href="pillars/causal-auctions-ads-marketplaces.html#causal-discovery-uplift"><strong>Causal Discovery &amp; Uplift Modeling</strong></a><div class="meta">Causal Inference, Auctions, Ads &amp; Marketplaces</div></td>
+              <td class="num">116</td>
+              <td class="num">4</td>
+              <td class="num">5</td>
+              <td class="num">6</td>
+              <td class="num">15</td>
+              <td class="num">86</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,9.6 29.5,6.3 55.0,9.9 80.5,10.6 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.16x</td>
+              <td class="num">12.1%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="evaluation-experimentation-offline-online" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/evaluation-experimentation-offline-online.html#benchmark-validity-metric-alignment"><strong>Benchmark Validity &amp; Metric Alignment</strong></a><div class="meta">Evaluation, Experimentation &amp; Offline-to-Online</div></td>
+              <td class="num">301</td>
+              <td class="num">12</td>
+              <td class="num">11</td>
+              <td class="num">22</td>
+              <td class="num">52</td>
+              <td class="num">204</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,7.4 29.5,9.0 55.0,4.0 80.5,6.2 106.0,5.7"/><circle cx="106.0" cy="5.7" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.15x</td>
+              <td class="num">11.0%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="foundation-models-agents-reasoning" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/foundation-models-agents-reasoning.html#domain-foundation-models"><strong>Domain &amp; Scientific Foundation Models</strong></a><div class="meta">Foundation Models, Agents &amp; Reasoning</div></td>
+              <td class="num">159</td>
+              <td class="num">5</td>
+              <td class="num">8</td>
+              <td class="num">4</td>
+              <td class="num">34</td>
+              <td class="num">108</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,12.2 29.5,5.4 55.0,17.7 80.5,4.0 106.0,7.5"/><circle cx="106.0" cy="7.5" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.13x</td>
+              <td class="num">11.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="causal-auctions-ads-marketplaces" data-maturity="Mature" data-lead="Co-Evolving">
+              <td><a href="pillars/causal-auctions-ads-marketplaces.html#two-sided-marketplaces-creator-economics"><strong>Two-Sided Marketplaces &amp; Creator Economics</strong></a><div class="meta">Causal Inference, Auctions, Ads &amp; Marketplaces</div></td>
+              <td class="num">75</td>
+              <td class="num">2</td>
+              <td class="num">4</td>
+              <td class="num">5</td>
+              <td class="num">5</td>
+              <td class="num">59</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,13.8 29.5,4.0 55.0,7.3 80.5,17.6 106.0,4.5"/><circle cx="106.0" cy="4.5" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.1x</td>
+              <td class="num">13.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="foundation-models-agents-reasoning" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/foundation-models-agents-reasoning.html#structured-reasoning-qa"><strong>Structured Reasoning &amp; QA</strong></a><div class="meta">Foundation Models, Agents &amp; Reasoning</div></td>
+              <td class="num">240</td>
+              <td class="num">10</td>
+              <td class="num">11</td>
+              <td class="num">8</td>
+              <td class="num">33</td>
+              <td class="num">178</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,6.7 29.5,5.2 55.0,14.9 80.5,9.8 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.04x</td>
+              <td class="num">11.7%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="trust-safety-privacy-fairness" data-maturity="Mature" data-lead="Co-Evolving">
+              <td><a href="pillars/trust-safety-privacy-fairness.html#privacy-federated-unlearning"><strong>Privacy, Federated Learning &amp; Unlearning</strong></a><div class="meta">Trust, Safety, Privacy, Fairness &amp; Governance</div></td>
+              <td class="num">136</td>
+              <td class="num">6</td>
+              <td class="num">6</td>
+              <td class="num">5</td>
+              <td class="num">33</td>
+              <td class="num">86</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,9.4 29.5,9.6 55.0,16.0 80.5,4.0 106.0,10.4"/><circle cx="106.0" cy="10.4" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.03x</td>
+              <td class="num">3.7%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Mature" data-lead="Co-Evolving">
+              <td><a href="pillars/recommender-systems-personalization.html#conversational-agentic-recsys"><strong>Conversational &amp; Agentic RecSys</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">293</td>
+              <td class="num">12</td>
+              <td class="num">13</td>
+              <td class="num">24</td>
+              <td class="num">50</td>
+              <td class="num">194</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,8.8 29.5,7.8 55.0,4.0 80.5,8.3 106.0,8.0"/><circle cx="106.0" cy="8.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.01x</td>
+              <td class="num">19.1%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="trust-safety-privacy-fairness" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/trust-safety-privacy-fairness.html#adversarial-robustness-security"><strong>Adversarial Robustness &amp; Security</strong></a><div class="meta">Trust, Safety, Privacy, Fairness &amp; Governance</div></td>
+              <td class="num">158</td>
+              <td class="num">7</td>
+              <td class="num">7</td>
+              <td class="num">8</td>
+              <td class="num">24</td>
+              <td class="num">112</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.7 29.5,5.0 55.0,9.5 80.5,7.6 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">1.01x</td>
+              <td class="num">6.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="evaluation-experimentation-offline-online" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/evaluation-experimentation-offline-online.html#user-simulators-synthetic-eval"><strong>User Simulators &amp; Synthetic Environments</strong></a><div class="meta">Evaluation, Experimentation &amp; Offline-to-Online</div></td>
+              <td class="num">20</td>
+              <td class="num">1</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">2</td>
+              <td class="num">16</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,5.3 29.5,5.3 55.0,24.0 80.5,14.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.94x</td>
+              <td class="num">10.0%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/data-graphs-representations.html#knowledge-graphs-reasoning"><strong>Knowledge Graphs &amp; Reasoning</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">115</td>
+              <td class="num">5</td>
+              <td class="num">7</td>
+              <td class="num">4</td>
+              <td class="num">39</td>
+              <td class="num">60</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,13.7 29.5,9.8 55.0,18.5 80.5,4.0 106.0,15.9"/><circle cx="106.0" cy="15.9" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.86x</td>
+              <td class="num">4.3%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Mature" data-lead="Academia-Led">
+              <td><a href="pillars/data-graphs-representations.html#heterogeneous-dynamic-graphs"><strong>Heterogeneous &amp; Dynamic Graphs</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">640</td>
+              <td class="num">40</td>
+              <td class="num">28</td>
+              <td class="num">26</td>
+              <td class="num">189</td>
+              <td class="num">357</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,7.0 29.5,12.3 55.0,16.7 80.5,4.0 106.0,14.1"/><circle cx="106.0" cy="14.1" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.83x</td>
+              <td class="num">8.6%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/recommender-systems-personalization.html#cold-start-cross-domain-transfer"><strong>Cold-Start &amp; Cross-Domain Transfer</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">81</td>
+              <td class="num">1</td>
+              <td class="num">7</td>
+              <td class="num">10</td>
+              <td class="num">17</td>
+              <td class="num">46</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,21.1 29.5,4.0 55.0,4.9 80.5,11.8 106.0,15.3"/><circle cx="106.0" cy="15.3" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.82x</td>
+              <td class="num">23.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="time-series-spatiotemporal-anomaly" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/time-series-spatiotemporal-anomaly.html#time-series-foundation-forecasting"><strong>Time-Series Foundation Models &amp; Forecasting</strong></a><div class="meta">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</div></td>
+              <td class="num">281</td>
+              <td class="num">16</td>
+              <td class="num">16</td>
+              <td class="num">12</td>
+              <td class="num">55</td>
+              <td class="num">182</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,14.1 80.5,6.9 106.0,9.2"/><circle cx="106.0" cy="9.2" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.77x</td>
+              <td class="num">5.7%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="causal-auctions-ads-marketplaces" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/causal-auctions-ads-marketplaces.html#pricing-assortment-ecommerce"><strong>Pricing, Assortment &amp; E-Commerce Conversion</strong></a><div class="meta">Causal Inference, Auctions, Ads &amp; Marketplaces</div></td>
+              <td class="num">112</td>
+              <td class="num">7</td>
+              <td class="num">6</td>
+              <td class="num">13</td>
+              <td class="num">19</td>
+              <td class="num">67</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,7.7 29.5,10.2 55.0,4.0 80.5,13.0 106.0,13.8"/><circle cx="106.0" cy="13.8" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.69x</td>
+              <td class="num">28.6%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/retrieval-search-ranking.html#multi-stage-cascade-ranking"><strong>Multi-Stage Cascade Ranking</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">22</td>
+              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">3</td>
+              <td class="num">16</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,14.2 55.0,24.0 80.5,16.5 106.0,13.5"/><circle cx="106.0" cy="13.5" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.69x</td>
+              <td class="num">40.9%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Scaling / Productionizing" data-lead="Co-Evolving">
+              <td><a href="pillars/recommender-systems-personalization.html#sequential-long-horizon-modeling"><strong>Sequential &amp; Long-Horizon Modeling</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">125</td>
+              <td class="num">6</td>
+              <td class="num">9</td>
+              <td class="num">14</td>
+              <td class="num">28</td>
+              <td class="num">68</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,11.0 29.5,4.7 55.0,4.0 80.5,8.9 106.0,14.4"/><circle cx="106.0" cy="14.4" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.67x</td>
+              <td class="num">20.8%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="systems-scaling-production-infra" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/systems-scaling-production-infra.html#continuous-training-freshness-feedback"><strong>Continuous Training, Freshness &amp; Feedback Loops</strong></a><div class="meta">Systems, Scaling &amp; Production Infrastructure</div></td>
+              <td class="num">13</td>
+              <td class="num">2</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">11</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.65x</td>
+              <td class="num">30.8%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="systems-scaling-production-infra" data-maturity="Plateauing" data-lead="Co-Evolving">
+              <td><a href="pillars/systems-scaling-production-infra.html#feature-stores-embeddings-vector-indexes"><strong>Feature Stores, Embeddings &amp; Vector Indexes</strong></a><div class="meta">Systems, Scaling &amp; Production Infrastructure</div></td>
+              <td class="num">21</td>
+              <td class="num">3</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td class="num">3</td>
+              <td class="num">14</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,19.7 80.5,19.0 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.63x</td>
+              <td class="num">19.0%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="evaluation-experimentation-offline-online" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/evaluation-experimentation-offline-online.html#off-policy-evaluation-debiasing"><strong>Off-Policy Evaluation (OPE) &amp; Debiasing</strong></a><div class="meta">Evaluation, Experimentation &amp; Offline-to-Online</div></td>
+              <td class="num">101</td>
+              <td class="num">8</td>
+              <td class="num">9</td>
+              <td class="num">4</td>
+              <td class="num">15</td>
+              <td class="num">65</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,6.0 29.5,4.0 55.0,18.0 80.5,15.6 106.0,14.5"/><circle cx="106.0" cy="14.5" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.5x</td>
+              <td class="num">9.9%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="causal-auctions-ads-marketplaces" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/causal-auctions-ads-marketplaces.html#reinforcement-learning-long-term-value"><strong>RL &amp; Long-Term Value Optimization</strong></a><div class="meta">Causal Inference, Auctions, Ads &amp; Marketplaces</div></td>
+              <td class="num">62</td>
+              <td class="num">7</td>
+              <td class="num">3</td>
+              <td class="num">7</td>
+              <td class="num">12</td>
+              <td class="num">33</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,10.8 80.5,15.5 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.48x</td>
+              <td class="num">24.2%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="time-series-spatiotemporal-anomaly" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/time-series-spatiotemporal-anomaly.html#fraud-abuse-anomaly-detection"><strong>Fraud, Abuse &amp; Anomaly Detection</strong></a><div class="meta">Time Series, Spatio-Temporal &amp; Anomaly/Fraud</div></td>
+              <td class="num">68</td>
+              <td class="num">6</td>
+              <td class="num">6</td>
+              <td class="num">4</td>
+              <td class="num">13</td>
+              <td class="num">39</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,4.2 55.0,15.1 80.5,13.2 106.0,15.5"/><circle cx="106.0" cy="15.5" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.47x</td>
+              <td class="num">7.4%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/data-graphs-representations.html#entity-resolution-data-quality"><strong>Entity Resolution &amp; Data Quality</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">55</td>
+              <td class="num">7</td>
+              <td class="num">3</td>
+              <td class="num">3</td>
+              <td class="num">6</td>
+              <td class="num">36</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,15.6 55.0,18.4 80.5,19.7 106.0,17.3"/><circle cx="106.0" cy="17.3" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.46x</td>
+              <td class="num">9.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/retrieval-search-ranking.html#dense-hybrid-retrieval"><strong>Dense &amp; Hybrid Retrieval</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">129</td>
+              <td class="num">10</td>
+              <td class="num">14</td>
+              <td class="num">4</td>
+              <td class="num">12</td>
+              <td class="num">89</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,9.5 29.5,4.0 55.0,20.2 80.5,19.7 106.0,15.6"/><circle cx="106.0" cy="15.6" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.45x</td>
+              <td class="num">10.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/retrieval-search-ranking.html#neural-llm-reranking"><strong>Neural &amp; LLM Reranking</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">123</td>
+              <td class="num">11</td>
+              <td class="num">11</td>
+              <td class="num">7</td>
+              <td class="num">19</td>
+              <td class="num">75</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,15.6 80.5,15.4 106.0,15.2"/><circle cx="106.0" cy="15.2" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.45x</td>
+              <td class="num">22.0%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="data-graphs-representations" data-maturity="Plateauing" data-lead="Co-Evolving">
+              <td><a href="pillars/data-graphs-representations.html#tabular-learning-foundation-models"><strong>Tabular Learning &amp; Foundation Models</strong></a><div class="meta">Data, Graphs &amp; Representations</div></td>
+              <td class="num">81</td>
+              <td class="num">10</td>
+              <td class="num">4</td>
+              <td class="num">9</td>
+              <td class="num">16</td>
+              <td class="num">42</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,16.1 55.0,12.2 80.5,16.0 106.0,18.6"/><circle cx="106.0" cy="18.6" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.44x</td>
+              <td class="num">19.8%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr data-pillar="retrieval-search-ranking" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/retrieval-search-ranking.html#conversational-interactive-search"><strong>Conversational &amp; Interactive Search</strong></a><div class="meta">Retrieval, Search &amp; Ranking</div></td>
+              <td class="num">18</td>
+              <td class="num">2</td>
+              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num">2</td>
+              <td class="num">11</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,4.3 55.0,17.6 80.5,18.9 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.4x</td>
+              <td class="num">11.1%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="recommender-systems-personalization" data-maturity="Scaling / Productionizing" data-lead="Industry-Led">
+              <td><a href="pillars/recommender-systems-personalization.html#session-context-collaborative-filtering"><strong>Session, Context &amp; Collaborative Filtering</strong></a><div class="meta">Recommender Systems &amp; Personalization</div></td>
+              <td class="num">804</td>
+              <td class="num">67</td>
+              <td class="num">81</td>
+              <td class="num">143</td>
+              <td class="num">200</td>
+              <td class="num">313</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,9.8 29.5,7.1 55.0,4.0 80.5,13.4 106.0,19.7"/><circle cx="106.0" cy="19.7" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.36x</td>
+              <td class="num">22.3%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="trust-safety-privacy-fairness" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/trust-safety-privacy-fairness.html#popularity-exposure-position-bias"><strong>Popularity, Exposure &amp; Position Bias</strong></a><div class="meta">Trust, Safety, Privacy, Fairness &amp; Governance</div></td>
+              <td class="num">30</td>
+              <td class="num">2</td>
+              <td class="num">5</td>
+              <td class="num">2</td>
+              <td class="num">6</td>
+              <td class="num">15</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,15.9 29.5,4.0 55.0,18.6 80.5,17.9 106.0,20.0"/><circle cx="106.0" cy="20.0" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.35x</td>
+              <td class="num">10.0%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr data-pillar="trust-safety-privacy-fairness" data-maturity="Plateauing" data-lead="Academia-Led">
+              <td><a href="pillars/trust-safety-privacy-fairness.html#misinformation-manipulation-social"><strong>Misinformation, Manipulation &amp; Social Dynamics</strong></a><div class="meta">Trust, Safety, Privacy, Fairness &amp; Governance</div></td>
+              <td class="num">45</td>
+              <td class="num">9</td>
+              <td class="num">2</td>
+              <td class="num">4</td>
+              <td class="num">3</td>
+              <td class="num">27</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="4.0,4.0 29.5,19.6 55.0,18.1 80.5,22.3 106.0,20.1"/><circle cx="106.0" cy="20.1" r="2.6" fill="#1d4ed8"/></svg></td>
+              <td class="num">0.3x</td>
+              <td class="num">4.4%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <script>
+    (function(){
+      const q=document.getElementById('q'), fp=document.getElementById('fp'), fm=document.getElementById('fm'), fl=document.getElementById('fl');
+      const rows=[...document.querySelectorAll('#trend-table tbody tr')];
+      function apply(){
+        const t=q.value.toLowerCase();
+        rows.forEach(r=>{
+          const ok = (!t || r.textContent.toLowerCase().includes(t))
+            && (!fp.value || r.dataset.pillar===fp.value)
+            && (!fm.value || r.dataset.maturity===fm.value)
+            && (!fl.value || r.dataset.lead===fl.value);
+          r.style.display = ok ? '' : 'none';
+        });
+      }
+      [q,fp,fm,fl].forEach(el=>el.addEventListener('input',apply));
+    })();
+    </script>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

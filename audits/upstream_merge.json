@@ -1,0 +1,45 @@
+{
+  "raw_counts": {
+    "recsys_kdd_canonical": 4396,
+    "recsys_kdd_expansion": 1352,
+    "dm2026_www": 989,
+    "dm2026_wsdm": 128,
+    "dm2026_sigir": 685,
+    "dm2026_kdd": 136,
+    "dm2026_analyzed": 1537
+  },
+  "deduplicated_total": 6309,
+  "by_venue": {
+    "KDD": 1409,
+    "WWW": 1126,
+    "CIKM": 827,
+    "SIGIR": 730,
+    "CHI": 716,
+    "RecSys": 667,
+    "FAccT": 325,
+    "WSDM": 192,
+    "UMAP": 110,
+    "ECML-PKDD": 95,
+    "ECIR": 54,
+    "SDM": 52,
+    "ICML": 3,
+    "NeurIPS": 2,
+    "ICLR": 1
+  },
+  "by_year": {
+    "2024": 190,
+    "2025": 1045,
+    "2026": 5074
+  },
+  "by_source_type": {
+    "academia": 5362,
+    "industrial_lab": 583,
+    "industry_track": 364
+  },
+  "by_evidence_depth": {
+    "title": 3672,
+    "abstract": 1083,
+    "full_paper_review": 20,
+    "deep_essay": 1534
+  }
+}

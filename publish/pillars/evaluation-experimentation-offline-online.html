@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation, Experimentation &amp; Offline-to-Online — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Evaluation, Experimentation &amp; Offline-to-Online</h1>
+    <p class="lead">Measuring real impact reliably across offline benchmarks, causal estimators, and live A/B tests.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">448 total records</span>
+      <span class="badge">Mature (0.94x)</span>
+      <span class="badge">Academia-Led (11.4% industry)</span>
+    </div>
+    <h2>Subthemes (5)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#online-ab-testing-variance-reduction"><strong>Online A/B Testing &amp; Variance Reduction</strong></a></td>
+              <td class="num">11</td>
+              <td class="num">0.0% → 0.17%</td>
+              <td class="num">4.4x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg></td>
+              <td class="num">45.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#off-policy-evaluation-debiasing"><strong>Off-Policy Evaluation (OPE) &amp; Debiasing</strong></a></td>
+              <td class="num">101</td>
+              <td class="num">2.48% → 1.21%</td>
+              <td class="num">0.5x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,6.0 29.5,4.0 55.0,18.0 80.5,15.6 106.0,14.5"/><circle cx="106.0" cy="14.5" r="2.6" fill="#16a34a"/></svg></td>
+              <td class="num">9.9%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#llm-as-a-judge-automated-eval"><strong>LLM-as-a-Judge &amp; Automated Evaluation</strong></a></td>
+              <td class="num">15</td>
+              <td class="num">0.0% → 0.21%</td>
+              <td class="num">5.2x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,7.5 80.5,11.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg></td>
+              <td class="num">6.7%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#user-simulators-synthetic-eval"><strong>User Simulators &amp; Synthetic Environments</strong></a></td>
+              <td class="num">20</td>
+              <td class="num">0.29% → 0.27%</td>
+              <td class="num">0.94x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,5.3 29.5,5.3 55.0,24.0 80.5,14.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg></td>
+              <td class="num">10.0%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#benchmark-validity-metric-alignment"><strong>Benchmark Validity &amp; Metric Alignment</strong></a></td>
+              <td class="num">301</td>
+              <td class="num">3.36% → 3.88%</td>
+              <td class="num">1.15x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,7.4 29.5,9.0 55.0,4.0 80.5,6.2 106.0,5.7"/><circle cx="106.0" cy="5.7" r="2.6" fill="#16a34a"/></svg></td>
+              <td class="num">11.0%</td>
+              <td><span class="badge">Mature</span></td>
+              <td><span class="badge">Academia-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="online-ab-testing-variance-reduction">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Online A/B Testing &amp; Variance Reduction</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">11 records</span>
+                <span class="badge scaling">Scaling / Productionizing (4.4x)</span>
+                <span class="badge industry">Industry-Led (45.5% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Precision at Scale: An End-to-End Graph-based Framework for Mitigating Network Interference in TikTok A/B Tests</strong></div>
+                  <div class="meta">SIGIR 2026 · ByteDance · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Corrected treatment effect measurement: the true effect is plus 2.08 percent, not the biased plus 1.44 percent. This leads to better decision-making; features that seemed to help actually help at the level claimed, and features that seemed neutral might actual</div><div class='meta'><strong>Limits:</strong> The Learned Interference Graph depends on having rich interaction data; if interaction data is sparse (e.g., new users with few connections), the learned graph will have high uncertainty. Community partitioning is not pe</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Towards Reliable Social A/B Testing: Spillover-Contained Clustering with Robust Post-Experiment Analysis</strong></div>
+                  <div class="meta">RecSys 2026 · Kuaishou · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Experimentation Accelerator: Interpretable Insights and Creative Recommendations for A/B Testing with Content-Aware ranking</strong></div>
+                  <div class="meta">KDD 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>AI-Assisted Variance Reduction in Randomized Experiments</strong></div>
+                  <div class="meta">KDD 2026 · Airbnb · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Variance Reduction for Heavy-Tailed Monetization Metrics in Ranking Experiments via Post-Stratification</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Split sellers into groups before measuring results, then use past data to reduce noise, so you can reach firm conclusions with far fewer test users.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>How Trendyol Enables Trustworthy A/B Testing at E-Commerce Scale Through Integrated Statistical Methodologies</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Divide users into similar groups first, watch if the test has enough power to see real effects, and separate concurrent tests to avoid interference.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Efficient Multi-Cohort Inference for Long-Term Effects and Lifetime Value in A/B Testing with User Learning</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Experimentation for Different Scheduling Policies on Queues: Mixed Differences-in-Q Estimators Based on Little’s Law</strong></div>
+                  <div class="meta">KDD 2026 · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="off-policy-evaluation-debiasing">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Off-Policy Evaluation (OPE) &amp; Debiasing</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">IPS, doubly robust estimators, and unbiased offline evaluation from logged interaction data.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,6.0 29.5,4.0 55.0,18.0 80.5,15.6 106.0,14.5"/><circle cx="106.0" cy="14.5" r="2.6" fill="#16a34a"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">101 records</span>
+                <span class="badge plateau">Plateauing (0.5x)</span>
+                <span class="badge">Academia-Led (9.9% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Debiased Recommendation Beyond the Positive Propensity Assumption</strong></div>
+                  <div class="meta">SIGIR 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is unbiased conversion rate prediction even when recommendation policies exclude certain user-item pairs. For recommendation systems, this means the model learns true user preferences, not just which items were recommended and clicked. In domains wi</div><div class='meta'><strong>Limits:</strong> The method assumes that the propensity model can accurately distinguish between low-propensity and zero-propensity samples, which may be difficult if propensity estimates are noisy. It assumes that the pseudo-label inter</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>AHA: Scalable Alternative History Analysis for Operational Timeseries Applications</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Operators can experiment with alert thresholds, new anomaly detectors, and configuration changes at negligible computational cost, enabling rapid debugging and what-if analysis on production data. Data analysts can answer questions like does the new routing al</div><div class='meta'><strong>Limits:</strong> The approach assumes that statistics are decomposable—not all measures are (e.g., certain percentile operations or median computations require more care). The sparsity benefit depends on the data having low-entropy metad</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>OpenDigger: A Practical Framework for Assessing Community Health and Sustainability in Open Source Collaboration Platforms</strong></div>
+                  <div class="meta">WWW 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a practical measurement framework for open source ecosystems. Instead of relying only on issue response time, pull request response time, or new stars, users can collect customized fine-grained data and compute a broader set of community measures</div><div class='meta'><strong>Limits:</strong> Several limits follow from the abstract. The input text is truncated after mentioning empirical analysis, so it does not show the full evaluation, datasets, metric definitions, or evidence that the measures predict long-</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Building a User Foundation Model for the Open Web</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Breaking Determinism: Stochastic Modeling for Reliable Off-Policy Evaluation in Ad Auctions</strong></div>
+                  <div class="meta">WSDM 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full review in papers/auction-ope-review.md. Hazard APS is not automatically an action propensity; context omitted. Parametric CDF versus discrete hazard confounds model-family comparison. Online92.9% is daily agreement in one two-week mode</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Concordia: Enabling Low-Conflict Distributed Transaction Scheduling in Sharding Blockchain via Cooperative Perception</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Each shard predicts which other shards it will interact with soon and shares simple hints, so all shards can schedule their work together.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Hyena Operator for Fast Sequential Recommendation</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a faster mathematical method (polynomial-based) that processes the full history once without comparing all pairs, while adding gates to catch sudden interest spikes.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Off-Policy Learning with Limited Supply</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Pick items that give good value to current customers while saving the best items for future customers who might be willing to spend more.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="llm-as-a-judge-automated-eval">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">LLM-as-a-Judge &amp; Automated Evaluation</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,7.5 80.5,11.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">15 records</span>
+                <span class="badge">Mature (5.2x)</span>
+                <span class="badge">Academia-Led (6.7% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG Systems</strong></div>
+                  <div class="meta">SIGIR 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Researchers can now measure whether an LLM judge is actually reliable or just appears reliable on a particular test. The resource supports designing better judges by revealing which vulnerabilities matter most in practice and which matter rarely. It also stand</div><div class='meta'><strong>Limits:</strong> The ground truth depends on human raters who may themselves have biases, disagreements, or inconsistent judgment criteria. Correlation on one dataset does not guarantee performance on others; judges trained or calibrated</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Formalized Information Needs Improve Large-Language-Model Relevance Judgments</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Give AI systems a full written description of what the person is looking for, not just keywords, which makes their judgments match human experts much better.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>How Variability Influences Podcast Search: Queries, Transcriptions, and Judges</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Test 1.8M search-and-podcast pairs using AI judges and five different AI search engines to see which variations actually break podcast search.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>LLM-as-a-Judge for Evaluating System Responses in Conversational Music Recommendation</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  <div class='meta'><strong>Approach:</strong> Uses 20 music sessions and 400 ratings from 20 expert annotators, separating personalization and explanation quality. LLM judges outperform reference-based baselines in the reported correlation analysis. This is a scoped proxy validation, n</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Intent-Description Anchoring Bias in LLM-as-a-Judge Evaluation of Recommendation Systems</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="user-simulators-synthetic-eval">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">User Simulators &amp; Synthetic Environments</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Simulated users and interactive environments for testing search, recsys, and agents.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,5.3 29.5,5.3 55.0,24.0 80.5,14.3 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#16a34a"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">20 records</span>
+                <span class="badge">Mature (0.94x)</span>
+                <span class="badge">Academia-Led (10.0% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Beyond Action Imitation: Learning a Decision-Aware User Simulator for Online Advertising</strong></div>
+                  <div class="meta">arXiv 2026 · Tencent · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Variety Is the Spice of Life: Detecting Misinformation with Dynamic Environmental Representations</strong></div>
+                  <div class="meta">CIKM 2025 · Microsoft · <code>title</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Verifiable User Simulation for Search and Recommendation Systems</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Break the simulation into seven clear parts you can inspect: profile, rules, behavior, trace, checks, feedback, and improvements.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>IIRSim Studio: A Dashboard for User Simulation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Built a web interface where you design and run user simulations visually, without writing code, storing experiments as reusable templates.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Sim.API: A Middleware to Simplify the Use of User Simulators for Shared Tasks in Conversational Search</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Release a middleware tool that exposes the user simulator through simple web endpoints so researchers can easily test their chatbots without managing complicated back-and-forth plumbing.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Characterising the Effects of Social Conformity on Information Seeking in Mixed Human-AI Environments</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Test how people&#x27;s trust in information shifts when AI agents are present in group discussions, examining whether they herd toward AI opinions or maintain independence.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="benchmark-validity-metric-alignment">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Benchmark Validity &amp; Metric Alignment</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Evaluation methodology, reproducibility, leakage audits, and offline-to-online metric gaps.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#16a34a" stroke-width="2" points="4.0,7.4 29.5,9.0 55.0,4.0 80.5,6.2 106.0,5.7"/><circle cx="106.0" cy="5.7" r="2.6" fill="#16a34a"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">301 records</span>
+                <span class="badge">Mature (1.15x)</span>
+                <span class="badge">Academia-Led (11.0% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Delayed Feedback Modeling for Post-Click Gross Merchandise Volume Prediction: Benchmark, Insights and Approaches</strong></div>
+                  <div class="meta">WWW 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a more faithful target for online advertisement ranking. TRACE gives researchers a benchmark where delayed GMV can be studied with complete transaction sequences rather than improvised labels. READER gives the ranking model a way to distinguish c</div><div class='meta'><strong>Limits:</strong> The abstract supports the mechanism but does not prove every deployment condition. READER depends on the repurchase router being good enough; if repurchase predictions are noisy, examples may be sent to the wrong branch.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>scikit-rec: A Unified, Extensible Recommendation Library with scikit-rec-agent, a Conversational Interface</strong></div>
+                  <div class="meta">RecSys 2026 · Amazon · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation</strong></div>
+                  <div class="meta">arXiv 2026 · Kuaishou · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>A Framework for Value-Aligned Modeling and Robust Experimentation</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>On the Convergent Validity of Offline Evaluation Designs for Recommender Systems</strong></div>
+                  <div class="meta">RecSys 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full-paper card: papers/convergent-validity-review.md. Sparse/dense model rankings agree weakly in MovieLens and negatively in KuaiRec under tested procedures. Reference targets, training sets and populations differ; denser feedback is not </div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>A Standardized Re-evaluation of Conversational Recommender Systems on the ReDial Dataset</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Standardizes seven ReDial systems, preserving unavailable targets and separating repeated from novel targets. ReFICR loses its Recall@1 lead after deduplication but retains higher-cutoff recall and RDL advantages. Backbone substitution cove</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>How to Correctly Report LLM-as-a-Judge Evaluations</strong></div>
+                  <div class="meta">ICML 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full review in papers/judge-reporting-review.md. Rogan–Gladen inverse correction and calibration-aware intervals; finite-sample plug-in bias and near-singular conditioning remain. Shift robustness requires invariant conditional judge errors</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>TRUE: A Reproducible Framework for LLM-Driven Relevance Judgment in Information Retrieval</strong></div>
+                  <div class="meta">WSDM 2026 · <code>full_paper_review</code></div>
+                  <div class='meta'><strong>Approach:</strong> Full review in papers/true-review.md. Rubrics induced from labeled samples of evaluation datasets; held-out topic/sample boundary unclear. Strong NDCG system correlation coexists with weak MRR and low individual-label kappa. Flags 6327 matc</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

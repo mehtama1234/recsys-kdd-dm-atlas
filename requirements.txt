@@ -1,0 +1,2 @@
+# All core ingest, ontology classification, trend analysis, dossier generation,
+# static site build, and validation scripts use Python 3.12 standard library only.

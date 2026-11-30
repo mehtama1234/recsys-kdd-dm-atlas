@@ -1,0 +1,350 @@
+[
+  {
+    "title": "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU)",
+    "year": 2024,
+    "venue": "ICML",
+    "track": "Industry / Deployed System",
+    "source_type": "industrial_lab",
+    "orgs": ["Meta"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "generative-recommendation-semantic-ids",
+    "secondary_subthemes": ["scaling-laws-recsys-ir", "sequential-long-horizon-modeling"],
+    "url": "https://arxiv.org/abs/2402.17152",
+    "arxiv_id": "2402.17152",
+    "summary": {
+      "problem": "Traditional DLRM-style recommendation stacks rely on heterogeneous hand-engineered features and struggle to scale compute smoothly like LLMs.",
+      "approach": "Formulates recommendation as sequential transduction over unified user action streams using Hierarchical Sequential Transduction Units (HSTU) with M-FALCON inference.",
+      "deployed_outcome": "Meta reported scaling laws across orders of magnitude of compute and 12.4% online metric improvements in production deployment across large-scale surfaces.",
+      "limits": "Requires massive unified event logging, custom GPU kernels, and substantial training compute; transfer to small-catalog or low-traffic settings is unproven."
+    }
+  },
+  {
+    "title": "OneRec: Unifying Retrieve and Rank with Generative Recommender and Iterative Preference Alignment",
+    "year": 2025,
+    "venue": "arXiv",
+    "track": "Industrial Lab System",
+    "source_type": "industrial_lab",
+    "orgs": ["Kuaishou"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "generative-recommendation-semantic-ids",
+    "secondary_subthemes": ["multi-stage-cascade-ranking", "llm-post-training-alignment"],
+    "url": "https://arxiv.org/abs/2502.18965",
+    "arxiv_id": "2502.18965",
+    "summary": {
+      "problem": "Multi-stage retrieval-rerank funnels suffer from objective misalignment and cascading information loss between stages.",
+      "approach": "Replaces cascaded stages with a unified encoder-decoder generative recommender using semantic session tokenization and iterative DPO preference alignment.",
+      "deployed_outcome": "Kuaishou reported online watch-time gains (+1.68% to +6.56% across short-video feeds) while consolidating serving architecture.",
+      "limits": "Semantic codebook drift under rapid short-video churn and cold-start item onboarding remain operationally demanding."
+    }
+  },
+  {
+    "title": "TIGER: Recommender Systems with Generative Retrieval (Semantic IDs via RQ-VAE)",
+    "year": 2023,
+    "venue": "NeurIPS",
+    "track": "Industrial Lab",
+    "source_type": "industrial_lab",
+    "orgs": ["Google"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "generative-recommendation-semantic-ids",
+    "secondary_subthemes": ["cold-start-cross-domain-transfer"],
+    "url": "https://arxiv.org/abs/2305.05065",
+    "arxiv_id": "2305.05065",
+    "summary": {
+      "problem": "Massive flat item ID embedding tables scale poorly with catalog churn and cannot easily share semantics across cold-start items.",
+      "approach": "Quantizes content embeddings into hierarchical Semantic IDs using RQ-VAE and trains a sequence-to-sequence Transformer to autoregressively decode the next item's Semantic ID.",
+      "deployed_outcome": "Established the Semantic ID paradigm widely adopted in subsequent YouTube, Google, Kuaishou, and Alibaba generative retrieval systems.",
+      "limits": "Requires periodic codebook retraining as catalogs evolve and constrained beam search to avoid invalid IDs."
+    }
+  },
+  {
+    "title": "Monolith: Real Time Recommendation System With Collisionless Embedding Table",
+    "year": 2022,
+    "venue": "RecSys",
+    "track": "Industry",
+    "source_type": "industry_track",
+    "orgs": ["ByteDance"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "systems-scaling-production-infra",
+    "primary_subtheme": "continuous-training-freshness-feedback",
+    "secondary_subthemes": ["feature-stores-embeddings-vector-indexes"],
+    "url": "https://arxiv.org/abs/2209.07663",
+    "arxiv_id": "2209.07663",
+    "summary": {
+      "problem": "Short-video feeds exhibit extreme non-stationarity where batch-trained models go stale within hours, while hashed embedding tables suffer from ID collisions.",
+      "approach": "Uses Cuckoo-hash collisionless embedding tables with frequency filtering and minute-level online streaming parameter synchronization.",
+      "deployed_outcome": "ByteDance reported significant online engagement gains from minute-level freshness over multi-hour batch sync.",
+      "limits": "High operational complexity for fault-tolerant parameter snapshots and risk of rapid feedback-loop amplification."
+    }
+  },
+  {
+    "title": "Continuous Training Neutralizes Serving Diversity Interventions on YouTube Music",
+    "year": 2026,
+    "venue": "RecSys",
+    "track": "Industry",
+    "source_type": "industry_track",
+    "orgs": ["Google"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "systems-scaling-production-infra",
+    "primary_subtheme": "continuous-training-freshness-feedback",
+    "secondary_subthemes": ["popularity-exposure-position-bias", "multi-objective-slate-ranking"],
+    "url": "https://recsys.acm.org/recsys26/contributions/",
+    "summary": {
+      "problem": "Serving-time diversity and freshness boosts often look effective in short A/B tests but decay over longer horizons.",
+      "approach": "Evaluates serving-time popularity/freshness interventions under live continuous training while holding candidate generation fixed.",
+      "deployed_outcome": "YouTube Music reported that continuous retraining can neutralize serving interventions and that reducing popularity dominance does not automatically yield true discovery.",
+      "limits": "Single-platform music domain; exact retraining cadence and counterfactual controls determine effect magnitude."
+    }
+  },
+  {
+    "title": "PinSage & Visual-Language Multimodal Representation Learning at Pinterest",
+    "year": 2024,
+    "venue": "KDD",
+    "track": "ADS",
+    "source_type": "industry_track",
+    "orgs": ["Pinterest"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "data-graphs-representations",
+    "primary_subtheme": "multimodal-cross-modal-representations",
+    "secondary_subthemes": ["heterogeneous-dynamic-graphs", "llm-as-a-judge-automated-eval"],
+    "url": "https://medium.com/pinterest-engineering",
+    "summary": {
+      "problem": "Billion-scale visual discovery graphs combine rich imagery, user boards, and sparse text that pure ID models cannot generalize across.",
+      "approach": "Combines web-scale random-walk GNNs (PinSage/ItemSage) with unified multimodal vision-language embeddings and VLM-assisted evaluation.",
+      "deployed_outcome": "Pinterest reported improved retrieval recall, cold-start coverage, and lower minimum detectable effects using VLM-augmented evaluation.",
+      "limits": "Embedding refresh cost and judge-calibration drift require periodic human-labeled anchor audits."
+    }
+  },
+  {
+    "title": "Foundation Models for Personalized Recommendations at Netflix",
+    "year": 2025,
+    "venue": "EngineeringBlog",
+    "track": "Blog",
+    "source_type": "engineering_blog",
+    "orgs": ["Netflix"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "sequential-long-horizon-modeling",
+    "secondary_subthemes": ["scaling-laws-recsys-ir", "multi-objective-slate-ranking"],
+    "url": "https://netflixtechblog.com/foundation-model-for-personalized-recommendation-1a0bd8e02d39",
+    "summary": {
+      "problem": "Maintaining separate specialized models for homepage rows, search, notifications, and trailers duplicates effort and fragments user understanding.",
+      "approach": "Trains a shared long-horizon user-interaction foundation model producing transferable user/item representations consumed by downstream rankers.",
+      "deployed_outcome": "Netflix reported consistent offline and online gains across multiple member surfaces from a single shared foundation backbone.",
+      "limits": "Latency budgets still require distilling or caching foundation representations rather than running full autoregressive decoding per request."
+    }
+  },
+  {
+    "title": "Conversational & Proactive Music Discovery Agents at Spotify",
+    "year": 2026,
+    "venue": "RecSys",
+    "track": "Industry",
+    "source_type": "industry_track",
+    "orgs": ["Spotify"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "conversational-agentic-recsys",
+    "secondary_subthemes": ["retrieval-augmented-generation"],
+    "url": "https://recsys.acm.org/recsys26/contributions/",
+    "summary": {
+      "problem": "Static playlist and feed surfaces poorly handle open-ended, mood- or context-specific music intent.",
+      "approach": "Combines LLM conversational agents grounded in catalog retrieval with synthetic-data self-improvement loops.",
+      "deployed_outcome": "Spotify reported online engagement lifts over session-refinement baselines on conversational discovery surfaces.",
+      "limits": "Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop."
+    }
+  },
+  {
+    "title": "MTGR / Scaling Industrial Generative Recommendation with Heterogeneous Features",
+    "year": 2025,
+    "venue": "arXiv",
+    "track": "Industrial Lab System",
+    "source_type": "industrial_lab",
+    "orgs": ["Meituan"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "recommender-systems-personalization",
+    "primary_subtheme": "generative-recommendation-semantic-ids",
+    "secondary_subthemes": ["tabular-learning-foundation-models", "scaling-laws-recsys-ir"],
+    "url": "https://arxiv.org/abs/2505.18654",
+    "arxiv_id": "2505.18654",
+    "summary": {
+      "problem": "Pure sequence-only generative recommenders discard rich real-time cross features (location, store inventory, delivery ETA) critical in local-commerce apps.",
+      "approach": "Retains cross features inside a generative transformer architecture with group-layer normalization and dynamic masking.",
+      "deployed_outcome": "Meituan reported online CTR/CVR gains and compute-scaling benefits in high-QPS local-services ranking.",
+      "limits": "Hybridizing cross features with generative tokens increases sequence length and serving memory footprint."
+    }
+  },
+  {
+    "title": "AIGB / Generative Auto-Bidding in Online Advertising Auctions",
+    "year": 2024,
+    "venue": "NeurIPS",
+    "track": "Industrial Lab",
+    "source_type": "industrial_lab",
+    "orgs": ["Alibaba"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "causal-auctions-ads-marketplaces",
+    "primary_subtheme": "autobidding-pacing-ad-auctions",
+    "secondary_subthemes": ["reinforcement-learning-long-term-value"],
+    "url": "https://arxiv.org/abs/2405.16141",
+    "arxiv_id": "2405.16141",
+    "summary": {
+      "problem": "Markovian RL auto-bidders struggle under non-stationary ad auction competition and strict multi-constraint ROI/budget pacing.",
+      "approach": "Models trajectory-level auto-bidding with conditional diffusion planners trained on logged auction trajectories.",
+      "deployed_outcome": "Alibaba reported improved GMV and ROI constraint satisfaction in live e-commerce ad auctions.",
+      "limits": "Offline-to-online market equilibrium shifts when multiple advertisers adopt generative bidders simultaneously."
+    }
+  },
+  {
+    "title": "Large-Scale Multi-Stage Cascade Calibration & Pre-Ranking Reward Alignment",
+    "year": 2025,
+    "venue": "KDD",
+    "track": "ADS",
+    "source_type": "industry_track",
+    "orgs": ["Alibaba", "Tencent"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "retrieval-search-ranking",
+    "primary_subtheme": "multi-stage-cascade-ranking",
+    "secondary_subthemes": ["benchmark-validity-metric-alignment"],
+    "url": "https://kdd.org/",
+    "summary": {
+      "problem": "Pre-rankers trained on downstream impressions suffer from sample selection bias and fail to predict which candidates survive final reranking.",
+      "approach": "Calibrates pre-ranking objectives directly against downstream ranker/reranker reward proxies while holding surrounding stages measurable.",
+      "deployed_outcome": "Production cascade systems reported higher end-to-end recall and revenue without increasing full-ranker latency.",
+      "limits": "Calibrated proxies must be re-fit whenever retrieval or final ranking objectives change."
+    }
+  },
+  {
+    "title": "Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber",
+    "year": 2024,
+    "venue": "KDD",
+    "track": "ADS",
+    "source_type": "industry_track",
+    "orgs": ["DoorDash", "Uber"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "causal-auctions-ads-marketplaces",
+    "primary_subtheme": "two-sided-marketplaces-creator-economics",
+    "secondary_subthemes": ["online-ab-testing-variance-reduction", "spatiotemporal-mobility-mining"],
+    "url": "https://careersatdoordash.com/engineering-blog/",
+    "summary": {
+      "problem": "Consumer ranking in delivery and mobility marketplaces directly affects courier load, merchant prep times, and network interference.",
+      "approach": "Jointly optimizes consumer conversion, ETA reliability, and marketplace supply balance, evaluated with switchback and cluster-randomized A/B tests.",
+      "deployed_outcome": "Reported reductions in late deliveries and interference bias compared to naive user-level randomization.",
+      "limits": "Switchback experiments have lower statistical power and require careful geographic/temporal clustering."
+    }
+  },
+  {
+    "title": "Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion",
+    "year": 2024,
+    "venue": "KDD",
+    "track": "ADS",
+    "source_type": "industry_track",
+    "orgs": ["Airbnb"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "causal-auctions-ads-marketplaces",
+    "primary_subtheme": "pricing-assortment-ecommerce",
+    "secondary_subthemes": ["neural-llm-reranking", "multi-objective-slate-ranking"],
+    "url": "https://medium.com/airbnb-engineering",
+    "summary": {
+      "problem": "Accommodation search involves unique inventory, strong price sensitivity, host acceptance constraints, and rare high-stakes conversions.",
+      "approach": "Combines listing/user embeddings with multi-task neural rankers incorporating trip-context, total price, and host reliability.",
+      "deployed_outcome": "Airbnb reported sustained booking conversion gains and higher trip-quality scores in live search.",
+      "limits": "Long booking-to-stay lag delays ground-truth satisfaction feedback by weeks or months."
+    }
+  },
+  {
+    "title": "LinkedIn Feed & Job Search: Multi-Stakeholder Fairness, Graph Retrieval & LLM Reranking",
+    "year": 2025,
+    "venue": "KDD",
+    "track": "ADS",
+    "source_type": "industry_track",
+    "orgs": ["LinkedIn"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "trust-safety-privacy-fairness",
+    "primary_subtheme": "fairness-multi-stakeholder-accountability",
+    "secondary_subthemes": ["dense-hybrid-retrieval", "two-sided-marketplaces-creator-economics"],
+    "url": "https://www.linkedin.com/blog/engineering",
+    "summary": {
+      "problem": "Professional search and job matching must balance seeker relevance, recruiter response rates, and representative exposure across demographic groups.",
+      "approach": "Applies post-processing fairness re-ranking and dual-encoder/LLM retrieval tuned for qualified applications rather than raw clicks.",
+      "deployed_outcome": "LinkedIn reported improved qualified-applicant rates while maintaining fairness parity constraints in production.",
+      "limits": "Trade-offs between short-term click metrics and long-term hiring outcomes require explicit executive guardrails."
+    }
+  },
+  {
+    "title": "Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants",
+    "year": 2025,
+    "venue": "EngineeringBlog",
+    "track": "Blog",
+    "source_type": "engineering_blog",
+    "orgs": ["Amazon"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "retrieval-search-ranking",
+    "primary_subtheme": "retrieval-augmented-generation",
+    "secondary_subthemes": ["conversational-interactive-search", "pricing-assortment-ecommerce"],
+    "url": "https://www.amazon.science/",
+    "summary": {
+      "problem": "Keyword product search struggles with complex comparative, compatibility, and gift-shopping queries across hundreds of millions of SKUs.",
+      "approach": "Grounds domain-adapted LLMs on live catalog attributes, verified customer reviews, and hybrid lexical-dense product retrieval.",
+      "deployed_outcome": "Deployed across Amazon shopping surfaces to answer product Q&A and comparative queries at retail scale.",
+      "limits": "Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs."
+    }
+  },
+  {
+    "title": "NVIDIA Merlin, HugeCTR & GPU-Accelerated Vector/Embedding Serving for RecSys",
+    "year": 2024,
+    "venue": "EngineeringBlog",
+    "track": "Blog",
+    "source_type": "engineering_blog",
+    "orgs": ["NVIDIA"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "systems-scaling-production-infra",
+    "primary_subtheme": "low-latency-gpu-edge-serving",
+    "secondary_subthemes": ["feature-stores-embeddings-vector-indexes", "compression-quantization-distillation"],
+    "url": "https://developer.nvidia.com/merlin",
+    "summary": {
+      "problem": "Terabyte-scale embedding tables and sub-20ms ranking SLAs bottleneck CPU-bound inference clusters.",
+      "approach": "Uses hierarchical GPU/host parameter servers, FP8/INT8 quantization, and fused CUDA kernels for embedding lookup and attention.",
+      "deployed_outcome": "Demonstrated order-of-magnitude throughput-per-watt gains over CPU serving on DLRM and transformer recsys benchmarks.",
+      "limits": "Requires hardware-specific engineering and careful memory-tier tuning to prevent tail-latency spikes."
+    }
+  },
+  {
+    "title": "Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search",
+    "year": 2024,
+    "venue": "SIGIR",
+    "track": "Industry",
+    "source_type": "industry_track",
+    "orgs": ["Microsoft"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "retrieval-search-ranking",
+    "primary_subtheme": "neural-llm-reranking",
+    "secondary_subthemes": ["retrieval-augmented-generation", "query-understanding-intent"],
+    "url": "https://www.microsoft.com/en-us/research/",
+    "summary": {
+      "problem": "Web-scale search requires grounding generative answers in fresh web indices under strict millisecond latency budgets.",
+      "approach": "Combines query orchestration, multi-index hybrid retrieval, distilled cross-encoder rerankers, and citation-constrained generation.",
+      "deployed_outcome": "Productionized across Bing/Copilot search surfaces with measurable gains in complex query satisfaction.",
+      "limits": "Citation faithfulness under multi-document synthesis remains an active failure mode."
+    }
+  },
+  {
+    "title": "Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints",
+    "year": 2025,
+    "venue": "UMAP",
+    "track": "Industry",
+    "source_type": "industry_track",
+    "orgs": ["Snap"],
+    "evidence_depth": "deployed_system",
+    "primary_pillar": "trust-safety-privacy-fairness",
+    "primary_subtheme": "privacy-federated-unlearning",
+    "secondary_subthemes": ["low-latency-gpu-edge-serving", "fairness-multi-stakeholder-accountability"],
+    "url": "https://eng.snap.com/",
+    "summary": {
+      "problem": "Mobile social feeds must personalize rapidly while respecting user privacy expectations, trust signals, and device/network limits.",
+      "approach": "Blends privacy-preserving user signals, on-device context, and fast server-side candidate ranking with explicit trust studies.",
+      "deployed_outcome": "Informed production feed personalization and trust-calibration design on mobile social surfaces.",
+      "limits": "User trust perceptions vary widely by transparency framing and cannot be inferred from engagement clicks alone."
+    }
+  }
+]

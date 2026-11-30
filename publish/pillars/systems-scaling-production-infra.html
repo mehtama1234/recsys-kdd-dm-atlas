@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems, Scaling &amp; Production Infrastructure — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">RecSys · KDD · Data Mining Atlas</a>
+    <nav class="main-nav"><a href="../index.html" class="active">Landscape</a><a href="../trends.html" class="">Trends (2022–26)</a><a href="../industry.html" class="">Industry &amp; Labs</a><a href="../explorer.html" class="">Corpus Explorer</a><a href="../methodology.html" class="">Methodology &amp; Bounds</a></nav>
+  </div>
+</header>
+<main>
+
+    <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <h1 style="margin-top:0.4rem;">Systems, Scaling &amp; Production Infrastructure</h1>
+    <p class="lead">Making large-scale data mining, search, and recommendation fast, affordable, and reliable in production.</p>
+    <div class="badge-row" style="margin-bottom:1.2rem;">
+      <span class="badge">410 total records</span>
+      <span class="badge scaling">Scaling / Productionizing (1.26x)</span>
+      <span class="badge industry">Industry-Led (20.7% industry)</span>
+    </div>
+    <h2>Subthemes (5)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Maturity</th><th>Lead</th></tr></thead>
+        <tbody>
+            <tr>
+              <td><a href="#scaling-laws-recsys-ir"><strong>Scaling Laws for RecSys &amp; IR</strong></a></td>
+              <td class="num">51</td>
+              <td class="num">0.44% → 0.68%</td>
+              <td class="num">1.49x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,17.4 29.5,10.8 55.0,10.8 80.5,4.0 106.0,9.7"/><circle cx="106.0" cy="9.7" r="2.6" fill="#475569"/></svg></td>
+              <td class="num">52.9%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#feature-stores-embeddings-vector-indexes"><strong>Feature Stores, Embeddings &amp; Vector Indexes</strong></a></td>
+              <td class="num">21</td>
+              <td class="num">0.44% → 0.26%</td>
+              <td class="num">0.63x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,19.7 80.5,19.0 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#475569"/></svg></td>
+              <td class="num">19.0%</td>
+              <td><span class="badge plateau">Plateauing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#compression-quantization-distillation"><strong>Compression, Quantization &amp; Distillation</strong></a></td>
+              <td class="num">179</td>
+              <td class="num">1.61% → 2.38%</td>
+              <td class="num">1.46x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,14.5 29.5,7.7 55.0,6.9 80.5,8.1 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#475569"/></svg></td>
+              <td class="num">12.8%</td>
+              <td><span class="badge breakout">Breakout</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#low-latency-gpu-edge-serving"><strong>Low-Latency GPU, Cloud &amp; Edge Serving</strong></a></td>
+              <td class="num">146</td>
+              <td class="num">1.46% → 1.86%</td>
+              <td class="num">1.26x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,7.7 29.5,17.1 55.0,4.0 80.5,12.4 106.0,8.4"/><circle cx="106.0" cy="8.4" r="2.6" fill="#475569"/></svg></td>
+              <td class="num">18.5%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge">Co-Evolving</span></td>
+            </tr>
+            
+            <tr>
+              <td><a href="#continuous-training-freshness-feedback"><strong>Continuous Training, Freshness &amp; Feedback Loops</strong></a></td>
+              <td class="num">13</td>
+              <td class="num">0.29% → 0.17%</td>
+              <td class="num">0.65x</td>
+              <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#475569"/></svg></td>
+              <td class="num">30.8%</td>
+              <td><span class="badge scaling">Scaling / Productionizing</span></td>
+              <td><span class="badge industry">Industry-Led</span></td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    <h2>Academia vs. Industrial Lab Dossiers</h2>
+    
+            <section class="sub-section" id="scaling-laws-recsys-ir">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Scaling Laws for RecSys &amp; IR</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Compute, data, and parameter scaling regimes for industrial ranking and retrieval models.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,17.4 29.5,10.8 55.0,10.8 80.5,4.0 106.0,9.7"/><circle cx="106.0" cy="9.7" r="2.6" fill="#475569"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">51 records</span>
+                <span class="badge scaling">Scaling / Productionizing (1.49x)</span>
+                <span class="badge industry">Industry-Led (52.9% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Bending the Scaling Law Curve in Large-Scale Recommendation Systems</strong></div>
+                  <div class="meta">KDD 2026 · Meta · <code>full_paper_review</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Unified Semantic Modeling Framework for Large-Scale Job Understanding at Linkedin</strong></div>
+                  <div class="meta">SIGIR 2026 · LinkedIn · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is accurate, scalable job understanding. Job postings are reliably categorized, skills extracted, job levels identified correctly. This powers search (users filter by seniority), recommendations (match candidate skills to requirements), recruiter to</div><div class='meta'><strong>Limits:</strong> The method assumes that the taxonomy of attributes covers the jobs users care about—if a new job type appears (e.g., prompt engineer five years ago), the system may struggle until fine-tuned on examples. It relies on the</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Energy Scaling Laws for Diffusion Models: Quantifying Compute in Image Generation</strong></div>
+                  <div class="meta">FAccT 2026 · NVIDIA · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Exploiting Feature-invariant Scaling Laws for Efficient A/B Experimentation in Recommendation Systems</strong></div>
+                  <div class="meta">arXiv 2026 · Meta · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Scaling and Stabilizing Large-Scale Embedding-Based Retrieval</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Improve training signals with better negative examples and transfer old model knowledge to a stronger new model so retrieval gains power without losing learned patterns.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>C3Flow: SIMD-Style Concurrent Claude Code Workflow for Scaling Deep Research</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Run many independent AI agents in parallel, each handling one research task, so dozens of papers or fact checks finish together instead of waiting for each one to complete.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Coarse-Fine: A Novel VPA Strategy for Boosting Resource Utilization of Transient Offline Tasks</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Watch overall cluster load trends to make rough resource guesses, then fine-tune for each task using a sliding window of recent history, without needing predictive models.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Exploring Training and Inference Scaling Laws in Generative Retrieval</strong></div>
+                  <div class="meta">SIGIR 2025 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="feature-stores-embeddings-vector-indexes">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Feature Stores, Embeddings &amp; Vector Indexes</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Embedding table compression, hash/ID tables, HNSW/IVF vector indexes, and distributed storage.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,19.7 80.5,19.0 106.0,17.9"/><circle cx="106.0" cy="17.9" r="2.6" fill="#475569"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">21 records</span>
+                <span class="badge plateau">Plateauing (0.63x)</span>
+                <span class="badge">Co-Evolving (19.0% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Monolith: Real Time Recommendation System With Collisionless Embedding Table</strong></div>
+                  <div class="meta">RecSys 2022 · ByteDance · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> ByteDance reported significant online engagement gains from minute-level freshness over multi-hour batch sync.</div><div class='meta'><strong>Limits:</strong> High operational complexity for fault-tolerant parameter snapshots and risk of rapid feedback-loop amplification.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>MonacGraph: A Monadic Second-Order Logic Extended Graph Database System with Community-Aware Storage</strong></div>
+                  <div class="meta">SIGIR 2026 · Google · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> MonacGraph demonstrates a working graph database where you can express and execute complex set-level queries on real graph data. This opens up analyses that were previously impractical to express, allowing organizations and researchers to extract insights abou</div><div class='meta'><strong>Limits:</strong> The system depends on precomputed community structures; if the graph is constantly changing, precomputation is costly. It also assumes that set-level queries are the right abstraction for the application; if most queries</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Multi-Probe Zero Collision Hash (MPZCH): Mitigating Embedding Collisions and Enhancing Model Freshness in Large-Scale Recommenders</strong></div>
+                  <div class="meta">RecSys 2026 · <code>abstract</code></div>
+                  
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>REWEAVE: Online Learning for Workload-Adaptive HNSW Indexes</strong></div>
+                  <div class="meta">arXiv 2026 · Amazon · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Accelerating Storage-based Training for Graph Neural Networks</strong></div>
+                  <div class="meta">KDD 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use block-wise I/O processing and hyperbatch-based minibatching to amortize overhead and fully utilize storage bandwidth.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Enhancing Domain-Adaptive Hashing via Evidential Learning and Progressive Alignment</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Separate noisy labels from clean ones using uncertainty estimates, then gradually align the search system across domains by prioritizing well-matched images first.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>AgentSearch: Indexing, Retrieval, and Ranking of AI Agents</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Build search systems designed for AI tools themselves, ranking them by what they can actually do rather than keywords.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>The Promise vs. Reality of NFT Decentralization: An Empirical Study of Storage Strategies and Defects</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Analyze 16 million real NFTs and map storage problems into eight vulnerability types—from access failures to forgeries—then score their real-world severity.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="compression-quantization-distillation">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Compression, Quantization &amp; Distillation</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,14.5 29.5,7.7 55.0,6.9 80.5,8.1 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6" fill="#475569"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">179 records</span>
+                <span class="badge breakout">Breakout (1.46x)</span>
+                <span class="badge">Co-Evolving (12.8% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Accelerating Generative Recommendation via Simple Categorical User Sequence Compression</strong></div>
+                  <div class="meta">WSDM 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a cheaper path to long-history recommendation. The abstract reports that, on two large-scale datasets, the approach achieves up to a sixfold reduction in computational cost compared with HSTU. It also reports up to 39 percent higher accuracy at c</div><div class='meta'><strong>Limits:</strong> The abstract does not prove that category-based compression will work for every catalog or every user. It assumes item categorical features are available and meaningful, and that users&#x27; important interests can often be p</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>HyFunc: Accelerating LLM-based Function Calls for Agentic AI through Hybrid-Model Cascade and Dynamic Templating</strong></div>
+                  <div class="meta">KDD 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is faster function calling that enables real-time agentic systems. Agents can respond to user intents in hundreds of milliseconds instead of seconds, making interactive applications practical. Reduced latency also cuts computational cost per request</div><div class='meta'><strong>Limits:</strong> The method assumes that user intent can be reliably compressed into a soft token that a retriever can understand. If users describe functions in ways that don&#x27;t align with the retriever&#x27;s embedding space, relevant functi</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>HybridSparse: An End-to-End Hybrid Framework for Efficient Large-Scale Retrieval</strong></div>
+                  <div class="meta">SIGIR 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> In production for Bing advertising retrieval, the hybrid approach delivered +1.30% RPM (revenue per mille, measuring revenue per thousand impressions), a standard e-commerce business metric. This translates directly to higher revenue because more relevant ads </div><div class='meta'><strong>Limits:</strong> The approach assumes that sparse and dense signals can be meaningfully combined through a single model; if they measure completely different aspects of relevance that conflict fundamentally, alignment may not improve ran</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>SkyDistill: Navigating Fuzzy Flight Search Ranking via Precise Intent Distillation</strong></div>
+                  <div class="meta">SIGIR 2026 · Huawei · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Offline metrics show the distilled student outperforms baselines trained only on fuzzy data. Online A/B tests show improved conversion rates on fuzzy queries, meaning more users who explore actually convert to booking. For the platform, this is revenue from a </div><div class='meta'><strong>Limits:</strong> The quality of the student model is bounded by the quality of the teacher. If the teacher has learned biases (favoring expensive premium airlines, favoring direct flights), those biases transfer to the student. The paper</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Efficient Sparse Retrieval with Lightweight Superblock Pruning</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Skip entire blocks of irrelevant documents before even looking at them, using a simpler, faster method than before.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>jina-embeddings-v5-text: Compact and Robust Text Embedding Models using Task-Targeted Distillation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Shrink a large working model down to a small one while keeping its smarts intact, and make it robust against compression for storage efficiency.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Layer-wise Token Compression for Efficient Document Reranking</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Combine smaller groups of words at middle stages of processing rather than at the start, so the system can skip unnecessary details.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>EdgeGen: Efficient LLM-Empowered Model Generation with Quantization-Aware NAS</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Multi-beam MCTS with quantization-aware search space and constraint validation</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="low-latency-gpu-edge-serving">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Low-Latency GPU, Cloud &amp; Edge Serving</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,7.7 29.5,17.1 55.0,4.0 80.5,12.4 106.0,8.4"/><circle cx="106.0" cy="8.4" r="2.6" fill="#475569"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">146 records</span>
+                <span class="badge scaling">Scaling / Productionizing (1.26x)</span>
+                <span class="badge">Co-Evolving (18.5% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>NVIDIA Merlin, HugeCTR &amp; GPU-Accelerated Vector/Embedding Serving for RecSys</strong></div>
+                  <div class="meta">EngineeringBlog 2024 · NVIDIA · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Demonstrated order-of-magnitude throughput-per-watt gains over CPU serving on DLRM and transformer recsys benchmarks.</div><div class='meta'><strong>Limits:</strong> Requires hardware-specific engineering and careful memory-tier tuning to prevent tail-latency spikes.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Camel: Frame-Level Bandwidth Estimation for Low-Latency Live Streaming under Video Bitrate Undershooting</strong></div>
+                  <div class="meta">WWW 2026 · Microsoft · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a better live-streaming control loop for real deployments. In the full repo record, Camel is evaluated on a real-world platform with 250M users and 2B sessions across more than 150 countries, plus controlled simulations. The reported gains are pr</div><div class='meta'><strong>Limits:</strong> The method assumes frame-level feedback is available quickly enough to guide live sending decisions and that it reflects path capacity better than packet-level signals in the studied setting. It also assumes the sender c</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>DTransKT: A Dual Transferable Knowledge Tracing Framework for Cross-Disciplinary Self-Adaptation</strong></div>
+                  <div class="meta">WWW 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a more portable tutoring signal. Instead of needing a fully mature knowledge tracing model and abundant student data for every discipline, DTransKT aims to make existing models adapt under direct transfer settings. The abstract reports that it co</div><div class='meta'><strong>Limits:</strong> Several assumptions must hold. The meta-skill graph must capture learning structure that actually transfers across disciplines; if the matched nodes only look similar by accident, evidence will be moved to the wrong plac</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Policy-Grounded Dynamic Facet Suggestions for Job Search</strong></div>
+                  <div class="meta">SIGIR 2026 · LinkedIn · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> Users see facet suggestions that help them refine search and find relevant jobs faster. This increases suggestion engagement and improves search outcomes—users view more jobs, apply more, find better job matches. The abstract reports significant lifts in sugge</div><div class='meta'><strong>Limits:</strong> The method assumes that the taxonomy of facets covers the space of refinements users care about—if a user wants a facet that does not exist, the system cannot help. It relies on past behavior to model user preference, wh</div>
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>LaTune: Lightweight and Adaptive Configuration Tuning for LLM Inference on Edge Devices</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Find the most impactful settings, borrow what worked on similar devices before, and pick the best one dynamically based on what resources are available right now.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Blind-QEM: A Privacy-Preserving Framework for Quantum Error Mitigation via Zero-Knowledge Proofs</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use cryptographic proofs to let the service fix errors using only aggregate statistics without ever seeing the full circuit itself.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Causality with Knowledge Graphs: Semantics and Inference</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Extend causal reasoning frameworks to work directly with organized fact webs, respecting their structure, incompleteness, and semantic rules.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Joint Graph Learning for Robust Causal Inference over Knowledge Graphs</strong></div>
+                  <div class="meta">WSDM 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Use a system that learns from connection patterns to fill missing pieces and measure effects while accounting for how entities ripple through the network.</div>
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+            <section class="sub-section" id="continuous-training-freshness-feedback">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <h3 style="margin:0;">Continuous Training, Freshness &amp; Feedback Loops</h3>
+                  <p class="meta" style="margin:0.3rem 0 0;">Real-time model updates, online streaming training, feature freshness, and feedback-loop control.</p>
+                </div>
+                <svg width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke="#475569" stroke-width="2" points="4.0,4.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,16.9"/><circle cx="106.0" cy="16.9" r="2.6" fill="#475569"/></svg>
+              </div>
+              <div class="badge-row" style="margin:0.75rem 0;">
+                <span class="badge">13 records</span>
+                <span class="badge scaling">Scaling / Productionizing (0.65x)</span>
+                <span class="badge industry">Industry-Led (30.8% industry)</span>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Industrial Lab &amp; Production Evidence</div>
+                  
+                <div class="ex-item ind">
+                  <div><strong>Continuous Training Neutralizes Serving Diversity Interventions on YouTube Music</strong></div>
+                  <div class="meta">RecSys 2026 · Google · <code>deployed_system</code></div>
+                  <div class='meta'><strong>Outcome:</strong> YouTube Music reported that continuous retraining can neutralize serving interventions and that reducing popularity dominance does not automatically yield true discovery.</div><div class='meta'><strong>Limits:</strong> Single-platform music domain; exact retraining cadence and counterfactual controls determine effect magnitude.</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Adaptive Continual Learning with User-Incremental Forward Compatibility for Meta-Augmented Cold-Start Recommenders</strong></div>
+                  <div class="meta">WSDM 2026 · Meta · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a cold-start recommender that is meant for dynamic streaming environments rather than a static training snapshot. It can assimilate novel preferences from new users arriving over continual periods while preserving common preference patterns extra</div><div class='meta'><strong>Limits:</strong> Several assumptions have to hold. The few-shot interaction records must contain enough signal to reveal preference rather than accidental exposure, promotion effects, or noise from the recommender&#x27;s previous choices. The</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Beyond Existing Retrievals: Cross-Scenario Incremental Sample Learning Framework</strong></div>
+                  <div class="meta">WSDM 2026 · Alibaba · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Outcome:</strong> The payoff is a retrieval system that treats additional cross-scenario data as a way to expand coverage, not just as more examples to memorize. The abstract reports that IncRec is validated through offline tests and online A/B tests, then deployed in Taobao ho</div><div class='meta'><strong>Limits:</strong> The claim depends on the current retrieval system having measurable redundancy. If existing models already cover mostly distinct candidate regions, the incremental target may be smaller. It also depends on correctly iden</div>
+                </div>
+                
+                <div class="ex-item ind">
+                  <div><strong>Breaking the Loop: An Empirical Comparison of Strategies for Novelty and Freshness in YouTube Music</strong></div>
+                  <div class="meta">RecSys 2026 · Google · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+                <div>
+                  <div class="meta" style="font-weight:700;margin-bottom:0.4rem;">Academic Frontier Exemplars</div>
+                  
+                <div class="ex-item acad">
+                  <div><strong>Full Retraining, Incremental Fine-tuning, and Hybrid Serving: Model Updating and Serving for Industrial Generative Recommender Systems</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Keep a stable older model trained on long history, lightly update it on recent data, then route newly-active users to the updated model at serving time.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Incremental Multi-Behavior Recommendation</strong></div>
+                  <div class="meta">SIGIR 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Learn from many types of actions at once and update gradually, remembering behaviors from before while adapting to what people do now.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>E2PL: Effective and Efficient Prompt Learning for Incomplete Multi-view Multi-Label Class Incremental Learning</strong></div>
+                  <div class="meta">WWW 2026 · <code>deep_essay</code></div>
+                  <div class='meta'><strong>Approach:</strong> Built a system that learns flexible patterns that work when views are missing and adapts to new classes without exploding in size, by compressing the learned patterns into atomic pieces.</div>
+                </div>
+                
+                <div class="ex-item acad">
+                  <div><strong>Alexa Teacher Model: Pretraining and Distilling Multi-Billion-Parameter Encoders for Natural Language Understanding Systems</strong></div>
+                  <div class="meta">KDD 2022 · <code>abstract</code></div>
+                  
+                </div>
+                
+                </div>
+              </div>
+            </section>
+            
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,420 @@
+{
+  "version": "1.0.0",
+  "pillars": [
+    {
+      "id": "data-graphs-representations",
+      "name": "Data, Graphs & Representations",
+      "short": "Graphs & Data",
+      "color": "#2563eb",
+      "description": "How structured entities, graphs, knowledge bases, tables, and multimodal signals are represented as learnable structures.",
+      "subthemes": [
+        {
+          "id": "graph-foundation-models",
+          "name": "Graph Foundation Models",
+          "definition": "Pre-trained or transferable graph neural architectures generalizing across tasks and graph domains.",
+          "keywords": ["graph foundation", "graph pre-training", "graph pretraining", "graph prompt", "graph transfer", "text-attributed graph", "graph llm", "llm for graph", "graph transformer"]
+        },
+        {
+          "id": "knowledge-graphs-reasoning",
+          "name": "Knowledge Graphs & Reasoning",
+          "definition": "Knowledge graph completion, multi-hop reasoning, schema induction, and KG-grounded inference.",
+          "keywords": ["knowledge graph", "kgc", "triple", "entity linking", "relation extraction", "ontology", "multi-hop reasoning", "temporal knowledge graph", "subgraph reasoning"]
+        },
+        {
+          "id": "heterogeneous-dynamic-graphs",
+          "name": "Heterogeneous & Dynamic Graphs",
+          "definition": "Graph mining, GNNs, hypergraphs, clustering, and representation learning on evolving or multi-typed networks.",
+          "keywords": ["graph neural", "gnn", "hypergraph", "dynamic graph", "heterogeneous graph", "community detection", "graph clustering", "node classification", "link prediction", "spectral graph", "bipartite graph", "motif", "graph mining", "subgraph", "network embedding"]
+        },
+        {
+          "id": "tabular-learning-foundation-models",
+          "name": "Tabular Learning & Foundation Models",
+          "definition": "Supervised, in-context, and foundation models for structured relational and tabular datasets.",
+          "keywords": ["tabular", "relational database", "table representation", "table understanding", "tabpfn", "gradient boosted", "feature interaction", "ctr prediction", "click-through rate", "wide and deep", "deepfm", "cross network"]
+        },
+        {
+          "id": "entity-resolution-data-quality",
+          "name": "Entity Resolution & Data Quality",
+          "definition": "Data cleaning, deduplication, entity alignment, missing-data imputation, and dataset curation.",
+          "keywords": ["entity resolution", "entity alignment", "data cleaning", "imputation", "missing data", "synthetic data", "data augmentation", "dataset curation", "schema matching", "data discovery", "data integration", "crowdsourc"]
+        },
+        {
+          "id": "multimodal-cross-modal-representations",
+          "name": "Multimodal & Cross-Modal Representations",
+          "definition": "Joint text, image, video, audio, and structured-item encoders and contrastive alignment.",
+          "keywords": ["multimodal", "multi-modal", "vision-language", "cross-modal", "contrastive learning", "self-supervised", "clip", "image-text", "video understanding", "audio-visual", "vlm"]
+        }
+      ]
+    },
+    {
+      "id": "retrieval-search-ranking",
+      "name": "Retrieval, Search & Ranking",
+      "short": "Search & Retrieval",
+      "color": "#0891b2",
+      "description": "Finding and ordering the most relevant candidates from large corpora under strict latency budgets.",
+      "subthemes": [
+        {
+          "id": "dense-hybrid-retrieval",
+          "name": "Dense & Hybrid Retrieval",
+          "definition": "Bi-encoders, learned sparse retrieval, late interaction, and hybrid lexical-dense search.",
+          "keywords": ["dense retrieval", "sparse retrieval", "bi-encoder", "bm25", "colbert", "splade", "passage retrieval", "document retrieval", "cross-modal retrieval", "image retrieval", "information retrieval", "semantic search", "hybrid search", "vector search", "approximate nearest neighbor", "ann "]
+        },
+        {
+          "id": "neural-llm-reranking",
+          "name": "Neural & LLM Reranking",
+          "definition": "Cross-encoders, listwise/pairwise LLM rerankers, and learning-to-rank models.",
+          "keywords": ["rerank", "re-rank", "learning to rank", "learning-to-rank", "ltr", "listwise", "pairwise ranking", "pointwise", "ranker", "cross-encoder", "positional bias", "top-k"]
+        },
+        {
+          "id": "retrieval-augmented-generation",
+          "name": "Retrieval-Augmented Generation (RAG)",
+          "definition": "Combining external retrieval with generative models for grounded, up-to-date answers.",
+          "keywords": ["retrieval-augmented", "retrieval augmented", " rag ", "rag:", "graphrag", "grounding", "grounded generation", "attribution", "citation generation", "knowledge-intensive"]
+        },
+        {
+          "id": "multi-stage-cascade-ranking",
+          "name": "Multi-Stage Cascade Ranking",
+          "definition": "Co-optimizing retrieval, pre-ranking, ranking, and reranking stages in production funnels.",
+          "keywords": ["cascade", "pre-ranking", "preranking", "multi-stage", "funnel", "candidate generation", "retrieval-ranking", "end-to-end retrieval"]
+        },
+        {
+          "id": "conversational-interactive-search",
+          "name": "Conversational & Interactive Search",
+          "definition": "Multi-turn search, clarification, exploratory search, and interactive IR interfaces.",
+          "keywords": ["conversational search", "interactive search", "clarifying question", "search session", "exploratory search", "search interface", "voice search", "web search"]
+        },
+        {
+          "id": "query-understanding-intent",
+          "name": "Query Understanding & Intent",
+          "definition": "Query expansion, rewriting, classification, spell/intent modeling, and web document understanding.",
+          "keywords": ["query expansion", "query rewriting", "query reformulation", "query understanding", "search intent", "query log", "document indexing", "snippet", "web page", "web mining", "hyperlink"]
+        }
+      ]
+    },
+    {
+      "id": "recommender-systems-personalization",
+      "name": "Recommender Systems & Personalization",
+      "short": "RecSys",
+      "color": "#7c3aed",
+      "description": "Predicting and shaping personalized item slates, sequences, and interactive experiences.",
+      "subthemes": [
+        {
+          "id": "generative-recommendation-semantic-ids",
+          "name": "Generative Recommendation & Semantic IDs",
+          "definition": "Autoregressive or diffusion-based recommendation generating item tokens or semantic IDs directly.",
+          "keywords": ["generative recommendation", "generative rec", "semantic id", "semantic token", "rq-vae", "codebook", "onerec", "tiger", "constrained decoding", "diffusion recommendation", "autoregressive recommendation", "item tokenization", "llm4rec", "llm-based recommendation"]
+        },
+        {
+          "id": "sequential-long-horizon-modeling",
+          "name": "Sequential & Long-Horizon Modeling",
+          "definition": "User behavior sequence modeling, lifelong histories, transformers, and state-space recsys.",
+          "keywords": ["sequential recommendation", "next-item", "user behavior sequence", "lifelong", "long-sequence", "hstu", "sasrec", "mamba", "transformer recommendation", "interest modeling", "multi-interest"]
+        },
+        {
+          "id": "multi-objective-slate-ranking",
+          "name": "Multi-Objective & Slate Ranking",
+          "definition": "Balancing relevance, diversity, novelty, freshness, retention, and whole-page/slate layouts.",
+          "keywords": ["multi-objective", "multi-task recommendation", "slate recommendation", "whole-page", "list recommendation", "bundle recommendation", "package recommendation", "reranking for diversity", "novelty", "serendipity", "dwell time", "retention"]
+        },
+        {
+          "id": "cold-start-cross-domain-transfer",
+          "name": "Cold-Start & Cross-Domain Transfer",
+          "definition": "Generalizing recommendations to new users, new items, or across domains and modalities.",
+          "keywords": ["cold-start", "cold start", "cross-domain", "domain adaptation", "zero-shot recommendation", "few-shot recommendation", "transfer learning for rec", "universal recommendation"]
+        },
+        {
+          "id": "conversational-agentic-recsys",
+          "name": "Conversational & Agentic RecSys",
+          "definition": "Dialogue-driven, proactive, and LLM-agent recommendation workflows.",
+          "keywords": ["conversational recommendation", "crs", "interactive recommendation", "explainable recommendation", "recommendation agent", "proactive recommendation", "dialogue recommendation", "user profile", "persona", "personalization", "personalized"]
+        },
+        {
+          "id": "session-context-collaborative-filtering",
+          "name": "Session, Context & Collaborative Filtering",
+          "definition": "Collaborative filtering, matrix factorization, session-based, POI, and context-aware recsys.",
+          "keywords": ["collaborative filtering", "matrix factorization", "session-based", "point-of-interest", "poi recommendation", "next poi", "context-aware", "recommender system", "recommendation", "recsys", "music recommendation", "news recommendation", "video recommendation", "job recommendation"]
+        }
+      ]
+    },
+    {
+      "id": "foundation-models-agents-reasoning",
+      "name": "Foundation Models, Agents & Reasoning",
+      "short": "LLMs & Agents",
+      "color": "#db2777",
+      "description": "Large language models, post-training, autonomous tool-using agents, and structured reasoning.",
+      "subthemes": [
+        {
+          "id": "llm-post-training-alignment",
+          "name": "LLM Post-Training & Alignment",
+          "definition": "Fine-tuning, RLHF, DPO, preference optimization, and parameter-efficient adaptation of LLMs.",
+          "keywords": ["rlhf", "dpo", "preference optimization", "instruction tuning", "lora", "peft", "fine-tuning", "post-training", "alignment", "in-context learning", "prompt tuning", "prompting", "large language model", "language model", "llm"]
+        },
+        {
+          "id": "tool-using-analytical-agents",
+          "name": "Tool-Using & Analytical Agents",
+          "definition": "LLM agents that plan, call APIs/SQL/code tools, browse the web, and analyze data.",
+          "keywords": ["tool use", "tool-use", "function calling", "web agent", "browser agent", "data analysis agent", "sql", "text-to-sql", "code generation", "autonomous agent", "llm agent", "agentic"]
+        },
+        {
+          "id": "multi-agent-simulation-coordination",
+          "name": "Multi-Agent Coordination & Simulation",
+          "definition": "Multi-agent debate, collaboration, role-playing, and emergent social/economic simulation.",
+          "keywords": ["multi-agent", "multiagent", "agent debate", "role-playing", "agent collaboration", "social simulation", "group chat"]
+        },
+        {
+          "id": "structured-reasoning-qa",
+          "name": "Structured Reasoning & QA",
+          "definition": "Chain-of-thought, mathematical/logical reasoning, complex QA, and hallucination reduction.",
+          "keywords": ["chain-of-thought", "reasoning", "question answering", "qa ", "hallucination", "factuality", "verif", "math", "logical", "summarization", "text mining", "nlp", "sentiment", "topic model"]
+        },
+        {
+          "id": "domain-foundation-models",
+          "name": "Domain & Scientific Foundation Models",
+          "definition": "Foundation models specialized for science, healthcare, finance, code, and web ecosystems.",
+          "keywords": ["scientific", "molecular", "protein", "drug", "clinical", "medical", "healthcare", "biomedical", "climate", "weather", "financial", "legal", "education", "diffusion model", "generative model"]
+        }
+      ]
+    },
+    {
+      "id": "time-series-spatiotemporal-anomaly",
+      "name": "Time Series, Spatio-Temporal & Anomaly/Fraud",
+      "short": "Time Series & Fraud",
+      "color": "#ea580c",
+      "description": "Modeling temporal dynamics, geographic mobility, streaming drift, and rare adversarial anomalies.",
+      "subthemes": [
+        {
+          "id": "time-series-foundation-forecasting",
+          "name": "Time-Series Foundation Models & Forecasting",
+          "definition": "Multivariate forecasting, temporal representation learning, and pre-trained time-series models.",
+          "keywords": ["time series", "time-series", "forecasting", "temporal", "multivariate time", "periodic", "seasonality"]
+        },
+        {
+          "id": "spatiotemporal-mobility-mining",
+          "name": "Spatio-Temporal & Mobility Mining",
+          "definition": "Trajectory modeling, urban computing, traffic prediction, and geospatial data mining.",
+          "keywords": ["spatio-temporal", "spatiotemporal", "trajectory", "mobility", "traffic", "urban", "geospatial", "location", "route", "road network", "check-in", "gps"]
+        },
+        {
+          "id": "fraud-abuse-anomaly-detection",
+          "name": "Fraud, Abuse & Anomaly Detection",
+          "definition": "Financial fraud, bot/spam/fake-review detection, and out-of-distribution anomaly mining.",
+          "keywords": ["anomaly detection", "fraud", "outlier", "bot detection", "spam", "fake review", "scam", "phishing", "money laundering", "malicious", "intrusion", "abuse"]
+        },
+        {
+          "id": "streaming-drift-detection",
+          "name": "Streaming & Concept Drift",
+          "definition": "Online learning, streaming sketches, distribution shift, and non-stationary environments.",
+          "keywords": ["streaming", "concept drift", "distribution shift", "non-stationary", "online learning", "continual learning", "change point", "sketch"]
+        },
+        {
+          "id": "industrial-aiops-log-trace",
+          "name": "Industrial & AIOps Log/Trace Mining",
+          "definition": "Root-cause analysis, distributed trace mining, cloud QoS, and telemetry monitoring.",
+          "keywords": ["log ", "logs", "trace", "microservice", "root cause", "aiops", "telemetry", "cloud", "kubernetes", "qos", "network traffic", "iot", "sensor"]
+        }
+      ]
+    },
+    {
+      "id": "causal-auctions-ads-marketplaces",
+      "name": "Causal Inference, Auctions, Ads & Marketplaces",
+      "short": "Causal, Ads & Markets",
+      "color": "#ca8a04",
+      "description": "Decision-making under intervention, online advertising auctions, pricing, and marketplace equilibrium.",
+      "subthemes": [
+        {
+          "id": "causal-discovery-uplift",
+          "name": "Causal Discovery & Uplift Modeling",
+          "definition": "Estimating treatment effects, causal graphs, instrumental variables, and uplift targeting.",
+          "keywords": ["causal", "uplift", "treatment effect", "cate", "counterfactual", "confound", "propensity", "instrumental variable", "intervention"]
+        },
+        {
+          "id": "autobidding-pacing-ad-auctions",
+          "name": "Autobidding, Pacing & Ad Auctions",
+          "definition": "Mechanism design, RTB bidding, budget pacing, and sponsored search/feed ad allocation.",
+          "keywords": ["auction", "bidding", "autobidding", "auto-bidding", "budget pacing", "sponsored", "advertising", "ad ", "ads ", "rtb", "mechanism design", "incentive compatible"]
+        },
+        {
+          "id": "two-sided-marketplaces-creator-economics",
+          "name": "Two-Sided Marketplaces & Creator Economics",
+          "definition": "Matching supply and demand, creator incentives, ridesharing/delivery dispatch, and equilibrium.",
+          "keywords": ["marketplace", "two-sided", "creator", "provider", "matching", "dispatch", "ride-hailing", "delivery", "gig", "game theory", "equilibrium", "defi", "blockchain", "liquidity"]
+        },
+        {
+          "id": "pricing-assortment-ecommerce",
+          "name": "Pricing, Assortment & E-Commerce Conversion",
+          "definition": "Dynamic pricing, conversion modeling, demand forecasting, and e-commerce merchandising.",
+          "keywords": ["e-commerce", "ecommerce", "pricing", "price", "sku", "conversion", "cvr", "purchase", "cart", "retail", "merchandising", "product", "coupon", "promotion"]
+        },
+        {
+          "id": "reinforcement-learning-long-term-value",
+          "name": "RL & Long-Term Value Optimization",
+          "definition": "Bandits, offline RL, and sequential decision optimization for cumulative user/business value.",
+          "keywords": ["reinforcement learning", "bandit", "contextual bandit", "offline rl", "policy optimization", "mdp", "long-term value", "ltv", "reward model"]
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experimentation-offline-online",
+      "name": "Evaluation, Experimentation & Offline-to-Online",
+      "short": "Evaluation & A/B",
+      "color": "#16a34a",
+      "description": "Measuring real impact reliably across offline benchmarks, causal estimators, and live A/B tests.",
+      "subthemes": [
+        {
+          "id": "online-ab-testing-variance-reduction",
+          "name": "Online A/B Testing & Variance Reduction",
+          "definition": "Controlled online experiments, interference/network A/B tests, CUPED, and switchback designs.",
+          "keywords": ["a/b test", "ab test", "online experiment", "variance reduction", "cuped", "switchback", "interference", "experimentation", "minimum detectable effect"]
+        },
+        {
+          "id": "off-policy-evaluation-debiasing",
+          "name": "Off-Policy Evaluation (OPE) & Debiasing",
+          "definition": "IPS, doubly robust estimators, and unbiased offline evaluation from logged interaction data.",
+          "keywords": ["off-policy", "ope", "inverse propensity", "doubly robust", "logged bandit", "counterfactual evaluation", "selection bias", "click bias"]
+        },
+        {
+          "id": "llm-as-a-judge-automated-eval",
+          "name": "LLM-as-a-Judge & Automated Evaluation",
+          "definition": "Using LLMs/VLMs as relevance assessors, judge calibration, and bias/reliability audits.",
+          "keywords": ["llm-as-a-judge", "llm judge", "relevance judgment", "automated evaluation", "vlm evaluation", "judge", "assessor", "rubric"]
+        },
+        {
+          "id": "user-simulators-synthetic-eval",
+          "name": "User Simulators & Synthetic Environments",
+          "definition": "Simulated users and interactive environments for testing search, recsys, and agents.",
+          "keywords": ["user simulator", "user simulation", "simulated user", "synthetic user", "environment", "gym", "sandbox"]
+        },
+        {
+          "id": "benchmark-validity-metric-alignment",
+          "name": "Benchmark Validity & Metric Alignment",
+          "definition": "Evaluation methodology, reproducibility, leakage audits, and offline-to-online metric gaps.",
+          "keywords": ["benchmark", "evaluation", "metric", "reproducibility", "validity", "data leakage", "offline-to-online", "offline evaluation", "human evaluation", "user study", "survey"]
+        }
+      ]
+    },
+    {
+      "id": "trust-safety-privacy-fairness",
+      "name": "Trust, Safety, Privacy, Fairness & Governance",
+      "short": "Trust, Safety & Privacy",
+      "color": "#dc2626",
+      "description": "Protecting users, providers, and data against bias, manipulation, leakage, and societal harms.",
+      "subthemes": [
+        {
+          "id": "popularity-exposure-position-bias",
+          "name": "Popularity, Exposure & Position Bias",
+          "definition": "Diagnosing and mitigating popularity amplification, filter bubbles, drift, and exposure skew.",
+          "keywords": ["popularity bias", "exposure bias", "position bias", "debias", "filter bubble", "echo chamber", "polarization", "personalisation drift", "personalization drift", "familiarity bias", "long-tail"]
+        },
+        {
+          "id": "fairness-multi-stakeholder-accountability",
+          "name": "Fairness & Multi-Stakeholder Accountability",
+          "definition": "Algorithmic fairness, participatory design, transparency, explainability, and governance.",
+          "keywords": ["fairness", "fair ", "equity", "participatory", "accountability", "explainab", "interpretab", "transparency", "responsible ai", "audit", "governance", "ethics", "human-centered", "hci", "trust"]
+        },
+        {
+          "id": "privacy-federated-unlearning",
+          "name": "Privacy, Federated Learning & Unlearning",
+          "definition": "Differential privacy, federated recsys/DM, machine unlearning, and membership inference defense.",
+          "keywords": ["privacy", "federated", "unlearning", "differential privacy", "membership inference", "data leakage", "gdpr", "encryption", "secret sharing", "profile portability"]
+        },
+        {
+          "id": "misinformation-manipulation-social",
+          "name": "Misinformation, Manipulation & Social Dynamics",
+          "definition": "Fact verification, rumor/fake-news detection, influence maximization, and social network dynamics.",
+          "keywords": ["misinformation", "disinformation", "fake news", "fact-check", "fact check", "fact verification", "rumor", "hate speech", "toxicity", "content moderation", "influence maximization", "social network", "viral", "cascade prediction", "opinion dynamics"]
+        },
+        {
+          "id": "adversarial-robustness-security",
+          "name": "Adversarial Robustness & Security",
+          "definition": "Data poisoning, shilling attacks, jailbreaks, prompt injection, and watermarking/provenance.",
+          "keywords": ["adversarial", "poisoning", "shilling", "backdoor", "jailbreak", "prompt injection", "watermark", "robustness", "attack", "defense", "security", "vulnerability", "cyber"]
+        }
+      ]
+    },
+    {
+      "id": "systems-scaling-production-infra",
+      "name": "Systems, Scaling & Production Infrastructure",
+      "short": "Systems & Scaling",
+      "color": "#475569",
+      "description": "Making large-scale data mining, search, and recommendation fast, affordable, and reliable in production.",
+      "subthemes": [
+        {
+          "id": "scaling-laws-recsys-ir",
+          "name": "Scaling Laws for RecSys & IR",
+          "definition": "Compute, data, and parameter scaling regimes for industrial ranking and retrieval models.",
+          "keywords": ["scaling law", "scaling ", "billion-scale", "trillion", "ultra-hstu", "large-scale", "foundation recommender"]
+        },
+        {
+          "id": "feature-stores-embeddings-vector-indexes",
+          "name": "Feature Stores, Embeddings & Vector Indexes",
+          "definition": "Embedding table compression, hash/ID tables, HNSW/IVF vector indexes, and distributed storage.",
+          "keywords": ["embedding table", "feature store", "vector index", "hnsw", "inverted index", "indexing", "database", "storage", "memory-efficient", "hash"]
+        },
+        {
+          "id": "compression-quantization-distillation",
+          "name": "Compression, Quantization & Distillation",
+          "definition": "Knowledge distillation, pruning, quantization, and small-model transfer for serving efficiency.",
+          "keywords": ["distillation", "quantization", "pruning", "compression", "lightweight", "efficient", "efficiency", "accelerating", "speedup", "fast "]
+        },
+        {
+          "id": "low-latency-gpu-edge-serving",
+          "name": "Low-Latency GPU, Cloud & Edge Serving",
+          "definition": "Inference serving, caching, on-device/edge deployment, and hardware-aware kernels.",
+          "keywords": ["latency", "serving", "inference", "on-device", "edge ", "caching", "gpu", "throughput", "real-time", "deployment", "production system", "distributed system"]
+        },
+        {
+          "id": "continuous-training-freshness-feedback",
+          "name": "Continuous Training, Freshness & Feedback Loops",
+          "definition": "Real-time model updates, online streaming training, feature freshness, and feedback-loop control.",
+          "keywords": ["continuous training", "online training", "streaming training", "freshness", "real-time update", "feedback loop", "monolith", "incremental", "retraining", "push notification"]
+        }
+      ]
+    }
+  ],
+  "crosswalk_recsys_kdd_themes": {
+    "Generative recommendation": ["recommender-systems-personalization", "generative-recommendation-semantic-ids"],
+    "Sequential modeling": ["recommender-systems-personalization", "sequential-long-horizon-modeling"],
+    "Efficient adaptation": ["systems-scaling-production-infra", "compression-quantization-distillation"],
+    "Transfer and cold start": ["recommender-systems-personalization", "cold-start-cross-domain-transfer"],
+    "Causal evaluation": ["evaluation-experimentation-offline-online", "off-policy-evaluation-debiasing"],
+    "Evaluation validity": ["evaluation-experimentation-offline-online", "benchmark-validity-metric-alignment"],
+    "Exposure and objectives": ["trust-safety-privacy-fairness", "popularity-exposure-position-bias"],
+    "Objectives and uncertainty": ["recommender-systems-personalization", "multi-objective-slate-ranking"],
+    "Interactive personalization": ["recommender-systems-personalization", "conversational-agentic-recsys"],
+    "Human and organizational outcomes": ["trust-safety-privacy-fairness", "fairness-multi-stakeholder-accountability"],
+    "Graph and representation learning": ["data-graphs-representations", "heterogeneous-dynamic-graphs"],
+    "System guarantees": ["systems-scaling-production-infra", "low-latency-gpu-edge-serving"],
+    "Scientific data and benchmarks": ["foundation-models-agents-reasoning", "domain-foundation-models"],
+    "Causal discovery": ["causal-auctions-ads-marketplaces", "causal-discovery-uplift"],
+    "Anomaly detection": ["time-series-spatiotemporal-anomaly", "fraud-abuse-anomaly-detection"],
+    "Retrieval and grounding": ["retrieval-search-ranking", "retrieval-augmented-generation"],
+    "Temporal data mining": ["time-series-spatiotemporal-anomaly", "time-series-foundation-forecasting"],
+    "Tabular learning": ["data-graphs-representations", "tabular-learning-foundation-models"],
+    "Analytical agents": ["foundation-models-agents-reasoning", "tool-using-analytical-agents"],
+    "Historical context": ["evaluation-experimentation-offline-online", "benchmark-validity-metric-alignment"]
+  },
+  "crosswalk_dm2026_families": {
+    "advertising-e-commerce": ["causal-auctions-ads-marketplaces", "pricing-assortment-ecommerce"],
+    "causal-inference": ["causal-auctions-ads-marketplaces", "causal-discovery-uplift"],
+    "efficiency-scalability": ["systems-scaling-production-infra", "compression-quantization-distillation"],
+    "explainability-interpretability": ["trust-safety-privacy-fairness", "fairness-multi-stakeholder-accountability"],
+    "fairness-bias-responsible-ai": ["trust-safety-privacy-fairness", "fairness-multi-stakeholder-accountability"],
+    "fraud-anomaly-detection": ["time-series-spatiotemporal-anomaly", "fraud-abuse-anomaly-detection"],
+    "generative-diffusion": ["foundation-models-agents-reasoning", "domain-foundation-models"],
+    "graph-learning-mining": ["data-graphs-representations", "heterogeneous-dynamic-graphs"],
+    "information-retrieval-search": ["retrieval-search-ranking", "dense-hybrid-retrieval"],
+    "knowledge-graphs": ["data-graphs-representations", "knowledge-graphs-reasoning"],
+    "llm-agents-tool-use": ["foundation-models-agents-reasoning", "tool-using-analytical-agents"],
+    "llms-language-models": ["foundation-models-agents-reasoning", "llm-post-training-alignment"],
+    "misinformation-trust": ["trust-safety-privacy-fairness", "misinformation-manipulation-social"],
+    "multimodal-vision-language": ["data-graphs-representations", "multimodal-cross-modal-representations"],
+    "privacy-federated-security": ["trust-safety-privacy-fairness", "privacy-federated-unlearning"],
+    "recommender-systems": ["recommender-systems-personalization", "session-context-collaborative-filtering"],
+    "reinforcement-learning": ["causal-auctions-ads-marketplaces", "reinforcement-learning-long-term-value"],
+    "retrieval-augmented-rag": ["retrieval-search-ranking", "retrieval-augmented-generation"],
+    "self-supervised-contrastive": ["data-graphs-representations", "multimodal-cross-modal-representations"],
+    "social-networks-influence": ["trust-safety-privacy-fairness", "misinformation-manipulation-social"],
+    "text-mining-nlp": ["foundation-models-agents-reasoning", "structured-reasoning-qa"],
+    "time-series-spatiotemporal": ["time-series-spatiotemporal-anomaly", "time-series-foundation-forecasting"]
+  }
+}
