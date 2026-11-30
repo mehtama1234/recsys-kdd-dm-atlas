@@ -15,13 +15,13 @@
 2. **Why it helps:** Holding test coverage and preprocessing identical exposes when published leaderboard wins came from silently dropping hard test items rather than genuine model superiority.
 3. **Why that matters (`incentive_or_proxy_gap`):** Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.
 4. **Simple picture:** If seven runners each measure their own 5K by skipping whichever uphill blocks they dislike, you only learn who is actually fastest when everyone runs the exact same course.
-5. **Disproof test:** Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; any rank flip proves preprocessing differences drove prior published claims.
+5. **Disproof test:** Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; if system rankings flip when skipped items are restored, preprocessing differences drove prior published claims.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `same`, `course`, `skip`, `drop`, `fair`, `rank`
 
-**Question & purpose:** Why can seven published papers on the exact same dataset report numbers you cannot actually compare?
+**Question & purpose:** Why can seven published papers on the exact same data collection report numbers you cannot actually compare?
 
 **Plain answer:** Each paper quietly dropped between 4% and 22% of hard test cases during setup. Putting all seven systems onto one exact test course with zero skipped targets reveals which gains were real.
 

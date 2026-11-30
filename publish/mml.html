@@ -262,7 +262,7 @@
                     <span class="badge">Co-Evolving</span>
                   </div>
                   <a class="card-title" href="pillars/retrieval-search-ranking.html#retrieval-augmented-generation">Retrieval-Augmented Generation (RAG)</a>
-                  <div class="meta"><strong>How can an answer engine stay accurate on today&#x27;s news or private product catalogs without retraining every day?</strong></div>
+                  <div class="meta"><strong>How can an answer engine stay accurate on today&#x27;s news or private product catalogs without rebuilding from scratch every day?</strong></div>
                   <div style="font-size:0.9rem;">Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.</div>
                   
         <details style="margin-top:0.45rem;">
@@ -1074,7 +1074,7 @@
                     <span class="badge">Academia-Led</span>
                   </div>
                   <a class="card-title" href="pillars/evaluation-experimentation-offline-online.html#benchmark-validity-metric-alignment">Benchmark Validity &amp; Metric Alignment</a>
-                  <div class="meta"><strong>Why do models that win academic benchmark tables often fail to beat simple baselines in production?</strong></div>
+                  <div class="meta"><strong>Why do models that win academic test tables often fail to beat simple rules in real use?</strong></div>
                   <div style="font-size:0.9rem;">Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.</div>
                   
         <details style="margin-top:0.45rem;">
@@ -1140,7 +1140,7 @@
             <p><strong>2. Why it helps:</strong> Explicitly representing providers, job seekers, and affected communities surfaces trade-offs between short-term engagement and equitable opportunity before harm scales.</p>
             <p><strong>3. Why that matters (incentive_or_proxy_gap):</strong> Consumer-only optimization hits an incentive_or_proxy_gap limit: maximizing one stakeholder&#x27;s immediate metric can systematically starve minority providers, candidates, or viewpoints unless multi-stakeholder constraints are explicitly encoded.</p>
             <p><strong>4. Simple picture:</strong> A city transit board cannot design bus routes solely around the fastest express line for downtown commuters if it leaves outer neighborhoods with zero buses.</p>
-            <p><strong>5. Disproof test:</strong> Audit both consumer satisfaction and provider/candidate exposure parity across demographic or size tiers over time, plus test whether transparency controls are vulnerable to adversarial gaming (as in FAccT 2026 participatory ranking).</p>
+            <p><strong>5. Disproof test:</strong> Audit both consumer satisfaction and provider exposure parity across tiers over time; if parity constraints hold only on static tests or if transparency controls fail when gamed adversarially (as in FAccT 2026), the fairness guarantee breaks.</p>
             <p><strong>Analogy boundary:</strong> Fairness definitions in algorithmic ranking can conflict mathematically (you cannot satisfy every parity rule at once), requiring explicit policy choices rather than pure math.</p>
             <p><strong>Transfer puzzle:</strong> A job-matching site adds a post-processing rule to ensure qualified candidates from underrepresented groups appear proportionally in recruiter searches, and short-term recruiter clicks dip 1% while qualified hires stay flat or rise. How should leadership judge it?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Multi-Stakeholder Fairness</strong> (<em>balancing consumers, providers, and society</em>): Optimizing and auditing outcomes jointly across users, creators/sellers/candidates, and platform health.</li><li><strong>Participatory Ranking / Design</strong> (<em>giving affected people a direct say in rules</em>): Involving stakeholders in defining ranking criteria, transparency controls, and trade-offs (e.g., FAccT 2026 workshops).</li><li><strong>Algorithmic Audit</strong> (<em>independent testing for hidden skew</em>): Structured external or internal evaluation measuring disparity, transparency, and manipulation risk.</li></ul>
@@ -1242,8 +1242,8 @@
                     <span class="badge industry">Industry-Led</span>
                   </div>
                   <a class="card-title" href="pillars/systems-scaling-production-infra.html#scaling-laws-recsys-ir">Scaling Laws for RecSys &amp; IR</a>
-                  <div class="meta"><strong>Why did adding bigger GPUs make language models much smarter while old recommendation models barely budged?</strong></div>
-                  <div style="font-size:0.9rem;">Old recommendation models spent most of their time looking up giant ID tables, so extra computing power sat idle at a memory choke point. Reshaping the model into uniform sequence layers lets extra compute turn into steady gains.</div>
+                  <div class="meta"><strong>Why did adding more computing power make language tools much smarter while old recommendation systems barely budged?</strong></div>
+                  <div style="font-size:0.9rem;">Old recommendation systems spent most of their time looking up giant ID tables, so extra power sat idle at a memory choke point. Giving the system a uniform step-by-step shape lets more power turn into steady payoff as you scale.</div>
                   
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -1435,8 +1435,8 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <a class="card-title" href="industry.html">Alibaba &amp; Tencent: Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment</a>
-              <div class="meta"><strong>How do giant apps stop fast early filters from throwing away the items their best final ranker would pick?</strong></div>
-              <div style="font-size:0.9rem;">Train the fast early filter directly on what the final ranker and users actually reward. Matching the early filter&#x27;s rule to the final stage stops good picks from being cut at the door.</div>
+              <div class="meta"><strong>How do giant apps stop fast early filters from throwing away the items their best final picker would choose?</strong></div>
+              <div style="font-size:0.9rem;">Train the fast early filter directly on what the final picker and users actually reward. Matching the early filter&#x27;s rule to the final stage stops good picks from being cut at the door.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -1624,8 +1624,8 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <a class="card-title" href="industry.html">Meituan MTGR: Scaling Industrial Generative Recommendation with Heterogeneous Features</a>
-              <div class="meta"><strong>Why couldn&#x27;t a local food-and-services app just drop its real-time cross features when adopting a sequence model?</strong></div>
-              <div style="font-size:0.9rem;">In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the sequence reader while sharing user work across candidates preserves accuracy at high speed.</div>
+              <div class="meta"><strong>Why couldn&#x27;t a local food-and-services app just drop its real-time cross features when adopting a history reader?</strong></div>
+              <div style="font-size:0.9rem;">In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the ordered history reader while sharing user work across candidates preserves accuracy at high speed.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -1706,7 +1706,7 @@
               </div>
               <a class="card-title" href="industry.html">Netflix: Foundation Models for Personalized Recommendations</a>
               <div class="meta"><strong>How can a streaming service use one big taste model across every screen without making pages load slowly?</strong></div>
-              <div style="font-size:0.9rem;">Train one big shared model on long viewing history to build rich taste cards, then cache or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.</div>
+              <div style="font-size:0.9rem;">Train one big shared reader on long viewing history to build rich taste cards, then save or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -1841,7 +1841,7 @@
               </div>
               <a class="card-title" href="industry.html">YouTube Music: Continuous Training Neutralizes Serving Diversity Interventions</a>
               <div class="meta"><strong>Why can a serving rule meant to boost variety stop working a few days after launch?</strong></div>
-              <div style="font-size:0.9rem;">When a model keeps retraining on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.</div>
+              <div style="font-size:0.9rem;">When a system keeps updating on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -1877,7 +1877,7 @@
             <p><strong>2. Why it helps:</strong> Anchoring preference alignment to a multi-step long-term value critic aligns pricing decisions with 7-to-14-day GMV, ROI, and milestone outcomes rather than myopic single-transaction margin.</p>
             <p><strong>3. Why that matters (feedback_or_delay):</strong> Dynamic pricing hits a feedback_or_delay limit: today&#x27;s price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.</p>
             <p><strong>4. Simple picture:</strong> Coaching a store manager on pricing using two-week repeat-customer totals instead of judging every discount solely on the next ten minutes at the register.</p>
-            <p><strong>5. Disproof test:</strong> Validate the LTVE critic&#x27;s value rankings against true 14-day randomized holdouts (not just offline critic scores); because DPO inherits any flaw in the critic&#x27;s action rankings, reward validation has multiple layers that can fail independently.</p>
+            <p><strong>5. Disproof test:</strong> Validate the LTVE critic&#x27;s value rankings against true 14-day randomized holdouts; if 14-day live GMV/ROI fails to match offline critic rankings, DPO inherited flawed critic labels.</p>
             <p><strong>Analogy boundary:</strong> Chess has fixed rules and a clear checkmate, whereas multi-week pricing value (7-day and 14-day GMV/ROI) still faces shifting competitors and requires layered reward validation.</p>
             <p><strong>Transfer puzzle:</strong> A pricing team copies AIGP&#x27;s critic-to-DPO pipeline, sees high offline DPO reward scores, and ships without a 14-day online holdout. What layered validation risk did they skip?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>LTVE Double Critic (Expectile + 3-Step TD)</strong> (<em>estimating multi-week value from 5M past transitions</em>): Offline long-term value estimator supplying action rankings for pricing preference alignment.</li><li><strong>Critic-to-DPO Preference Alignment</strong> (<em>turning value rankings into coaching pairs</em>): Constructing preferred-vs-rejected pricing pairs from LTVE to align a generative/policy model (reporting 7-day GMV +8.3%, ROI +7.2%).</li></ul>
@@ -1931,7 +1931,7 @@
             <p><strong>2. Why it helps:</strong> Reducing early branching width concentrates beam-search probability mass on informative early splits so the decoder wastes fewer steps on dead branches.</p>
             <p><strong>3. Why that matters (waiting_or_movement):</strong> Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.</p>
             <p><strong>4. Simple picture:</strong> Organizing a phone menu so the first button cleanly splits callers into three sharp groups instead of twenty vague choices.</p>
-            <p><strong>5. Disproof test:</strong> Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; note that the paper&#x27;s optimality proof holds only under an idealized branching-only survival model.</p>
+            <p><strong>5. Disproof test:</strong> Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; if accuracy drops below fixed-width codes when metadata is noisy, the idealized branching-only optimality model does not hold.</p>
             <p><strong>Analogy boundary:</strong> In 20 Questions a human answers yes/no reliably, whereas language-model token probabilities vary unevenly across words, breaking simple equal-branch assumptions.</p>
             <p><strong>Transfer puzzle:</strong> A team switches from fixed 4-digit item codes to variable-depth word trees on a catalog whose seller titles are mostly brandless noise (&#x27;item 123&#x27;). Why might BONSAI lose its edge?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Variable-Depth Decoding Trie</strong> (<em>uneven word tree built for sharp early splits</em>): A prefix tree of item-metadata terms constructed via greedy set cover to minimize early branching.</li><li><strong>Branching-Only Survival Model</strong> (<em>idealized math model used for the optimality proof</em>): Simplified probabilistic assumption under which BONSAI&#x27;s global/local optimality guarantees hold.</li></ul>
@@ -2030,7 +2030,7 @@
               </div>
               <div class="card-title">FORGE: Industrial Semantic Identifiers and Asynchronous Generative Retrieval (KDD 2026)</div>
               <div class="meta"><strong>How do giant shopping apps use slow code-generating retrieval without making users wait?</strong></div>
-              <div style="font-size:0.9rem;">Run the slow code generator quietly in the background right after a user taps an item, stash its picks in a fast cache, and let the final ranker order them. That keeps picks ready without delaying the screen.</div>
+              <div style="font-size:0.9rem;">Run the slow code generator quietly right after a user taps an item. Stash its picks on a fast ready shelf, and let the final picker order them without delaying the screen.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2083,7 +2083,7 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <div class="card-title">MTGR: Industrial-Scale Generative Recommendation Retaining Cross Features (CIKM 2025)</div>
-              <div class="meta"><strong>How can an industrial ranker run a heavy history model across dozens of candidate items without repeating the slow work?</strong></div>
+              <div class="meta"><strong>How can a heavy history reader score dozens of candidate items without repeating the slow work?</strong></div>
               <div style="font-size:0.9rem;">Read the user&#x27;s long history once per visit and share that work across all candidate items in the request, while keeping each item&#x27;s live facts attached. That keeps serving fast without dropping key local context.</div>
               
         <details style="margin-top:0.45rem;">
@@ -2138,7 +2138,7 @@
               </div>
               <div class="card-title">OD-LLM: Task-Adaptive Compression for On-Device LLM Recommendation (WSDM 2026)</div>
               <div class="meta"><strong>How can a 7-billion-parameter recommender be shrunk toward phone size, and what is still unproven about running it on real phones?</strong></div>
-              <div style="font-size:0.9rem;">Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on test datasets, though full live phone deployment is still not proven.</div>
+              <div style="font-size:0.9rem;">Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on static test collections, though full live phone use is still not proven.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2147,7 +2147,7 @@
             <p><strong>2. Why it helps:</strong> Pruning low-impact singular directions tailored to recommendation tasks cuts parameter memory and inference runtime while preserving more quality than uniform compression.</p>
             <p><strong>3. Why that matters (waiting_or_movement):</strong> On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.</p>
             <p><strong>4. Simple picture:</strong> Trimming a heavy reference encyclopedia down to a pocket field guide focused only on local birds so it fits in your backpack — while noting you still need to test carrying it on a real hike.</p>
-            <p><strong>5. Disproof test:</strong> Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware rather than server-simulated latency on three static Amazon datasets.</p>
+            <p><strong>5. Disproof test:</strong> Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware; if latency or heat spikes fail on a real phone, server-simulated Amazon runtime gains do not prove live mobile readiness.</p>
             <p><strong>Analogy boundary:</strong> A lighter bike pouch works identically on any trail, whereas a compressed mobile LLM must still be tested for real device RAM spikes, thermal throttling, and catalog refreshes.</p>
             <p><strong>Transfer puzzle:</strong> A startup cites OD-LLM&#x27;s three-dataset Amazon benchmarks as proof that a compressed 7B LLM can run smoothly inside their live mobile shopping app with 10M changing SKUs. What gap did they skip?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Task-Adaptive Low-Rank Compression</strong> (<em>trimming weight directions least needed for recommendation</em>): Compressing a recommendation-tuned LLaMA-7B (LC-Rec) model using task-aware low-rank factorization.</li><li><strong>Limited Deployment Boundary</strong> (<em>offline dataset tradeoffs vs. live phone execution</em>): Explicit scope distinction between benchmark runtime gains and real on-device thermal/catalog deployment.</li></ul>
@@ -2191,8 +2191,8 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <div class="card-title">QuiZSF: External Retrieval Under Two Zero-Shot Forecasting Protocols (WWW 2026)</div>
-              <div class="meta"><strong>How does a forecaster predict a brand-new dataset it was never trained on, and what does &#x27;zero-shot&#x27; really mean there?</strong></div>
-              <div style="font-size:0.9rem;">It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means &#x27;zero-shot&#x27; still depends heavily on what sits inside that outside library.</div>
+              <div class="meta"><strong>How does a forecaster predict a brand-new data collection it was never trained on, and what does &#x27;blind&#x27; really mean there?</strong></div>
+              <div style="font-size:0.9rem;">It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means predicting without local training still depends heavily on what sits inside that outside library.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2218,7 +2218,7 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <div class="card-title">ReDial Re-Evaluation: What Changes When Evaluation Is Standardized? (SIGIR 2026)</div>
-              <div class="meta"><strong>Why can seven published papers on the exact same dataset report numbers you cannot actually compare?</strong></div>
+              <div class="meta"><strong>Why can seven published papers on the exact same data collection report numbers you cannot actually compare?</strong></div>
               <div style="font-size:0.9rem;">Each paper quietly dropped between 4% and 22% of hard test cases during setup. Putting all seven systems onto one exact test course with zero skipped targets reveals which gains were real.</div>
               
         <details style="margin-top:0.45rem;">
@@ -2228,7 +2228,7 @@
             <p><strong>2. Why it helps:</strong> Holding test coverage and preprocessing identical exposes when published leaderboard wins came from silently dropping hard test items rather than genuine model superiority.</p>
             <p><strong>3. Why that matters (incentive_or_proxy_gap):</strong> Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.</p>
             <p><strong>4. Simple picture:</strong> If seven runners each measure their own 5K by skipping whichever uphill blocks they dislike, you only learn who is actually fastest when everyone runs the exact same course.</p>
-            <p><strong>5. Disproof test:</strong> Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; any rank flip proves preprocessing differences drove prior published claims.</p>
+            <p><strong>5. Disproof test:</strong> Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; if system rankings flip when skipped items are restored, preprocessing differences drove prior published claims.</p>
             <p><strong>Analogy boundary:</strong> In ML benchmarks, dropping &#x27;unmapped entities&#x27; often happens silently inside preprocessing scripts rather than intentionally, yet still distorts leaderboards just as badly.</p>
             <p><strong>Transfer puzzle:</strong> Model A reports 0.34 Recall on ReDial after dropping 18% of unlinked movie mentions, while Model B reports 0.31 Recall on 100% of test mentions. Can you conclude Model A is better?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Preprocessing Coverage Skew</strong> (<em>silently dropping 4–22% of test cases</em>): Method-specific entity filtering in ReDial (covering only 78.3–95.6% of test instances) that breaks cross-paper comparability.</li><li><strong>Standardized Re-Evaluation</strong> (<em>putting all models on the exact same test set</em>): Keeping unavailable target items as unique unmapped IDs so every system is scored on 100% of test cases.</li></ul>
@@ -2273,7 +2273,7 @@
               </div>
               <div class="card-title">Understanding Generative Recommendation with Semantic IDs from a Model-Scaling View (KDD 2026)</div>
               <div class="meta"><strong>Why doesn&#x27;t making a code-based recommender bigger always produce the same gains as making a text model bigger?</strong></div>
-              <div style="font-size:0.9rem;">Shrinking rich item traits into short codes throws away fine detail up front. Making the later sequence reader bigger cannot bring back detail that was already lost during shrinking.</div>
+              <div style="font-size:0.9rem;">Shrinking rich item traits into short codes throws away fine detail up front. Making the later step-by-step reader bigger cannot bring back detail that was already lost during shrinking.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2326,8 +2326,8 @@
                 <span class="badge plateau">draft_awaiting_meaning_review</span>
               </div>
               <div class="card-title">TRUE: Rubric Reproducibility vs. Ranking Agreement in LLM Judging (WSDM 2026)</div>
-              <div class="meta"><strong>If an automated judge uses a zero-shot prompt built from a checklist learned on 10% of the test dataset, is it truly zero-shot?</strong></div>
-              <div style="font-size:0.9rem;">No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same dataset already passed dataset clues in. Consistent checklists also do not automatically mean accurate rankings.</div>
+              <div class="meta"><strong>If an automated judge uses a plain prompt built from a checklist learned on 10% of the test data, is it truly blind?</strong></div>
+              <div style="font-size:0.9rem;">No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same test collection already passed clues in. Consistent checklists also do not automatically mean accurate rankings.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2363,7 +2363,7 @@
             <p><strong>2. Why it helps:</strong> Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.</p>
             <p><strong>3. Why that matters (information):</strong> Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.</p>
             <p><strong>4. Simple picture:</strong> Having a quiz contestant circle &#x27;sure&#x27; or &#x27;guessing&#x27; next to each answer lets you trust their sure picks first — even if &#x27;sure&#x27; means &#x27;more likely than my other guesses&#x27; rather than an exact 90% probability.</p>
-            <p><strong>5. Disproof test:</strong> Test whether UGR&#x27;s expressed confidence scores match true empirical hit-rate probabilities (calibration curve); because the objective is relative ordering, raw scores should not be treated as calibrated probabilities without separate calibration.</p>
+            <p><strong>5. Disproof test:</strong> Test whether UGR&#x27;s expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration.</p>
             <p><strong>Analogy boundary:</strong> People understand &#x27;definitely&#x27; is informal, whereas engineers easily mistake numerical confidence outputs for true calibrated probabilities.</p>
             <p><strong>Transfer puzzle:</strong> An ads team takes UGR&#x27;s confidence output and multiplies it directly by ad bid price as if it were an exact calibrated click probability. What mistake did they make?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Relative Confidence Ordering</strong> (<em>sorting surer picks above shakier ones</em>): UGR&#x27;s Section 2.2 objective — ranking predictions by relative certainty rather than exact probability calibration.</li><li><strong>Empirical Probability Calibration</strong> (<em>matching a 70% score to a 70% real hit rate</em>): Statistical alignment between predicted confidence and observed outcome frequency (not guaranteed by relative ordering).</li></ul>
@@ -2381,7 +2381,7 @@
               </div>
               <div class="card-title">ULTRA-HSTU: Bending the Scaling Law Curve in Large-Scale RecSys (KDD 2026 ADS)</div>
               <div class="meta"><strong>How can a ranking model read much longer user histories without its computing cost blowing up?</strong></div>
-              <div style="font-size:0.9rem;">Merge each item and action onto one slot to cut list length in half, and scan nearby moments plus a fixed set of global highlights instead of comparing every pair. That keeps computing cost growing steadily instead of exploding.</div>
+              <div style="font-size:0.9rem;">Merge each item and action onto one slot to cut list length in half. Scan nearby moments plus fixed highlights instead of comparing every pair so cost grows steadily.</div>
               
         <details style="margin-top:0.45rem;">
           <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
@@ -2390,7 +2390,7 @@
             <p><strong>2. Why it helps:</strong> Halving token length and making attention linear in history length (for fixed windows) bends the quality-vs-FLOPs curve so much longer histories fit inside production serving budgets.</p>
             <p><strong>3. Why that matters (waiting_or_movement):</strong> Long-history ranking hits a waiting_or_movement limit: quadratic attention over interleaved user histories explodes in FLOPs and latency, so structural compute allocation separates quality scaling from raw serving cost.</p>
             <p><strong>4. Simple picture:</strong> Combining each item and your reaction onto one index card instead of two cuts the stack in half, and scanning nearby cards plus key highlights keeps reading time linear as the stack grows.</p>
-            <p><strong>5. Disproof test:</strong> Scale window sizes `K1, K2` proportionally with history length `L` or compare offline scaling slope against live online engagement lift; linear cost holds only while windows stay fixed, and offline scaling slopes do not automatically equal proportional online gains.</p>
+            <p><strong>5. Disproof test:</strong> Scale window sizes `K1, K2` proportionally with history length `L` or compare offline scaling slope against live online engagement lift; if cost turns quadratic when windows grow or live gains lag offline slopes, linear scaling claims are bounded.</p>
             <p><strong>Analogy boundary:</strong> Merging item and action onto one slot assumes additive combination preserves enough interaction nuance, and quality, compute, and deployment gains must still be verified separately.</p>
             <p><strong>Transfer puzzle:</strong> A team implements semi-local attention and doubles the local window size every time history length doubles, then wonders why serving cost still grows quadratically. Why?</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;"><li><strong>Semi-Local Attention</strong> (<em>checking nearby events plus fixed global highlights</em>): Combining fixed local and global attention windows to achieve `O((K1+K2)L)` cost linear in history length.</li><li><strong>Additive Item-Action Merging</strong> (<em>combining item and action onto one token to halve length</em>): Adding item and action representations instead of interleaving them as separate sequence tokens.</li></ul>

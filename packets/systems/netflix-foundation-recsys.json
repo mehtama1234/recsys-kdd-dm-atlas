@@ -29,8 +29,8 @@
         "fresh"
       ],
       "question_and_purpose": "How can a streaming service use one big taste model across every screen without making pages load slowly?",
-      "layer_1_plain_answer": "Train one big shared model on long viewing history to build rich taste cards, then cache or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.",
-      "answer_changing_condition": "Cached taste cards work well for steady preferences. When someone suddenly switches mood mid-evening, live right-now clicks must still override the cached card."
+      "layer_1_plain_answer": "Train one big shared reader on long viewing history to build rich taste cards, then save or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.",
+      "answer_changing_condition": "Saved taste cards work well for steady preferences. When someone suddenly switches mood mid-evening, live right-now clicks must still override the saved card."
     },
     "layer_2": {
       "familiar_situation": "A hotel keeping one shared guest-preference card at the front desk so dining, housekeeping, and concierge all know your favorites without asking every time.",

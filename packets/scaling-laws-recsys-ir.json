@@ -24,13 +24,13 @@
         "scale",
         "choke",
         "more",
-        "compute",
+        "power",
         "payoff",
         "shape"
       ],
-      "question_and_purpose": "Why did adding bigger GPUs make language models much smarter while old recommendation models barely budged?",
-      "layer_1_plain_answer": "Old recommendation models spent most of their time looking up giant ID tables, so extra computing power sat idle at a memory choke point. Reshaping the model into uniform sequence layers lets extra compute turn into steady gains.",
-      "answer_changing_condition": "Scaling laws only pay off when you have huge event streams and enough traffic to cover the higher serving bill. On a small catalog, a compact model hits the ceiling cheaply."
+      "question_and_purpose": "Why did adding more computing power make language tools much smarter while old recommendation systems barely budged?",
+      "layer_1_plain_answer": "Old recommendation systems spent most of their time looking up giant ID tables, so extra power sat idle at a memory choke point. Giving the system a uniform step-by-step shape lets more power turn into steady payoff as you scale.",
+      "answer_changing_condition": "Bigger scale only gives a real payoff when you have huge event streams and enough traffic to cover the bill. On a small catalog, a compact setup hits the ceiling cheaply."
     },
     "layer_2": {
       "familiar_situation": "Upgrading a kitchen with four extra ovens only produces more meals if you also widen the tiny prep counter where cooks were waiting in line.",

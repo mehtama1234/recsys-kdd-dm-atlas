@@ -1,0 +1,21 @@
+{
+  "total_packets": 86,
+  "passed": 86,
+  "failed": 0,
+  "by_kind": {
+    "conference_topic": 48,
+    "research_paper": 20,
+    "deployed_system": 18
+  },
+  "by_fundamental_limit": {
+    "information": 24,
+    "waiting_or_movement": 17,
+    "sample_support": 12,
+    "boundary_constraint": 11,
+    "incentive_or_proxy_gap": 11,
+    "feedback_or_delay": 11
+  },
+  "mean_layer1_avg_sentence_words": 16.0,
+  "worst_layer1_max_sentence_words": 28,
+  "failing_packets": []
+}

@@ -28,9 +28,9 @@
         "cost",
         "fit"
       ],
-      "question_and_purpose": "Why couldn't a local food-and-services app just drop its real-time cross features when adopting a sequence model?",
-      "layer_1_plain_answer": "In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the sequence reader while sharing user work across candidates preserves accuracy at high speed.",
-      "answer_changing_condition": "Mixing live facts with long history pays off when physical context drives choices. Adding too many live tokens stretches sequence length and serving memory, so token budgets stay tight."
+      "question_and_purpose": "Why couldn't a local food-and-services app just drop its real-time cross features when adopting a history reader?",
+      "layer_1_plain_answer": "In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the ordered history reader while sharing user work across candidates preserves accuracy at high speed.",
+      "answer_changing_condition": "Mixing live facts with long history pays off when physical context drives choices. Adding too many live items stretches list length and serving memory, so budgets stay tight."
     },
     "layer_2": {
       "familiar_situation": "Picking lunch by combining what you usually crave with which nearby spots are open and have short lines right now.",

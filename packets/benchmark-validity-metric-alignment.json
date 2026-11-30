@@ -28,7 +28,7 @@
         "score",
         "match"
       ],
-      "question_and_purpose": "Why do models that win academic benchmark tables often fail to beat simple baselines in production?",
+      "question_and_purpose": "Why do models that win academic test tables often fail to beat simple rules in real use?",
       "layer_1_plain_answer": "Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.",
       "answer_changing_condition": "Clean offline tests are trustworthy when they mirror how the system actually serves users. Even a clean offline score still cannot prove real human satisfaction until tested live."
     },

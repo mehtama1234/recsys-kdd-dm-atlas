@@ -25,7 +25,7 @@
 
 **Plain answer:** Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.
 
-**Answer-changing condition:** Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic retraining.
+**Answer-changing condition:** Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic updates.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

@@ -21,11 +21,11 @@
 
 - **Declared everyday words (6):** `once`, `share`, `many`, `live`, `facts`, `fast`
 
-**Question & purpose:** How can an industrial ranker run a heavy history model across dozens of candidate items without repeating the slow work?
+**Question & purpose:** How can a heavy history reader score dozens of candidate items without repeating the slow work?
 
 **Plain answer:** Read the user's long history once per visit and share that work across all candidate items in the request, while keeping each item's live facts attached. That keeps serving fast without dropping key local context.
 
-**Answer-changing condition:** Sharing user work pays off when each request scores many candidates for the same person. Also note MTGR is a candidate ranker, not an unconstrained open-ended text generator.
+**Answer-changing condition:** Sharing user work pays off when each request scores many candidates for the same person. Also note MTGR scores supplied candidates rather than writing open-ended text.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

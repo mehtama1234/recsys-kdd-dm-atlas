@@ -21,11 +21,11 @@
 
 - **Declared everyday words (6):** `peek`, `rules`, `blind`, `check`, `same`, `fair`
 
-**Question & purpose:** If an automated judge uses a zero-shot prompt built from a checklist learned on 10% of the test dataset, is it truly zero-shot?
+**Question & purpose:** If an automated judge uses a plain prompt built from a checklist learned on 10% of the test data, is it truly blind?
 
-**Plain answer:** No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same dataset already passed dataset clues in. Consistent checklists also do not automatically mean accurate rankings.
+**Plain answer:** No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same test collection already passed clues in. Consistent checklists also do not automatically mean accurate rankings.
 
-**Answer-changing condition:** Data-built checklists are genuinely blind only when learned strictly on separate datasets with zero overlap with the test set.
+**Answer-changing condition:** Data-built checklists are genuinely blind only when learned strictly on separate collections with zero overlap with the test set.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

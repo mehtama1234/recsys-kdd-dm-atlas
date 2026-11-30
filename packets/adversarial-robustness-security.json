@@ -30,7 +30,7 @@
       ],
       "question_and_purpose": "Why do systems that pass normal accuracy tests still get hijacked by a tiny handful of malicious inputs?",
       "layer_1_plain_answer": "Normal tests measure average random mistakes, not a clever attacker hunting for weak spots. Treating every outside page or profile as untrusted and testing against worst-case tricks guards the system before attackers find the gap.",
-      "answer_changing_condition": "Hardening pays off whenever outsiders can write content or send inputs into your system. Inside a closed, trusted pipeline with no outside inputs, heavy defenses add friction for little gain."
+      "answer_changing_condition": "Hardening pays off whenever outsiders can write content or send inputs into your system. Inside a closed, trusted setup with no outside inputs, heavy defenses add friction for little gain."
     },
     "layer_2": {
       "familiar_situation": "Checking every suitcase at the airport gate even though 99.99% of travelers are completely harmless.",

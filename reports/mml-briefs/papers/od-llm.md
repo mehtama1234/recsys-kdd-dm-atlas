@@ -15,7 +15,7 @@
 2. **Why it helps:** Pruning low-impact singular directions tailored to recommendation tasks cuts parameter memory and inference runtime while preserving more quality than uniform compression.
 3. **Why that matters (`waiting_or_movement`):** On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.
 4. **Simple picture:** Trimming a heavy reference encyclopedia down to a pocket field guide focused only on local birds so it fits in your backpack — while noting you still need to test carrying it on a real hike.
-5. **Disproof test:** Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware rather than server-simulated latency on three static Amazon datasets.
+5. **Disproof test:** Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware; if latency or heat spikes fail on a real phone, server-simulated Amazon runtime gains do not prove live mobile readiness.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -23,9 +23,9 @@
 
 **Question & purpose:** How can a 7-billion-parameter recommender be shrunk toward phone size, and what is still unproven about running it on real phones?
 
-**Plain answer:** Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on test datasets, though full live phone deployment is still not proven.
+**Plain answer:** Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on static test collections, though full live phone use is still not proven.
 
-**Answer-changing condition:** Task-focused trimming works when the model only needs one narrow job. Real phone deployment still faces battery, heat, and live catalog update limits not tested in static benchmarks.
+**Answer-changing condition:** Task-focused trimming works when the model only needs one narrow job. Real phone use still faces battery, heat, and live catalog update limits not tested in static lab tests.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

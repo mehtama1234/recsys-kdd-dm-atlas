@@ -23,9 +23,9 @@
 
 **Question & purpose:** How can a streaming service use one big taste model across every screen without making pages load slowly?
 
-**Plain answer:** Train one big shared model on long viewing history to build rich taste cards, then cache or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.
+**Plain answer:** Train one big shared reader on long viewing history to build rich taste cards, then save or shrink those cards for fast use across homepage, search, and alerts. That shares smarts without slow live waiting.
 
-**Answer-changing condition:** Cached taste cards work well for steady preferences. When someone suddenly switches mood mid-evening, live right-now clicks must still override the cached card.
+**Answer-changing condition:** Saved taste cards work well for steady preferences. When someone suddenly switches mood mid-evening, live right-now clicks must still override the saved card.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

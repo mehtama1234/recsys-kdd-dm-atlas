@@ -15,7 +15,7 @@
 2. **Why it helps:** Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.
 3. **Why that matters (`information`):** Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.
 4. **Simple picture:** Having a quiz contestant circle 'sure' or 'guessing' next to each answer lets you trust their sure picks first — even if 'sure' means 'more likely than my other guesses' rather than an exact 90% probability.
-5. **Disproof test:** Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities (calibration curve); because the objective is relative ordering, raw scores should not be treated as calibrated probabilities without separate calibration.
+5. **Disproof test:** Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -25,7 +25,7 @@
 
 **Plain answer:** Training the model to express how sure it feels lets you put its surer picks ahead of wild guesses. That improves relative ordering, even though the score is not an exact true chance.
 
-**Answer-changing condition:** Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true probabilities for pricing or risk math, you still need separate calibration.
+**Answer-changing condition:** Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true chances for pricing or risk math, you still need a separate check.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

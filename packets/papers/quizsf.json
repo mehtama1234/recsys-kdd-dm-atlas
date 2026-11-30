@@ -28,8 +28,8 @@
         "size",
         "rules"
       ],
-      "question_and_purpose": "How does a forecaster predict a brand-new dataset it was never trained on, and what does 'zero-shot' really mean there?",
-      "layer_1_plain_answer": "It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means 'zero-shot' still depends heavily on what sits inside that outside library.",
+      "question_and_purpose": "How does a forecaster predict a brand-new data collection it was never trained on, and what does 'blind' really mean there?",
+      "layer_1_plain_answer": "It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means predicting without local training still depends heavily on what sits inside that outside library.",
       "answer_changing_condition": "External lookup helps when the library holds similar wave shapes from related fields. If the new series behaves unlike anything in the library, lookup cannot rescue it."
     },
     "layer_2": {

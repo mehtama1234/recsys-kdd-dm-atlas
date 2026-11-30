@@ -197,7 +197,7 @@ DATA = {
         "everyday_words": ["stream", "shift", "stale", "watch", "adapt", "late"],
         "question_and_purpose": "Why does a model that worked great last month quietly get worse on live traffic without any code changing?",
         "layer_1_plain_answer": "Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.",
-        "answer_changing_condition": "Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic retraining.",
+        "answer_changing_condition": "Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic updates.",
         "familiar_situation": "Adjusting your commute route when road construction starts, without rerouting every time a single red light slows you down for ten seconds.",
         "what_analogy_does_not_preserve": "Road construction is visible right away, whereas in streaming ML, ground-truth labels (like loan default or 30-day churn) arrive weeks after the shift begins.",
         "transfer_puzzle": "A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?",

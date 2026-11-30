@@ -28,9 +28,9 @@
         "fast",
         "list"
       ],
-      "question_and_purpose": "How do giant apps stop fast early filters from throwing away the items their best final ranker would pick?",
-      "layer_1_plain_answer": "Train the fast early filter directly on what the final ranker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.",
-      "answer_changing_condition": "This alignment holds only while the final stage's goal stays steady. Whenever the final ranker changes what it values, early filters must be re-aligned right away."
+      "question_and_purpose": "How do giant apps stop fast early filters from throwing away the items their best final picker would choose?",
+      "layer_1_plain_answer": "Train the fast early filter directly on what the final picker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.",
+      "answer_changing_condition": "This alignment holds only while the final stage's goal stays steady. Whenever the final picker changes what it values, early filters must be re-aligned right away."
     },
     "layer_2": {
       "familiar_situation": "Syncing a junior recruiter's screening checklist with the hiring manager's real criteria so strong candidates are not rejected before interviews.",

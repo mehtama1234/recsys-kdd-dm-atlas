@@ -19,7 +19,7 @@
 
 ## MML Layer 1 — Everyday Words First
 
-- **Declared everyday words (6):** `close`, `fast`, `move`, `power`, `wait`, `peak`
+- **Declared everyday words (6):** `close`, `fast`, `power`, `time`, `tables`, `speed`
 
 **Question & purpose:** How do GPU serving stacks keep giant recommendation models fast and affordable under strict millisecond deadlines?
 

@@ -23,9 +23,9 @@
 
 **Question & purpose:** Why can a serving rule meant to boost variety stop working a few days after launch?
 
-**Plain answer:** When a model keeps retraining on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.
+**Plain answer:** When a system keeps updating on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.
 
-**Answer-changing condition:** You only spot this problem when you measure over weeks under real continuous retraining, not just a quick two-day test.
+**Answer-changing condition:** You only spot this problem when you measure over weeks under live daily updates, not just a quick two-day test.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

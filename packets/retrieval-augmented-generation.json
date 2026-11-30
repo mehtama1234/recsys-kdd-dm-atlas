@@ -28,7 +28,7 @@
         "guess",
         "facts"
       ],
-      "question_and_purpose": "How can an answer engine stay accurate on today's news or private product catalogs without retraining every day?",
+      "question_and_purpose": "How can an answer engine stay accurate on today's news or private product catalogs without rebuilding from scratch every day?",
       "layer_1_plain_answer": "Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.",
       "answer_changing_condition": "This works only when the lookup step fetches the right notes and the writer actually obeys them. Bad lookup notes or ignored notes still produce wrong answers."
     },

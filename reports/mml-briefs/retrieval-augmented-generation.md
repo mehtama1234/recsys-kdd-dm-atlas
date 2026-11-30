@@ -21,7 +21,7 @@
 
 - **Declared everyday words (6):** `look up`, `fresh`, `notes`, `cite`, `guess`, `facts`
 
-**Question & purpose:** How can an answer engine stay accurate on today's news or private product catalogs without retraining every day?
+**Question & purpose:** How can an answer engine stay accurate on today's news or private product catalogs without rebuilding from scratch every day?
 
 **Plain answer:** Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.
 

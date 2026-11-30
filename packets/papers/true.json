@@ -28,9 +28,9 @@
         "same",
         "fair"
       ],
-      "question_and_purpose": "If an automated judge uses a zero-shot prompt built from a checklist learned on 10% of the test dataset, is it truly zero-shot?",
-      "layer_1_plain_answer": "No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same dataset already passed dataset clues in. Consistent checklists also do not automatically mean accurate rankings.",
-      "answer_changing_condition": "Data-built checklists are genuinely blind only when learned strictly on separate datasets with zero overlap with the test set."
+      "question_and_purpose": "If an automated judge uses a plain prompt built from a checklist learned on 10% of the test data, is it truly blind?",
+      "layer_1_plain_answer": "No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same test collection already passed clues in. Consistent checklists also do not automatically mean accurate rankings.",
+      "answer_changing_condition": "Data-built checklists are genuinely blind only when learned strictly on separate collections with zero overlap with the test set."
     },
     "layer_2": {
       "familiar_situation": "Calling a quiz 'closed-book' when you wrote the study guide directly from 10% of the actual exam questions.",

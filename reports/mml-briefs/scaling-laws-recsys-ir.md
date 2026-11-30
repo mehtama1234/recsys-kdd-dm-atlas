@@ -19,13 +19,13 @@
 
 ## MML Layer 1 — Everyday Words First
 
-- **Declared everyday words (6):** `scale`, `choke`, `more`, `compute`, `payoff`, `shape`
+- **Declared everyday words (6):** `scale`, `choke`, `more`, `power`, `payoff`, `shape`
 
-**Question & purpose:** Why did adding bigger GPUs make language models much smarter while old recommendation models barely budged?
+**Question & purpose:** Why did adding more computing power make language tools much smarter while old recommendation systems barely budged?
 
-**Plain answer:** Old recommendation models spent most of their time looking up giant ID tables, so extra computing power sat idle at a memory choke point. Reshaping the model into uniform sequence layers lets extra compute turn into steady gains.
+**Plain answer:** Old recommendation systems spent most of their time looking up giant ID tables, so extra power sat idle at a memory choke point. Giving the system a uniform step-by-step shape lets more power turn into steady payoff as you scale.
 
-**Answer-changing condition:** Scaling laws only pay off when you have huge event streams and enough traffic to cover the higher serving bill. On a small catalog, a compact model hits the ceiling cheaply.
+**Answer-changing condition:** Bigger scale only gives a real payoff when you have huge event streams and enough traffic to cover the bill. On a small catalog, a compact setup hits the ceiling cheaply.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

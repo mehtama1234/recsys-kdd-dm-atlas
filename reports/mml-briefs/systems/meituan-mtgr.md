@@ -21,11 +21,11 @@
 
 - **Declared everyday words (6):** `live`, `facts`, `past`, `share`, `cost`, `fit`
 
-**Question & purpose:** Why couldn't a local food-and-services app just drop its real-time cross features when adopting a sequence model?
+**Question & purpose:** Why couldn't a local food-and-services app just drop its real-time cross features when adopting a history reader?
 
-**Plain answer:** In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the sequence reader while sharing user work across candidates preserves accuracy at high speed.
+**Plain answer:** In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the ordered history reader while sharing user work across candidates preserves accuracy at high speed.
 
-**Answer-changing condition:** Mixing live facts with long history pays off when physical context drives choices. Adding too many live tokens stretches sequence length and serving memory, so token budgets stay tight.
+**Answer-changing condition:** Mixing live facts with long history pays off when physical context drives choices. Adding too many live items stretches list length and serving memory, so budgets stay tight.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

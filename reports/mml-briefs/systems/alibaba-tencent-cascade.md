@@ -21,11 +21,11 @@
 
 - **Declared everyday words (6):** `funnel`, `early`, `match`, `drop`, `fast`, `list`
 
-**Question & purpose:** How do giant apps stop fast early filters from throwing away the items their best final ranker would pick?
+**Question & purpose:** How do giant apps stop fast early filters from throwing away the items their best final picker would choose?
 
-**Plain answer:** Train the fast early filter directly on what the final ranker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.
+**Plain answer:** Train the fast early filter directly on what the final picker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.
 
-**Answer-changing condition:** This alignment holds only while the final stage's goal stays steady. Whenever the final ranker changes what it values, early filters must be re-aligned right away.
+**Answer-changing condition:** This alignment holds only while the final stage's goal stays steady. Whenever the final picker changes what it values, early filters must be re-aligned right away.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

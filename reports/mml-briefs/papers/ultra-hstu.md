@@ -15,7 +15,7 @@
 2. **Why it helps:** Halving token length and making attention linear in history length (for fixed windows) bends the quality-vs-FLOPs curve so much longer histories fit inside production serving budgets.
 3. **Why that matters (`waiting_or_movement`):** Long-history ranking hits a waiting_or_movement limit: quadratic attention over interleaved user histories explodes in FLOPs and latency, so structural compute allocation separates quality scaling from raw serving cost.
 4. **Simple picture:** Combining each item and your reaction onto one index card instead of two cuts the stack in half, and scanning nearby cards plus key highlights keeps reading time linear as the stack grows.
-5. **Disproof test:** Scale window sizes `K1, K2` proportionally with history length `L` or compare offline scaling slope against live online engagement lift; linear cost holds only while windows stay fixed, and offline scaling slopes do not automatically equal proportional online gains.
+5. **Disproof test:** Scale window sizes `K1, K2` proportionally with history length `L` or compare offline scaling slope against live online engagement lift; if cost turns quadratic when windows grow or live gains lag offline slopes, linear scaling claims are bounded.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -23,7 +23,7 @@
 
 **Question & purpose:** How can a ranking model read much longer user histories without its computing cost blowing up?
 
-**Plain answer:** Merge each item and action onto one slot to cut list length in half, and scan nearby moments plus a fixed set of global highlights instead of comparing every pair. That keeps computing cost growing steadily instead of exploding.
+**Plain answer:** Merge each item and action onto one slot to cut list length in half. Scan nearby moments plus fixed highlights instead of comparing every pair so cost grows steadily.
 
 **Answer-changing condition:** Steady linear cost holds only while the local and global window sizes stay fixed. Also, faster quality slopes on offline logs must still be checked separately against live serving gains.
 

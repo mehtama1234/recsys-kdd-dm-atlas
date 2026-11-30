@@ -16,7 +16,7 @@
     "why_that_matters": "On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "Trimming a heavy reference encyclopedia down to a pocket field guide focused only on local birds so it fits in your backpack — while noting you still need to test carrying it on a real hike.",
-    "disproof_test": "Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware rather than server-simulated latency on three static Amazon datasets."
+    "disproof_test": "Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware; if latency or heat spikes fail on a real phone, server-simulated Amazon runtime gains do not prove live mobile readiness."
   },
   "mml": {
     "layer_1": {
@@ -29,8 +29,8 @@
         "real"
       ],
       "question_and_purpose": "How can a 7-billion-parameter recommender be shrunk toward phone size, and what is still unproven about running it on real phones?",
-      "layer_1_plain_answer": "Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on test datasets, though full live phone deployment is still not proven.",
-      "answer_changing_condition": "Task-focused trimming works when the model only needs one narrow job. Real phone deployment still faces battery, heat, and live catalog update limits not tested in static benchmarks."
+      "layer_1_plain_answer": "Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on static test collections, though full live phone use is still not proven.",
+      "answer_changing_condition": "Task-focused trimming works when the model only needs one narrow job. Real phone use still faces battery, heat, and live catalog update limits not tested in static lab tests."
     },
     "layer_2": {
       "familiar_situation": "Packing only the exact wrenches needed for a bike repair instead of hauling a 60-pound garage toolbox.",

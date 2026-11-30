@@ -15,7 +15,7 @@
 2. **Why it helps:** Anchoring preference alignment to a multi-step long-term value critic aligns pricing decisions with 7-to-14-day GMV, ROI, and milestone outcomes rather than myopic single-transaction margin.
 3. **Why that matters (`feedback_or_delay`):** Dynamic pricing hits a feedback_or_delay limit: today's price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.
 4. **Simple picture:** Coaching a store manager on pricing using two-week repeat-customer totals instead of judging every discount solely on the next ten minutes at the register.
-5. **Disproof test:** Validate the LTVE critic's value rankings against true 14-day randomized holdouts (not just offline critic scores); because DPO inherits any flaw in the critic's action rankings, reward validation has multiple layers that can fail independently.
+5. **Disproof test:** Validate the LTVE critic's value rankings against true 14-day randomized holdouts; if 14-day live GMV/ROI fails to match offline critic rankings, DPO inherited flawed critic labels.
 
 ## MML Layer 1 — Everyday Words First
 

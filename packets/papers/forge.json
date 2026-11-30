@@ -29,8 +29,8 @@
         "stage"
       ],
       "question_and_purpose": "How do giant shopping apps use slow code-generating retrieval without making users wait?",
-      "layer_1_plain_answer": "Run the slow code generator quietly in the background right after a user taps an item, stash its picks in a fast cache, and let the final ranker order them. That keeps picks ready without delaying the screen.",
-      "answer_changing_condition": "Background caching works when user clicks give a brief head start before the next page loads. For cold first-screen loads with no prior tap, it cannot pre-fill in advance."
+      "layer_1_plain_answer": "Run the slow code generator quietly right after a user taps an item. Stash its picks on a fast ready shelf, and let the final picker order them without delaying the screen.",
+      "answer_changing_condition": "Background prep works when user clicks give a brief head start before the next page loads. For cold first-screen loads with no prior tap, it cannot pre-fill in advance."
     },
     "layer_2": {
       "familiar_situation": "A waiter noticing you just ordered spicy tacos and bringing extra napkins to the table before you even ask.",

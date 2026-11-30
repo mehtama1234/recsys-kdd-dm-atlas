@@ -23,9 +23,9 @@
 
 **Question & purpose:** Why doesn't making a code-based recommender bigger always produce the same gains as making a text model bigger?
 
-**Plain answer:** Shrinking rich item traits into short codes throws away fine detail up front. Making the later sequence reader bigger cannot bring back detail that was already lost during shrinking.
+**Plain answer:** Shrinking rich item traits into short codes throws away fine detail up front. Making the later step-by-step reader bigger cannot bring back detail that was already lost during shrinking.
 
-**Answer-changing condition:** Scaling the later reader only pays off once the upstream item encoder and code chart preserve enough detail. Otherwise, bigger models just spin on blurry inputs.
+**Answer-changing condition:** Scaling the later reader only pays off once the upfront item reader and code chart preserve enough detail. Otherwise, bigger models just spin on blurry inputs.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

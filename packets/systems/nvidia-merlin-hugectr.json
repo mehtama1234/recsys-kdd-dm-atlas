@@ -23,10 +23,10 @@
       "everyday_words": [
         "close",
         "fast",
-        "move",
         "power",
-        "wait",
-        "peak"
+        "time",
+        "tables",
+        "speed"
       ],
       "question_and_purpose": "How do GPU serving stacks keep giant recommendation models fast and affordable under strict millisecond deadlines?",
       "layer_1_plain_answer": "Copying giant tables back and forth from slow memory wastes time and power. Keeping hot tables right beside the fast math chips and shrinking number precision multiplies speed per watt.",

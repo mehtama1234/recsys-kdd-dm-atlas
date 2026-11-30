@@ -16,7 +16,7 @@
     "why_that_matters": "Consumer-only optimization hits an incentive_or_proxy_gap limit: maximizing one stakeholder's immediate metric can systematically starve minority providers, candidates, or viewpoints unless multi-stakeholder constraints are explicitly encoded.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "A city transit board cannot design bus routes solely around the fastest express line for downtown commuters if it leaves outer neighborhoods with zero buses.",
-    "disproof_test": "Audit both consumer satisfaction and provider/candidate exposure parity across demographic or size tiers over time, plus test whether transparency controls are vulnerable to adversarial gaming (as in FAccT 2026 participatory ranking)."
+    "disproof_test": "Audit both consumer satisfaction and provider exposure parity across tiers over time; if parity constraints hold only on static tests or if transparency controls fail when gamed adversarially (as in FAccT 2026), the fairness guarantee breaks."
   },
   "mml": {
     "layer_1": {

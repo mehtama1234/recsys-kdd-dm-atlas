@@ -21,9 +21,9 @@
 
 - **Declared everyday words (6):** `library`, `past`, `new`, `match`, `size`, `rules`
 
-**Question & purpose:** How does a forecaster predict a brand-new dataset it was never trained on, and what does 'zero-shot' really mean there?
+**Question & purpose:** How does a forecaster predict a brand-new data collection it was never trained on, and what does 'blind' really mean there?
 
-**Plain answer:** It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means 'zero-shot' still depends heavily on what sits inside that outside library.
+**Plain answer:** It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means predicting without local training still depends heavily on what sits inside that outside library.
 
 **Answer-changing condition:** External lookup helps when the library holds similar wave shapes from related fields. If the new series behaves unlike anything in the library, lookup cannot rescue it.
 

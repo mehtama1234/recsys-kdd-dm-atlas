@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repeatable First-Principles 5-Rung Why-Ladder + 3-Layer MML scaffold, validator, and renderer."""
+"""Repeatable First-Principles 5-Rung Why-Ladder + 3-Layer MML scaffold, strict validator, auditor, and renderer."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 FUNDAMENTAL_LIMITS = {
@@ -66,7 +67,26 @@ LAYER1_JARGON = [
     "encoder-decoder",
     "semantic id",
     "retrieval-rerank",
+    # Upgraded strict Layer-1 jargon blocklist (audit v2)
+    "zero-shot",
+    "benchmark",
+    "benchmarks",
+    "dataset",
+    "datasets",
+    "ranker",
+    "calibration",
+    "calibrated",
+    "proxy",
+    "retraining",
+    "cache",
+    "cached",
+    "sequence",
+    "encoder",
+    "decoder",
+    "pipeline",
 ]
+
+FALSIFICATION_MARKERS = ("if ", "unless ", "when ", "fails ", "disprove", "collapse", "vanish")
 
 
 def sha256_source(source: str) -> str:
@@ -76,11 +96,118 @@ def sha256_source(source: str) -> str:
     return hashlib.sha256(source.encode("utf-8")).hexdigest()
 
 
-def avg_sentence_words(text: str) -> float:
+def sentence_stats(text: str) -> tuple[float, int]:
     sents = [s.strip() for s in re.split(r"[.!?]+", text) if s.strip()]
     if not sents:
-        return 0.0
-    return sum(len(s.split()) for s in sents) / len(sents)
+        return 0.0, 0
+    lengths = [len(s.split()) for s in sents]
+    return sum(lengths) / len(lengths), max(lengths)
+
+
+def validate_packet(path: Path, check_source_hash: bool = True) -> tuple[list[str], dict]:
+    p = json.loads(path.read_text(encoding="utf-8"))
+    errors: list[str] = []
+
+    if p.get("review_status") != "draft_awaiting_meaning_review":
+        errors.append("review_status must remain 'draft_awaiting_meaning_review' prior to human review")
+    if p.get("claims_allowed") is not False:
+        errors.append("claims_allowed must remain false prior to human review")
+
+    prov = p.get("provenance") or {}
+    src = prov.get("source") or ""
+    if not src:
+        errors.append("provenance.source is required")
+    if not prov.get("sha256") or len(prov["sha256"]) != 64:
+        errors.append("provenance.sha256 must be a 64-char hex digest")
+    elif check_source_hash and not src.startswith(("http://", "https://")):
+        # Check live SHA-256 if local file is present in workspace
+        src_path = Path(src) if Path(src).is_absolute() else (Path.cwd() / src).resolve()
+        if src_path.exists() and src_path.is_file():
+            live_sha = hashlib.sha256(src_path.read_bytes()).hexdigest()
+            if live_sha != prov["sha256"]:
+                errors.append(f"provenance.sha256 mismatch with live source {src}")
+    if prov.get("inspection_scope") not in INSPECTION_SCOPES:
+        errors.append(f"provenance.inspection_scope must be one of {sorted(INSPECTION_SCOPES)}")
+
+    wl = p.get("why_ladder") or {}
+    for field in ("what_changed", "why_it_helps", "why_that_matters", "simple_picture", "disproof_test"):
+        if not (wl.get(field) or "").strip():
+            errors.append(f"why_ladder.{field} is empty")
+    if wl.get("fundamental_limit") not in FUNDAMENTAL_LIMITS:
+        errors.append(f"why_ladder.fundamental_limit must be one of {sorted(FUNDAMENTAL_LIMITS)}")
+
+    wih = (wl.get("why_it_helps") or "").lower()
+    for phrase in CIRCULAR_RESULT_PHRASES:
+        if phrase in wih:
+            errors.append(f"why_ladder.why_it_helps contains circular result phrase: '{phrase}'")
+
+    dp = (wl.get("disproof_test") or "").lower()
+    if dp and not any(m in dp for m in FALSIFICATION_MARKERS):
+        errors.append("why_ladder.disproof_test must state an explicit falsification condition (e.g., 'if ...')")
+
+    mml = p.get("mml") or {}
+    l1 = mml.get("layer_1") or {}
+    ew = l1.get("everyday_words") or []
+    if not (4 <= len(ew) <= 6):
+        errors.append(f"mml.layer_1.everyday_words must have 4-6 words (got {len(ew)})")
+
+    l1_text = " ".join(
+        [
+            l1.get("question_and_purpose") or "",
+            l1.get("layer_1_plain_answer") or "",
+            l1.get("answer_changing_condition") or "",
+        ]
+    ).strip()
+    if not l1_text:
+        errors.append("mml.layer_1 text fields are empty")
+    l1_low = l1_text.lower()
+    used_ew = sum(1 for w in ew if w.lower() in l1_low)
+    if len(ew) >= 4 and used_ew < 3:
+        errors.append(f"mml.layer_1 uses only {used_ew}/{len(ew)} declared everyday_words (need >=3)")
+    for cliche in MARKETING_CLICHES:
+        if cliche in l1_low:
+            errors.append(f"mml.layer_1 contains marketing cliche: '{cliche}'")
+    for term in LAYER1_JARGON:
+        if re.search(rf"\b{re.escape(term)}\b", l1_low):
+            errors.append(f"mml.layer_1 contains technical jargon: '{term}'")
+    avg_w, max_w = sentence_stats(l1_text)
+    if avg_w > 26.0:
+        errors.append(f"mml.layer_1 average sentence length {avg_w:.1f} words > 26.0")
+    if max_w > 28:
+        errors.append(f"mml.layer_1 max single sentence length {max_w} words > 28")
+
+    l2 = mml.get("layer_2") or {}
+    if not (l2.get("familiar_situation") or "").strip():
+        errors.append("mml.layer_2.familiar_situation is empty")
+    if not (l2.get("what_analogy_does_not_preserve") or "").strip():
+        errors.append("mml.layer_2.what_analogy_does_not_preserve is empty")
+    tr = l2.get("transfer") or {}
+    if not (tr.get("puzzle") or "").strip():
+        errors.append("mml.layer_2.transfer.puzzle is empty")
+    rubric = tr.get("rubric") or {}
+    for k in ("strong", "partial", "misconception"):
+        if not (rubric.get(k) or "").strip():
+            errors.append(f"mml.layer_2.transfer.rubric.{k} is empty")
+
+    l3 = mml.get("layer_3") or {}
+    if not (l3.get("precise_terms") or []):
+        errors.append("mml.layer_3.precise_terms must be non-empty")
+    ev = l3.get("evidence") or {}
+    if not (ev.get("supported_claims") or []):
+        errors.append("mml.layer_3.evidence.supported_claims must be non-empty")
+    if not (ev.get("boundaries_and_limits") or []):
+        errors.append("mml.layer_3.evidence.boundaries_and_limits must be non-empty")
+
+    meta = {
+        "packet": str(path),
+        "kind": p.get("kind"),
+        "fundamental_limit": wl.get("fundamental_limit"),
+        "layer_1_avg_sentence_words": round(avg_w, 1),
+        "layer_1_max_sentence_words": max_w,
+        "everyday_words_used": used_ew,
+        "errors": errors,
+    }
+    return errors, meta
 
 
 def cmd_scaffold(args: argparse.Namespace) -> None:
@@ -139,95 +266,41 @@ def cmd_scaffold(args: argparse.Namespace) -> None:
 
 
 def cmd_validate(args: argparse.Namespace) -> None:
-    path = Path(args.packet)
-    p = json.loads(path.read_text(encoding="utf-8"))
-    errors: list[str] = []
-
-    if p.get("review_status") != "draft_awaiting_meaning_review":
-        errors.append("review_status must remain 'draft_awaiting_meaning_review' prior to human review")
-    if p.get("claims_allowed") is not False:
-        errors.append("claims_allowed must remain false prior to human review")
-
-    prov = p.get("provenance") or {}
-    if not prov.get("source"):
-        errors.append("provenance.source is required")
-    if not prov.get("sha256") or len(prov["sha256"]) != 64:
-        errors.append("provenance.sha256 must be a 64-char hex digest")
-    if prov.get("inspection_scope") not in INSPECTION_SCOPES:
-        errors.append(f"provenance.inspection_scope must be one of {sorted(INSPECTION_SCOPES)}")
-
-    wl = p.get("why_ladder") or {}
-    for field in ("what_changed", "why_it_helps", "why_that_matters", "simple_picture", "disproof_test"):
-        if not (wl.get(field) or "").strip():
-            errors.append(f"why_ladder.{field} is empty")
-    if wl.get("fundamental_limit") not in FUNDAMENTAL_LIMITS:
-        errors.append(f"why_ladder.fundamental_limit must be one of {sorted(FUNDAMENTAL_LIMITS)}")
-
-    wih = (wl.get("why_it_helps") or "").lower()
-    for phrase in CIRCULAR_RESULT_PHRASES:
-        if phrase in wih:
-            errors.append(f"why_ladder.why_it_helps contains circular result phrase: '{phrase}'")
-
-    mml = p.get("mml") or {}
-    l1 = mml.get("layer_1") or {}
-    ew = l1.get("everyday_words") or []
-    if not (4 <= len(ew) <= 6):
-        errors.append(f"mml.layer_1.everyday_words must have 4-6 words (got {len(ew)})")
-
-    l1_text = " ".join(
-        [
-            l1.get("question_and_purpose") or "",
-            l1.get("layer_1_plain_answer") or "",
-            l1.get("answer_changing_condition") or "",
-        ]
-    ).strip()
-    if not l1_text:
-        errors.append("mml.layer_1 text fields are empty")
-    l1_low = l1_text.lower()
-    for cliche in MARKETING_CLICHES:
-        if cliche in l1_low:
-            errors.append(f"mml.layer_1 contains marketing cliche: '{cliche}'")
-    for term in LAYER1_JARGON:
-        if re.search(rf"\b{re.escape(term)}\b", l1_low):
-            errors.append(f"mml.layer_1 contains technical jargon: '{term}'")
-    avg_w = avg_sentence_words(l1_text)
-    if avg_w > 26.0:
-        errors.append(f"mml.layer_1 average sentence length {avg_w:.1f} words > 26.0")
-
-    l2 = mml.get("layer_2") or {}
-    if not (l2.get("familiar_situation") or "").strip():
-        errors.append("mml.layer_2.familiar_situation is empty")
-    if not (l2.get("what_analogy_does_not_preserve") or "").strip():
-        errors.append("mml.layer_2.what_analogy_does_not_preserve is empty")
-    tr = l2.get("transfer") or {}
-    if not (tr.get("puzzle") or "").strip():
-        errors.append("mml.layer_2.transfer.puzzle is empty")
-    rubric = tr.get("rubric") or {}
-    for k in ("strong", "partial", "misconception"):
-        if not (rubric.get(k) or "").strip():
-            errors.append(f"mml.layer_2.transfer.rubric.{k} is empty")
-
-    l3 = mml.get("layer_3") or {}
-    if not (l3.get("precise_terms") or []):
-        errors.append("mml.layer_3.precise_terms must be non-empty")
-    ev = l3.get("evidence") or {}
-    if not (ev.get("supported_claims") or []):
-        errors.append("mml.layer_3.evidence.supported_claims must be non-empty")
-    if not (ev.get("boundaries_and_limits") or []):
-        errors.append("mml.layer_3.evidence.boundaries_and_limits must be non-empty")
-
-    print(
-        json.dumps(
-            {
-                "packet": str(path),
-                "fundamental_limit": wl.get("fundamental_limit"),
-                "layer_1_avg_sentence_words": round(avg_w, 1),
-                "errors": errors,
-            },
-            indent=2,
-        )
-    )
+    errors, meta = validate_packet(Path(args.packet), check_source_hash=not args.skip_source_hash)
+    print(json.dumps(meta, indent=2))
     if errors:
+        sys.exit(1)
+
+
+def cmd_audit(args: argparse.Namespace) -> None:
+    root = Path(args.directory)
+    files = sorted(root.rglob("*.json"))
+    limits = Counter()
+    kinds = Counter()
+    failing = []
+    avg_list = []
+    max_list = []
+    for pf in files:
+        errors, meta = validate_packet(pf, check_source_hash=not args.skip_source_hash)
+        limits[meta["fundamental_limit"]] += 1
+        kinds[meta["kind"]] += 1
+        avg_list.append(meta["layer_1_avg_sentence_words"])
+        max_list.append(meta["layer_1_max_sentence_words"])
+        if errors:
+            failing.append({"packet": str(pf), "errors": errors})
+
+    report = {
+        "total_packets": len(files),
+        "passed": len(files) - len(failing),
+        "failed": len(failing),
+        "by_kind": dict(kinds),
+        "by_fundamental_limit": dict(limits.most_common()),
+        "mean_layer1_avg_sentence_words": round(sum(avg_list) / max(1, len(avg_list)), 1),
+        "worst_layer1_max_sentence_words": max(max_list, default=0),
+        "failing_packets": failing,
+    }
+    print(json.dumps(report, indent=2))
+    if failing:
         sys.exit(1)
 
 
@@ -302,7 +375,7 @@ def cmd_render(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="First-principles 5-Rung Why-Ladder + MML CLI")
+    parser = argparse.ArgumentParser(description="First-principles 5-Rung Why-Ladder + MML CLI (v2 strict gate)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sc = sub.add_parser("scaffold")
@@ -314,6 +387,11 @@ def main() -> None:
 
     va = sub.add_parser("validate")
     va.add_argument("packet")
+    va.add_argument("--skip-source-hash", action="store_true")
+
+    au = sub.add_parser("audit")
+    au.add_argument("directory")
+    au.add_argument("--skip-source-hash", action="store_true")
 
     re_p = sub.add_parser("render")
     re_p.add_argument("packet")
@@ -324,6 +402,8 @@ def main() -> None:
         cmd_scaffold(args)
     elif args.cmd == "validate":
         cmd_validate(args)
+    elif args.cmd == "audit":
+        cmd_audit(args)
     elif args.cmd == "render":
         cmd_render(args)
 

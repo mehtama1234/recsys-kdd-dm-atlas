@@ -25,7 +25,7 @@
 
 **Plain answer:** Normal tests measure average random mistakes, not a clever attacker hunting for weak spots. Treating every outside page or profile as untrusted and testing against worst-case tricks guards the system before attackers find the gap.
 
-**Answer-changing condition:** Hardening pays off whenever outsiders can write content or send inputs into your system. Inside a closed, trusted pipeline with no outside inputs, heavy defenses add friction for little gain.
+**Answer-changing condition:** Hardening pays off whenever outsiders can write content or send inputs into your system. Inside a closed, trusted setup with no outside inputs, heavy defenses add friction for little gain.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

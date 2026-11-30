@@ -16,7 +16,7 @@
     "why_that_matters": "Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "Organizing a phone menu so the first button cleanly splits callers into three sharp groups instead of twenty vague choices.",
-    "disproof_test": "Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; note that the paper's optimality proof holds only under an idealized branching-only survival model."
+    "disproof_test": "Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; if accuracy drops below fixed-width codes when metadata is noisy, the idealized branching-only optimality model does not hold."
   },
   "mml": {
     "layer_1": {

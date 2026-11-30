@@ -21,7 +21,7 @@
 
 - **Declared everyday words (6):** `test`, `fair`, `leak`, `real`, `score`, `match`
 
-**Question & purpose:** Why do models that win academic benchmark tables often fail to beat simple baselines in production?
+**Question & purpose:** Why do models that win academic test tables often fail to beat simple rules in real use?
 
 **Plain answer:** Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.
 

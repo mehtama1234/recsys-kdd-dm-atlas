@@ -26,8 +26,10 @@ jobs:
           python3 scripts/analyze/build_dossiers.py
           python3 scripts/site/build_site.py
 
-      - name: Run full validation suite
-        run: python3 scripts/validate/check_all.py
+      - name: Run full validation suite & strict v2 MML audit
+        run: |
+          python3 scripts/validate/check_all.py
+          python3 scripts/why_ladder.py audit packets/
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'

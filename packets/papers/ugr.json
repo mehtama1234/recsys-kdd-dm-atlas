@@ -16,7 +16,7 @@
     "why_that_matters": "Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.",
     "fundamental_limit": "information",
     "simple_picture": "Having a quiz contestant circle 'sure' or 'guessing' next to each answer lets you trust their sure picks first — even if 'sure' means 'more likely than my other guesses' rather than an exact 90% probability.",
-    "disproof_test": "Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities (calibration curve); because the objective is relative ordering, raw scores should not be treated as calibrated probabilities without separate calibration."
+    "disproof_test": "Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration."
   },
   "mml": {
     "layer_1": {
@@ -30,7 +30,7 @@
       ],
       "question_and_purpose": "Can a generative recommender tell you which of its own picks it is most sure about?",
       "layer_1_plain_answer": "Training the model to express how sure it feels lets you put its surer picks ahead of wild guesses. That improves relative ordering, even though the score is not an exact true chance.",
-      "answer_changing_condition": "Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true probabilities for pricing or risk math, you still need separate calibration."
+      "answer_changing_condition": "Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true chances for pricing or risk math, you still need a separate check."
     },
     "layer_2": {
       "familiar_situation": "A friend ranking their three movie picks from 'definitely your style' to 'wild guess' without claiming exact percentages.",

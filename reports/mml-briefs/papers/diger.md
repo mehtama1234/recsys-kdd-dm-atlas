@@ -25,7 +25,7 @@
 
 **Plain answer:** Frozen codes only group items by surface descriptions, missing which items people actually enjoy together. Letting the codes adjust gently during training — with small nudges to stop crowding — lines up the labels with real behavior.
 
-**Answer-changing condition:** End-to-end code learning beat the frozen reference on three small benchmarks, but has not yet been proven on massive live catalogs with chronological splits.
+**Answer-changing condition:** Joint code learning beat the frozen reference on three small test collections, but has not yet been proven on massive live catalogs over time.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

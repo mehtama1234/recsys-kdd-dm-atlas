@@ -195,7 +195,7 @@ DATA = {
         "simple_picture": "An open-book exam lets a student look up today's tax table and cite the exact page instead of guessing numbers memorized two years ago.",
         "disproof_test": "Test the RAG system with deliberately contradictory or irrelevant retrieved passages; if the generator still outputs confident unsupported claims or cites passages that do not entail the answer, grounding is cosmetic rather than faithful.",
         "everyday_words": ["look up", "fresh", "notes", "cite", "guess", "facts"],
-        "question_and_purpose": "How can an answer engine stay accurate on today's news or private product catalogs without retraining every day?",
+        "question_and_purpose": "How can an answer engine stay accurate on today's news or private product catalogs without rebuilding from scratch every day?",
         "layer_1_plain_answer": "Look up fresh source notes first, hand them to the writer, and require the answer to stick to those notes. That replaces guesswork from stale memory with checkable facts.",
         "answer_changing_condition": "This works only when the lookup step fetches the right notes and the writer actually obeys them. Bad lookup notes or ignored notes still produce wrong answers.",
         "familiar_situation": "A customer-support agent checking the live return-policy handbook before answering a caller instead of relying on memory from last year.",

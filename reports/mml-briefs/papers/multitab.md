@@ -25,7 +25,7 @@
 
 **Plain answer:** No single model wins on every table. Grouping results by table traits shows which model fits which kind of data, while reminding you that cleaning steps and which rivals are included can shift the ranks.
 
-**Answer-changing condition:** Benchmark lessons carry over only when your real table matches the cleaned test setup. If your table has heavy missing entries that the benchmark dropped, test on your raw data directly.
+**Answer-changing condition:** Test-suite lessons carry over only when your real table matches the cleaned test setup. If your table has heavy missing entries that the test suite dropped, test on your raw data directly.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

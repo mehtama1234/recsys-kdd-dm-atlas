@@ -16,7 +16,7 @@
     "why_that_matters": "Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "If seven runners each measure their own 5K by skipping whichever uphill blocks they dislike, you only learn who is actually fastest when everyone runs the exact same course.",
-    "disproof_test": "Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; any rank flip proves preprocessing differences drove prior published claims."
+    "disproof_test": "Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; if system rankings flip when skipped items are restored, preprocessing differences drove prior published claims."
   },
   "mml": {
     "layer_1": {
@@ -28,7 +28,7 @@
         "fair",
         "rank"
       ],
-      "question_and_purpose": "Why can seven published papers on the exact same dataset report numbers you cannot actually compare?",
+      "question_and_purpose": "Why can seven published papers on the exact same data collection report numbers you cannot actually compare?",
       "layer_1_plain_answer": "Each paper quietly dropped between 4% and 22% of hard test cases during setup. Putting all seven systems onto one exact test course with zero skipped targets reveals which gains were real.",
       "answer_changing_condition": "Standardizing the test makes systems comparable to each other, yet offline movie-chat logs still cannot replace testing with real live users."
     },
