@@ -1,0 +1,63 @@
+{
+  "id": "research_topic:offline-online-evaluation-gap",
+  "title": "Why Offline Recommendation Scores Disagree with Live A/B Tests",
+  "kind": "research_topic",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "evidence": {
+    "source_location": "reports/pillars/evaluation-experimentation-offline-online.md",
+    "sha256": "3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f",
+    "inspection_scope": "selected_sections_read"
+  },
+  "why_ladder": {
+    "what_changed": "Evaluation work pairs historical click benchmarks with causal estimators, variance-reduced live A/B tests, and calibrated relevance judges instead of trusting offline ranking scores alone.",
+    "why_it_helps": "Historical logs only record clicks on items the old system chose to show; testing against those static logs rewards copying the old system's exposure bias rather than discovering better items.",
+    "why_that_matters": "Offline click replay is a narrow stand-in for real user satisfaction, so optimizing offline scores widens the gap between benchmark wins and live user outcomes.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Judging a new restaurant menu only by how well it predicts what regulars ordered from last year's menu \u2014 any brand-new dish looks like a mistake.",
+    "disproof_test": "If ranking changes that raise offline click scores consistently produce matching gains in live randomized user retention tests, then offline replay is already a faithful proxy."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can a new feed ranker win on past click logs and still lose when real people try it?",
+      "everyday_words": [
+        "past",
+        "clicks",
+        "shown",
+        "guess",
+        "live",
+        "match"
+      ],
+      "layer_1_plain_answer": "Past logs only show clicks on items that were actually shown. A new ranker can score high by matching old habits while missing what people would enjoy live.",
+      "answer_changing_condition": "When past logs include randomized exploration across items, offline estimates track live results much more closely."
+    },
+    "layer_2": {
+      "familiar_situation": "Rating a new DJ only on whether they play songs the old DJ already got cheers for, never letting the crowd hear new tracks.",
+      "what_analogy_does_not_preserve": "Live feeds also suffer from network and supply effects where showing one item to everyone changes what is available for other users.",
+      "transfer_puzzle": "An online store tests a new search ranker on last month's purchase logs and sees a big jump, then launches it live and sales drop. What hidden trap explains the flip?",
+      "rubric": {
+        "strong": "Identifies that past logs reflect what the old ranker exposed, so offline replay rewards mimicking old exposure or clickbait instead of true live conversion.",
+        "partial": "Says past data is outdated without naming exposure bias or proxy mismatch.",
+        "misconception": "Assumes the live A/B test must have a software bug because the offline score went up."
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Offline-to-online gap",
+          "plain_anchor": "the mismatch between scores on historical logs and outcomes in live user tests"
+        },
+        {
+          "term": "Exposure bias",
+          "plain_anchor": "only seeing reactions to items the old system chose to display"
+        },
+        {
+          "term": "A/B experiment",
+          "plain_anchor": "randomly splitting live users between the old and new system to measure real impact"
+        }
+      ],
+      "evidence_boundaries": "Grounded in reports/pillars/evaluation-experimentation-offline-online.md (448 records across KDD, SIGIR, RecSys, CIKM, WWW; 11.4% industry share).",
+      "verification_note": "Pinned to reports/pillars/evaluation-experimentation-offline-online.md; awaiting human meaning review."
+    }
+  }
+}
