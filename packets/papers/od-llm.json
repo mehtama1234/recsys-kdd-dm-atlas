@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:od-llm",
+  "title": "OD-LLM: Task-Adaptive Compression for On-Device LLM Recommendation (WSDM 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/od-llm-review.md",
+    "sha256": "45250375f7ce8f1a47d4e62b6c841d7b739b68cdccdedf26d73e53a76f81f6f7",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/od-llm-review.md (28 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "OD-LLM applies task-adaptive low-rank compression to a recommendation-tuned LLaMA-7B model (LC-Rec with RQ-VAE codes) to shrink memory and runtime across three Amazon benchmarks.",
+    "why_it_helps": "Pruning low-impact singular directions tailored to recommendation tasks cuts parameter memory and inference runtime while preserving more quality than uniform compression.",
+    "why_that_matters": "On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Trimming a heavy reference encyclopedia down to a pocket field guide focused only on local birds so it fits in your backpack — while noting you still need to test carrying it on a real hike.",
+    "disproof_test": "Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware rather than server-simulated latency on three static Amazon datasets."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "phone",
+        "shrink",
+        "fit",
+        "fast",
+        "trim",
+        "real"
+      ],
+      "question_and_purpose": "How can a 7-billion-parameter recommender be shrunk toward phone size, and what is still unproven about running it on real phones?",
+      "layer_1_plain_answer": "Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on test datasets, though full live phone deployment is still not proven.",
+      "answer_changing_condition": "Task-focused trimming works when the model only needs one narrow job. Real phone deployment still faces battery, heat, and live catalog update limits not tested in static benchmarks."
+    },
+    "layer_2": {
+      "familiar_situation": "Packing only the exact wrenches needed for a bike repair instead of hauling a 60-pound garage toolbox.",
+      "what_analogy_does_not_preserve": "A lighter bike pouch works identically on any trail, whereas a compressed mobile LLM must still be tested for real device RAM spikes, thermal throttling, and catalog refreshes.",
+      "transfer": {
+        "puzzle": "A startup cites OD-LLM's three-dataset Amazon benchmarks as proof that a compressed 7B LLM can run smoothly inside their live mobile shopping app with 10M changing SKUs. What gap did they skip?",
+        "rubric": {
+          "strong": "Task-adaptive compression addresses memory/runtime limits (waiting_or_movement) on static benchmarks, but does not prove live mobile deployment under thermal, battery, and dynamic 10M-SKU catalog constraints.",
+          "partial": "Notes phones have battery/heat limits without distinguishing offline compression tradeoffs from live deployment.",
+          "misconception": "Treats offline benchmark runtime reductions as a complete production mobile deployment proof."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Task-Adaptive Low-Rank Compression",
+          "plain_anchor": "trimming weight directions least needed for recommendation",
+          "definition": "Compressing a recommendation-tuned LLaMA-7B (LC-Rec) model using task-aware low-rank factorization."
+        },
+        {
+          "term": "Limited Deployment Boundary",
+          "plain_anchor": "offline dataset tradeoffs vs. live phone execution",
+          "definition": "Explicit scope distinction between benchmark runtime gains and real on-device thermal/catalog deployment."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: OD-LLM: task-adaptive compression with a limited deployment claim (WSDM 2026).",
+          "Pinned review source: recsys-kdd-research/papers/od-llm-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

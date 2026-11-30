@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:fdabench",
+  "title": "FDABench: Evaluating Analytical Agents Across Heterogeneous Data Sources (KDD 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/fdabench-review.md",
+    "sha256": "e164fadc628ab289865f532ab09f87c4d5ddae9e8dc0aa739b25c6c31a229a95",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/fdabench-review.md (8 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "FDABench evaluates analytical data agents across multi-source, multi-step tasks combining exact choice matching with process-level measures (SQL accuracy, external evidence integration, reasoning) validated against 3 experts on 200 tasks.",
+    "why_it_helps": "Checking both intermediate tool steps and final reports catches agents that write valid-looking prose over broken SQL or ignore required external data sources.",
+    "why_that_matters": "Agent evaluation hits an incentive_or_proxy_gap limit: grading only a single SQL string or final prose hides silent multi-step tool failures, while automated report judges still carry uncertainty beyond the 200 expert-checked tasks.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Grading a science lab report on both the lab measurements and the written conclusion instead of just checking whether the final paragraph sounds convincing.",
+    "disproof_test": "Compare an agent's final-prose score against its intermediate SQL/tool accuracy; if plausible reports mask wrong intermediate queries, outcome-only grading is broken."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "steps",
+        "check",
+        "sources",
+        "final",
+        "hide",
+        "proof"
+      ],
+      "question_and_purpose": "Why is grading a data-analysis agent only on its final summary paragraph not enough?",
+      "layer_1_plain_answer": "A smooth final summary can hide broken queries or skipped data sources along the way. Checking both the middle tool steps and the final answer shows whether the agent actually did the work right.",
+      "answer_changing_condition": "Process-plus-outcome checks work well where expert spot-checks validate the automated grader. Outside the tested task mix, automated graders still carry unverified uncertainty."
+    },
+    "layer_2": {
+      "familiar_situation": "Auditing a tax preparer by checking both the receipts they added up and the final number on the form.",
+      "what_analogy_does_not_preserve": "Tax receipts have one exact legal total, whereas open-ended analytical reports rely on an automated judge whose agreement was checked on 200 expert tasks.",
+      "transfer": {
+        "puzzle": "A company evaluates its internal BI agent solely on whether managers like the tone of its final slide summary, and misses repeated SQL join errors. What does FDABench show is missing?",
+        "rubric": {
+          "strong": "Outcome-only grading creates an incentive_or_proxy_gap; multi-source analytical agents require both process checks (SQL/tool accuracy, source integration) and expert-anchored judge validation.",
+          "partial": "Suggests checking the SQL queries without mentioning multi-source integration or judge validation bounds.",
+          "misconception": "Assumes a well-written executive summary implies correct underlying data queries."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Process + Outcome Agent Evaluation",
+          "plain_anchor": "grading both tool steps and final report",
+          "definition": "FDABench's combined assessment of SQL accuracy, external evidence integration, reasoning, and final answers."
+        },
+        {
+          "term": "Expert-Anchored Judge Validation",
+          "plain_anchor": "checking the automated grader against 3 experts on 200 tasks",
+          "definition": "Empirical check bounding judge reliability without claiming universal accuracy across unseen task regimes."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: FDABench: evaluating analytical agents across heterogeneous sources (KDD 2026).",
+          "Pinned review source: recsys-kdd-research/papers/fdabench-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

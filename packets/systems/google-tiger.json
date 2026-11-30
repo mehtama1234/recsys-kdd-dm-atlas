@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:google-tiger",
+  "title": "Google TIGER: Generative Retrieval with Semantic IDs via RQ-VAE",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #2: TIGER: Recommender Systems with Generative Retrieval (Semantic IDs via RQ-VAE) (https://arxiv.org/abs/2305.05065)."
+  },
+  "why_ladder": {
+    "what_changed": "Google quantized item content features into hierarchical discrete Semantic IDs using RQ-VAE and trained a sequence-to-sequence model to autoregressively generate the next item's code.",
+    "why_it_helps": "Similar items share leading code digits, letting newly added or rare items inherit meaning from neighboring items instead of starting with a blank random ID vector.",
+    "why_that_matters": "Flat item ID tables hit an information limit: random IDs carry zero shared structure across items, so cold-start items have no signal until they accumulate many interactions.",
+    "fundamental_limit": "information",
+    "simple_picture": "Replacing random coat-check tickets with four-digit library shelf codes so any new book immediately sits next to similar books.",
+    "disproof_test": "Disable constrained decoding or skip codebook updates on a changing catalog; if the generator outputs invalid codes or misplaces new items, codebook upkeep and trie constraints are non-negotiable."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "code",
+        "shelf",
+        "shared",
+        "new",
+        "blank",
+        "valid"
+      ],
+      "question_and_purpose": "How can a recommender understand a brand-new item before anyone has clicked on it?",
+      "layer_1_plain_answer": "Turn each item's traits into a short multi-part shelf code where similar items share the first parts. Then a brand-new item carries useful clues from day one instead of a blank random number.",
+      "answer_changing_condition": "This depends on keeping the shelf map updated and blocking invalid codes. If the map goes stale or decoding is unconstrained, the model invents codes for items that do not exist."
+    },
+    "layer_2": {
+      "familiar_situation": "Assigning zip codes to houses so a delivery driver immediately knows the neighborhood of a brand-new house on an existing street.",
+      "what_analogy_does_not_preserve": "Zip codes rarely change, whereas learned item codebooks must be periodically rebuilt as catalogs shift.",
+      "transfer": {
+        "puzzle": "A team adopts TIGER's hierarchical codes for a music catalog but lets the generator output any 4-digit code freely; 15% of outputs match no real song. What piece is missing?",
+        "rubric": {
+          "strong": "Hierarchical codes solve the cold-start information limit, but require constrained decoding (prefix trie) to guarantee every generated code maps to a valid catalog item.",
+          "partial": "Says to filter out bad codes afterward without naming constrained prefix decoding.",
+          "misconception": "Thinks training longer will prevent an unconstrained generator from ever emitting invalid codes."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "TIGER / Semantic ID",
+          "plain_anchor": "hierarchical content-derived item code",
+          "definition": "Residual-quantized discrete item identifier allowing generative retrieval."
+        },
+        {
+          "term": "RQ-VAE",
+          "plain_anchor": "layered quantizer turning traits into short codes",
+          "definition": "Residual-Quantized Variational Autoencoder producing coarse-to-fine discrete code tuples."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: TIGER: Recommender Systems with Generative Retrieval (Semantic IDs via RQ-VAE) (Google · NeurIPS 2023 · Industrial Lab).",
+          "Author-reported outcome: Established the Semantic ID paradigm widely adopted in subsequent YouTube, Google, Kuaishou, and Alibaba generative retrieval systems.",
+          "Mapped canonical subtheme: recommender-systems-personalization / generative-recommendation-semantic-ids."
+        ],
+        "boundaries_and_limits": [
+          "Requires periodic codebook retraining as catalogs evolve and constrained beam search to avoid invalid IDs.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

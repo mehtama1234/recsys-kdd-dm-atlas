@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:bytedance-monolith",
+  "title": "ByteDance Monolith: Real-Time Recommendation with Collisionless Embedding Table",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #3: Monolith: Real Time Recommendation System With Collisionless Embedding Table (https://arxiv.org/abs/2209.07663)."
+  },
+  "why_ladder": {
+    "what_changed": "ByteDance paired Cuckoo-hash collisionless embedding tables (with frequency filtering and expiration) with minute-level online streaming parameter sync instead of batch daily retrains and hashed tables.",
+    "why_it_helps": "Minute-level updates capture fast-moving short-video trends immediately, while collisionless tables prevent popular IDs from overwriting rare items' learned vectors.",
+    "why_that_matters": "Short-video feeds hit a feedback_or_delay limit: waiting hours for batch retrains misses viral peaks, while naive hashed tables corrupt rare items under memory pressure.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Updating a live traffic board every minute while giving every active car its own clean lane marker instead of reusing crowded numbers.",
+    "disproof_test": "Compare minute-level streaming sync against 12-hour batch updates on a slow-moving catalog (e.g., appliances or books); if engagement lift is negligible, streaming sync adds operational complexity without payoff."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "live",
+        "fresh",
+        "minute",
+        "mix-up",
+        "stale",
+        "clean"
+      ],
+      "question_and_purpose": "Why did ByteDance build minute-by-minute live training and collision-free ID tables for short video?",
+      "layer_1_plain_answer": "Short-video trends flare up and fade within hours, so daily updates arrive too late. Updating live every minute and keeping each active ID in its own clean slot keeps picks fresh without mix-ups.",
+      "answer_changing_condition": "Minute-level live training pays off when trends change by the hour. On slow catalogs, it adds heavy upkeep and risks amplifying quick loops for little gain."
+    },
+    "layer_2": {
+      "familiar_situation": "A live sports ticker updating scores every minute instead of printing them in tomorrow morning's newspaper.",
+      "what_analogy_does_not_preserve": "A sports ticker only reports scores, whereas live recommender updates immediately reshape what users see next, risking runaway feedback loops.",
+      "transfer": {
+        "puzzle": "An online bookstore with steady evergreen titles wants to copy Monolith's minute-level streaming parameter sync. Should they?",
+        "rubric": {
+          "strong": "Monolith addresses extreme short-video freshness delay (feedback_or_delay); an evergreen bookstore lacks hour-level non-stationarity, so batch training is simpler and safer.",
+          "partial": "Notes books don't change as fast without mentioning operational complexity or feedback loops.",
+          "misconception": "Assumes minute-level streaming training is strictly better for every recommendation domain."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Collisionless Cuckoo Hash Table",
+          "plain_anchor": "zero ID mix-ups with old-ID cleanup",
+          "definition": "Dynamic embedding table avoiding hash collisions via frequency filtering and TTL expiration."
+        },
+        {
+          "term": "Streaming Parameter Sync",
+          "plain_anchor": "pushing weight updates every few minutes",
+          "definition": "Near-real-time synchronization of updated weights from online trainers to serving nodes."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Monolith: Real Time Recommendation System With Collisionless Embedding Table (ByteDance · RecSys 2022 · Industry).",
+          "Author-reported outcome: ByteDance reported significant online engagement gains from minute-level freshness over multi-hour batch sync.",
+          "Mapped canonical subtheme: systems-scaling-production-infra / continuous-training-freshness-feedback."
+        ],
+        "boundaries_and_limits": [
+          "High operational complexity for fault-tolerant parameter snapshots and risk of rapid feedback-loop amplification.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

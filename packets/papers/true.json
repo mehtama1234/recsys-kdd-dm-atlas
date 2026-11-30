@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:true",
+  "title": "TRUE: Rubric Reproducibility vs. Ranking Agreement in LLM Judging (WSDM 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/true-review.md",
+    "sha256": "d1f49f5bd0e3fe8ea03ec380840ec27ccfbd2fa7105fdbb11c60bd8895e9f54a",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/true-review.md (15 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "TRUE generates label-specific relevance rubrics from 10% labeled query-document samples of each evaluated dataset before running a 'zero-shot' judging prompt.",
+    "why_it_helps": "Explicit data-derived rubrics make automated judging criteria inspectable and reproducible across runs instead of relying on ad-hoc hand-written prompts.",
+    "why_that_matters": "Evaluation pipelines hit an information boundary: labeling the judging prompt 'zero-shot' while deriving its rubric from labeled examples of the evaluated dataset leaks dataset-specific label information, and rubric reproducibility is different from true ranking agreement.",
+    "fundamental_limit": "information",
+    "simple_picture": "Writing a neat grading checklist after peeking at 10% of the answer key makes grading consistent, but it is no longer a blind zero-shot test.",
+    "disproof_test": "Generate TRUE's rubric strictly on Dataset A and evaluate blind on an unseen Dataset B with zero Dataset B examples; if agreement drops sharply, the rubric relied on in-dataset label information."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "peek",
+        "rules",
+        "blind",
+        "check",
+        "same",
+        "fair"
+      ],
+      "question_and_purpose": "If an automated judge uses a zero-shot prompt built from a checklist learned on 10% of the test dataset, is it truly zero-shot?",
+      "layer_1_plain_answer": "No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same dataset already passed dataset clues in. Consistent checklists also do not automatically mean accurate rankings.",
+      "answer_changing_condition": "Data-built checklists are genuinely blind only when learned strictly on separate datasets with zero overlap with the test set."
+    },
+    "layer_2": {
+      "familiar_situation": "Calling a quiz 'closed-book' when you wrote the study guide directly from 10% of the actual exam questions.",
+      "what_analogy_does_not_preserve": "TRUE's pipeline is transparent and reproducible, which is valuable — the boundary is simply not mislabeling dataset-derived rubrics as zero-shot.",
+      "transfer": {
+        "puzzle": "A team builds an LLM grading rubric using 10% of their production benchmark and reports 'zero-shot judge accuracy of 88%'. Why is that label misleading?",
+        "rubric": {
+          "strong": "Information from the evaluated dataset crossed into rubric construction (information boundary), so the overall pipeline is few-shot/supervised on that dataset, not zero-shot; reproducibility must also be separated from ranking agreement.",
+          "partial": "Notes 10% of the dataset was used without distinguishing judging prompt vs. overall pipeline boundary.",
+          "misconception": "Treats any prompt without inline examples as zero-shot regardless of how the prompt's rubric was constructed."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Information Boundary in Rubric Generation",
+          "plain_anchor": "separating prompt form from where the rubric came from",
+          "definition": "Distinguishing a zero-shot judging prompt from a rubric pipeline trained on 10% labeled samples of the target dataset."
+        },
+        {
+          "term": "Rubric Reproducibility vs. Ranking Agreement",
+          "plain_anchor": "consistent grading is not automatically right ranking",
+          "definition": "Separating run-to-run rubric stability from true alignment with human relevance orderings."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: TRUE: rubric reproducibility and ranking agreement are different evidence (WSDM 2026).",
+          "Pinned review source: recsys-kdd-research/papers/true-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

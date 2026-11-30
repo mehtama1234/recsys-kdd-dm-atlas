@@ -108,17 +108,17 @@ def main() -> None:
         elif parts.fragment and target in ids_by_file and parts.fragment not in ids_by_file[target]:
             errors.append(f"Broken anchor in {hf.relative_to(ROOT)}: {href}")
 
-    # 4. Validate all 48 Why-Ladder + MML packets
+    # 4. Validate all Why-Ladder + MML packets (48 subthemes + 18 deployed systems + 20 full-paper reviews = 86)
     import subprocess
     packets_dir = ROOT / "packets"
     why_ladder = ROOT / "scripts" / "why_ladder.py"
-    packet_files = sorted(packets_dir.glob("*.json")) if packets_dir.exists() else []
-    if len(packet_files) != len(valid_subthemes):
-        errors.append(f"Expected {len(valid_subthemes)} MML packets, found {len(packet_files)}")
+    packet_files = sorted(packets_dir.rglob("*.json")) if packets_dir.exists() else []
+    if len(packet_files) < len(valid_subthemes) + 38:
+        errors.append(f"Expected >= {len(valid_subthemes) + 38} MML packets, found {len(packet_files)}")
     for pf in packet_files:
         res = subprocess.run([sys.executable, str(why_ladder), "validate", str(pf)], capture_output=True, text=True)
         if res.returncode != 0:
-            errors.append(f"MML validation failed for {pf.name}: {res.stdout.strip() or res.stderr.strip()}")
+            errors.append(f"MML validation failed for {pf.relative_to(ROOT)}: {res.stdout.strip() or res.stderr.strip()}")
 
     result = {
         "corpus_records": len(records),

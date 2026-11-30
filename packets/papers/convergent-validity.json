@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:convergent-validity",
+  "title": "On the Convergent Validity of Offline Evaluation Designs for Recommender Systems (RecSys 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/convergent-validity-review.md",
+    "sha256": "ea83e1834b97633f9240a2c1315fca0c0459d8cad12e64ff58959f935b862430",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/convergent-validity-review.md (27 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "Parajuli, Barenji, and Ekstrand evaluated 45 LensKit recommender variants against denser feedback references rather than assuming sparse full-candidate offline splits are automatically valid ground truth.",
+    "why_it_helps": "Checking whether different offline designs agree with a denser reference exposes when sparse test splits rank models inconsistently or depend heavily on implicit-threshold choices.",
+    "why_that_matters": "Offline evaluation hits a sample_support limit: sparse interaction matrices miss most true user preferences, so even full-candidate offline metrics are noisy measurements rather than exact truth.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Checking two bathroom scales against a calibrated clinic scale reveals that even the fancier home scale still drifts by a few pounds.",
+    "disproof_test": "Compare rankings of the 45 LensKit variants across implicit-feedback thresholds and denser reference sets; if rank correlation shifts materially across thresholds, no single sparse offline setup is a gold-standard oracle."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "scale",
+        "check",
+        "sparse",
+        "agree",
+        "noisy",
+        "truth"
+      ],
+      "question_and_purpose": "If we remove obvious shortcuts from an offline test, does that mean its model rankings are finally guaranteed to be right?",
+      "layer_1_plain_answer": "Even a cleaner offline test only sees a tiny slice of what users actually like. Checking whether different test setups agree with denser feedback shows that every offline score is still a noisy gauge, not final truth.",
+      "answer_changing_condition": "Comparing against denser feedback improves confidence in offline checks, yet even denser offline logs still cannot prove live human satisfaction."
+    },
+    "layer_2": {
+      "familiar_situation": "Comparing two weather apps against a backyard rain gauge — closer agreement helps, yet one backyard gauge still does not measure rainfall across the whole county.",
+      "what_analogy_does_not_preserve": "Rainfall is a direct physical quantity, whereas offline recommendation splits depend on arbitrary rating-to-implicit thresholds that change which model looks best.",
+      "transfer": {
+        "puzzle": "A team switches from sampled offline metrics to full-candidate sparse offline evaluation and declares their offline leaderboard 'ground truth'. What warning does this paper raise?",
+        "rubric": {
+          "strong": "Sparse full-candidate offline evaluation still suffers from missing preference support (sample_support) and threshold sensitivity; a better reference point is still a noisy measurement, not online truth.",
+          "partial": "Notes offline evaluation isn't perfect without mentioning denser-reference convergent validity or threshold sensitivity.",
+          "misconception": "Assumes full-candidate offline evaluation eliminates measurement uncertainty."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Convergent Validity",
+          "plain_anchor": "whether two measurement setups agree on model order",
+          "definition": "Testing whether an offline evaluation design produces rankings consistent with a denser reference evaluation."
+        },
+        {
+          "term": "Implicit-Training Threshold Sensitivity",
+          "plain_anchor": "rankings shifting when 'positive click' cutoff moves",
+          "definition": "Changes in relative model ordering caused by different binarization rules on ratings or interactions."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: Convergent validity: a better reference point is still a measurement (RecSys 2026).",
+          "Pinned review source: recsys-kdd-research/papers/convergent-validity-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

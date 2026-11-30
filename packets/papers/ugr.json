@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:ugr",
+  "title": "UGR: Uncertainty-Aware Relative Confidence in Generative Recommendation (KDD 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/ugr-review.md",
+    "sha256": "b8afe71cd483b0ab5d2af2fe890211f3c47011b5bd07590a3a83ab745bab05c0",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/ugr-review.md (9 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "UGR adds confidence-sensitive rewards, difficulty-aware optimization, and explicit confidence expression to generative recommendation (tested with Qwen3-8B and 4-level codes on Amazon and Yelp).",
+    "why_it_helps": "Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.",
+    "why_that_matters": "Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.",
+    "fundamental_limit": "information",
+    "simple_picture": "Having a quiz contestant circle 'sure' or 'guessing' next to each answer lets you trust their sure picks first — even if 'sure' means 'more likely than my other guesses' rather than an exact 90% probability.",
+    "disproof_test": "Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities (calibration curve); because the objective is relative ordering, raw scores should not be treated as calibrated probabilities without separate calibration."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "sure",
+        "guess",
+        "order",
+        "rank",
+        "trust",
+        "chance"
+      ],
+      "question_and_purpose": "Can a generative recommender tell you which of its own picks it is most sure about?",
+      "layer_1_plain_answer": "Training the model to express how sure it feels lets you put its surer picks ahead of wild guesses. That improves relative ordering, even though the score is not an exact true chance.",
+      "answer_changing_condition": "Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true probabilities for pricing or risk math, you still need separate calibration."
+    },
+    "layer_2": {
+      "familiar_situation": "A friend ranking their three movie picks from 'definitely your style' to 'wild guess' without claiming exact percentages.",
+      "what_analogy_does_not_preserve": "People understand 'definitely' is informal, whereas engineers easily mistake numerical confidence outputs for true calibrated probabilities.",
+      "transfer": {
+        "puzzle": "An ads team takes UGR's confidence output and multiplies it directly by ad bid price as if it were an exact calibrated click probability. What mistake did they make?",
+        "rubric": {
+          "strong": "UGR improves relative confidence ordering (addressing uncertainty information limit), NOT empirical probability calibration; multiplying uncalibrated relative scores by bid dollars misprices auctions.",
+          "partial": "Notes the scores aren't exact probabilities without tying it to UGR's relative-confidence objective.",
+          "misconception": "Assumes an 'uncertainty-aware' model automatically outputs calibrated empirical probabilities."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Relative Confidence Ordering",
+          "plain_anchor": "sorting surer picks above shakier ones",
+          "definition": "UGR's Section 2.2 objective — ranking predictions by relative certainty rather than exact probability calibration."
+        },
+        {
+          "term": "Empirical Probability Calibration",
+          "plain_anchor": "matching a 70% score to a 70% real hit rate",
+          "definition": "Statistical alignment between predicted confidence and observed outcome frequency (not guaranteed by relative ordering)."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: UGR: relative confidence in generative recommendation (KDD 2026).",
+          "Pinned review source: recsys-kdd-research/papers/ugr-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

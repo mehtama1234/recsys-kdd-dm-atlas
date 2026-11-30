@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:microsoft-bing-prometheus",
+  "title": "Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval & Grounded Search",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #16: Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search (https://www.microsoft.com/en-us/research/)."
+  },
+  "why_ladder": {
+    "what_changed": "Microsoft combined query orchestration, multi-index hybrid retrieval, distilled cross-encoder rerankers, and citation-constrained generation to serve grounded answers at web scale.",
+    "why_it_helps": "Separating fast multi-index retrieval and distilled reranking from grounded synthesis keeps end-to-end web answers fresh and interactive under strict latency budgets.",
+    "why_that_matters": "Web-scale grounded search hits a waiting_or_movement limit: searching billions of fresh web pages and synthesizing cited answers live requires tightly budgeted orchestration across fast indexes and distilled rerankers.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A newsroom desk where fast researchers pull five verified clippings in two seconds and hand them to a writer who drafts a brief paragraph with footnotes.",
+    "disproof_test": "Audit multi-document synthesized answers for citation entailment (does the cited page actually support the exact merged sentence?); if cross-page synthesis introduces ungrounded blends, citation checks are failing."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "fast",
+        "fresh",
+        "clip",
+        "cite",
+        "blend",
+        "check"
+      ],
+      "question_and_purpose": "How can a web search engine pull fresh pages from billions of sites and write a cited answer in seconds?",
+      "layer_1_plain_answer": "Split the job: fast indexes pull fresh pages, a compact scorer picks the top few, and the writer summarizes only those pages with clear citations. That keeps live web answers fast and checkable.",
+      "answer_changing_condition": "Cited summaries stay trustworthy only when every blended claim actually matches its cited page. Merging facts from several pages still risks subtle mix-ups."
+    },
+    "layer_2": {
+      "familiar_situation": "An executive assistant handing you a three-bullet brief with sticky notes marking the exact source pages.",
+      "what_analogy_does_not_preserve": "A careful assistant flags when two pages disagree, whereas automated web synthesizers can smoothly blend two conflicting pages under one footnote.",
+      "transfer": {
+        "puzzle": "A grounded web search engine cites two valid articles in one sentence, yet the combined sentence states a date that appears in neither article. Where did the pipeline fail?",
+        "rubric": {
+          "strong": "Orchestrated retrieval solves web latency (waiting_or_movement), but multi-document synthesis still faces citation-faithfulness failures unless sentence-level entailment is verified.",
+          "partial": "Notes the writer blended two sources wrongly without naming citation faithfulness.",
+          "misconception": "Assumes attaching live URLs to a generated answer guarantees every sentence is entailed by those URLs."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Prometheus Orchestrator",
+          "plain_anchor": "coordinating query rewriting, web indexes, and grounded writing",
+          "definition": "Microsoft's serving layer bridging Bing's live web index with LLM synthesis."
+        },
+        {
+          "term": "Multi-Document Citation Faithfulness",
+          "plain_anchor": "ensuring merged sentences match their sources",
+          "definition": "Verifying that synthesized claims across multiple retrieved pages remain strictly entailed by cited passages."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search (Microsoft · SIGIR 2024 · Industry).",
+          "Author-reported outcome: Productionized across Bing/Copilot search surfaces with measurable gains in complex query satisfaction.",
+          "Mapped canonical subtheme: retrieval-search-ranking / neural-llm-reranking."
+        ],
+        "boundaries_and_limits": [
+          "Citation faithfulness under multi-document synthesis remains an active failure mode.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

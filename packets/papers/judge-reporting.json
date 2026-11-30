@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:judge-reporting",
+  "title": "How to Correctly Report LLM-as-a-Judge Evaluations (ICML 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/judge-reporting-review.md",
+    "sha256": "e88c76404c788547e8a46731dfa3f33e5f1841e8c72881dbc21428ac1664f8ad",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/judge-reporting-review.md (19 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "The paper applies the Rogan–Gladen prevalence correction `theta_hat = (p_hat + q0_hat - 1) / (q0_hat + q1_hat - 1)` using a human-labeled calibration set to estimate true human success rates and confidence intervals from noisy LLM judges.",
+    "why_it_helps": "Correcting raw judge pass rates for measured sensitivity (`q1`) and specificity (`q0`) removes systematic judge error and reports honest uncertainty intervals instead of overconfident raw percentages.",
+    "why_that_matters": "Automated judge reporting hits a sample_support limit: a finite calibration set (e.g., m=200 human labels) leaves real uncertainty in `q0` and `q1`, so raw LLM judge percentages misstate both the true human rate and its error bar.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "If a rapid medical test has a known 10% false-positive rate, you adjust the raw count of positive tests and include a margin of error instead of reporting the raw count as exact disease prevalence.",
+    "disproof_test": "Apply the Rogan–Gladen correction when `q0 + q1` is close to 1 (a near-random judge) or when the calibration set comes from a different distribution than the evaluated items; confidence intervals widen dramatically or bias returns."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "test",
+        "error",
+        "true",
+        "check",
+        "range",
+        "honest"
+      ],
+      "question_and_purpose": "Why is reporting a raw '82% pass rate' from an automated judge misleading, and how do you fix it?",
+      "layer_1_plain_answer": "Every automated judge makes false passes and false fails. Measuring those two error rates on a human check set lets you adjust the raw score and report an honest error range for the true human rate.",
+      "answer_changing_condition": "This adjustment works when the human check set matches the real test items and the judge is clearly better than a coin flip. If the judge is near-random or the check set does not match, the range blows up."
+    },
+    "layer_2": {
+      "familiar_situation": "Calibrating a cheap kitchen thermometer against boiling and freezing water before trusting its reading on a roast.",
+      "what_analogy_does_not_preserve": "A thermometer's offset is stable across foods, whereas an LLM judge's sensitivity and specificity can shift sharply when you switch to a new prompt or model family.",
+      "transfer": {
+        "puzzle": "A team evaluates 1,000 answers with an LLM judge (raw pass rate 80%) and checks 200 human labels showing 85% sensitivity and 80% specificity, yet reports '80% ± 1%' using a naive binomial bar. What is wrong?",
+        "rubric": {
+          "strong": "Naive bars ignore judge misclassification and finite calibration uncertainty (sample_support); Rogan–Gladen adjustment plus calibration-aware intervals are required to estimate true human success rate honestly.",
+          "partial": "Notes the judge makes errors without mentioning sensitivity/specificity adjustment or calibration sample uncertainty.",
+          "misconception": "Assumes evaluating 10,000 more items with an uncalibrated LLM judge shrinks the bias or error bar to near zero."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Rogan–Gladen Estimator",
+          "plain_anchor": "correcting raw judge scores for false passes and false fails",
+          "definition": "Estimating true human success rate `theta_hat = (p_hat + q0_hat - 1)/(q0_hat + q1_hat - 1)` from judge sensitivity `q1` and specificity `q0`."
+        },
+        {
+          "term": "Calibration-Aware Confidence Interval",
+          "plain_anchor": "including human-check sample size in the error bar",
+          "definition": "Uncertainty intervals accounting for both evaluation size `n` and human calibration size `m`."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: How to Correctly Report LLM-as-a-Judge Evaluations (ICML 2026).",
+          "Pinned review source: recsys-kdd-research/papers/judge-reporting-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

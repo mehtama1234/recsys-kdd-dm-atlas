@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:saraf",
+  "title": "SARAF: Stationarity-Aware Retrieval for Time-Series Forecasting (KDD 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/saraf-review.md",
+    "sha256": "07542054facd1dc1fa5c7c2e460dee6cbdf133d3f190c1cdf700c0f53280f435",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/saraf-review.md (8 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "SARAF estimates how stationary a time series is and adapts retrieval from training windows to trade off similarity against diversity across 8 datasets and 4 horizons.",
+    "why_it_helps": "Stable series benefit from tight similar past matches, whereas shifting non-stationary series need broader diverse historical analogies to avoid locking onto one outdated pattern.",
+    "why_that_matters": "Forecasting hits a feedback_or_delay limit: when a series is drifting, retrieving only the single closest past window repeats stale dynamics, so retrieval balance must adapt to stationarity.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "When weather is calm and steady, yesterday's forecast is your best match; when a storm front is rolling in, you check a wider set of past storm patterns instead of copying yesterday.",
+    "disproof_test": "Compare SARAF's similarity-score closeness redundancy proxy against direct candidate-to-candidate diversity measurement; if direct diversity behaves differently, the redundancy approximation needs careful interpretation."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "steady",
+        "shift",
+        "past",
+        "match",
+        "mix",
+        "ahead"
+      ],
+      "question_and_purpose": "When forecasting a time series by looking up past windows, should you copy the closest matches or pull a varied mix?",
+      "layer_1_plain_answer": "When a pattern is steady, copying the closest past windows works well. When the pattern is shifting, pulling a wider mix of past windows avoids getting trapped by one stale match.",
+      "answer_changing_condition": "Balancing match and mix helps when the training history actually contains varied past regimes. It still cannot anticipate a brand-new shock never seen in training."
+    },
+    "layer_2": {
+      "familiar_situation": "Packing for a trip by checking yesterday's weather in a steady desert city, versus checking a range of past spring weeks in a stormy mountain town.",
+      "what_analogy_does_not_preserve": "SARAF approximates candidate redundancy using closeness of query-similarity scores rather than measuring candidate-to-candidate similarity directly.",
+      "transfer": {
+        "puzzle": "A demand forecaster always retrieves the top-5 closest historical weeks; it excels on steady staples but breaks on shifting seasonal fashion trends. How does SARAF's idea apply?",
+        "rubric": {
+          "strong": "Stationarity-aware retrieval adapts similarity vs. diversity to handle shifting dynamics (feedback_or_delay), using tight matches on steady series and diverse windows on non-stationary ones.",
+          "partial": "Suggests adding diversity to retrieval without conditioning it on stationarity.",
+          "misconception": "Assumes retrieving only the nearest historical neighbors is always optimal for every time series."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Stationarity-Aware Retrieval",
+          "plain_anchor": "adjusting match-vs-mix based on how steady a series is",
+          "definition": "Adapting historical window retrieval diversity according to estimated time-series stationarity."
+        },
+        {
+          "term": "Similarity-Score Redundancy Proxy",
+          "plain_anchor": "estimating overlap from query-score closeness",
+          "definition": "SARAF's lightweight diversity approximation (which differs from direct pairwise candidate distance)."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: SARAF: stationarity-aware retrieval for forecasting (KDD 2026).",
+          "Pinned review source: recsys-kdd-research/papers/saraf-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

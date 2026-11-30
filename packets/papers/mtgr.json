@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:mtgr",
+  "title": "MTGR: Industrial-Scale Generative Recommendation Retaining Cross Features (CIKM 2025)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/mtgr-review.md",
+    "sha256": "8e64b1a2f35fe7941499e9ac53b7cab81f7e53916826249e973a06b65502eab6",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/mtgr-review.md (26 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "MTGR is an encoder-based candidate ranker (predicting CTR/CTCVR) that aggregates multiple candidates per user request to share HSTU-style user-history computation while keeping domain cross features via group layer normalization and masked attention.",
+    "why_it_helps": "Sharing heavy user-sequence encoding once across all candidates in a request cuts serving cost while preserving real-time cross features that pure sequence models drop.",
+    "why_that_matters": "Industrial ranking hits a waiting_or_movement limit: recomputing a deep user transformer separately for every candidate item is too slow, so user-level aggregation plus masked cross-feature attention is needed for real-time local-commerce serving.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Reading a customer's thick order history once at the start of their visit, then quickly checking 50 nearby menu items against that single summary instead of re-reading the history 50 times.",
+    "disproof_test": "Disable user-level candidate aggregation or drop cross features on local-commerce traffic; if latency spikes linearly with candidate count or conversion drops, both shared user compute and cross features are load-bearing."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "once",
+        "share",
+        "many",
+        "live",
+        "facts",
+        "fast"
+      ],
+      "question_and_purpose": "How can an industrial ranker run a heavy history model across dozens of candidate items without repeating the slow work?",
+      "layer_1_plain_answer": "Read the user's long history once per visit and share that work across all candidate items in the request, while keeping each item's live facts attached. That keeps serving fast without dropping key local context.",
+      "answer_changing_condition": "Sharing user work pays off when each request scores many candidates for the same person. Also note MTGR is a candidate ranker, not an unconstrained open-ended text generator."
+    },
+    "layer_2": {
+      "familiar_situation": "A librarian reviewing your reading list once and then quickly comparing ten books on the cart against it, rather than re-reading your list ten separate times.",
+      "what_analogy_does_not_preserve": "MTGR uses careful attention masking so candidates cannot peek at each other during scoring while still attending to static history and dynamic recent events.",
+      "transfer": {
+        "puzzle": "An engineer describes MTGR as an autoregressive decoder that replaces candidate retrieval with open-ended text generation. What did they get wrong?",
+        "rubric": {
+          "strong": "MTGR is an encoder-based candidate ranker (CTR/CTCVR) that solves serving compute cost (waiting_or_movement) via user-level candidate aggregation while retaining heterogeneous cross features.",
+          "partial": "Notes MTGR is a ranker without mentioning shared user computation or retained cross features.",
+          "misconception": "Confuses MTGR's 'generative recommendation' framing with an open-ended autoregressive text generator."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "User-Level Candidate Aggregation",
+          "plain_anchor": "computing user history once for all candidates in a request",
+          "definition": "Batching a user's candidates together with masked attention so heavy sequence compute is shared."
+        },
+        {
+          "term": "Encoder-Based Candidate Ranker",
+          "plain_anchor": "scoring supplied candidates for CTR/CTCVR",
+          "definition": "Distinguishing MTGR's production ranking architecture from unconstrained autoregressive decoding."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: MTGR: share user computation while retaining cross features (CIKM 2025).",
+          "Pinned review source: recsys-kdd-research/papers/mtgr-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

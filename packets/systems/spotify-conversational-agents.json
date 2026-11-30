@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:spotify-conversational-agents",
+  "title": "Spotify: Conversational & Proactive Music Discovery Agents",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #7: Conversational & Proactive Music Discovery Agents at Spotify (https://recsys.acm.org/recsys26/contributions/)."
+  },
+  "why_ladder": {
+    "what_changed": "Spotify paired LLM conversational agents grounded in music catalog retrieval with synthetic-data self-improvement loops for open-ended mood and context discovery.",
+    "why_it_helps": "Letting listeners describe nuanced moods and constraints in natural language elicits intent that static playlist browsing hides.",
+    "why_that_matters": "Static music feeds hit an information limit: silent skips never explain a listener's specific mood or occasion, yet evaluating conversational agents requires separating the UX shift from the underlying training loop.",
+    "fundamental_limit": "information",
+    "simple_picture": "Asking a knowledgeable music friend for 'calm rainy-day jazz with no vocals' instead of skipping twenty random playlists.",
+    "disproof_test": "Run a matched-experience ablation keeping the conversational UI identical while turning off the synthetic-data self-improvement loop; if online lift disappears, the UX change — not the self-improvement loop — drove the gain."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "mood",
+        "ask",
+        "skip",
+        "words",
+        "test",
+        "fair"
+      ],
+      "question_and_purpose": "How do conversational music agents help with open-ended moods, and what makes their online gains tricky to credit?",
+      "layer_1_plain_answer": "Plain words let listeners ask for an exact mood in one turn instead of skipping tracks blindly. Still, when a brand-new chat screen beats an old page, you need a matched test to tell whether the chat screen or the training loop caused the win.",
+      "answer_changing_condition": "Conversational discovery shines when you know a mood you want to describe. When you just want instant background music, typing feels slower than tapping play."
+    },
+    "layer_2": {
+      "familiar_situation": "Opening a new cafe with both a nicer patio and new coffee beans — if sales rise, you cannot tell whether the patio or the beans drove the jump until you test one at a time.",
+      "what_analogy_does_not_preserve": "A cafe owner can swap beans cleanly in a day, whereas conversational agents intertwine prompt wording, retrieval catalog grounding, and UI flow.",
+      "transfer": {
+        "puzzle": "A music app tests a new conversational agent with synthetic self-training against its old static search bar and reports +9% session satisfaction, crediting synthetic training. What is missing?",
+        "rubric": {
+          "strong": "Dialogue solves implicit-skip ambiguity (information limit), but comparing a new conversational UX against a static search bar confounds UI change with synthetic self-training — requiring a matched-UX ablation.",
+          "partial": "Notes the UI changed without proposing a matched-experience ablation.",
+          "misconception": "Credits all online lift from a new conversational product solely to its underlying model training trick."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Catalog-Grounded Conversational Agent",
+          "plain_anchor": "chat helper locked to real songs",
+          "definition": "An LLM dialogue agent retrieving and ranking real catalog items rather than hallucinating titles."
+        },
+        {
+          "term": "Factorial / Matched-UX Ablation",
+          "plain_anchor": "changing one piece while holding the screen fixed",
+          "definition": "Isolating model/training improvements from interface changes in online experiments."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Conversational & Proactive Music Discovery Agents at Spotify (Spotify · RecSys 2026 · Industry).",
+          "Author-reported outcome: Spotify reported online engagement lifts over session-refinement baselines on conversational discovery surfaces.",
+          "Mapped canonical subtheme: recommender-systems-personalization / conversational-agentic-recsys."
+        ],
+        "boundaries_and_limits": [
+          "Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

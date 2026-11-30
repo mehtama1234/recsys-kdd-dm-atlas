@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:bonsai",
+  "title": "BONSAI: Optimizing Textual Decoding Tries in LLM-Based Generative Recommendation (RecSys 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/bonsai-review.md",
+    "sha256": "177121e4b0609402316fb84a020eb42f349906673d5e596df1352512e66b9664",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/bonsai-review.md (23 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "BONSAI builds variable-depth textual item ID tries via greedy set cover over item metadata terms instead of fixed-depth, fixed-width item code trees.",
+    "why_it_helps": "Reducing early branching width concentrates beam-search probability mass on informative early splits so the decoder wastes fewer steps on dead branches.",
+    "why_that_matters": "Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Organizing a phone menu so the first button cleanly splits callers into three sharp groups instead of twenty vague choices.",
+    "disproof_test": "Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; note that the paper's optimality proof holds only under an idealized branching-only survival model."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "tree",
+        "branch",
+        "narrow",
+        "steps",
+        "pick",
+        "words"
+      ],
+      "question_and_purpose": "Why can two item codes with the exact same words give very different recommendation accuracy?",
+      "layer_1_plain_answer": "The order of words shapes the search tree. Putting sharp splitting words first narrows early choices so the search wastes fewer steps and keeps the right pick alive.",
+      "answer_changing_condition": "Reshaping the tree helps when item descriptions have clear splitting words. The paper's math proof only covers a simplified branching model, not every messy live catalog."
+    },
+    "layer_2": {
+      "familiar_situation": "Playing 20 Questions by asking 'is it alive?' first instead of guessing individual animals one by one.",
+      "what_analogy_does_not_preserve": "In 20 Questions a human answers yes/no reliably, whereas language-model token probabilities vary unevenly across words, breaking simple equal-branch assumptions.",
+      "transfer": {
+        "puzzle": "A team switches from fixed 4-digit item codes to variable-depth word trees on a catalog whose seller titles are mostly brandless noise ('item 123'). Why might BONSAI lose its edge?",
+        "rubric": {
+          "strong": "BONSAI cuts branching overhead (waiting_or_movement) by exploiting informative metadata splits; noisy metadata eliminates clean early splits.",
+          "partial": "Notes noisy titles hurt the tree without connecting it to early branching survival.",
+          "misconception": "Assumes BONSAI's theoretical optimality holds unconditionally for any catalog."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Variable-Depth Decoding Trie",
+          "plain_anchor": "uneven word tree built for sharp early splits",
+          "definition": "A prefix tree of item-metadata terms constructed via greedy set cover to minimize early branching."
+        },
+        {
+          "term": "Branching-Only Survival Model",
+          "plain_anchor": "idealized math model used for the optimality proof",
+          "definition": "Simplified probabilistic assumption under which BONSAI's global/local optimality guarantees hold."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: BONSAI: optimize the search structure, then qualify the guarantee (RecSys 2026).",
+          "Pinned review source: recsys-kdd-research/papers/bonsai-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:pinterest-pinsage-vlm",
+  "title": "Pinterest PinSage & Vision-Language Multimodal Representation Learning",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #5: PinSage & Visual-Language Multimodal Representation Learning at Pinterest (https://medium.com/pinterest-engineering)."
+  },
+  "why_ladder": {
+    "what_changed": "Pinterest combined web-scale board-graph random-walk GNNs (PinSage/ItemSage) with unified vision-language representations and VLM-assisted evaluation.",
+    "why_it_helps": "Blending visual image cues with curated user-board graph links captures aesthetic style and context that short titles miss, while VLM evaluation expands measurement coverage.",
+    "why_that_matters": "Visual discovery hits an information limit: short text captions omit fabric, mood, and composition, so image-plus-graph fusion supplies decisive signals for cold-start visual items.",
+    "fundamental_limit": "information",
+    "simple_picture": "Knowing both what a chair looks like in a photo and which living-room idea boards people pinned it onto tells you its style immediately.",
+    "disproof_test": "Audit VLM-assisted evaluation against periodic human-labeled anchor sets; if VLM judge scores drift away from human taste judgments on new visual trends, uncalibrated VLM evaluation becomes misleading."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "photo",
+        "board",
+        "style",
+        "words",
+        "links",
+        "check"
+      ],
+      "question_and_purpose": "How does a visual discovery app understand style when users upload millions of photos with almost no text?",
+      "layer_1_plain_answer": "Read the photo itself alongside the idea boards where people save it together. Combining what an image looks like with which items sit beside it reveals style even without written words.",
+      "answer_changing_condition": "This works when visual style and human grouping drive taste, and when automated visual checks stay anchored to human spot-checks."
+    },
+    "layer_2": {
+      "familiar_situation": "Walking into an interior-design shop where lamps, rugs, and sofas are grouped into matching room displays so you grasp the style in one glance.",
+      "what_analogy_does_not_preserve": "Shop displays are tiny and curated by designers, whereas web-scale pin boards contain billions of noisy user groupings and require costly periodic refresh.",
+      "transfer": {
+        "puzzle": "A fashion app adds a vision-language judge to speed up A/B testing without periodic human anchor checks. Six months later, visual judge scores keep rising while user saves fall. What broke?",
+        "rubric": {
+          "strong": "Multimodal signals overcome text sparsity (information limit), but VLM evaluation requires periodic human-labeled anchor audits to catch judge-calibration drift.",
+          "partial": "Notes the automated judge drifted without connecting it to human-anchor audits.",
+          "misconception": "Assumes a vision-language judge stays calibrated forever without human checks."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "PinSage / ItemSage",
+          "plain_anchor": "web-scale visual-plus-board graph encoder",
+          "definition": "Random-walk graph neural architecture combining image representations with user-board co-occurrence."
+        },
+        {
+          "term": "VLM-Assisted Evaluation",
+          "plain_anchor": "using vision-language judges to reduce test noise",
+          "definition": "Scoring visual relevance at scale to increase coverage and lower minimum detectable effects."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: PinSage & Visual-Language Multimodal Representation Learning at Pinterest (Pinterest · KDD 2024 · ADS).",
+          "Author-reported outcome: Pinterest reported improved retrieval recall, cold-start coverage, and lower minimum detectable effects using VLM-augmented evaluation.",
+          "Mapped canonical subtheme: data-graphs-representations / multimodal-cross-modal-representations."
+        ],
+        "boundaries_and_limits": [
+          "Embedding refresh cost and judge-calibration drift require periodic human-labeled anchor audits.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

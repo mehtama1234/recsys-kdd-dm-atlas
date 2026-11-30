@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:amazon-rufus-rag",
+  "title": "Amazon Rufus: E-Commerce Hybrid Retrieval-Augmented Shopping Assistants",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #14: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (https://www.amazon.science/)."
+  },
+  "why_ladder": {
+    "what_changed": "Amazon grounded domain-adapted shopping LLMs on live catalog attributes, verified customer reviews, and hybrid lexical-dense product retrieval instead of keyword-only search.",
+    "why_it_helps": "Retrieving structured product specs and review evidence lets the assistant answer comparative and compatibility questions across hundreds of millions of SKUs.",
+    "why_that_matters": "Retail Q&A hits an information limit: static model weights cannot track live prices, stock, or exact compatibility specs across hundreds of millions of changing SKUs.",
+    "fundamental_limit": "information",
+    "simple_picture": "A knowledgeable store clerk walking over to read the back of two product boxes and customer reviews before telling you which coffee filter fits your machine.",
+    "disproof_test": "Test compatibility and price-spec questions on newly listed or recently updated products; if the assistant invents an unsupported compatibility claim instead of abstaining, grounding verification is leaking."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "check",
+        "box",
+        "fit",
+        "live",
+        "facts",
+        "guess"
+      ],
+      "question_and_purpose": "How can a shopping helper answer tricky 'will this fit my model?' questions across millions of products?",
+      "layer_1_plain_answer": "Look up the live product specs and buyer reviews first, then write the answer strictly from those facts. Checking live shelves beats guessing from stale memory.",
+      "answer_changing_condition": "This builds trust only when specs are fresh and the helper admits when a fact is missing. One invented compatibility claim causes costly returns and lost trust."
+    },
+    "layer_2": {
+      "familiar_situation": "Checking the exact tire size printed on your car door frame before ordering replacement tires online.",
+      "what_analogy_does_not_preserve": "Your car door frame has one clean label, whereas retail catalogs have messy seller specs and conflicting customer reviews that can mislead an automated summarizer.",
+      "transfer": {
+        "puzzle": "A retail Q&A assistant answers 'Is this blender BPA-free?' with 'Yes!' even though the retrieved product page never mentions BPA. What failed?",
+        "rubric": {
+          "strong": "Live catalog grounding addresses the inventory information limit, but without strict entailment/abstention enforcement, the generator fills missing spec facts with unsupported guesses.",
+          "partial": "Notes it hallucinated without tying it to missing-spec abstention.",
+          "misconception": "Assumes connecting an LLM to a product database prevents unsupported compatibility claims."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Hybrid Catalog RAG",
+          "plain_anchor": "live product-spec and review lookup before answering",
+          "definition": "Grounding shopping assistants on lexical-plus-dense retrieval over live SKU attributes and verified reviews."
+        },
+        {
+          "term": "Spec-Faithful Abstention",
+          "plain_anchor": "saying 'not listed' when the box doesn't say",
+          "definition": "Refusing to assert compatibility or safety attributes absent from retrieved catalog evidence."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (Amazon · EngineeringBlog 2025 · Blog).",
+          "Author-reported outcome: Deployed across Amazon shopping surfaces to answer product Q&A and comparative queries at retail scale.",
+          "Mapped canonical subtheme: retrieval-search-ranking / retrieval-augmented-generation."
+        ],
+        "boundaries_and_limits": [
+          "Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

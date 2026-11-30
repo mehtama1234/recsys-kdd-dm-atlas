@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:linkedin-feed-job-fairness",
+  "title": "LinkedIn Feed & Job Search: Multi-Stakeholder Fairness & Qualified Matching",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #13: LinkedIn Feed & Job Search: Multi-Stakeholder Fairness, Graph Retrieval & LLM Reranking (https://www.linkedin.com/blog/engineering)."
+  },
+  "why_ladder": {
+    "what_changed": "LinkedIn paired dual-encoder/LLM retrieval tuned for qualified job applications with post-processing fairness reranking ensuring representative exposure across candidate groups.",
+    "why_it_helps": "Optimizing for qualified recruiter responses and representative exposure prevents historical click skew from locking qualified underrepresented candidates out of visibility.",
+    "why_that_matters": "Professional marketplaces hit an incentive_or_proxy_gap limit: raw click counts reward flashy titles and amplify historical demographic skew rather than qualified, fair hiring matches.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Making sure a recruiter's top search page shows qualified candidates across the full talent pool rather than only people who share the same over-represented buzzwords.",
+    "disproof_test": "Measure qualified-applicant and recruiter-response rates alongside demographic exposure parity; if parity constraints hold while qualified matches stay flat or improve, fairness did not harm hiring utility."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "fair",
+        "match",
+        "seen",
+        "hire",
+        "clicks",
+        "groups"
+      ],
+      "question_and_purpose": "How can a job search engine improve qualified hires while keeping candidate visibility fair across groups?",
+      "layer_1_plain_answer": "Raw job clicks reward flashy postings and repeat past skew. Tuning search for real qualified matches and checking group visibility in the final list keeps hiring strong and fair at the same time.",
+      "answer_changing_condition": "This works when leadership sets clear guardrails linking short-term clicks to real hiring outcomes. If teams only judge by raw clicks, fairness checks get rolled back unfairly."
+    },
+    "layer_2": {
+      "familiar_situation": "Blind auditioning musicians behind a screen so talent — not past stereotypes — decides who makes the orchestra.",
+      "what_analogy_does_not_preserve": "Auditions evaluate one performer at a time, whereas job search engines must balance thousands of recruiters, millions of seekers, and legal/policy parity rules at once.",
+      "transfer": {
+        "puzzle": "A recruiting platform adds fairness reranking; raw recruiter profile views dip 0.8%, while interview invites rise 2% and group exposure becomes balanced. Should they keep it?",
+        "rubric": {
+          "strong": "Yes: raw profile views are a narrow proxy (incentive_or_proxy_gap), whereas interview invites measure true qualified matching alongside fair exposure.",
+          "partial": "Says yes because interviews rose, without framing proxy-vs-outcome trade-offs.",
+          "misconception": "Rejects the change solely because raw profile views dipped 0.8%."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Representative Fairness Reranking",
+          "plain_anchor": "balancing qualified visibility across groups",
+          "definition": "Post-processing ranking constraints maintaining proportional exposure across demographic groups."
+        },
+        {
+          "term": "Qualified-Application Objective",
+          "plain_anchor": "optimizing real job fit over raw clicks",
+          "definition": "Training retrieval and ranking on downstream recruiter-confirmed qualification rather than click-through."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: LinkedIn Feed & Job Search: Multi-Stakeholder Fairness, Graph Retrieval & LLM Reranking (LinkedIn · KDD 2025 · ADS).",
+          "Author-reported outcome: LinkedIn reported improved qualified-applicant rates while maintaining fairness parity constraints in production.",
+          "Mapped canonical subtheme: trust-safety-privacy-fairness / fairness-multi-stakeholder-accountability."
+        ],
+        "boundaries_and_limits": [
+          "Trade-offs between short-term click metrics and long-term hiring outcomes require explicit executive guardrails.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

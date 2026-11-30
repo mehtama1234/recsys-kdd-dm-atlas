@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:doordash-uber-marketplace",
+  "title": "DoorDash & Uber: Two-Sided Marketplace Ranking & Switchback Experimentation",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #11: Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber (https://careersatdoordash.com/engineering-blog/)."
+  },
+  "why_ladder": {
+    "what_changed": "Delivery and mobility platforms jointly optimize consumer conversion, courier/kitchen load, and ETA reliability, and test changes with time-region switchback experiments rather than naive user splits.",
+    "why_it_helps": "Balancing demand across finite couriers and kitchens prevents delivery bottlenecks, while switchback testing measures true market-wide impact without treatment stealing couriers from control.",
+    "why_that_matters": "Physical delivery marketplaces hit a boundary_constraint limit: couriers and kitchen prep slots are finite and shared, so naive user-level ranking and user-level A/B tests both fail from congestion and cannibalization.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Routing diners across several good kitchens instead of piling 100 orders onto one tiny grill, and testing a new dispatch rule on whole neighborhoods by hour instead of letting half the neighbors steal all the drivers.",
+    "disproof_test": "Compare a user-randomized dispatch test against a geographic-temporal switchback test; if the user-level lift disappears in switchback, the apparent win was pure supply cannibalization."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "shared",
+        "busy",
+        "wait",
+        "both",
+        "sides",
+        "fair"
+      ],
+      "question_and_purpose": "Why can't delivery and ride apps rank options or run A/B tests the same way video apps do?",
+      "layer_1_plain_answer": "Drivers and kitchens are limited and shared, so speeding up one person's order steals time from someone else. Ranking must balance both sides, and tests must flip whole areas over time to see the real gain.",
+      "answer_changing_condition": "Whole-area time-flip tests cut false wins from stolen supply, but they have fewer test windows, so small gains take longer to confirm."
+    },
+    "layer_2": {
+      "familiar_situation": "Testing a new traffic-light timing across an entire downtown block for alternating hours instead of giving green lights only to red cars.",
+      "what_analogy_does_not_preserve": "Traffic lights have no carry-over between distant days, whereas delivery switchbacks can still leak carry-over when couriers stay displaced across consecutive time windows.",
+      "transfer": {
+        "puzzle": "A ride-hailing team runs a user-level A/B test giving treatment riders closer drivers; treatment bookings rise 6%, so they launch globally and see +0.2%. Why?",
+        "rubric": {
+          "strong": "Drivers are a finite shared resource (boundary_constraint); treatment cannibalized control's drivers (network interference), which switchback or cluster randomization exposes.",
+          "partial": "Notes drivers were shared without naming switchback testing or cannibalization.",
+          "misconception": "Assumes user-randomized A/B lifts scale linearly in supply-constrained marketplaces."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Switchback Experiment",
+          "plain_anchor": "flipping an entire city zone on and off by time block",
+          "definition": "Clustered temporal-spatial randomization measuring net marketplace effects under shared supply."
+        },
+        {
+          "term": "Marketplace Dispatch & Ranking Co-Optimization",
+          "plain_anchor": "balancing consumer choice with courier/kitchen load",
+          "definition": "Jointly optimizing conversion, ETA reliability, and supply utilization."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber (DoorDash, Uber · KDD 2024 · ADS).",
+          "Author-reported outcome: Reported reductions in late deliveries and interference bias compared to naive user-level randomization.",
+          "Mapped canonical subtheme: causal-auctions-ads-marketplaces / two-sided-marketplaces-creator-economics."
+        ],
+        "boundaries_and_limits": [
+          "Switchback experiments have lower statistical power and require careful geographic/temporal clustering.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

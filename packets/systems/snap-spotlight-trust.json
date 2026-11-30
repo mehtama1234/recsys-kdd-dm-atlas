@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:snap-spotlight-trust",
+  "title": "Snap Spotlight & My AI: On-Device/Cloud Personalization Under Trust Constraints",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #17: Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints (https://eng.snap.com/)."
+  },
+  "why_ladder": {
+    "what_changed": "Snap combined privacy-respecting user signals, mobile context, and longitudinal trust studies (e.g., My AI trust-as-a-situated-state) instead of optimizing mobile engagement clicks in isolation.",
+    "why_it_helps": "Tracking how user trust shifts with transparency framing and ongoing use prevents short-term engagement tactics from eroding long-term comfort on personal mobile social apps.",
+    "why_that_matters": "Mobile social personalization hits a boundary_constraint limit: personal privacy norms, device limits, and situated user trust bound what signals can be used and how transparently systems must behave.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A close friend who remembers your preferences respectfully earns trust, while a stranger reciting private details about your day creeps you out even if the guess is accurate.",
+    "disproof_test": "Measure longitudinal user trust and comfort ratings alongside engagement clicks across different transparency framings; if high engagement co-occurs with falling trust, clicks are hiding trust erosion."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "trust",
+        "phone",
+        "private",
+        "clear",
+        "clicks",
+        "comfort"
+      ],
+      "question_and_purpose": "Why can accurate personalization on a personal mobile app still lose user trust?",
+      "layer_1_plain_answer": "On a personal phone app, how private and clear a system feels matters as much as whether a pick is accurate. Measuring user trust directly over time catches discomfort that click counts hide.",
+      "answer_changing_condition": "Trust depends on the setting and how clearly the app explains itself. A feature that feels helpful in a public feed can feel creepy in a private chat."
+    },
+    "layer_2": {
+      "familiar_situation": "A local shopkeeper remembering your usual coffee order feels friendly, while them knowing where you drove yesterday feels intrusive.",
+      "what_analogy_does_not_preserve": "Human social norms are felt immediately in a conversation, whereas mobile apps must run explicit longitudinal user studies because silent clicks never measure creepiness.",
+      "transfer": {
+        "puzzle": "A social chat assistant adds hyper-personalized memory and sees message replies rise 5% in week 1, while a survey shows 22% of users feel uncomfortable with how much it remembers. Why didn't clicks catch it?",
+        "rubric": {
+          "strong": "Privacy and situated trust are hard boundary_constraints that engagement clicks cannot measure; longitudinal trust studies and transparency controls are required.",
+          "partial": "Notes clicks don't measure comfort without framing situated trust over time.",
+          "misconception": "Assumes higher message engagement proves users trust and welcome deeper personal memory."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Situated User Trust",
+          "plain_anchor": "trust that changes with context and use over time",
+          "definition": "Treating trust as a dynamic state shaped by transparency, privacy boundaries, and interaction history rather than a static score."
+        },
+        {
+          "term": "On-Device + Cloud Split",
+          "plain_anchor": "keeping sensitive mobile context close to the phone",
+          "definition": "Partitioning lightweight contextual signals on-device while running heavy candidate ranking in the cloud."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Snap Spotlight & Real-Time On-Device / Cloud Personalization Under Trust Constraints (Snap · UMAP 2025 · Industry).",
+          "Author-reported outcome: Informed production feed personalization and trust-calibration design on mobile social surfaces.",
+          "Mapped canonical subtheme: trust-safety-privacy-fairness / privacy-federated-unlearning."
+        ],
+        "boundaries_and_limits": [
+          "User trust perceptions vary widely by transparency framing and cannot be inferred from engagement clicks alone.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

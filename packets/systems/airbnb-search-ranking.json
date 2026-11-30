@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:airbnb-search-ranking",
+  "title": "Airbnb Search Ranking: Personalization, Price Elasticity & Marketplace Conversion",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #12: Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion (https://medium.com/airbnb-engineering)."
+  },
+  "why_ladder": {
+    "what_changed": "Airbnb combined listing/user representations with multi-task rankers modeling total price sensitivity, trip context, host acceptance, and post-stay quality rather than raw listing views.",
+    "why_it_helps": "Factoring in total price, host reliability, and trip context surfaces homes guests actually book and enjoy instead of photogenic listings that get clicked and abandoned.",
+    "why_that_matters": "High-stakes travel search hits a feedback_or_delay limit: bookings are rare and ground-truth trip satisfaction arrives weeks or months after the search click, forcing careful multi-stage funnel modeling.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Helping a traveler pick a home they can actually afford and where the host reliably says yes, rather than just showing mansions everyone likes to daydream-click.",
+    "disproof_test": "Track completed stays, host rejections, and post-stay review quality alongside booking clicks; if a ranker lifts clicks while raising cancellations or lowering stay ratings, short-term proxies are misaligned."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "price",
+        "book",
+        "stay",
+        "later",
+        "fit",
+        "trust"
+      ],
+      "question_and_purpose": "Why is ranking vacation homes much harder than ranking quick clicks on a web page?",
+      "layer_1_plain_answer": "Each home is unique, total price matters deeply, the host has to accept, and you only learn if the trip went well weeks later. Ranking by real booking fit, price, and host trust beats chasing daydream clicks.",
+      "answer_changing_condition": "Long-delay quality signals are vital for expensive, infrequent trips. When the outcome finishes immediately after a click, delayed-trip modeling is less critical."
+    },
+    "layer_2": {
+      "familiar_situation": "Choosing a wedding venue where price, availability, and real past reviews matter far more than which brochure had the prettiest cover.",
+      "what_analogy_does_not_preserve": "A traveler searches once a year, whereas Airbnb's ranker must balance millions of unique listings whose availability changes instantaneously after every single booking.",
+      "transfer": {
+        "puzzle": "A travel platform optimizes search strictly for listing-page clicks and sees clicks jump 18% while completed bookings drop 5%. Why?",
+        "rubric": {
+          "strong": "Daydream clicks diverge from affordable, host-accepted, high-quality stays whose true feedback is delayed (feedback_or_delay); ranking must incorporate price elasticity, conversion, and post-stay quality.",
+          "partial": "Notes people click expensive homes they won't book without mentioning delayed stay quality or host acceptance.",
+          "misconception": "Assumes higher listing views reliably drive more completed, high-satisfaction bookings."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Price-Elastic Multi-Task Search Ranking",
+          "plain_anchor": "balancing taste, total price, and host trust",
+          "definition": "Jointly predicting click, booking, host acceptance, and trip quality across unique inventory."
+        },
+        {
+          "term": "Delayed Ground-Truth Feedback",
+          "plain_anchor": "trip quality arrives weeks after checkout",
+          "definition": "Long lag between ranking decision and true post-stay customer satisfaction."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Airbnb Search Ranking: Real-Time Personalization, Pricing Elasticity & Marketplace Conversion (Airbnb · KDD 2024 · ADS).",
+          "Author-reported outcome: Airbnb reported sustained booking conversion gains and higher trip-quality scores in live search.",
+          "Mapped canonical subtheme: causal-auctions-ads-marketplaces / pricing-assortment-ecommerce."
+        ],
+        "boundaries_and_limits": [
+          "Long booking-to-stay lag delays ground-truth satisfaction feedback by weeks or months.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

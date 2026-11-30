@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:diger",
+  "title": "DIGER: Differentiable Indexing & Exploration in Generative Recommendation (SIGIR 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/diger-review.md",
+    "sha256": "d1a6055eccbb500aa882faecea3b845dbc2a301b15866643672ce8184c9986c4",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/diger-review.md (19 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "DIGER connects semantic indexing directly to recommendation training using hard-sampled forward codes with soft Gumbel-updated codebooks and decaying exploration noise (SDUD / FrqUD) instead of frozen two-stage codebooks.",
+    "why_it_helps": "End-to-end differentiable updates align item codes with actual collaborative recommendation signals while controlled exploration prevents naive straight-through codebook collapse.",
+    "why_that_matters": "Two-stage discrete indexing hits an information limit: freezing item codes before recommendation training locks in content clusters that ignore collaborative taste signals, while naive discrete updates collapse onto a few overused codes.",
+    "fundamental_limit": "information",
+    "simple_picture": "Letting a bookstore adjust its shelf labels gradually as it watches which books readers actually buy together, while nudging overcrowded shelves so every section stays useful.",
+    "disproof_test": "Test DIGER beyond its three leave-one-out benchmarks and small T5-style generator under chronological splits and full-scale catalogs; if gains narrow on larger catalogs or chronological splits, evidence remains bounded to the tested regime."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "labels",
+        "learn",
+        "crowd",
+        "nudge",
+        "fit",
+        "test"
+      ],
+      "question_and_purpose": "Why can freezing item codes before training a recommender limit how well recommendations fit real users?",
+      "layer_1_plain_answer": "Frozen codes only group items by surface descriptions, missing which items people actually enjoy together. Letting the codes adjust gently during training — with small nudges to stop crowding — lines up the labels with real behavior.",
+      "answer_changing_condition": "End-to-end code learning beat the frozen reference on three small benchmarks, but has not yet been proven on massive live catalogs with chronological splits."
+    },
+    "layer_2": {
+      "familiar_situation": "Re-sorting a kitchen pantry after cooking for a month so spices you always grab together sit on the same shelf, instead of leaving them strictly alphabetical.",
+      "what_analogy_does_not_preserve": "Alphabetical shelves never collapse into one empty drawer, whereas differentiable discrete codebooks easily collapse onto a few popular codes unless stabilized with Gumbel exploration.",
+      "transfer": {
+        "puzzle": "A team connects a discrete item codebook end-to-end to their recommender using naive straight-through gradients and sees 80% of items collapse onto 5 codes. What mechanism does DIGER add?",
+        "rubric": {
+          "strong": "End-to-end indexing fixes frozen-code mismatch (information limit), and DIGER uses soft Gumbel updates with decaying exploration (SDUD/FrqUD) to prevent codebook collapse — while keeping evidence bounded to its small tested benchmarks.",
+          "partial": "Mentions Gumbel noise to stop collapse without noting the frozen-code limit or benchmark scope.",
+          "misconception": "Assumes any end-to-end differentiable codebook works out of the box without collapse controls or large-scale validation."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Differentiable Semantic Indexing",
+          "plain_anchor": "updating item codes jointly with recommendation training",
+          "definition": "Propagating recommendation gradients into discrete codebook assignments via soft Gumbel probabilities."
+        },
+        {
+          "term": "Codebook Collapse & Decay Exploration (SDUD / FrqUD)",
+          "plain_anchor": "stopping all items from piling onto a few codes",
+          "definition": "Controlled noise schedules preventing frequently used discrete codes from monopolizing assignments."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: DIGER: differentiable indexing, exploration, and the limits of the evidence (SIGIR 2026).",
+          "Pinned review source: recsys-kdd-research/papers/diger-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:quizsf",
+  "title": "QuiZSF: External Retrieval Under Two Zero-Shot Forecasting Protocols (WWW 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/quizsf-review.md",
+    "sha256": "4c5aff8e82db55b06ad1adf1680a345dc7af07783934a6db53861c00d0f4de1e",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/quizsf-review.md (17 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "QuiZSF pairs a numerical time-series backbone (TTM-Base trained on 38.7M points) with an external retrieval base of 27 datasets (34M–143M points across 7 domains) under two distinct zero-shot protocols.",
+    "why_it_helps": "Retrieving matching historical shapes from a large external library supplies forecasting context for held-out datasets without fine-tuning on the target dataset.",
+    "why_that_matters": "Zero-shot forecasting hits a sample_support limit: target series have zero local training data, so performance depends heavily on how large and domain-relevant the external retrieval library is — and what 'zero-shot' actually means.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Solving a brand-new puzzle with no practice rounds by looking up similar solved puzzles inside a 27-volume reference library.",
+    "disproof_test": "Test QuiZSF on a held-out domain completely absent from its 7-domain retrieval library and inspect unresolved windowing/retrieval choices; if gains vanish when the library lacks domain neighbors, zero-shot strength came from library overlap."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "library",
+        "past",
+        "new",
+        "match",
+        "size",
+        "rules"
+      ],
+      "question_and_purpose": "How does a forecaster predict a brand-new dataset it was never trained on, and what does 'zero-shot' really mean there?",
+      "layer_1_plain_answer": "It searches a huge outside library of past time series to find matching wave shapes and borrows them for the new series. That means 'zero-shot' still depends heavily on what sits inside that outside library.",
+      "answer_changing_condition": "External lookup helps when the library holds similar wave shapes from related fields. If the new series behaves unlike anything in the library, lookup cannot rescue it."
+    },
+    "layer_2": {
+      "familiar_situation": "Diagnosing a rare engine noise without ever owning that car model by searching a giant archive of recorded engine sounds.",
+      "what_analogy_does_not_preserve": "Archive audio clips are clearly labeled by engine type, whereas QuiZSF's two zero-shot protocols differ in pre-training data and leave several windowing/retrieval choices to verify.",
+      "transfer": {
+        "puzzle": "A team assumes 'zero-shot retrieval forecasting' requires zero domain coverage in the retrieval database and applies it to a brand-new physical sensor type. What limit will they hit?",
+        "rubric": {
+          "strong": "Zero-shot retrieval overcomes zero target training data (sample_support) by borrowing from an external library (34M–143M points); if the library lacks analogous domain patterns, retrieval cannot supply valid matches.",
+          "partial": "Notes the library needs similar data without clarifying the two zero-shot protocol boundaries.",
+          "misconception": "Treats 'zero-shot' as magic generalization independent of external library composition."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "External Retrieval Forecasting",
+          "plain_anchor": "borrowing matching shapes from a 27-dataset library",
+          "definition": "Conditioning zero-shot time-series predictions on retrieved historical windows from a 34M–143M point reference base."
+        },
+        {
+          "term": "Zero-Shot Protocol Boundary",
+          "plain_anchor": "defining exactly what data was held out",
+          "definition": "Separating no-target-fine-tuning from external pre-training and retrieval-base domain overlap."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: QuiZSF: external retrieval under two zero-shot protocols (WWW 2026).",
+          "Pinned review source: recsys-kdd-research/papers/quizsf-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

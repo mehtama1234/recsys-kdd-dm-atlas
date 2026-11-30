@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:youtube-music-continuous-training",
+  "title": "YouTube Music: Continuous Training Neutralizes Serving Diversity Interventions",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #4: Continuous Training Neutralizes Serving Diversity Interventions on YouTube Music (https://recsys.acm.org/recsys26/contributions/)."
+  },
+  "why_ladder": {
+    "what_changed": "YouTube Music evaluated serving-time freshness and diversity interventions under live continuous retraining while holding candidate generation fixed, separating new releases from unlistened catalog items.",
+    "why_it_helps": "Testing interventions over extended retraining cycles reveals whether a serving tweak creates lasting discovery or gets quietly undone by the model's own daily updates.",
+    "why_that_matters": "Production feeds hit a feedback_or_delay limit: continuous retraining adapts to live interaction feedback, so static serving-time diversity boosts can be neutralized over days, and reducing popularity dominance does not automatically create discovery.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Turning down the thermostat by hand while an automatic heater immediately cranks back up to its old target leaves the room just as hot an hour later.",
+    "disproof_test": "Compare a 3-day A/B test of a serving diversity boost against a 21-day test under continuous retraining; if day-3 gains vanish by day 21, short-window tests masked adaptation neutralization."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "loop",
+        "undo",
+        "fresh",
+        "famous",
+        "days",
+        "real"
+      ],
+      "question_and_purpose": "Why can a serving rule meant to boost variety stop working a few days after launch?",
+      "layer_1_plain_answer": "When a model keeps retraining on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.",
+      "answer_changing_condition": "You only spot this problem when you measure over weeks under real continuous retraining, not just a quick two-day test."
+    },
+    "layer_2": {
+      "familiar_situation": "Pushing down one bulge on a waterbed only to watch the water shift and push up right beside your hand.",
+      "what_analogy_does_not_preserve": "A waterbed shifts instantly in plain sight, whereas continuous training adaptation happens silently over days inside model weights.",
+      "transfer": {
+        "puzzle": "A podcast app adds a serving-time boost for small creators, celebrates a +12% small-creator share on day 2, and stops measuring. Two weeks later small-creator plays are back to baseline. Why?",
+        "rubric": {
+          "strong": "Continuous retraining creates an adaptive feedback loop (feedback_or_delay) that neutralizes serving-time boosts; teams must measure both immediate and sustained discovery outcomes.",
+          "partial": "Notes the model adapted without distinguishing popularity reduction from sustained discovery.",
+          "misconception": "Believes a 2-day serving A/B test proves permanent diversity improvement."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Continuous-Training Neutralization",
+          "plain_anchor": "daily retraining undoing serving-time rules",
+          "definition": "Feedback adaptation where ongoing weight updates cancel out static serving-layer interventions."
+        },
+        {
+          "term": "Novelty vs. Discovery Separation",
+          "plain_anchor": "showing less-famous items is not yet real discovery",
+          "definition": "Distinguishing reduced popularity concentration from sustained listener adoption of new or unlistened catalog items."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: Continuous Training Neutralizes Serving Diversity Interventions on YouTube Music (Google · RecSys 2026 · Industry).",
+          "Author-reported outcome: YouTube Music reported that continuous retraining can neutralize serving interventions and that reducing popularity dominance does not automatically yield true discovery.",
+          "Mapped canonical subtheme: systems-scaling-production-infra / continuous-training-freshness-feedback."
+        ],
+        "boundaries_and_limits": [
+          "Single-platform music domain; exact retraining cadence and counterfactual controls determine effect magnitude.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

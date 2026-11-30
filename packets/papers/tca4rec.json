@@ -1,0 +1,72 @@
+{
+  "id": "research_paper:tca4rec",
+  "title": "TCA4Rec: Token-Level Collaborative Alignment Without Distribution Matching (WWW 2026)",
+  "kind": "research_paper",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "../recsys-kdd-research/papers/tca4rec-review.md",
+    "sha256": "0f931311c54ded6269d6243b9d3f6e0cbfa4ffb9b7ce3d8d9bc08e4ec7d768b8",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Full-paper review card recsys-kdd-research/papers/tca4rec-review.md (26 non-empty lines)."
+  },
+  "why_ladder": {
+    "what_changed": "TCA4Rec injects collaborative teacher item probabilities at each title-token prefix into an LLM recommender using a mixed target vector and a negative log dot-product loss.",
+    "why_it_helps": "Prefix-conditioned collaborative probabilities steer token generation toward items favored by user co-occurrence rather than relying purely on language priors.",
+    "why_that_matters": "Supervision design hits an incentive_or_proxy_gap limit: the printed loss `-log(sum w[v]*P[v])` is a negative log dot product rather than standard soft-label cross-entropy or KL distribution matching, which behaves differently when optimizing probability mass.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Rewarding a quiz-taker for putting all their chips on whichever single option has the highest teacher weight is not the same as teaching them to match the teacher's full probability spread.",
+    "disproof_test": "Compare the printed `-log(sum w*P)` loss against true soft-label cross-entropy `-sum w*log(P)` on identical prefix targets; if probability calibration and diversity diverge sharply, the loss behaves as mode-seeking rather than distribution matching."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "score",
+        "rule",
+        "match",
+        "pick",
+        "blend",
+        "gap"
+      ],
+      "question_and_purpose": "Why does a small difference in a training score formula change what a model actually learns from a teacher?",
+      "layer_1_plain_answer": "Adding up weighted chances inside a log rewards putting everything on one top pick, whereas matching the full spread teaches balanced chances across several good picks. Checking the exact score rule reveals what is really being learned.",
+      "answer_changing_condition": "The exact formula matters whenever you claim a model matches a teacher's full distribution rather than just picking one sharp winner."
+    },
+    "layer_2": {
+      "familiar_situation": "Grading a weather forecaster only on whether their single top guess came true versus grading how well their full rain-chance spread matches reality.",
+      "what_analogy_does_not_preserve": "In token-level generation, the teacher's probabilities are re-normalized dynamically over only the items still compatible with the prefix typed so far.",
+      "transfer": {
+        "puzzle": "A paper claims its loss matches a teacher's soft probability distribution, yet its equation maximizes `log(sum w_i * p_i)` instead of `sum w_i * log(p_i)`. What mathematical behavior did they actually optimize?",
+        "rubric": {
+          "strong": "Recognizes the proxy/objective gap (incentive_or_proxy_gap): `log(sum w*p)` concentrates mass on the highest-weight token rather than matching the full distribution `w` (which requires cross-entropy/KL).",
+          "partial": "Notes the two formulas are different without explaining mode-concentration vs. distribution matching.",
+          "misconception": "Treats any loss combining teacher weights `w` and model probabilities `p` as equivalent distribution matching."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Prefix-Conditioned Collaborative Alignment",
+          "plain_anchor": "narrowing teacher item scores to matching title prefixes",
+          "definition": "Soft-normalizing collaborative teacher logits over catalog items compatible with the current generated token prefix."
+        },
+        {
+          "term": "Negative Log Dot-Product vs. Cross-Entropy",
+          "plain_anchor": "sharpening one pick vs. matching the full spread",
+          "definition": "Mathematical distinction between `-log(sum w[v]P[v])` (TCA4Rec Eq. 10) and standard KL/soft-label cross-entropy `-sum w[v]log(P[v])`."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "Audited full-paper review card: TCA4Rec: token-level supervision without distribution matching (WWW 2026).",
+          "Pinned review source: recsys-kdd-research/papers/tca4rec-review.md."
+        ],
+        "boundaries_and_limits": [
+          "Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.",
+          "Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:alibaba-aigb",
+  "title": "Alibaba AIGB: Generative Auto-Bidding in Online Advertising Auctions",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #9: AIGB / Generative Auto-Bidding in Online Advertising Auctions (https://arxiv.org/abs/2405.16141)."
+  },
+  "why_ladder": {
+    "what_changed": "Alibaba modeled day-long ad auto-bidding as conditional diffusion trajectory generation trained on logged auction histories rather than myopic step-by-step RL.",
+    "why_it_helps": "Planning the whole day's bidding trajectory jointly respects hard budget and ROI constraints across changing traffic waves instead of reacting greedily to single auctions.",
+    "why_that_matters": "Ad auto-bidding hits a boundary_constraint limit: advertisers face strict daily spend caps and ROI floors inside shifting auctions where greedy early bids starve afternoon opportunities.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Mapping out your spending plan for an entire day-long auction before the doors open so you stay inside your cash envelope and save bids for the best lots.",
+    "disproof_test": "Deploy generative auto-bidders for multiple competing advertisers simultaneously in a live or multi-agent market; if clearing prices shift so single-agent offline gains shrink, equilibrium adaptation must be modeled."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "plan",
+        "day",
+        "budget",
+        "bids",
+        "limits",
+        "market"
+      ],
+      "question_and_purpose": "How can an ad bidder plan an entire day's spend under strict budget and return limits?",
+      "layer_1_plain_answer": "Instead of guessing one bid at a time, generate a full-day pacing plan from past auction curves that fits inside the cash limit and return floor.",
+      "answer_changing_condition": "Whole-day planning works well when daily auction prices stay familiar. When many rival bidders upgrade at the same time, market prices shift and old curves stop matching."
+    },
+    "layer_2": {
+      "familiar_situation": "Planning a grocery budget for the whole week ahead so you do not run out of money by Wednesday.",
+      "what_analogy_does_not_preserve": "Grocery prices are fixed tags, whereas in ad auctions your own and rivals' bidding plans actively move the prices.",
+      "transfer": {
+        "puzzle": "An ad platform validates a diffusion auto-bidder on logged historical auctions (+12% ROI) and rolls it out to all advertisers, where average ROI rises only +1.5%. Why?",
+        "rubric": {
+          "strong": "Logged auctions hold rival bids fixed; under hard budget/ROI constraints (boundary_constraint), universal rollout changes market clearing prices (multi-agent equilibrium shift).",
+          "partial": "Notes competitors also got smarter without contrasting offline replay vs. equilibrium shift.",
+          "misconception": "Treats single-agent offline auction replay as a direct prediction of platform-wide rollout lift."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "AIGB (Generative Auto-Bidding)",
+          "plain_anchor": "whole-day bid planning via conditional diffusion",
+          "definition": "Formulating sequential ad bidding as conditional trajectory generation under budget/ROI constraints."
+        },
+        {
+          "term": "Clearing-Price Equilibrium Shift",
+          "plain_anchor": "market prices rising when everyone upgrades",
+          "definition": "Multi-agent feedback effect when competing advertisers simultaneously adopt stronger bidding policies."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: AIGB / Generative Auto-Bidding in Online Advertising Auctions (Alibaba · NeurIPS 2024 · Industrial Lab).",
+          "Author-reported outcome: Alibaba reported improved GMV and ROI constraint satisfaction in live e-commerce ad auctions.",
+          "Mapped canonical subtheme: causal-auctions-ads-marketplaces / autobidding-pacing-ad-auctions."
+        ],
+        "boundaries_and_limits": [
+          "Offline-to-online market equilibrium shifts when multiple advertisers adopt generative bidders simultaneously.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}

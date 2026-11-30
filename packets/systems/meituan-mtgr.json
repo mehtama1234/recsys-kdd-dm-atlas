@@ -1,0 +1,73 @@
+{
+  "id": "deployed_system:meituan-mtgr",
+  "title": "Meituan MTGR: Scaling Industrial Generative Recommendation with Heterogeneous Features",
+  "kind": "deployed_system",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "provenance": {
+    "source": "data/industrial_production_registry.json",
+    "sha256": "15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de",
+    "inspection_scope": "selected_sections_read",
+    "sections_inspected": "Registry entry #8: MTGR / Scaling Industrial Generative Recommendation with Heterogeneous Features (https://arxiv.org/abs/2505.18654)."
+  },
+  "why_ladder": {
+    "what_changed": "Meituan built an HSTU-style encoder ranker (MTGR) that retains real-time heterogeneous cross features alongside user action sequences using group layer normalization and user-level candidate aggregation.",
+    "why_it_helps": "Keeping live cross features (location, store ETA, inventory) inside a sequence encoder prevents local-commerce ranking from losing critical real-time context while sharing user computation across candidates.",
+    "why_that_matters": "Local-commerce ranking hits an information limit: pure sequence-only generative models drop real-time physical cross features (distance, kitchen busyness, price) that decide whether a diner actually orders.",
+    "fundamental_limit": "information",
+    "simple_picture": "Remembering a diner's favorite noodle shops is useless if you ignore that one shop is 20 miles away or closed right now; checking both history and live facts together gets the order right.",
+    "disproof_test": "Measure serving memory and latency alongside CTR/CVR as cross-feature token count grows; if added sequence length busts QPS latency budgets without incremental conversion lift over a compact cross-feature ranker, hybridization is too costly."
+  },
+  "mml": {
+    "layer_1": {
+      "everyday_words": [
+        "live",
+        "facts",
+        "past",
+        "share",
+        "cost",
+        "fit"
+      ],
+      "question_and_purpose": "Why couldn't a local food-and-services app just drop its real-time cross features when adopting a sequence model?",
+      "layer_1_plain_answer": "In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the sequence reader while sharing user work across candidates preserves accuracy at high speed.",
+      "answer_changing_condition": "Mixing live facts with long history pays off when physical context drives choices. Adding too many live tokens stretches sequence length and serving memory, so token budgets stay tight."
+    },
+    "layer_2": {
+      "familiar_situation": "Picking lunch by combining what you usually crave with which nearby spots are open and have short lines right now.",
+      "what_analogy_does_not_preserve": "A person checks two nearby spots effortlessly, whereas a high-QPS ranking server must share user computation across hundreds of candidate stores per request to stay within millisecond limits.",
+      "transfer": {
+        "puzzle": "A delivery app replaces its feature-rich ranker with a pure user-history sequence model and sees conversion fall during rainy rush hours. Why?",
+        "rubric": {
+          "strong": "Pure sequence models drop real-time cross features like distance, weather, and ETA (information limit); MTGR preserves heterogeneous cross features while sharing user-level computation.",
+          "partial": "Notes live delivery time matters without connecting it to sequence-only vs. hybrid cross-feature design.",
+          "misconception": "Assumes pure sequence models automatically make real-time cross features obsolete in local commerce."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "MTGR",
+          "plain_anchor": "sequence ranker that keeps live cross features",
+          "definition": "Meituan's industrial encoder framework combining HSTU-style user-history sharing with heterogeneous domain features."
+        },
+        {
+          "term": "Group Layer Normalization",
+          "plain_anchor": "normalizing each feature family cleanly",
+          "definition": "Domain-specific normalization keeping heterogeneous numerical/categorical cross features well-scaled inside attention layers."
+        }
+      ],
+      "evidence": {
+        "supported_claims": [
+          "System: MTGR / Scaling Industrial Generative Recommendation with Heterogeneous Features (Meituan · arXiv 2025 · Industrial Lab System).",
+          "Author-reported outcome: Meituan reported online CTR/CVR gains and compute-scaling benefits in high-QPS local-services ranking.",
+          "Mapped canonical subtheme: recommender-systems-personalization / generative-recommendation-semantic-ids."
+        ],
+        "boundaries_and_limits": [
+          "Hybridizing cross features with generative tokens increases sequence length and serving memory footprint.",
+          "Production metrics are author-reported; no independent deployment reproduction was performed."
+        ]
+      }
+    }
+  }
+}
