@@ -1,0 +1,128 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1SFS61v88XetaaHzhR1dXlSpcrBqCPfQE",
+  "files": {
+    "causal-auctions-marketplaces-clean-writeup.md": {
+      "id": "1pYyX48MTyx8kKOL8qlLZR1TmNFLaHFyG4ofST0oQQpg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:35+00:00"
+    },
+    "causal-auctions-marketplaces-notebooklm-source.md": {
+      "id": "1yXwQkjM-eTdQww1Z1iBffdqD1nyxqC_BgdciG_BrM-g",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:37+00:00"
+    },
+    "evaluation-judges-validity-clean-writeup.md": {
+      "id": "1ikoEncK4bwKXxRJx2JT6V649WXu4Mawv226A9RcCtjY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:39+00:00"
+    },
+    "evaluation-judges-validity-notebooklm-source.md": {
+      "id": "1mG9iwBRvlaQCn5KsmDhManaQl9lCjPIAhL-09xL4khw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:42+00:00"
+    },
+    "generative-recsys-semantic-ids-clean-writeup.md": {
+      "id": "11MtecAn_h_NFehfTV7Wdeq-xrO5YDRWPVZP2XExNbyQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:44+00:00"
+    },
+    "generative-recsys-semantic-ids-notebooklm-source.md": {
+      "id": "1neyMPeZon4OMWHi_-ZXOaO-5AQWWwcVAOY7OyKcapX8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:46+00:00"
+    },
+    "graphs-tables-multimodal-data-clean-writeup.md": {
+      "id": "1CkhH-qPOfnEppSfx-nEDXft1jzI8rFcgxzTaVJPKvGY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:47+00:00"
+    },
+    "graphs-tables-multimodal-data-notebooklm-source.md": {
+      "id": "1k2RzEBCNPqMhGDI-ZDJApAkCaMfUQmfVFd_VVyGpGvI",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:50+00:00"
+    },
+    "llms-agents-reasoning-tools-clean-writeup.md": {
+      "id": "1p8M-kn_-Xj1hEDxC_RGNRSU9olUc13lsPE-5xkG9vwc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:52+00:00"
+    },
+    "llms-agents-reasoning-tools-notebooklm-source.md": {
+      "id": "1QFWd5dz8c1TBfzgRK7E-pnVo6ykPHXpCxpmRcDJjXYk",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:55+00:00"
+    },
+    "retrieval-rag-cascade-search-clean-writeup.md": {
+      "id": "1JavVf5TyQs7G3QvrthKLciWoVLffTNbPN5hFWu-VX_Q",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:46:57+00:00"
+    },
+    "retrieval-rag-cascade-search-notebooklm-source.md": {
+      "id": "1YTN-Raevhx7BIGVZFPqB1GDptlRJM13NaYi3-UFUGz8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:47:00+00:00"
+    },
+    "time-series-mobility-fraud-clean-writeup.md": {
+      "id": "1-a3i77Fvf0IcxsHQq8eZsEEYXmO2ldngXWebLEdwmEw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:47:02+00:00"
+    },
+    "time-series-mobility-fraud-notebooklm-source.md": {
+      "id": "1cMR-rScMeuUO79QhilCn-U-_5KT6oAdDQP-1LhPjTAQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:47:04+00:00"
+    },
+    "trust-safety-scaling-production-clean-writeup.md": {
+      "id": "1kguQ9oDA_FxrGYkn7UEmlbNzZHJBko7CrzvU7tGsCC8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:47:06+00:00"
+    },
+    "trust-safety-scaling-production-notebooklm-source.md": {
+      "id": "187zC14CVdTC1S8TamMcGnRM-flOu9ZKG_apWTK11DHM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:47:08+00:00"
+    },
+    "causal-auctions-marketplaces-podcast-prompt.txt": {
+      "id": "1GzSqJ6SiF0Pht0C3gzPWSA5QQhYH_y6I",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:09+00:00"
+    },
+    "evaluation-judges-validity-podcast-prompt.txt": {
+      "id": "19bRHpS_Z1BJN_Tx4HGw3APEQtt0qreJk",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:10+00:00"
+    },
+    "generative-recsys-semantic-ids-podcast-prompt.txt": {
+      "id": "1jkbmrd5bYpNpDPJfCeyBygHnkor2Uy5s",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:11+00:00"
+    },
+    "graphs-tables-multimodal-data-podcast-prompt.txt": {
+      "id": "18veoHmJ_BzgBBokd_ql5GzbGce1LQ6La",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:12+00:00"
+    },
+    "llms-agents-reasoning-tools-podcast-prompt.txt": {
+      "id": "1HZwbCjGds-wowD4M11BToxhxvASkX5LL",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:12+00:00"
+    },
+    "retrieval-rag-cascade-search-podcast-prompt.txt": {
+      "id": "1r67xRRuI6xBFC2hl6P4NiFLjxYdhIeRD",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:13+00:00"
+    },
+    "time-series-mobility-fraud-podcast-prompt.txt": {
+      "id": "1DYONBK26nvgM3sFN7IfOBTnHR3YFFH0X",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:14+00:00"
+    },
+    "trust-safety-scaling-production-podcast-prompt.txt": {
+      "id": "1SCMDOLh9mOh-0dQtodVIcq_0DmdTEb07",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:47:15+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1SFS61v88XetaaHzhR1dXlSpcrBqCPfQE",
+  "updated_at": "2026-12-01T02:47:15+00:00"
+}
