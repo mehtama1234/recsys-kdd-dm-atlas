@@ -24,5 +24,5 @@ Offline logs only see items the old system showed, and automated judges make sil
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Rogan–Gladen Judge Estimator** (adjusting raw judge scores for false passes and false fails), **CUPED Variance Reduction** (subtracting each user's before-test baseline to cut noise), **Convergent Validity & Standardized Re-Evaluation** (checking agreement against denser truth on one exact test course)
-- **Source:** `research/deep-surveys/evaluation-judges-validity.md` (SHA-256: `443f1fe822339eb2…`)
+- **Source:** `research/deep-surveys/evaluation-judges-validity.md` (SHA-256: `d58646b0d80682c9…`)
 - **What proof does not establish:** TRUE's rubric pipeline learns from 10% labeled examples of evaluated datasets, so its overall pipeline is not strictly zero-shot; DPM-OPE's 99th-percentile weight clipping trades variance for tail bias.

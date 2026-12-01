@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/causal-auctions-marketplaces.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "AIGP's 7-day (+8.3% GMV) and 14-day gains depend on layered reward validation because DPO inherits any estimation error inside its LTVE critic.",
-    "source_sha256": "3653e78eb88ab5e11cadd218c7717b3ba3e87c9af3e4878165cac977e0139e1f"
+    "source_sha256": "ed4d37ae0ec83eae47eaf0fdd4470e495bc05a496f7af34812bd6d311199596b"
   },
   "challenge": "Objection: 'Our offline replay against last month's winning ad prices showed +15% ROI — won't full rollout deliver +15%?' Check: Logged auction prices assume rivals stay frozen; rolling out to all advertisers shifts market clearing prices.",
   "transfer": {

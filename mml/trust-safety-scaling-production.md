@@ -24,5 +24,5 @@ Live systems run inside tight loops and real limits. Minute-by-minute updates ca
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Continuous-Training Neutralization** (daily updates undoing serving-time variety rules), **Semi-Local Attention (ULTRA-HSTU)** (scanning nearby events plus fixed highlights for linear cost), **Multi-Stakeholder Fairness & Situated Trust** (protecting providers, privacy, and user comfort beyond clicks)
-- **Source:** `research/deep-surveys/trust-safety-scaling-production.md` (SHA-256: `9045e495b259d68d…`)
+- **Source:** `research/deep-surveys/trust-safety-scaling-production.md` (SHA-256: `cb6d830b180b05f8…`)
 - **What proof does not establish:** OD-LLM's offline Amazon compression benchmarks do not prove live mobile thermal/battery readiness; FAccT 2026 participatory ranking highlights adversarial manipulation risks in transparent controls.

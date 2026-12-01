@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/llms-agents-reasoning-tools.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "FDABench's automated report judge was validated against 3 experts on 200 tasks; judge reliability outside those tested task regimes remains uncertain.",
-    "source_sha256": "f4bca3ba46f387b4a90e05b6c5ea15d6e4fb40f1ebc60a39311dd6383ed1274f"
+    "source_sha256": "5a09ffb04fdb950b3ff32fdd29b70663227b2ba4b079c12c10fc6aec827578a0"
   },
   "challenge": "Objection: 'Does printing neat step-by-step reasoning guarantee the agent followed those steps?' Check: Perturbation audits show models can emit post-hoc rationalizations that remain unchanged even when a middle step is flipped.",
   "transfer": {

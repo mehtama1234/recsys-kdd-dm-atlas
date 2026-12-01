@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/trust-safety-scaling-production.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "OD-LLM's offline Amazon compression benchmarks do not prove live mobile thermal/battery readiness; FAccT 2026 participatory ranking highlights adversarial manipulation risks in transparent controls.",
-    "source_sha256": "9045e495b259d68dfb6bd34608d7065b4aebc77772cab191dd99a32f0a87fea8"
+    "source_sha256": "cb6d830b180b05f88bf86830e799238a7854ade24b0d37c55cb665e8fbb6d564"
   },
   "challenge": "Objection: 'Our federated LoRA app never uploads raw user texts, so isn't user privacy guaranteed?' Check: Gradient-inversion attacks can reconstruct private sentences even from frozen-LLM low-rank adapter updates unless paired with formal differential privacy noise.",
   "transfer": {

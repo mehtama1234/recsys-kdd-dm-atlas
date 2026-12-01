@@ -24,5 +24,5 @@ Frozen patterns go stale when habits, routes, or scammers shift while true outco
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Stationarity-Aware Retrieval (SARAF)** (adjusting match-vs-mix based on how steady a series is), **External Zero-Shot Retrieval Base (QuiZSF)** (borrowing wave shapes from a 27-dataset outside library), **Distributed Trace Root-Cause Analysis** (following the call chain past cascading alarms to the first fault)
-- **Source:** `research/deep-surveys/time-series-mobility-fraud.md` (SHA-256: `6b49a8b55e7fc2d8…`)
+- **Source:** `research/deep-surveys/time-series-mobility-fraud.md` (SHA-256: `146f6fb2f942ec0c…`)
 - **What proof does not establish:** Simulated GPS-masking trajectory benchmarks do not prove safety during real physical disasters without independent local map and sensor validation.

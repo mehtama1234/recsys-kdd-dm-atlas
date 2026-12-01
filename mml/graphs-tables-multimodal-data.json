@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/graphs-tables-multimodal-data.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "MultiTab's conditional rankings depend on removing heavily missing columns and applying quantile preprocessing; performance on dirty uncleaned tables must be verified locally.",
-    "source_sha256": "3d6a6dfd8e5a321e220ad55b792630d7252f536f0552b9816ef226da7c4b4d7d"
+    "source_sha256": "a1ce9021cccbefaa99c5bfe2ffc9bffade1b43242c536b25eea555817163cd2a"
   },
   "challenge": "Objection: 'Won't turning spreadsheet rows into English sentences let an LLM solve tabular prediction?' Check: Text serialization blurs sharp numeric cutoffs and cross-column interactions that tree and cross-feature models capture directly.",
   "transfer": {

@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/time-series-mobility-fraud.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Simulated GPS-masking trajectory benchmarks do not prove safety during real physical disasters without independent local map and sensor validation.",
-    "source_sha256": "6b49a8b55e7fc2d8ed975403b69987b2b34dfe5ae650dda3526d753a0de0f9aa"
+    "source_sha256": "146f6fb2f942ec0caf3d951085917b26d896a3141ccf72855e554674f66f59ab"
   },
   "challenge": "Objection: 'Doesn't 99% accuracy on a random historical split prove a fraud detector is ready for new scams?' Check: Random splits leak old scam signatures across time; only strict chronological out-of-time tests reveal resilience to new fraud waves.",
   "transfer": {

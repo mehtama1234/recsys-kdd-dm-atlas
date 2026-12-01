@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/generative-recsys-semantic-ids.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Author-reported online lifts (Meta HSTU 12.4%, Kuaishou OneRec +1.68% to +6.56%) were not independently replicated and depend on hyperscaler event scale and custom serving infrastructure.",
-    "source_sha256": "288e0fb51b7e2c152f99bc390c9f70ddce863ac74079bea706dc0b044185971f"
+    "source_sha256": "479b9acfacf4794866c381fc4f6b64789e9fdbeb0aa48cf45714b655f50ffaf1"
   },
   "challenge": "Objection: 'Won't scaling the generator bigger always fix any code-based recommender?' Check: KDD 2026 Scaling View ablations show enlarging the downstream generator cannot recover detail already lost during upstream encoding or codebook compression.",
   "transfer": {

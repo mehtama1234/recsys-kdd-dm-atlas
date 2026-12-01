@@ -24,5 +24,5 @@ Reading millions of pages deeply on every search takes far too long, so search u
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Hybrid Retrieval (BM25 + ANN)** (blending exact-word and meaning indexes), **Multi-Stage Cascade Calibration** (matching the early filter's rule to the final picker), **Retrieval-Augmented Generation (RAG)** (open-book lookup of fresh notes before writing)
-- **Source:** `research/deep-surveys/retrieval-rag-cascade-search.md` (SHA-256: `64bddb23f47b7313…`)
+- **Source:** `research/deep-surveys/retrieval-rag-cascade-search.md` (SHA-256: `b4fb5293f2f3ea7e…`)
 - **What proof does not establish:** Pre-ranker reward calibration holds only while surrounding retrieval and final stages remain fixed; any objective shift requires recalibration.

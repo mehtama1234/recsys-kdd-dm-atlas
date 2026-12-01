@@ -24,5 +24,5 @@ Giving discounts to likely buyers wastes money on people who would have bought a
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Uplift Modeling (CATE)** (targeting mind-changers for real extra sales), **Generative Auto-Bidding (AIGB) & LTV Pricing (AIGP)** (planning whole-day bids and multi-week pricing under limits), **Switchback Experimentation** (flipping an entire city zone on and off over time blocks)
-- **Source:** `research/deep-surveys/causal-auctions-marketplaces.md` (SHA-256: `3653e78eb88ab5e1…`)
+- **Source:** `research/deep-surveys/causal-auctions-marketplaces.md` (SHA-256: `ed4d37ae0ec83eae…`)
 - **What proof does not establish:** AIGP's 7-day (+8.3% GMV) and 14-day gains depend on layered reward validation because DPO inherits any estimation error inside its LTVE critic.

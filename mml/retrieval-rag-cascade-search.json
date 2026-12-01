@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/retrieval-rag-cascade-search.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Pre-ranker reward calibration holds only while surrounding retrieval and final stages remain fixed; any objective shift requires recalibration.",
-    "source_sha256": "64bddb23f47b7313afefde4256db44f1ab1bdea40b728a3f62cf288269cbe222"
+    "source_sha256": "b4fb5293f2f3ea7eaa5c5d6eff428154130530a57031c07101b7c2089505c845"
   },
   "challenge": "Objection: 'Does attaching live citations to RAG eliminate hallucinated answers?' Check: Multi-document web synthesis (Bing Prometheus / Amazon Rufus) can still blend conflicting pages under a valid URL unless sentence-level entailment is audited.",
   "transfer": {

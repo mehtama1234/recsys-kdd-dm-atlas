@@ -24,5 +24,5 @@ A flat random ID tells a system nothing about a brand-new item until people clic
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Semantic ID (RQ-VAE)** (multi-part shelf code), **Constrained Decoding Trie (BONSAI)** (blocking fake shelf addresses), **Unified Generative Recommender (HSTU / OneRec)** (one sequence reader with no stage hand-off)
-- **Source:** `research/deep-surveys/generative-recsys-semantic-ids.md` (SHA-256: `288e0fb51b7e2c15…`)
+- **Source:** `research/deep-surveys/generative-recsys-semantic-ids.md` (SHA-256: `479b9acfacf47948…`)
 - **What proof does not establish:** Author-reported online lifts (Meta HSTU 12.4%, Kuaishou OneRec +1.68% to +6.56%) were not independently replicated and depend on hyperscaler event scale and custom serving infrastructure.

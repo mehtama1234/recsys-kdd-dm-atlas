@@ -24,5 +24,5 @@ Doing exact math or scanning big tables in your head leads to quiet mistakes. Co
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Tool-Using Analytical Agent (FDABench)** (planner calling real databases and calculators), **Preference Alignment (RLHF / DPO)** (coaching on good-vs-bad answer pairs), **Reasoning Faithfulness** (whether printed steps actually caused the final answer)
-- **Source:** `research/deep-surveys/llms-agents-reasoning-tools.md` (SHA-256: `f4bca3ba46f387b4…`)
+- **Source:** `research/deep-surveys/llms-agents-reasoning-tools.md` (SHA-256: `5a09ffb04fdb950b…`)
 - **What proof does not establish:** FDABench's automated report judge was validated against 3 experts on 200 tasks; judge reliability outside those tested task regimes remains uncertain.

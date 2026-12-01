@@ -74,7 +74,7 @@
     "source": "research/deep-surveys/evaluation-judges-validity.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "TRUE's rubric pipeline learns from 10% labeled examples of evaluated datasets, so its overall pipeline is not strictly zero-shot; DPM-OPE's 99th-percentile weight clipping trades variance for tail bias.",
-    "source_sha256": "443f1fe822339eb20c8f1a3efe55abdf8d29c5c38bfae2ad48247004b0928159"
+    "source_sha256": "d58646b0d80682c9a3d10b74f6c38b899040524ae5b20ac74b28a30a676577fd"
   },
   "challenge": "Objection: 'If we run our automated judge on 50,000 items instead of 1,000, won't the error bar shrink to near zero?' Check: Increasing `n` never shrinks systematic judge bias or finite human-check uncertainty `m`.",
   "transfer": {

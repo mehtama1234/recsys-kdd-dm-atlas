@@ -24,5 +24,5 @@ Spreadsheets hide meaning in sharp column cutoffs, networks hide meaning in mult
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Graph Foundation Model / Text-Attributed Graph** (shared map reader trained across many networks), **Entity Resolution** (merging duplicate records into one clean history), **Cross-Modal Alignment (PinSage / VLM)** (putting photos, boards, and words on one shared map)
-- **Source:** `research/deep-surveys/graphs-tables-multimodal-data.md` (SHA-256: `3d6a6dfd8e5a321e…`)
+- **Source:** `research/deep-surveys/graphs-tables-multimodal-data.md` (SHA-256: `a1ce9021cccbefaa…`)
 - **What proof does not establish:** MultiTab's conditional rankings depend on removing heavily missing columns and applying quantile preprocessing; performance on dirty uncleaned tables must be verified locally.
