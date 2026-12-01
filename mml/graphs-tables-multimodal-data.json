@@ -1,0 +1,94 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:graphs-tables-multimodal-data",
+  "kind": "domain_synthesis",
+  "domain_id": "recsys-kdd-dm-atlas",
+  "title": "Why do messy tables, links, and photos break plain text readers?",
+  "question_and_purpose": "Why can't a plain text reader handle spreadsheets, evolving networks, and product photos on its own when local labels are scarce?",
+  "prior_understanding": "general_reader",
+  "everyday_words": [
+    "table",
+    "links",
+    "photo",
+    "clean",
+    "scarce",
+    "shared"
+  ],
+  "layer_1_plain_answer": "Spreadsheets hide meaning in sharp column cutoffs, networks hide meaning in multi-step links, and photos show style that short titles omit. When local labels are scarce, sharing pre-trained graph, table, and visual structures supplies signal right away — provided messy duplicates are cleaned first.",
+  "why_ladder": {
+    "what_changed": "Data representation pipelines combine pre-trained graph foundation models, typed dynamic/knowledge graphs, structured tabular cross-feature networks (MultiTab), entity resolution, and multimodal vision-language encoders (Pinterest PinSage/VLM).",
+    "why_it_helps": "Pre-trained graph and visual representations transfer structural and aesthetic cues to newly launched domains with few local labels, while structured table models preserve sharp numeric cutoffs and cross-column pairs.",
+    "why_that_matters": "Real enterprise data hits a sample_support limit: newly launched networks, rare entities, and niche visual catalogs lack enough local labeled examples to learn from scratch, while dirty duplicate records fracture available counts.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Trying to judge a house from three scattered, half-empty index cards without a photo, street map, or combined price-per-square-foot table hides what matters most.",
+    "disproof_test": "Compare a pre-trained graph or tabular foundation model against tuned gradient-boosted trees on messy raw tables with 40% missing entries or graphs whose link rules invert pre-training norms; if simple trees win or transfer turns negative, pre-training assumptions failed."
+  },
+  "familiar_situation": {
+    "example": "A seasoned doctor arriving at a small rural clinic recognizes rare patterns immediately from thousands of past charts and X-rays despite scarce local records.",
+    "what_analogy_does_not_preserve": "Human anatomy stays constant across clinics, whereas two networks (say, a citation graph and a fraud ring) can obey opposite link rules where borrowed weights mislead."
+  },
+  "concepts": [
+    {
+      "word": "table",
+      "meaning": "Rows and columns where exact numeric cutoffs and column pairs carry meaning."
+    },
+    {
+      "word": "links",
+      "meaning": "Named, time-stamped connections linking people, items, and facts."
+    },
+    {
+      "word": "photo",
+      "meaning": "Visual style and layout clues never written in a five-word title."
+    },
+    {
+      "word": "clean",
+      "meaning": "Merging duplicate records so one entity's history is not split apart."
+    }
+  ],
+  "relationships": [
+    "Shared graph and visual priors overcome scarce local labels when domain link rules stay consistent.",
+    "Entity deduplication prevents split histories from starving downstream learners of sample support.",
+    "Tabular model winners depend conditionally on dataset traits and missing-data preprocessing (MultiTab)."
+  ],
+  "mechanism": [
+    "Resolve duplicate entities and align schemas so each real-world object has one clean history.",
+    "Preserve domain-native geometry: sharp column crosses for tables, typed time-stamped edges for graphs, joint image-text spaces for visuals.",
+    "Transfer shared pre-trained encoders to sparse domains and verify against strong lightweight baselines."
+  ],
+  "boundary": "MultiTab's 196-dataset audit shows no single tabular model wins everywhere, and normalized scores shift with comparator lists and missing-column removal; visual encoders add cost without value on standardized industrial parts.",
+  "precise_terms": [
+    {
+      "term": "Graph Foundation Model / Text-Attributed Graph",
+      "plain_anchor": "shared map reader trained across many networks"
+    },
+    {
+      "term": "Entity Resolution",
+      "plain_anchor": "merging duplicate records into one clean history"
+    },
+    {
+      "term": "Cross-Modal Alignment (PinSage / VLM)",
+      "plain_anchor": "putting photos, boards, and words on one shared map"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/graphs-tables-multimodal-data.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "MultiTab's conditional rankings depend on removing heavily missing columns and applying quantile preprocessing; performance on dirty uncleaned tables must be verified locally.",
+    "source_sha256": "3d6a6dfd8e5a321e220ad55b792630d7252f536f0552b9816ef226da7c4b4d7d"
+  },
+  "challenge": "Objection: 'Won't turning spreadsheet rows into English sentences let an LLM solve tabular prediction?' Check: Text serialization blurs sharp numeric cutoffs and cross-column interactions that tree and cross-feature models capture directly.",
+  "transfer": {
+    "scenario": "A home-goods marketplace expands into a new country with almost no past sales labels, duplicate seller listings, and generic two-word titles like 'wood lamp'.",
+    "question": "Which three representation steps unlock cold-start matching, and what could still cause transfer to fail?"
+  },
+  "rubric": {
+    "strong": "Deduplicate split seller listings, apply multimodal image-text alignment to capture visual style omitted by generic titles, and transfer cross-country priors to overcome scarce local labels (sample_support) — while guarding against negative transfer if local tastes/sizes differ.",
+    "partial": "Suggests using images or transferring from another country without mentioning deduplication or negative transfer.",
+    "misconception": "Assumes waiting for more clicks or using a bigger text-only model on two-word titles solves scarce local labels."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "domain_id": "recsys-kdd-dm-atlas",
+  "source_type": "conference",
+  "drive_subfolder": "recsys-kdd-dm-atlas",
+  "wave_size": 4,
+  "include_roots": ["reports", "research", "ontology"],
+  "ignore_dirs": [
+    ".git",
+    ".github",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "mml",
+    "tools",
+    "labs",
+    "data",
+    "site",
+    "publish",
+    "packets",
+    "audits",
+    "scripts"
+  ],
+  "watch_urls": [
+    "https://recsys.acm.org/recsys26/",
+    "https://kdd2026.kdd.org/",
+    "https://sigir2026.org/",
+    "https://www2026.thewebconf.org/",
+    "https://wsdm-conference.org/2026/"
+  ]
+}

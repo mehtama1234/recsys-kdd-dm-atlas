@@ -1,0 +1,16 @@
+name: Signal-Desk OS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  signal-desk:
+    uses: mehtama1234/frontier-signal-atlas/.github/workflows/reusable-signal-desk.yml@main
+    with:
+      domain_id: recsys-kdd-dm-atlas
+      drive_subfolder: recsys-kdd-dm-atlas

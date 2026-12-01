@@ -1,0 +1,94 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:causal-auctions-marketplaces",
+  "kind": "domain_synthesis",
+  "domain_id": "recsys-kdd-dm-atlas",
+  "title": "Why do likely-buyer coupons and consumer-only ranking backfire in real markets?",
+  "question_and_purpose": "Why can maximizing raw clicks, single-auction bids, or one-sided consumer scores waste money and break real marketplaces?",
+  "prior_understanding": "general_reader",
+  "everyday_words": [
+    "extra",
+    "budget",
+    "shared",
+    "price",
+    "both",
+    "waste"
+  ],
+  "layer_1_plain_answer": "Giving discounts to likely buyers wastes money on people who would have bought anyway, and pushing every diner to one tiny kitchen creates long lines. Measuring real extra lift, pacing fixed daily budgets across the day, and balancing both sides of a shared market align choices with lasting value.",
+  "why_ladder": {
+    "what_changed": "Commercial systems shift from raw conversion/click prediction to causal uplift (CATE), trajectory-level generative auto-bidding (Alibaba AIGB), multi-week long-term value pricing (KDD AIGP), price-elastic booking rankers (Airbnb), and two-sided marketplace dispatch (DoorDash/Uber).",
+    "why_it_helps": "Uplift focuses subsidies on persuadable users, trajectory bidding respects daily budget/ROI limits across traffic waves, and two-sided balancing prevents finite supply congestion.",
+    "why_that_matters": "Market decisions hit an incentive_or_proxy_gap limit (plus hard supply/budget boundaries): raw clicks and short-term conversions diverge from incremental profit, multi-week retention, and shared-supply marketplace equilibrium.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Handing a 20% off coupon to someone already standing at the cash register gives away profit without creating one extra sale.",
+    "disproof_test": "Run a randomized holdout comparing uplift targeting vs. likely-buyer targeting at equal budget, or compare a user-randomized marketplace A/B test against a whole-city switchback; if user-level gains vanish under switchback or multi-agent rollout, proxy/interference bias drove the offline win."
+  },
+  "familiar_situation": {
+    "example": "Directing rush-hour cars across two bridges instead of routing everyone onto the shortest bridge until it gridlocks.",
+    "what_analogy_does_not_preserve": "Bridges do not quit if they get too few cars, whereas couriers, merchants, and creators leave a platform if ranking starves them of income, and rival ad bidders actively change clearing prices."
+  },
+  "concepts": [
+    {
+      "word": "extra",
+      "meaning": "Sales or actions that only happened because of the discount or nudge."
+    },
+    {
+      "word": "budget",
+      "meaning": "Hard daily cash and return caps that require pacing across the whole day."
+    },
+    {
+      "word": "shared",
+      "meaning": "Finite couriers, rooms, or kitchens where one user's match consumes supply for others."
+    },
+    {
+      "word": "both",
+      "meaning": "Balancing consumer demand alongside supplier load and creator health."
+    }
+  ],
+  "relationships": [
+    "Raw conversion targeting subsidizes sure-thing buyers, whereas uplift targets persuadable users.",
+    "Shared finite supply creates network interference where user-level A/B tests cannibalize control.",
+    "Platform-wide rollout of stronger auto-bidders shifts auction clearing prices (equilibrium effect)."
+  ],
+  "mechanism": [
+    "Estimate incremental treatment effects (uplift) validated by randomized holdouts.",
+    "Optimize multi-week value and day-long bid trajectories subject to budget, ROI, and price elasticity.",
+    "Balance consumer and supplier sides jointly and validate marketplace changes with switchback tests."
+  ],
+  "boundary": "Digital media with unlimited copies does not suffer physical courier congestion; switchback experiments remove cannibalization bias but have fewer test windows, requiring longer runtimes to detect small effects.",
+  "precise_terms": [
+    {
+      "term": "Uplift Modeling (CATE)",
+      "plain_anchor": "targeting mind-changers for real extra sales"
+    },
+    {
+      "term": "Generative Auto-Bidding (AIGB) & LTV Pricing (AIGP)",
+      "plain_anchor": "planning whole-day bids and multi-week pricing under limits"
+    },
+    {
+      "term": "Switchback Experimentation",
+      "plain_anchor": "flipping an entire city zone on and off over time blocks"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/causal-auctions-marketplaces.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "AIGP's 7-day (+8.3% GMV) and 14-day gains depend on layered reward validation because DPO inherits any estimation error inside its LTVE critic.",
+    "source_sha256": "3653e78eb88ab5e11cadd218c7717b3ba3e87c9af3e4878165cac977e0139e1f"
+  },
+  "challenge": "Objection: 'Our offline replay against last month's winning ad prices showed +15% ROI — won't full rollout deliver +15%?' Check: Logged auction prices assume rivals stay frozen; rolling out to all advertisers shifts market clearing prices.",
+  "transfer": {
+    "scenario": "A delivery app runs a user-level A/B test giving treatment users priority courier dispatch; treatment orders rise 10%, so leadership forecasts +10% total company orders on full launch.",
+    "question": "Why will full launch likely deliver near 0% net lift, and what test exposes this beforehand?"
+  },
+  "rubric": {
+    "strong": "Couriers are finite and shared (boundary_constraint + proxy gap); treatment users cannibalized control's couriers, which a whole-city switchback experiment reveals before launch.",
+    "partial": "Says there aren't enough couriers without naming cannibalization or switchback testing.",
+    "misconception": "Assumes a user-randomized lift in a supply-constrained marketplace scales linearly to 100% rollout."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

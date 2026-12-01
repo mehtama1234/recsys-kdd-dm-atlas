@@ -1,0 +1,25 @@
+# Why should language agents call exact tools and check middle steps instead of guessing? — Clean Companion Writeup
+
+> **Domain:** `recsys-kdd-dm-atlas` · **Fundamental Limit:** `boundary_constraint` · **Status:** `draft_awaiting_meaning_review`
+
+## 1. Plain-Language Takeaway
+**Puzzle:** Why do fluent language helpers make quiet mistakes on data analysis and multi-step logic unless they use real tools and verified steps?
+
+Doing exact math or scanning big tables in your head leads to quiet mistakes. Coaching models on real goals, writing out small checkable steps, and calling exact tools like calculators or databases keeps answers grounded — as long as tool errors are caught instead of hidden.
+
+## 2. 5-Rung Why-Ladder
+1. **What changed:** AI workflows combine preference post-training (RLHF/DPO), step-by-step decomposition, multi-agent critique roles, and tool-using analytical agents evaluated on both process and outcome (FDABench).
+2. **Why it helps:** Delegating database joins and arithmetic to deterministic tools eliminates mental calculation errors, while intermediate scratchpads spread multi-step logic across sequential passes.
+3. **Why that matters:** Pure next-word prediction hits a boundary_constraint limit: fixed-depth forward passes cannot reliably simulate exact database aggregation, live external state, or deep multi-step logic without external tools and verified intermediate steps.
+4. **Simple picture:** An accountant uses a spreadsheet and checks each column total before writing a summary instead of multiplying 50,000 receipts in their head.
+5. **What would disprove it:** Perturb an intermediate reasoning step or return an empty database table from a renamed column; if the final answer ignores the broken middle step or fabricates '$0 revenue' without flagging the schema error, tool and reasoning checks are cosmetic.
+
+## 3. Analogy & Where It Breaks
+- **Familiar example:** A carpenter measuring with a tape measure and cutting with a saw instead of eyeballing every board length.
+- **Where it breaks:** A carpenter sees a slipped saw immediately, whereas an automated agent can misread a silent empty query result as 'zero sales' and write a confident report around it.
+
+## 4. Active-Recall Transfer Check
+- **Scenario:** A BI agent queries a warehouse for quarterly profit, hits a renamed column that returns an empty table, and emails executives a polished report announcing '$0 profit'.
+- **Question:** *Where did the design fail, and what process check prevents this?*
+- **Strong answer:** Tools solve the calculation boundary_constraint, but multi-step agents need schema/empty-result assertions and process-level verification (like FDABench) so silent tool failures halt instead of becoming fabricated summaries.
+- **Common misconception:** Assumes connecting an LLM to a live SQL engine guarantees truthful financial reports.

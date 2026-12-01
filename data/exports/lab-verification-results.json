@@ -1,0 +1,102 @@
+{
+  "generated_at_utc": "2026-12-01T01:11:19Z",
+  "total_labs": 8,
+  "passed": 8,
+  "all_passed": true,
+  "labs": [
+    {
+      "lab_id": "lab01_generative_recsys_semantic_ids",
+      "topic": "generative-recsys-semantic-ids",
+      "fundamental_limit": "information",
+      "metrics": {
+        "flat_random_id_hit5_pct": 27.1,
+        "fresh_shelf_code_hit5_pct": 100.0,
+        "stale_codebook_day30_hit5_pct": 56.0
+      },
+      "takeaway": "Fresh shared shelf codes hit 100.0% vs 27.1% for flat random IDs on cold items, while a stale codebook decayed to 56.0% by Day 30.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab02_retrieval_rag_cascade_search",
+      "topic": "retrieval-rag-cascade-search",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "unaligned_top20_survival_pct": 10.0,
+        "calibrated_top20_survival_pct": 100.0
+      },
+      "takeaway": "An unaligned click pre-filter preserved only 10.0% of true Top-20 final-goal items, while cascade calibration lifted survival to 100.0%.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab03_graphs_tables_multimodal_data",
+      "topic": "graphs-tables-multimodal-data",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "dirty_split_id_top50_recall_pct": 16.0,
+        "dedup_plus_visual_prior_top50_recall_pct": 44.0
+      },
+      "takeaway": "Merging 3x split duplicate records and fusing a visual prior lifted Top-50 scarce-label recall from 16.0% to 44.0%.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab04_llms_agents_reasoning_tools",
+      "topic": "llms-agents-reasoning-tools",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "unchecked_4step_silent_error_pct": 26.5,
+        "schema_checked_safe_rate_pct": 100.0
+      },
+      "takeaway": "Even an 8% per-step tool/schema error compounds across 4 steps into 26.5% silent wrong reports unless process-level assertions catch failures.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab05_time_series_mobility_fraud",
+      "topic": "time-series-mobility-fraud",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "frozen_static_fraud_recall_pct": 25.0,
+        "relational_graph_ring_recall_pct": 90.0
+      },
+      "takeaway": "After an adversarial scam shift, a frozen static classifier caught only 25.0% of new fraud, while shared-hub relational graph detection caught 90.0%.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab06_causal_auctions_marketplaces",
+      "topic": "causal-auctions-marketplaces",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "likely_buyer_coupon_net_usd": -4050.0,
+        "uplift_coupon_net_usd": 3750.0,
+        "user_ab_fake_marketplace_lift_pct": 50.1,
+        "switchback_true_lift_pct": 0.0
+      },
+      "takeaway": "Likely-buyer coupons LOST $4,050 vs +$3,750 for uplift; user-level A/B faked +50.1% on shared couriers where switchback measured 0.0%.",
+      "passed": true
+    },
+    {
+      "lab_id": "lab07_evaluation_judges_validity",
+      "topic": "evaluation-judges-validity",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "true_human_rate_pct": 45.0,
+        "raw_lenient_judge_mae_pts": 13.0,
+        "rogan_gladen_mae_pts": 4.2,
+        "ci_95_coverage_pct": 99.5
+      },
+      "takeaway": "Rogan–Gladen cut lenient automated-judge MAE from 13.0 pts down to 4.2 pts with 99.5% empirical 95% CI coverage (m=200).",
+      "passed": true
+    },
+    {
+      "lab_id": "lab08_trust_safety_scaling_production",
+      "topic": "trust-safety-scaling-production",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "day_1_niche_share_pct": 28.6,
+        "day_7_niche_share_pct": 23.0,
+        "day_28_niche_share_pct": 23.2
+      },
+      "takeaway": "Continuous daily retraining pushed a +0.25 serving variety boost from 28.6% niche share on Day 1 down to 23.0% by Day 7 and 23.2% by Day 28.",
+      "passed": true
+    }
+  ]
+}

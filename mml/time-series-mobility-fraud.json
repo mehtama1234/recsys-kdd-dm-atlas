@@ -1,0 +1,94 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:time-series-mobility-fraud",
+  "kind": "domain_synthesis",
+  "domain_id": "recsys-kdd-dm-atlas",
+  "title": "Why do yesterday's patterns fail when traffic, weather, or fraudsters shift?",
+  "question_and_purpose": "How can forecasting, mobility, fraud, and cloud-monitoring systems stay accurate when the world shifts faster than confirmed labels arrive?",
+  "prior_understanding": "general_reader",
+  "everyday_words": [
+    "past",
+    "shift",
+    "late",
+    "ring",
+    "trace",
+    "fresh"
+  ],
+  "layer_1_plain_answer": "Frozen patterns go stale when habits, routes, or scammers shift while true outcomes arrive days or weeks late. Adapting historical lookup to how steady a series is, tracing real links across accounts or services, and watching live streams for shifts keeps decisions aligned with today.",
+  "why_ladder": {
+    "what_changed": "Temporal mining combines stationarity-aware retrieval (SARAF), external multi-domain forecasting libraries (QuiZSF), streaming drift detectors, relational fraud-ring graphs, and distributed trace+log AIOps root-cause analysis.",
+    "why_it_helps": "Adapting retrieval diversity to stationarity avoids repeating stale windows during regime shifts, while shared device/payment graphs and call traces localize novel fraud rings and upstream cloud faults before labeled examples accumulate.",
+    "why_that_matters": "Temporal and adversarial domains hit a feedback_or_delay limit: future demand, confirmed chargebacks, and cascading outages reveal ground truth late, while adversaries and external shocks constantly break past stationary assumptions.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "When one house circuit breaker trips and ten lamps go dark, tracing the wiring back to the breaker box finds the single fault instead of repairing ten working lamps.",
+    "disproof_test": "Test forecasters and fraud detectors strictly forward in time (rolling-origin / out-of-time splits) across an external shock or novel scam wave; if performance collapses compared to a random historical split, the model memorized stationary past noise."
+  },
+  "familiar_situation": {
+    "example": "A sailor checking wind shifts every minute to trim the sail, without over-steering on every random two-second ripple.",
+    "what_analogy_does_not_preserve": "A sailor feels wind immediately, whereas confirmed fraud chargebacks or 30-day churn labels arrive weeks after a shift starts, and destroyed roads during real disasters break normal spatial maps."
+  },
+  "concepts": [
+    {
+      "word": "shift",
+      "meaning": "When the real-world rule connecting inputs to outcomes changes over time."
+    },
+    {
+      "word": "late",
+      "meaning": "True labels like chargebacks or future demand arriving long after the decision."
+    },
+    {
+      "word": "ring",
+      "meaning": "Many seemingly separate accounts linked by one shared phone, device, or payout path."
+    },
+    {
+      "word": "trace",
+      "meaning": "Following a request's call chain back to the single failing upstream service."
+    }
+  ],
+  "relationships": [
+    "Delayed ground-truth feedback causes static batch models to drift silently on live streams.",
+    "Stationarity determines whether historical retrieval should favor tight matches or diverse past regimes (SARAF).",
+    "Relational links expose novel fraud rings and upstream cloud faults even when labeled examples are scarce."
+  ],
+  "mechanism": [
+    "Evaluate strictly forward in time using rolling-origin splits to prevent future leakage.",
+    "Combine historical wave libraries with stationarity-aware retrieval and exogenous event signals.",
+    "Use graph neighborhoods and distributed call traces to spot coordinated fraud rings and root-cause faults."
+  ],
+  "boundary": "Purely historical time-series shapes cannot foresee unannounced external shocks without exogenous event inputs; aggressive streaming updates faster than label delay can over-react to noisy short-term clicks.",
+  "precise_terms": [
+    {
+      "term": "Stationarity-Aware Retrieval (SARAF)",
+      "plain_anchor": "adjusting match-vs-mix based on how steady a series is"
+    },
+    {
+      "term": "External Zero-Shot Retrieval Base (QuiZSF)",
+      "plain_anchor": "borrowing wave shapes from a 27-dataset outside library"
+    },
+    {
+      "term": "Distributed Trace Root-Cause Analysis",
+      "plain_anchor": "following the call chain past cascading alarms to the first fault"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/time-series-mobility-fraud.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Simulated GPS-masking trajectory benchmarks do not prove safety during real physical disasters without independent local map and sensor validation.",
+    "source_sha256": "6b49a8b55e7fc2d8ed975403b69987b2b34dfe5ae650dda3526d753a0de0f9aa"
+  },
+  "challenge": "Objection: 'Doesn't 99% accuracy on a random historical split prove a fraud detector is ready for new scams?' Check: Random splits leak old scam signatures across time; only strict chronological out-of-time tests reveal resilience to new fraud waves.",
+  "transfer": {
+    "scenario": "A cloud team trains a crash classifier only on last year's error messages, and when a new database memory leak slows down the site, the classifier blames the healthy frontend gateway that logged timeout errors.",
+    "question": "Why did log-only classification fail, and what structural signal fixes it?"
+  },
+  "rubric": {
+    "strong": "Cascading timeouts create noisy downstream symptoms while novel faults lack past labels (feedback_or_delay + information limits); combining distributed call-trace topology with logs localizes the upstream database leak.",
+    "partial": "Notes the frontend is only timing out without proposing distributed call-trace root-cause analysis.",
+    "misconception": "Believes training on more historical frontend timeout logs will teach a classifier to catch unseen backend leaks."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

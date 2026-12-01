@@ -1,0 +1,94 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:retrieval-rag-cascade-search",
+  "kind": "domain_synthesis",
+  "domain_id": "recsys-kdd-dm-atlas",
+  "title": "Why do fast search funnels drop the best answers unless stages stay aligned?",
+  "question_and_purpose": "How can a search engine find and cite the right page out of millions in milliseconds without dropping the best answer early?",
+  "prior_understanding": "general_reader",
+  "everyday_words": [
+    "funnel",
+    "fast",
+    "index",
+    "notes",
+    "drop",
+    "order"
+  ],
+  "layer_1_plain_answer": "Reading millions of pages deeply on every search takes far too long, so search uses a fast funnel. Blending an exact word index with a meaning map pulls a small shortlist fast, then a careful reader compares that shortlist and writes answers from live notes. If an early filter uses a different rule than the final picker, it drops the best pages early.",
+  "why_ladder": {
+    "what_changed": "Modern search pairs hybrid lexical-dense retrieval, calibrated multi-stage cascades (Alibaba/Tencent pre-ranking alignment), position-debiased listwise reranking (ECIR DebiasFirst), and catalog-grounded RAG (Amazon Rufus, Microsoft Bing Prometheus).",
+    "why_it_helps": "Pre-built lexical and vector indexes keep lookup in milliseconds, calibrating early filters against final outcomes prevents upstream candidate loss, and live passage retrieval supplies fresh verifiable facts.",
+    "why_that_matters": "Web-scale search hits a waiting_or_movement limit: cross-attention over millions of pages exceeds interactive latency budgets, forcing a multi-stage funnel where stage misalignment or prompt-order bias silently degrades final answers.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A soccer scout filtering tryouts by sprint speed while the head coach only picks by passing skill accidentally cuts the coach's best players before the coach ever sees them.",
+    "disproof_test": "Shuffle the input order of top-20 candidates fed to a listwise reranker or change the final stage objective without recalibrating the pre-filter; if top-5 outputs flip with input order or end-to-end recall drops, alignment and position debiasing are broken."
+  },
+  "familiar_situation": {
+    "example": "Airport security using a fast ticket scan, then bag screening, then manual check so only a tiny shortlist reaches the slowest inspection.",
+    "what_analogy_does_not_preserve": "Airport security stages all share one fixed safety rule, whereas search funnels often mix click-trained pre-filters with watch-time or grounded-answer final stages that pull apart."
+  },
+  "concepts": [
+    {
+      "word": "funnel",
+      "meaning": "Narrowing millions of pages down to a few dozen in fast steps."
+    },
+    {
+      "word": "index",
+      "meaning": "Pre-built lookup maps for exact words and related meanings."
+    },
+    {
+      "word": "notes",
+      "meaning": "Fresh retrieved source passages handed to the writer before answering."
+    },
+    {
+      "word": "drop",
+      "meaning": "An early filter discarding a great page so the final picker never sees it."
+    }
+  ],
+  "relationships": [
+    "Latency budgets force multi-stage funnels, which create hand-off loss whenever early and final goals diverge.",
+    "Blending lexical and meaning indexes preserves exact codes while still catching paraphrases.",
+    "Retrieved notes only prevent fabricated claims when the writer is checked for strict entailment."
+  ],
+  "mechanism": [
+    "Rewrite messy queries and fetch top candidates via hybrid lexical + dense vector indexes.",
+    "Calibrate pre-ranking filters directly against final stage rewards to keep top candidates alive.",
+    "Rerank the small shortlist with position debiasing and ground generated answers strictly in cited passages."
+  ],
+  "boundary": "When every query is an exact part number or database key, a plain lexical index is faster and avoids semantic drift; when retrieved notes omit a spec (e.g., BPA-free status), RAG must abstain instead of guessing.",
+  "precise_terms": [
+    {
+      "term": "Hybrid Retrieval (BM25 + ANN)",
+      "plain_anchor": "blending exact-word and meaning indexes"
+    },
+    {
+      "term": "Multi-Stage Cascade Calibration",
+      "plain_anchor": "matching the early filter's rule to the final picker"
+    },
+    {
+      "term": "Retrieval-Augmented Generation (RAG)",
+      "plain_anchor": "open-book lookup of fresh notes before writing"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/retrieval-rag-cascade-search.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Pre-ranker reward calibration holds only while surrounding retrieval and final stages remain fixed; any objective shift requires recalibration.",
+    "source_sha256": "64bddb23f47b7313afefde4256db44f1ab1bdea40b728a3f62cf288269cbe222"
+  },
+  "challenge": "Objection: 'Does attaching live citations to RAG eliminate hallucinated answers?' Check: Multi-document web synthesis (Bing Prometheus / Amazon Rufus) can still blend conflicting pages under a valid URL unless sentence-level entailment is audited.",
+  "transfer": {
+    "scenario": "A hiring platform upgrades its final interview scorer to value long-term job retention, but leaves its automated resume pre-screener filtering only by keyword count.",
+    "question": "Why does final hiring retention barely improve, and what fix restores the funnel?"
+  },
+  "rubric": {
+    "strong": "The unaligned pre-screener drops high-retention candidates before the upgraded final scorer sees them (waiting_or_movement funnel limit); recalibrate the pre-screener directly against downstream retention outcomes.",
+    "partial": "Notes the resume screener is outdated without explaining stage-boundary candidate loss.",
+    "misconception": "Thinks making the final interview scorer more complex will recover candidates already cut upstream."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
