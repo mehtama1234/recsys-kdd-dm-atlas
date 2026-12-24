@@ -14,24 +14,24 @@
 1. **What changed:** LinkedIn paired dual-encoder/LLM retrieval tuned for qualified job applications with post-processing fairness reranking ensuring representative exposure across candidate groups.
 2. **Why it helps:** Optimizing for qualified recruiter responses and representative exposure prevents historical click skew from locking qualified underrepresented candidates out of visibility.
 3. **Why that matters (`incentive_or_proxy_gap`):** Professional marketplaces hit an incentive_or_proxy_gap limit: raw click counts reward flashy titles and amplify historical demographic skew rather than qualified, fair hiring matches.
-4. **Simple picture:** Making sure a recruiter's top search page shows qualified candidates across the full talent pool rather than only people who share the same over-represented buzzwords.
+4. **Where you see it:** A recruiter searches LinkedIn for candidates for a job. The search is tuned to find qualified people who draw recruiter responses, not just profiles that get clicks. A final step then checks the top results. It makes sure qualified candidates from different groups are seen, not only those with popular buzzwords.
 5. **Disproof test:** Measure qualified-applicant and recruiter-response rates alongside demographic exposure parity; if parity constraints hold while qualified matches stay flat or improve, fairness did not harm hiring utility.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `fair`, `match`, `seen`, `hire`, `clicks`, `groups`
 
-**Question & purpose:** How can a job search engine improve qualified hires while keeping candidate visibility fair across groups?
+**Question & purpose:** How can a job search engine raise qualified hires while keeping visibility fair across groups?
 
-**Plain answer:** Raw job clicks reward flashy postings and repeat past skew. Tuning search for real qualified matches and checking group visibility in the final list keeps hiring strong and fair at the same time.
+**Plain answer:** Raw job clicks reward flashy postings and repeat past bias. Tuning search for qualified matches helps the right people get hired. Checking which groups are seen in the final list keeps it fair.
 
-**Answer-changing condition:** This works when leadership sets clear guardrails linking short-term clicks to real hiring outcomes. If teams only judge by raw clicks, fairness checks get rolled back unfairly.
+**Answer-changing condition:** This works when leaders set clear rules linking short-term clicks to real hiring results. If teams judge only by raw clicks, fairness checks get rolled back.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Blind auditioning musicians behind a screen so talent — not past stereotypes — decides who makes the orchestra.
+**Where you see it:** You apply for jobs through a job site. The jobs it shows you match your skills, not only the postings with flashy titles. On the other side, a recruiter sees qualified people from many backgrounds near the top of the list.
 
-**What the analogy does not preserve:** Auditions evaluate one performer at a time, whereas job search engines must balance thousands of recruiters, millions of seekers, and legal/policy parity rules at once.
+**What this example does not show:** One hiring decision looks at one person at a time. A job search engine balances thousands of recruiters and millions of job seekers at once. It must also follow legal and policy rules about fair exposure across groups.
 
 **Transfer puzzle:** A recruiting platform adds fairness reranking; raw recruiter profile views dip 0.8%, while interview invites rise 2% and group exposure becomes balanced. Should they keep it?
 

@@ -14,24 +14,24 @@
 1. **What changed:** OD-LLM applies task-adaptive low-rank compression to a recommendation-tuned LLaMA-7B model (LC-Rec with RQ-VAE codes) to shrink memory and runtime across three Amazon benchmarks.
 2. **Why it helps:** Pruning low-impact singular directions tailored to recommendation tasks cuts parameter memory and inference runtime while preserving more quality than uniform compression.
 3. **Why that matters (`waiting_or_movement`):** On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.
-4. **Simple picture:** Trimming a heavy reference encyclopedia down to a pocket field guide focused only on local birds so it fits in your backpack — while noting you still need to test carrying it on a real hike.
+4. **Where you see it:** A shopping app wants to run its recommendation language model on the user's phone instead of a server. The full model is too large for phone memory. OD-LLM removes the parts of the model that matter least for the recommendation task. This cuts memory use and running time while keeping more quality than cutting evenly everywhere. The tests used stored Amazon data, so real phone use still needs its own trial.
 5. **Disproof test:** Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware; if latency or heat spikes fail on a real phone, server-simulated Amazon runtime gains do not prove live mobile readiness.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `phone`, `shrink`, `fit`, `fast`, `trim`, `real`
 
-**Question & purpose:** How can a 7-billion-parameter recommender be shrunk toward phone size, and what is still unproven about running it on real phones?
+**Question & purpose:** How can a 7-billion-parameter recommender shrink toward phone size, and what is still unproven about real phones?
 
-**Plain answer:** Trim away the parts of the model that matter least for recommendation so it takes far less memory and runs faster. That gives good quality-speed trade-offs on static test collections, though full live phone use is still not proven.
+**Plain answer:** Trim away the parts of the model that matter least for recommendation. The model then needs far less memory and runs faster, giving good quality-speed trade-offs on fixed test collections. Full use on real phones is still not proven.
 
-**Answer-changing condition:** Task-focused trimming works when the model only needs one narrow job. Real phone use still faces battery, heat, and live catalog update limits not tested in static lab tests.
+**Answer-changing condition:** Task-focused trimming works when the model has one narrow job. Real phone use still faces battery, heat, and live catalog updates that the lab tests did not cover.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Packing only the exact wrenches needed for a bike repair instead of hauling a 60-pound garage toolbox.
+**Where you see it:** You open a shopping app on a train with a weak signal. If the recommender runs on your phone, suggestions still appear without asking a server. That needs a model small enough for the phone's memory and battery.
 
-**What the analogy does not preserve:** A lighter bike pouch works identically on any trail, whereas a compressed mobile LLM must still be tested for real device RAM spikes, thermal throttling, and catalog refreshes.
+**What this example does not show:** A smaller model on paper is not yet proven on a real phone. It must still be tested for sudden memory spikes and slowdowns when the phone heats up. It must also handle updates to the item catalog.
 
 **Transfer puzzle:** A startup cites OD-LLM's three-dataset Amazon benchmarks as proof that a compressed 7B LLM can run smoothly inside their live mobile shopping app with 10M changing SKUs. What gap did they skip?
 

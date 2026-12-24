@@ -65,7 +65,7 @@
           ['When It Changes', esc(a.mml.layer_1.answer_changing_condition), esc(b.mml.layer_1.answer_changing_condition)],
           ['1. What Changed', esc(a.why_ladder.what_changed), esc(b.why_ladder.what_changed)],
           ['2. Why It Helps', esc(a.why_ladder.why_it_helps), esc(b.why_ladder.why_it_helps)],
-          ['4. Simple Picture', esc(a.why_ladder.simple_picture), esc(b.why_ladder.simple_picture)],
+          ['4. Where you see it', esc(a.why_ladder.simple_picture), esc(b.why_ladder.simple_picture)],
           ['5. Disproof Test', esc(a.why_ladder.disproof_test), esc(b.why_ladder.disproof_test)],
           ['Reported Evidence', (a.mml.layer_3.evidence.supported_claims||[]).map(x=>`• ${esc(x)}`).join('<br>'), (b.mml.layer_3.evidence.supported_claims||[]).map(x=>`• ${esc(x)}`).join('<br>')],
           ['Known Limits', (a.mml.layer_3.evidence.boundaries_and_limits||[]).map(x=>`• ${esc(x)}`).join('<br>'), (b.mml.layer_3.evidence.boundaries_and_limits||[]).map(x=>`• ${esc(x)}`).join('<br>')],

@@ -14,7 +14,7 @@
 1. **What changed:** Evaluation audits enforce chronological splits, full-catalog candidate scoring, leakage checks, and offline-to-online correlation studies instead of tiny sampled leave-one-out leaderboards.
 2. **Why it helps:** Removing future-data leakage and sampled-candidate distortions ensures reported offline gains reflect genuine generalization rather than benchmark artifacts.
 3. **Why that matters (`incentive_or_proxy_gap`):** Offline leaderboards hit an incentive_or_proxy_gap limit: convenient academic shortcuts (like ranking 1 true item among 99 random negatives or random time splits) reward models that game the benchmark instead of improving real serving.
-4. **Simple picture:** Giving a student an answer key where the right choice is always the only full sentence produces 99% test scores that tell you nothing about whether they learned the subject.
+4. **Where you see it:** A research team tests a new recommender on past shopping logs. The test hides one item each user bought and mixes it with a small pool of random items. The model only has to rank the bought item above random ones. A score of 99% on such a test says little about real use. On a shopping site, real users choose among all products, and the easy test score does not carry over.
 5. **Disproof test:** Re-evaluate top leaderboard methods under strict global time splits, full-catalog ranking, and hyperparameter-tuned simple baselines (e.g., ItemKNN/BM25); if complex models lose their lead once leakage and sampling shortcuts are removed, the original benchmark was invalid.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why do models that win academic test tables often fail to beat simple rules in real use?
 
-**Plain answer:** Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.
+**Plain answer:** Many offline tests contain shortcuts. Some let the model peek at clicks from the future, which is a leak. Others ask it to pick from a tiny pool of random items. Strict time splits and tests over the full catalog make offline scores match real use.
 
-**Answer-changing condition:** Clean offline tests are trustworthy when they mirror how the system actually serves users. Even a clean offline score still cannot prove real human satisfaction until tested live.
+**Answer-changing condition:** Clean offline tests are fair when they copy how the system actually serves users. Even a clean offline score cannot prove real user satisfaction until a live test runs.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Testing a firefighter in full gear inside a smoky training house instead of a multiple-choice quiz in an air-conditioned room.
+**Where you see it:** A streaming app reports that a new recommender won an offline test. After launch, people watch about as much as before. The offline test used shortcuts that real use does not offer.
 
-**What the analogy does not preserve:** Firefighting drills test one clear physical skill, whereas recommendation benchmarks must proxy shifting human tastes across millions of items.
+**What this example does not show:** Even a clean offline test only estimates human taste from past logs. People's tastes shift over time, and the catalog holds millions of items. A test score therefore cannot fully stand in for live user satisfaction.
 
 **Transfer puzzle:** A paper reports a +12% NDCG jump by randomly holding out 1 click per user and ranking it against 99 randomly sampled items. Why might this fail completely in production?
 

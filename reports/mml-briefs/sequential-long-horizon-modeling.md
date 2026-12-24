@@ -14,24 +14,24 @@
 1. **What changed:** Recommenders model thousands of ordered lifelong user actions using compressed subsequences, hierarchical transformers, or state-space models instead of looking only at the last 20–50 clicks.
 2. **Why it helps:** Longer action histories preserve recurring seasonal tastes and distinct multi-interest clusters rather than letting one recent binge overwrite a user's long-term profile.
 3. **Why that matters (`waiting_or_movement`):** Lifelong user modeling hits a waiting_or_movement limit: running full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets, forcing compression or state-space architectures.
-4. **Simple picture:** A friend who has known you for five years remembers you love jazz and hiking even if you spent one weekend watching plumbing tutorials, whereas a stranger only sees the plumbing videos.
+4. **Where you see it:** A video app has years of watch history for a user who loves jazz and hiking. One weekend the user watches plumbing tutorials. A model that reads only the last 20–50 clicks fills the feed with plumbing. A model that reads thousands of past actions, in compressed form, still shows jazz and hiking too.
 5. **Disproof test:** Compare a 10,000-event lifelong sequence model against a 50-event recent-window model on fast-changing impulse categories (e.g., breaking news); if old history adds noise or latency without lifting retention, short windows suffice.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `history`, `memory`, `recent`, `binge`, `compress`, `fast`
 
-**Question & purpose:** Why does one random weekend binge ruin your feed, and why can't apps just read your whole five-year history every second?
+**Question & purpose:** Why does one random weekend binge take over your feed, and why can't apps read your whole history every second?
 
-**Plain answer:** Short memory lets one odd binge wipe out your real tastes, but reading thousands of old actions live is too slow. Compressing old history into compact highlights keeps long-term memory fast.
+**Plain answer:** Short memory lets one odd binge push out your real tastes. Reading thousands of old actions live is too slow. Apps compress old history into compact highlights. This keeps long-term memory fast enough to use.
 
 **Answer-changing condition:** Long memory pays off when your tastes repeat over months. For breaking news or one-off errands, recent clicks matter far more than last year's history.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Keeping a one-page summary of your past medical history at the front of a thick binder so a doctor sees the big picture in ten seconds.
+**Where you see it:** You watch a few cooking videos to plan one dinner party. The next day your feed is full of recipes, and your usual music videos are gone. Apps that keep a longer history bring your regular interests back faster.
 
-**What the analogy does not preserve:** A medical summary is curated carefully for lasting facts, whereas automated sequence compressors can accidentally discard a rare interest or freeze outdated tastes from years ago.
+**What this example does not show:** Automated compression picks what to keep without human judgment. It can drop a rare interest. It can also hold on to tastes the user outgrew years ago.
 
 **Transfer puzzle:** A streaming service caches a user's 2-year taste summary to save serving time, but after the user's kids stop watching cartoons, the feed still pushes cartoons for months. What is the trade-off?
 

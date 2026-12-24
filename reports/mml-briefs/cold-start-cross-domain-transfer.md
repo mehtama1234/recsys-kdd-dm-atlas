@@ -14,24 +14,24 @@
 1. **What changed:** Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and leverage content/LLM priors instead of waiting for interaction counts to accumulate on every new user or item.
 2. **Why it helps:** Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.
 3. **Why that matters (`sample_support`):** Collaborative filtering hits a sample_support limit: with zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.
-4. **Simple picture:** When a friend moves to a new city and asks for restaurant tips, you use what they loved back home plus menu descriptions instead of waiting until they have tried 30 local spots.
+4. **Where you see it:** A person has rated many books in an app that also sells movies. They open the movie section for the first time with no movie history. The app uses their book ratings and the movie descriptions to pick first suggestions. It does not wait until the person has rated 30 movies. A brand-new movie gets shown based on its description and genre, before anyone has watched it.
 5. **Disproof test:** Test cross-domain transfer between two weakly correlated domains (e.g., grocery staples → music taste); if transferred priors hurt cold-start accuracy relative to a simple popularity-plus-content baseline, negative transfer is occurring.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `new`, `empty`, `bridge`, `other`, `clues`, `start`
 
-**Question & purpose:** How can a service recommend anything useful to a brand-new user or a newly uploaded item with zero clicks?
+**Question & purpose:** How can a service suggest anything useful to a new user or a new item with zero clicks?
 
-**Plain answer:** With zero clicks, a plain history table is completely blank. Borrowing clues from item descriptions or from what the person liked in a related area gives a sensible starting point right away.
+**Plain answer:** With zero clicks, the usual click history is empty. The service borrows clues from item descriptions or from what the person liked in another area. That gives a sensible start right away.
 
-**Answer-changing condition:** Borrowing clues only works when tastes actually carry over between areas. If two areas have unrelated tastes, borrowing can steer new users the wrong way.
+**Answer-changing condition:** Borrowing clues helps only when tastes carry over between areas. If two areas have unrelated tastes, borrowing steers new users the wrong way.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A librarian recommending a mystery podcast to a first-time podcast listener because they know she borrows detective novels every week.
+**Where you see it:** A person signs up for a music app and picks a few favorite artists. The first playlist uses those picks and song details. Without them, the app has no history for this person.
 
-**What the analogy does not preserve:** A librarian asks permission and sees only one bridge, whereas automated cross-domain transfer can leak private signals across apps or amplify noise when domains barely overlap.
+**What this example does not show:** Automated transfer between apps moves private signals the person never chose to share across them. It also adds noise when the two areas barely overlap. Then the borrowed signal steers suggestions the wrong way.
 
 **Transfer puzzle:** A super-app transfers a user's ride-hailing destination history directly into its music recommender for new listeners and sees worse song skips. Why did transfer fail?
 

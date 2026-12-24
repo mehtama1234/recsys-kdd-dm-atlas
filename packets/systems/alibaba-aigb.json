@@ -15,7 +15,7 @@
     "why_it_helps": "Planning the whole day's bidding trajectory jointly respects hard budget and ROI constraints across changing traffic waves instead of reacting greedily to single auctions.",
     "why_that_matters": "Ad auto-bidding hits a boundary_constraint limit: advertisers face strict daily spend caps and ROI floors inside shifting auctions where greedy early bids starve afternoon opportunities.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "Mapping out your spending plan for an entire day-long auction before the doors open so you stay inside your cash envelope and save bids for the best lots.",
+    "simple_picture": "An advertiser on a shopping site sets a daily budget and a minimum return on ad spend. Each ad slot is sold in an auction, and the system bids for the advertiser. Alibaba AIGB plans the bids for the whole day at once, learned from past auction records. This saves money for busy afternoon hours instead of spending it all on early auctions.",
     "disproof_test": "Deploy generative auto-bidders for multiple competing advertisers simultaneously in a live or multi-agent market; if clearing prices shift so single-agent offline gains shrink, equilibrium adaptation must be modeled."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "limits",
         "market"
       ],
-      "question_and_purpose": "How can an ad bidder plan an entire day's spend under strict budget and return limits?",
-      "layer_1_plain_answer": "Instead of guessing one bid at a time, generate a full-day pacing plan from past auction curves that fits inside the cash limit and return floor.",
-      "answer_changing_condition": "Whole-day planning works well when daily auction prices stay familiar. When many rival bidders upgrade at the same time, market prices shift and old curves stop matching."
+      "question_and_purpose": "How can an ad system plan a whole day of bids under strict budget and return limits?",
+      "layer_1_plain_answer": "It does not guess one bid at a time. It builds a plan for the full day from past auction records. The plan spreads spending across the day. It stays inside the budget and above the minimum return.",
+      "answer_changing_condition": "Whole-day planning holds when daily auction prices stay familiar. When many rival bidders change their methods at the same time, market prices shift. Then the old records stop matching."
     },
     "layer_2": {
-      "familiar_situation": "Planning a grocery budget for the whole week ahead so you do not run out of money by Wednesday.",
-      "what_analogy_does_not_preserve": "Grocery prices are fixed tags, whereas in ad auctions your own and rivals' bidding plans actively move the prices.",
+      "familiar_situation": "A small shop owner runs ads on a shopping site with a fixed daily budget. If the ads spend the whole budget by noon, the shop gets no ad slots in the evening. A plan for the whole day spreads the spending across the hours.",
+      "what_analogy_does_not_preserve": "In ad auctions, prices are not fixed. Your own bids and your rivals' bids push the prices up or down. A plan learned from past prices stops matching when rivals change how they bid.",
       "transfer": {
         "puzzle": "An ad platform validates a diffusion auto-bidder on logged historical auctions (+12% ROI) and rolls it out to all advertisers, where average ROI rises only +1.5%. Why?",
         "rubric": {

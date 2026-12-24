@@ -14,7 +14,7 @@
 1. **What changed:** Models align images, video, audio, text, and interaction signals into a shared representation space via contrastive or vision-language pre-training instead of relying on text titles or item IDs alone.
 2. **Why it helps:** Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.
 3. **Why that matters (`information`):** Text-only or ID-only pipelines hit an information limit: a photo or short video contains decisive taste signals that are never written down in a five-word title.
-4. **Simple picture:** Trying to buy a jacket from a five-word receipt line ('blue coat size M') hides the fabric, cut, and color shade that you see in one glance at a photo.
+4. **Where you see it:** A clothing site gets a new jacket listing with a short title such as 'blue coat'. The system also reads the product photo. It picks up the cut, fabric look and exact shade that the title leaves out. Photos, text and past clicks are turned into lists of numbers in one shared space. The new jacket can then be shown to shoppers who liked jackets of that style, before anyone has clicked on it.
 5. **Disproof test:** Test multimodal features against text-plus-ID baselines on items whose visual packaging carries little preference signal (e.g., standardized industrial parts or pure code snippets); if visual encoders add serving cost without lifting recall, multimodal fusion is unnecessary there.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why is reading an item's title not enough to know whether someone will like it?
 
-**Plain answer:** Short titles leave out visual style, color, and mood clues that people notice right away. Putting photos, sound, and words onto one shared map lets the system match what people actually see.
+**Plain answer:** Short titles leave out style, color and mood clues that people notice in a photo right away. The system turns photos, sound and words into numbers in one shared space. It can then match items by what people actually see and hear.
 
-**Answer-changing condition:** This helps when look or sound drives the choice, such as clothes, videos, or music. For plain technical parts defined by exact specs, photos add cost without useful clues.
+**Answer-changing condition:** This helps when look or sound drives the choice, as with clothes, videos or music. For plain technical parts defined by exact specs, photos add cost without useful clues.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Picking a restaurant dish from photos on a menu rather than a vague three-word dish name you have never heard before.
+**Where you see it:** You search a shopping app for a summer dress. The results match the look of items you tapped before, not just the words you typed. A new item with no clicks yet still shows up because its photo matches styles you liked.
 
-**What the analogy does not preserve:** A menu photo shows one dish at a time to a human eye, whereas production multimodal systems must compress millions of images and videos into compact vectors and keep them updated as tastes shift.
+**What this example does not show:** A real system must turn millions of images and videos into short lists of numbers. It must also keep them updated as tastes shift. That storage and computing work is not visible when you look at one photo.
 
 **Transfer puzzle:** A home-decor marketplace has accurate product titles ('wooden chair') but poor recommendations for newly listed artisan furniture. How does cross-modal alignment help, and when would it fail?
 

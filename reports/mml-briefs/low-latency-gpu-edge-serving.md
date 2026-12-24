@@ -14,24 +14,24 @@
 1. **What changed:** Production stacks use GPU-fused kernels, hierarchical caching, eBPF/demand-aware network QoS, and on-device/edge execution instead of generic CPU-only request-response serving.
 2. **Why it helps:** Keeping hot weights and packet paths close to compute hardware eliminates serialization overhead and tail-latency stalls under bursty high-QPS traffic.
 3. **Why that matters (`waiting_or_movement`):** Interactive apps hit a waiting_or_movement limit: network round-trips, CPU-GPU memory copies, and queueing collisions at traffic peaks directly breach p99 latency budgets and degrade user experience.
-4. **Simple picture:** Placing the most-used tools right on the workbench instead of walking to a basement storage room for every screw keeps work flowing smoothly even during a rush.
+4. **Where you see it:** A video app must return recommendations within a strict time limit. During evening peaks, thousands of requests arrive at once. The app keeps the most-used model data in the memory of its graphics chips (GPUs), right next to where computing happens. It stores recent results for popular requests and runs some steps on the phone itself. Requests skip slow memory copies and long queues.
 5. **Disproof test:** Benchmark tail latency (p99/p99.9), throughput-per-watt, and tenant isolation under realistic bursty and adversarial traffic (not just steady average QPS); if caching stale results hurts freshness or priority controls starve lower-priority tenants, the serving trade-off is misconfigured.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `wait`, `rush`, `close`, `fast`, `copy`, `peak`
 
-**Question & purpose:** Why does a model that runs fast in a notebook still time out when thousands of users hit it at once?
+**Question & purpose:** Why does a model that runs fast on a laptop still time out when thousands of users hit it at once?
 
-**Plain answer:** In live traffic, copying data back and forth and waiting in crowded queues during traffic peaks eats up the time budget. Keeping hot work close to the hardware and separating fast paths from slow control loops keeps replies fast under rush loads.
+**Plain answer:** In live traffic, data gets copied back and forth and requests wait in crowded queues at peak times. That eats the time budget. Keeping busy work close to the hardware and splitting fast paths from slow ones keeps replies quick during a rush.
 
-**Answer-changing condition:** Custom hardware paths and caching pay off under heavy rush traffic and strict millisecond targets. Under light traffic, simple standard servers are easier to maintain and debug.
+**Answer-changing condition:** Custom hardware paths and stored results pay off under heavy rush traffic and strict millisecond targets. Under light traffic, simple standard servers are easier to run and fix.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A cafe pre-brewing popular drip coffee during the 8 a.m. rush while making custom espresso drinks to order.
+**Where you see it:** At 8 a.m., many people open a news app at the same moment. Pages still load quickly. Popular results are computed ahead of time, while personal ones are built for each request.
 
-**What the analogy does not preserve:** Pre-brewed coffee stays fresh for half an hour, whereas cached recommendation scores can go stale in seconds when a user just clicked or bought the item.
+**What this example does not show:** Stored results go stale fast. A score computed seconds ago is already wrong if the user just clicked or bought the item.
 
 **Transfer puzzle:** A serving team caches personalized homepage rankings for 30 minutes to cut GPU costs by 60%, and p99 latency looks great — but users complain they keep seeing items they already bought ten minutes ago. What is the tension?
 

@@ -14,7 +14,7 @@
 1. **What changed:** Rankers jointly optimize multiple signals (clicks, dwell time, completion, satisfaction, diversity, freshness) across a whole page/slate rather than greedily picking the top-K single-item click probabilities.
 2. **Why it helps:** Optimizing the whole slate balances competing goals and prevents ten near-identical clickbait items from crowding out discovery, novelty, and long-term return.
 3. **Why that matters (`incentive_or_proxy_gap`):** Single-metric ranking hits an incentive_or_proxy_gap limit: short-term click probability is a noisy proxy for true satisfaction, so greedily maximizing it degrades diversity and long-term user retention.
-4. **Simple picture:** A great DJ does not play your single favorite song ten times in a row; they sequence familiar hits, fresh tracks, and different tempos across the whole set.
+4. **Where you see it:** A video app fills a home page with about ten slots. If it picks each slot by click chance alone, it shows near-identical clickbait videos. Instead it scores the whole page together. It weighs clicks, watch time, finished views, variety and freshness. The page ends up with a mix that keeps people coming back.
 5. **Disproof test:** Track 14-day voluntary return and satisfaction alongside immediate clicks when tuning multi-objective weights; if a diversity boost lowers clicks without lifting return or satisfaction, the proxy weights are mis-specified.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why shouldn't a feed just show the ten items you are most likely to click right now?
 
-**Plain answer:** Picking ten items by click chance alone fills your screen with repeats and clickbait. Scoring the whole page at once balances clicks, variety, and fresh picks so you actually want to return.
+**Plain answer:** Picking each item by click chance alone fills the page with repeats and clickbait. Scoring the whole page at once lets the app balance clicks, variety and fresh picks. People then find something new and want to return.
 
-**Answer-changing condition:** Whole-page balancing helps when items compete for the same screen and repeat choices bore people. If you only need one exact answer, variety just gets in the way.
+**Answer-changing condition:** Whole-page balance helps when items compete for the same screen and repeats bore people. If you only need one exact answer, variety just gets in the way.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Packing a balanced lunchbox with a main dish, fruit, and water instead of five identical chocolate bars, even if chocolate wins every one-on-one vote.
+**Where you see it:** You open a video app and the home page shows a mix. There is a video from a topic you follow, one from a new creator, and something recent. The app did not just stack the ten things you were most likely to tap.
 
-**What the analogy does not preserve:** Nutrition rules are known in advance, whereas apps must guess how to weight clicks, watch time, and diversity without directly observing true user happiness.
+**What this example does not show:** The app cannot directly see whether people are truly happy. It must guess how much weight to give clicks, watch time and variety. Nobody knows the right weights in advance.
 
 **Transfer puzzle:** A news app optimizes only click-through rate and sees clicks rise 8% in week 1, while 30-day active readers drop 4%. Why did that happen, and how does slate ranking address it?
 

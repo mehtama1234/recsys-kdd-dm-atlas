@@ -15,7 +15,7 @@
     "why_it_helps": "Dividing by the probability that the old system showed an item corrects for exposure skew so rarely shown items are not unfairly penalized in offline replay.",
     "why_that_matters": "Logged interaction data hits a sample_support limit: you only observe clicks on items the old policy actually chose to display, leaving near-zero support for actions the old policy rarely took.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "If a store only ever put apples at eye level and hid pears in the basement, raw sales counts make apples look 50x more popular unless you adjust for how rarely anyone saw a pear.",
+    "simple_picture": "A streaming service wants to test a new recommender on last month's logs. The old system showed some items often and kept others almost hidden. For example, raw counts can make a heavily shown item look 50 times more popular than a rarely shown one. So each logged click is divided by the chance the old system showed that item. Rarely shown items get extra weight, and the comparison becomes fair.",
     "disproof_test": "Check effective sample size and propensity overlap when evaluating a radically new policy; if logging propensities are near zero for the new policy's top picks, IPS weights explode and doubly robust estimates collapse back to the biased reward model."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "old"
       ],
       "question_and_purpose": "Why can't you judge a new recommender fairly just by replaying last month's click logs?",
-      "layer_1_plain_answer": "Last month's logs only show what happened to items the old system chose to display. Giving extra weight to rarely shown items corrects that tilt so the new system is judged more fairly.",
-      "answer_changing_condition": "Reweighting only works when the old system showed the new system's choices at least occasionally. If an item was almost never shown before, no math can invent what users would have done."
+      "layer_1_plain_answer": "Last month's logs only show how people reacted to items the old system chose to show. Items it kept hidden have few clicks simply because few people saw them. Giving extra weight to rarely shown items corrects that tilt. The new system is then judged more fairly.",
+      "answer_changing_condition": "Reweighting only works when the old system showed the new system's picks at least now and then. If an item was almost never shown, no math can invent what people would have done."
     },
     "layer_2": {
-      "familiar_situation": "Adjusting a street survey's results because 90% of people polled happened to walk past a gym, so gym-goers are over-represented.",
-      "what_analogy_does_not_preserve": "A street survey covers a handful of groups, whereas recommender slates have millions of item combinations where most new slates have practically zero prior logging probability.",
+      "familiar_situation": "A shopping app's logs show that 90% of views went to items on the first screen. A new design that promotes other items looks bad in those logs. The team adjusts the counts so items people rarely saw are not judged unfairly.",
+      "what_analogy_does_not_preserve": "Real pages combine many items, so there are millions of possible pages. Most new pages were almost never shown before. For those pages the logs hold almost no evidence, and reweighting cannot fill the gap.",
       "transfer": {
         "puzzle": "A team tests a brand-new exploration recommender offline using IPS on logs from a deterministic greedy ranker that never randomized its top-5 slots. Why do the IPS estimates blow up or fail?",
         "rubric": {

@@ -14,7 +14,7 @@
 1. **What changed:** Agents plan multi-step workflows and call external deterministic tools (SQL engines, Python, search APIs, browsers) rather than trying to compute exact answers purely inside text generation.
 2. **Why it helps:** Delegating arithmetic, database joins, and live lookups to exact tools prevents silent calculation errors and lets the model inspect real intermediate outputs before deciding the next step.
 3. **Why that matters (`boundary_constraint`):** Pure text prediction hits a boundary_constraint limit: exact database aggregation, live web state, and deterministic code execution cannot be reliably simulated inside fixed-precision next-token weights.
-4. **Simple picture:** An analyst does not multiply 50,000 sales rows in their head; they write a spreadsheet formula, check the total, and then explain what it means.
+4. **Where you see it:** An analyst asks an AI agent for total sales by region across 50,000 sales rows. The agent writes a SQL query and runs it on the database. It reads the result and checks that the totals add up. Then it plans the next step, such as a chart, and explains the numbers. No arithmetic happens inside the model's own text.
 5. **Disproof test:** Run an analytical agent on multi-table benchmarks (like FDABench) with strict execution checks and noisy schemas; if tool-call errors compound across steps so a single-pass SQL template beats the agent, open-ended agent planning is brittle there.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why should a language helper run real calculators and database queries instead of guessing numbers from memory?
 
-**Plain answer:** Doing exact math or scanning huge tables in your head leads to quiet mistakes. Handing exact steps to real tools and checking each result keeps numbers right while the helper plans what to do next.
+**Plain answer:** Language models make quiet mistakes when they do exact math or scan huge tables in their own text. The helper hands exact steps to real tools and checks each result. Then it plans what to do next.
 
-**Answer-changing condition:** Tool use helps when answers depend on exact math or live tables. If a tool fails or schemas are messy, chained steps can snowball into wrong conclusions unless checked.
+**Answer-changing condition:** Tool use helps when answers depend on exact math or live tables. If a tool fails or table layouts are messy, errors pile up across steps unless each result is checked.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A carpenter measuring wood with a tape measure and cutting with a saw instead of eyeballing every length.
+**Where you see it:** You ask a chat assistant to add up a long list of expenses. It writes and runs a short program instead of adding in its reply. You see the code and the exact total.
 
-**What the analogy does not preserve:** A carpenter immediately notices if the saw slips, whereas an automated agent can misread a silent empty SQL result as 'zero sales' and write a confident report around it.
+**What this example does not show:** An agent does not notice every tool failure. It can read an empty query result as 'zero sales'. It then writes a confident report around a wrong number.
 
 **Transfer puzzle:** A financial data agent queries a database for Q3 revenue, gets an empty table because the column was renamed, and reports '$0 revenue' to executives. Where did the design fail?
 

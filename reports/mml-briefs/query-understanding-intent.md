@@ -14,7 +14,7 @@
 1. **What changed:** Search pipelines rewrite, expand, and classify raw user queries (using query logs and language models) before hitting the index instead of passing noisy literal strings straight to retrieval.
 2. **Why it helps:** Resolving abbreviations, typos, synonyms, and implicit intent bridges the vocabulary gap between how users type and how documents are written.
 3. **Why that matters (`information`):** Raw user queries hit an information limit: people type 2–4 terse, misspelled, or ambiguous words that omit the exact terms used in the best documents.
-4. **Simple picture:** A helpful librarian translates your scribbled note 'fix leaky sink u-pipe' into 'P-trap plumbing repair' before checking the catalog.
+4. **Where you see it:** A user types 'fix leaky sink u-pipe' into a hardware store's search box. Before looking up products, the search engine rewrites the query. It fixes typos, expands short forms and adds the trade term 'P-trap plumbing repair'. Product pages written with 'P-trap' now show up. Without the rewrite, the user's words and the page's words would not overlap.
 5. **Disproof test:** Evaluate query rewriting on strict Boolean or rare-entity queries; if aggressive LLM rewriting drifts away from the user's literal constraint (topic drift), precision drops below literal matching.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why do search engines rewrite your query behind the scenes before looking up pages?
 
-**Plain answer:** People type short, messy phrases that rarely match the exact words inside helpful pages. Rewriting the phrase to capture your real intent bridges that gap before the lookup starts.
+**Plain answer:** People type short, messy phrases that rarely match the exact words in helpful pages. The engine rewrites the phrase to capture your real intent. This bridges the gap between your words and the page's words before the lookup starts.
 
-**Answer-changing condition:** Rewriting helps when your phrasing is messy or vague. If you typed an exact name or error code, rewriting can drift off target and hide the exact match.
+**Answer-changing condition:** Rewriting helps when your phrasing is messy or vague. If you typed an exact name or error code, a rewrite can drift off target and hide the exact match.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Typing 'movie with talking raccoon space' and having a friend immediately know you mean 'Guardians of the Galaxy'.
+**Where you see it:** You type 'movie with talking raccoon space' into a search engine. The top result is 'Guardians of the Galaxy', even though you never typed the title. The engine worked out what you meant before it looked up pages.
 
-**What the analogy does not preserve:** A friend knows when to take you literally, whereas an automated rewriter can hallucinate extra constraints or alter a specific product model number.
+**What this example does not show:** An automated rewriter does not always know when to take you literally. It can add conditions you never asked for. It can also change a specific product model number into a different one.
 
 **Transfer puzzle:** A developer searches an internal docs engine for 'error 0x8004', and the new LLM query expander rewrites it to 'general Windows startup failure', burying the exact error page. What failed?
 

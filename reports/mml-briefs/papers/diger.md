@@ -14,24 +14,24 @@
 1. **What changed:** DIGER connects semantic indexing directly to recommendation training using hard-sampled forward codes with soft Gumbel-updated codebooks and decaying exploration noise (SDUD / FrqUD) instead of frozen two-stage codebooks.
 2. **Why it helps:** End-to-end differentiable updates align item codes with actual collaborative recommendation signals while controlled exploration prevents naive straight-through codebook collapse.
 3. **Why that matters (`information`):** Two-stage discrete indexing hits an information limit: freezing item codes before recommendation training locks in content clusters that ignore collaborative taste signals, while naive discrete updates collapse onto a few overused codes.
-4. **Simple picture:** Letting a bookstore adjust its shelf labels gradually as it watches which books readers actually buy together, while nudging overcrowded shelves so every section stays useful.
+4. **Where you see it:** A shopping or video app gives each item a short code made of a few parts. The recommender predicts the next item by writing out its code. In the older approach, the codes are fixed from item descriptions before the recommender trains. DIGER keeps updating the codes during recommender training, using what users actually pick together. It adds small random noise that fades over time, so items do not pile onto a few overused codes.
 5. **Disproof test:** Test DIGER beyond its three leave-one-out benchmarks and small T5-style generator under chronological splits and full-scale catalogs; if gains narrow on larger catalogs or chronological splits, evidence remains bounded to the tested regime.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `labels`, `learn`, `crowd`, `nudge`, `fit`, `test`
 
-**Question & purpose:** Why can freezing item codes before training a recommender limit how well recommendations fit real users?
+**Question & purpose:** Why does fixing item labels before training a recommender limit how well it fits real users?
 
-**Plain answer:** Frozen codes only group items by surface descriptions, missing which items people actually enjoy together. Letting the codes adjust gently during training — with small nudges to stop crowding — lines up the labels with real behavior.
+**Plain answer:** Fixed labels group items only by their descriptions. They miss which items people actually enjoy together. Letting the labels learn during training lines them up with real behavior. A small nudge keeps too many items from crowding onto the same label.
 
-**Answer-changing condition:** Joint code learning beat the frozen reference on three small test collections, but has not yet been proven on massive live catalogs over time.
+**Answer-changing condition:** Joint label learning beat the fixed version on three small test collections. It has not yet been shown on huge live catalogs over time.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Re-sorting a kitchen pantry after cooking for a month so spices you always grab together sit on the same shelf, instead of leaving them strictly alphabetical.
+**Where you see it:** On a video app, two clips with different titles are often watched by the same people. A code built only from titles puts them far apart. When the codes are updated from viewing behavior, those clips get similar codes. The app then suggests one after you watch the other.
 
-**What the analogy does not preserve:** Alphabetical shelves never collapse into one empty drawer, whereas differentiable discrete codebooks easily collapse onto a few popular codes unless stabilized with Gumbel exploration.
+**What this example does not show:** When codes are updated during training, many items tend to collapse onto a few popular codes. The other codes then go unused. DIGER needs Gumbel-based exploration noise to keep the codes spread out and stable.
 
 **Transfer puzzle:** A team connects a discrete item codebook end-to-end to their recommender using naive straight-through gradients and sees 80% of items collapse onto 5 codes. What mechanism does DIGER add?
 

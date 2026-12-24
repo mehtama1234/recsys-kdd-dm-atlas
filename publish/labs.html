@@ -35,19 +35,19 @@
       <!-- LAB 1: INFORMATION -->
       <section class="card" id="lab-information">
         <div class="badge-row">
-          <span class="badge scaling">1. information</span>
-          <a class="badge" href="pillars/recommender-systems-personalization.html#generative-recommendation-semantic-ids">Semantic IDs Guide →</a>
+          <span class="badge scaling">Limit 1: missing information</span>
+          <a class="badge" href="pillars/recommender-systems-personalization.html#generative-recommendation-semantic-ids">Guide: item codes →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Shelf Codes vs. Random IDs (and Codebook Drift)</h3>
-        <div class="meta">See why shared prefix codes beat random IDs on brand-new items — and how stale codebooks decay when items churn fast.</div>
+        <h3 style="margin:0.2rem 0;">Item codes that share a start, or random item numbers</h3>
+        <div class="meta">A new item gets a code. Similar items get codes that start the same way. The system can then guess who will like a new item. A random number gives it nothing to go on. The code list goes out of date when many new items arrive between updates.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>New items arriving daily: <strong id="l1-churn-v">12%</strong>
+          <label>Share of items that are new each day: <strong id="l1-churn-v">12%</strong>
             <input id="l1-churn" type="range" min="1" max="35" value="12" style="width:100%;">
           </label>
-          <label>Days between codebook refreshes: <strong id="l1-ref-v">14 days</strong>
+          <label>Days between updates of the code list: <strong id="l1-ref-v">14 days</strong>
             <input id="l1-ref" type="range" min="1" max="30" value="14" style="width:100%;">
           </label>
-          <label>How well item traits predict taste: <strong id="l1-trait-v">75%</strong>
+          <label>How well an item's description predicts who likes it: <strong id="l1-trait-v">75%</strong>
             <input id="l1-trait" type="range" min="20" max="95" value="75" style="width:100%;">
           </label>
         </div>
@@ -59,19 +59,19 @@
       <!-- LAB 2: FEEDBACK OR DELAY -->
       <section class="card" id="lab-feedback">
         <div class="badge-row">
-          <span class="badge scaling">2. feedback_or_delay</span>
-          <a class="badge" href="pillars/systems-scaling-production-infra.html#continuous-training-freshness-feedback">Continuous Training Guide →</a>
+          <span class="badge scaling">Limit 2: feedback or delay</span>
+          <a class="badge" href="pillars/systems-scaling-production-infra.html#continuous-training-freshness-feedback">Guide: daily retraining →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Daily Retraining Undoing a Variety Boost</h3>
-        <div class="meta">Reproduces the YouTube Music finding: a serving-time variety boost looks great on Day 2, then fades as daily updates adapt around it.</div>
+        <h3 style="margin:0.2rem 0;">Daily retraining undoes a push for variety</h3>
+        <div class="meta">This repeats a YouTube Music finding. The app shows more varied songs, and on day 2 the share of varied plays goes up. The model retrains every day on what people played. Each day it learns around the push, and the gain shrinks.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>Serving variety boost: <strong id="l2-boost-v">30%</strong>
+          <label>Extra variety added when songs are shown: <strong id="l2-boost-v">30%</strong>
             <input id="l2-boost" type="range" min="5" max="60" value="30" style="width:100%;">
           </label>
-          <label>Daily retraining adaptation speed: <strong id="l2-speed-v">0.18</strong>
+          <label>How fast the daily retraining undoes it: <strong id="l2-speed-v">0.18</strong>
             <input id="l2-speed" type="range" min="2" max="40" value="18" style="width:100%;">
           </label>
-          <label>User preference for familiar hits: <strong id="l2-fam-v">70%</strong>
+          <label>How much listeners prefer songs they know: <strong id="l2-fam-v">70%</strong>
             <input id="l2-fam" type="range" min="20" max="95" value="70" style="width:100%;">
           </label>
         </div>
@@ -83,19 +83,19 @@
       <!-- LAB 3: BOUNDARY CONSTRAINT -->
       <section class="card" id="lab-boundary">
         <div class="badge-row">
-          <span class="badge scaling">3. boundary_constraint</span>
-          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#two-sided-marketplaces-creator-economics">Marketplace Guide →</a>
+          <span class="badge scaling">Limit 3: a fixed constraint</span>
+          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#two-sided-marketplaces-creator-economics">Guide: two-sided marketplaces →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Shared-Courier Delivery Test: User A/B vs. Switchback</h3>
-        <div class="meta">Leave True Demand Lift at 0% and watch a user-level A/B test still report a fake win by stealing couriers from control users.</div>
+        <h3 style="margin:0.2rem 0;">A delivery test with shared couriers: split by user, or by time</h3>
+        <div class="meta">Leave the real rise in orders at 0%. The test that splits users into two groups still reports a win. It does so because the test group takes couriers away from the other group. The test that switches the whole city between versions by time does not.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>Courier supply tightness: <strong id="l3-tight-v">80%</strong>
+          <label>How short of couriers the city is: <strong id="l3-tight-v">80%</strong>
             <input id="l3-tight" type="range" min="10" max="98" value="80" style="width:100%;">
           </label>
-          <label>Treatment courier priority edge: <strong id="l3-edge-v">25%</strong>
+          <label>How much sooner the test group gets a courier: <strong id="l3-edge-v">25%</strong>
             <input id="l3-edge" type="range" min="0" max="50" value="25" style="width:100%;">
           </label>
-          <label>True market-wide demand lift: <strong id="l3-true-v">0%</strong>
+          <label>Real rise in orders across the whole city: <strong id="l3-true-v">0%</strong>
             <input id="l3-true" type="range" min="0" max="15" value="0" style="width:100%;">
           </label>
         </div>
@@ -106,22 +106,22 @@
       <!-- LAB 4: SAMPLE SUPPORT -->
       <section class="card" id="lab-sample">
         <div class="badge-row">
-          <span class="badge scaling">4. sample_support</span>
-          <a class="badge" href="mml.html">Judge Reporting Guide →</a>
+          <span class="badge scaling">Limit 4: too few examples</span>
+          <a class="badge" href="mml.html">Guide: the guides page →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Automated Judge Calibration (Rogan–Gladen)</h3>
-        <div class="meta">See how raw LLM-judge pass rates mislead and how error bars explode when the human check set <code>m</code> is tiny or the judge is noisy.</div>
+        <h3 style="margin:0.2rem 0;">Correcting an automatic grader (the Rogan–Gladen formula)</h3>
+        <div class="meta">An AI model grades answers as pass or fail. Its raw pass rate is wrong when it makes mistakes. People check a sample of answers by hand to measure those mistakes. The Rogan–Gladen formula uses that sample to correct the rate. With few hand checks, or a grader that errs often, the range of possible true rates gets very wide.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>Raw automated judge pass rate (p̂): <strong id="l4-p-v">80%</strong>
+          <label>Pass rate the grader reports (p̂): <strong id="l4-p-v">80%</strong>
             <input id="l4-p" type="range" min="20" max="95" value="80" style="width:100%;">
           </label>
-          <label>Judge sensitivity q₁ (catches true passes): <strong id="l4-q1-v">85%</strong>
+          <label>Share of truly good answers the grader passes (q₁): <strong id="l4-q1-v">85%</strong>
             <input id="l4-q1" type="range" min="55" max="98" value="85" style="width:100%;">
           </label>
-          <label>Judge specificity q₀ (catches true fails): <strong id="l4-q0-v">72%</strong>
+          <label>Share of truly bad answers the grader fails (q₀): <strong id="l4-q0-v">72%</strong>
             <input id="l4-q0" type="range" min="55" max="98" value="72" style="width:100%;">
           </label>
-          <label>Human check sample size (m): <strong id="l4-m-v">150</strong>
+          <label>Answers people check by hand (m): <strong id="l4-m-v">150</strong>
             <input id="l4-m" type="range" min="30" max="1000" step="10" value="150" style="width:100%;">
           </label>
         </div>
@@ -131,16 +131,16 @@
       <!-- LAB 5: WAITING OR MOVEMENT -->
       <section class="card" id="lab-waiting">
         <div class="badge-row">
-          <span class="badge scaling">5. waiting_or_movement</span>
-          <a class="badge" href="pillars/retrieval-search-ranking.html#multi-stage-cascade-ranking">Cascade Funnel Guide →</a>
+          <span class="badge scaling">Limit 5: waiting or movement</span>
+          <a class="badge" href="pillars/retrieval-search-ranking.html#multi-stage-cascade-ranking">Guide: ranking in stages →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Multi-Stage Funnel Alignment</h3>
-        <div class="meta">When an early click filter disagrees with the final watch-time picker, it drops the best videos before the final picker runs.</div>
+        <h3 style="margin:0.2rem 0;">When the first filter and the final pick want different things</h3>
+        <div class="meta">A video app first cuts 10,000 videos to a short list, ranked by likely clicks. A second step then picks by likely watch time. When clicks and watch time disagree, the first step throws away the best videos. The second step never sees them.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>Pre-filter shortlist kept (out of 10,000): <strong id="l5-k-v">200</strong>
+          <label>Videos kept on the short list (out of 10,000): <strong id="l5-k-v">200</strong>
             <input id="l5-k" type="range" min="20" max="1000" step="20" value="200" style="width:100%;">
           </label>
-          <label>Alignment between early filter &amp; final goal: <strong id="l5-align-v">45%</strong>
+          <label>How often the first filter and the final goal agree: <strong id="l5-align-v">45%</strong>
             <input id="l5-align" type="range" min="10" max="98" value="45" style="width:100%;">
           </label>
         </div>
@@ -151,19 +151,19 @@
       <!-- LAB 6: INCENTIVE OR PROXY GAP -->
       <section class="card" id="lab-proxy">
         <div class="badge-row">
-          <span class="badge scaling">6. incentive_or_proxy_gap</span>
-          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#causal-discovery-uplift">Uplift Targeting Guide →</a>
+          <span class="badge scaling">Limit 6: a gap between the measure and the goal</span>
+          <a class="badge" href="pillars/causal-auctions-ads-marketplaces.html#causal-discovery-uplift">Guide: who a coupon changes →</a>
         </div>
-        <h3 style="margin:0.2rem 0;">Coupons: Likely Buyers vs. Mind-Changers (Uplift)</h3>
-        <div class="meta">Giving coupons to likely buyers looks like a high conversion rate, yet wastes margin on people who would have bought anyway.</div>
+        <h3 style="margin:0.2rem 0;">Coupons: people who would buy anyway, or people a coupon changes</h3>
+        <div class="meta">A shop sends coupons to the people most likely to buy. Many of them use the coupon, so the numbers look good. But many would have bought at full price. The shop gives away money on each of those orders.</div>
         <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
-          <label>Share of "sure-thing" buyers in top clickers: <strong id="l6-sure-v">70%</strong>
+          <label>Share of the people sent coupons who would buy anyway: <strong id="l6-sure-v">70%</strong>
             <input id="l6-sure" type="range" min="20" max="90" value="70" style="width:100%;">
           </label>
-          <label>Coupon discount per order ($): <strong id="l6-disc-v">$10</strong>
+          <label>Coupon value per order ($): <strong id="l6-disc-v">$10</strong>
             <input id="l6-disc" type="range" min="2" max="25" value="10" style="width:100%;">
           </label>
-          <label>Margin per full-price order ($): <strong id="l6-marg-v">$30</strong>
+          <label>Profit on a full-price order ($): <strong id="l6-marg-v">$30</strong>
             <input id="l6-marg" type="range" min="15" max="60" value="30" style="width:100%;">
           </label>
         </div>

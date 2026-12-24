@@ -15,7 +15,7 @@
     "why_it_helps": "Keeping live cross features (location, store ETA, inventory) inside a sequence encoder prevents local-commerce ranking from losing critical real-time context while sharing user computation across candidates.",
     "why_that_matters": "Local-commerce ranking hits an information limit: pure sequence-only generative models drop real-time physical cross features (distance, kitchen busyness, price) that decide whether a diner actually orders.",
     "fundamental_limit": "information",
-    "simple_picture": "Remembering a diner's favorite noodle shops is useless if you ignore that one shop is 20 miles away or closed right now; checking both history and live facts together gets the order right.",
+    "simple_picture": "A diner opens Meituan to order food. MTGR reads the diner's past orders and keeps live facts for each store, such as distance, delivery time, price, and stock. A favorite noodle shop that is 20 miles away or closed right now drops down. The model also computes the diner's history once and shares it across all candidate stores, which saves serving time.",
     "disproof_test": "Measure serving memory and latency alongside CTR/CVR as cross-feature token count grows; if added sequence length busts QPS latency budgets without incremental conversion lift over a compact cross-feature ranker, hybridization is too costly."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "cost",
         "fit"
       ],
-      "question_and_purpose": "Why couldn't a local food-and-services app just drop its real-time cross features when adopting a history reader?",
-      "layer_1_plain_answer": "In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the ordered history reader while sharing user work across candidates preserves accuracy at high speed.",
-      "answer_changing_condition": "Mixing live facts with long history pays off when physical context drives choices. Adding too many live items stretches list length and serving memory, so budgets stay tight."
+      "question_and_purpose": "Why couldn't a local food-and-services app drop its live store facts when it switched to a model built on past history?",
+      "layer_1_plain_answer": "In local services, live facts such as distance, price, and open hours matter as much as past tastes. MTGR keeps those live facts next to the diner's history. It also shares one diner's work across all candidate stores. This keeps choices fit to the moment while serving stays fast.",
+      "answer_changing_condition": "Mixing live facts with long history pays off when location and timing drive choices. Each added live fact makes the input longer and uses more serving memory. So the cost must stay inside tight limits."
     },
     "layer_2": {
-      "familiar_situation": "Picking lunch by combining what you usually crave with which nearby spots are open and have short lines right now.",
-      "what_analogy_does_not_preserve": "A person checks two nearby spots effortlessly, whereas a high-QPS ranking server must share user computation across hundreds of candidate stores per request to stay within millisecond limits.",
+      "familiar_situation": "You open a food-delivery app at lunchtime. It suggests places you often order from that are nearby, open, and fast right now. A favorite shop that is closed or far away does not appear at the top.",
+      "what_analogy_does_not_preserve": "A ranking server gets a very large number of requests each second. For each request it scores hundreds of candidate stores. It must share the diner's computation across those stores to finish within milliseconds.",
       "transfer": {
         "puzzle": "A delivery app replaces its feature-rich ranker with a pure user-history sequence model and sees conversion fall during rainy rush hours. Why?",
         "rubric": {

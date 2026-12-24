@@ -15,7 +15,7 @@
     "why_it_helps": "Linking scattered records of the same real-world entity stops downstream models from splitting one customer or product across fragmented histories and prevents garbage inputs from corrupting training.",
     "why_that_matters": "Raw enterprise and web data hits an information limit: when the same person, store, or product appears under five spellings with missing fields, downstream learners receive fractured, contradictory evidence.",
     "fundamental_limit": "information",
-    "simple_picture": "If a doctor keeps three separate folders for 'J. Smith', 'John Smith', and 'Johnny Smith', nobody sees the full allergy history until the folders are merged into one chart.",
+    "simple_picture": "A store's customer data comes from its website, its app, and its shops. One customer appears as 'J. Smith', 'John Smith', and 'Johnny Smith'. A matching system compares names, emails, and addresses. It merges records that belong to the same person and fills missing fields. The recommender then sees one full purchase history instead of three partial ones.",
     "disproof_test": "Measure downstream ranking or forecasting metrics before and after entity deduplication on a clean, single-ID dataset; if duplicate rates are near zero, extra resolution steps add latency and false-merge risk without lifting downstream quality."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "clean",
         "split"
       ],
-      "question_and_purpose": "Why do smart models fail when the same item or person is listed under slightly different names?",
-      "layer_1_plain_answer": "When one person is split across three messy records, each record looks incomplete and sends mixed signals. Checking and merging matching records first gives every later step one clean history.",
-      "answer_changing_condition": "This pays off whenever data comes from many messy feeds. If every record already shares one strict ID, merging adds risk of wrong matches for no gain."
+      "question_and_purpose": "Why do smart models fail when the same item or person appears under slightly different names?",
+      "layer_1_plain_answer": "When one person is split across three messy records, each record looks incomplete. The records also send mixed signals. Checking and merging matching records first gives every later step one clean history.",
+      "answer_changing_condition": "This pays off whenever data comes from many messy sources with gaps. If every record already shares one strict ID, merging adds the risk of wrong matches for no gain."
     },
     "layer_2": {
-      "familiar_situation": "Combining two phone contact lists so your friend's work number and home number live under one card instead of two half-empty entries.",
-      "what_analogy_does_not_preserve": "Merging two contact cards is easy to undo by hand, whereas an automated false merge across millions of customer records silently corrupts billing, fraud, and personalization.",
+      "familiar_situation": "A person merges two phone contact lists. Their friend's work number and home number end up on one card. Before, there were two half-empty entries for the same friend.",
+      "what_analogy_does_not_preserve": "One wrong merge on a phone is easy to undo by hand. An automated wrong merge across millions of customer records goes unnoticed. It corrupts billing, fraud checks, and personal suggestions.",
       "transfer": {
         "puzzle": "An e-commerce marketplace merges seller catalogs where the same headphones appear under 12 slightly different titles and missing brand fields. What breaks if they skip deduplication, and what is the risk of over-merging?",
         "rubric": {

@@ -14,24 +14,24 @@
 1. **What changed:** TCA4Rec injects collaborative teacher item probabilities at each title-token prefix into an LLM recommender using a mixed target vector and a negative log dot-product loss.
 2. **Why it helps:** Prefix-conditioned collaborative probabilities steer token generation toward items favored by user co-occurrence rather than relying purely on language priors.
 3. **Why that matters (`incentive_or_proxy_gap`):** Supervision design hits an incentive_or_proxy_gap limit: the printed loss `-log(sum w[v]*P[v])` is a negative log dot product rather than standard soft-label cross-entropy or KL distribution matching, which behaves differently when optimizing probability mass.
-4. **Simple picture:** Rewarding a quiz-taker for putting all their chips on whichever single option has the highest teacher weight is not the same as teaching them to match the teacher's full probability spread.
+4. **Where you see it:** A shopping app uses a language model to recommend items by writing an item's title word by word. A second, traditional recommender knows which items similar users chose together. TCA4Rec gives the language model that recommender's item chances at every step of the title. The training loss, the score training tries to lower, takes the log of a weighted sum of those chances. That rule rewards weight on a single top item, which differs from matching the full spread.
 5. **Disproof test:** Compare the printed `-log(sum w*P)` loss against true soft-label cross-entropy `-sum w*log(P)` on identical prefix targets; if probability calibration and diversity diverge sharply, the loss behaves as mode-seeking rather than distribution matching.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `score`, `rule`, `match`, `pick`, `blend`, `gap`
 
-**Question & purpose:** Why does a small difference in a training score formula change what a model actually learns from a teacher?
+**Question & purpose:** Why does a small change in a training score rule change what a model learns from a teacher?
 
-**Plain answer:** Adding up weighted chances inside a log rewards putting everything on one top pick, whereas matching the full spread teaches balanced chances across several good picks. Checking the exact score rule reveals what is really being learned.
+**Plain answer:** Taking the log of a blend of weighted chances rewards putting everything on one top pick. Matching the full spread instead teaches balanced chances across several good picks. Reading the exact score rule shows which of the two is being learned.
 
-**Answer-changing condition:** The exact formula matters whenever you claim a model matches a teacher's full distribution rather than just picking one sharp winner.
+**Answer-changing condition:** The exact rule matters whenever someone claims a model matches a teacher's full spread of chances. A gap appears if it only learns to pick one sharp winner.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Grading a weather forecaster only on whether their single top guess came true versus grading how well their full rain-chance spread matches reality.
+**Where you see it:** On a shopping app, you see item suggestions. Behind them, a language model writes item titles word by word. A second recommender, trained on what people chose together, steers each word toward items those people favor.
 
-**What the analogy does not preserve:** In token-level generation, the teacher's probabilities are re-normalized dynamically over only the items still compatible with the prefix typed so far.
+**What this example does not show:** The second recommender acts as the teacher. At each word, its chances are re-scaled over only the items whose titles still fit the words written so far. So the guidance changes at every step of the title.
 
 **Transfer puzzle:** A paper claims its loss matches a teacher's soft probability distribution, yet its equation maximizes `log(sum w_i * p_i)` instead of `sum w_i * log(p_i)`. What mathematical behavior did they actually optimize?
 

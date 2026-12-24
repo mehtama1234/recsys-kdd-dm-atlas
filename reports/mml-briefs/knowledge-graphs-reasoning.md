@@ -14,24 +14,24 @@
 1. **What changed:** Systems store facts as typed entity-relation triples and traverse multi-hop paths (often paired with language models) instead of relying solely on unstructured text memorization.
 2. **Why it helps:** Explicit links preserve exact multi-step chains across distant facts, letting the system verify how two entities connect rather than guessing from surface word co-occurrence.
 3. **Why that matters (`information`):** Unstructured text hits an information limit: rare facts separated across different documents lose their exact relational chain inside compressed model weights.
-4. **Simple picture:** Instead of trying to remember every family tie from scattered stories, you draw a family tree so anyone can trace who is whose cousin in three steps and check every link.
+4. **Where you see it:** A search engine stores facts as named links, such as 'brand - owned by - parent company'. A user asks which country a brand's parent company is based in. The system walks two links: brand to parent company, then parent company to country. Each step is a stored fact that can be checked. The system does not guess from words that happen to appear together in text.
 5. **Disproof test:** Test on queries where the needed relation is missing or mislabeled in the graph; if incomplete edges block valid answers more often than text retrieval misses them, graph structure alone is insufficient.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `facts`, `links`, `chain`, `tree`, `check`, `path`
 
-**Question & purpose:** How can a system answer a multi-step question accurately when the clues live in separate places?
+**Question & purpose:** How can a system answer a multi-step question accurately when the facts sit in separate places?
 
-**Plain answer:** Store key facts as named links in a web so the system can walk a clear path from clue to clue. Walking explicit links lets it check every step instead of guessing from memory.
+**Plain answer:** Store key facts as named links so the system can walk a clear path from one fact to the next. Walking explicit links lets it check every step in the chain. It does not need to guess from memory.
 
-**Answer-changing condition:** This works when the important links are actually recorded and kept current. If key links are missing or outdated, the path breaks before reaching the answer.
+**Answer-changing condition:** This works when the needed links are recorded and kept current. If key links are missing or outdated, the path breaks before it reaches the answer.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** An investigator pins suspects, dates, and phone calls on a wall with string so a three-step connection stands out clearly and can be checked link by link.
+**Where you see it:** A person asks a search engine a two-step question about a film's director. The answer box shows the director and the director's birthplace together. Each part comes from a stored link between facts.
 
-**What the analogy does not preserve:** A crime board is curated by hand for one case, while web-scale fact webs contain millions of noisy, conflicting, or incomplete links that must be pruned automatically.
+**What this example does not show:** Large fact collections are built automatically from many sources. They contain millions of noisy, conflicting, or missing links. The system has to prune bad links automatically, with no person checking each one.
 
 **Transfer puzzle:** A corporate compliance team must check whether any supplier is indirectly owned by a sanctioned parent company four layers up. Why does a plain document search struggle, and what breaks a linked-entity approach?
 

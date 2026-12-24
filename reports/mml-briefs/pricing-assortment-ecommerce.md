@@ -14,24 +14,24 @@
 1. **What changed:** E-commerce rankers model price elasticity, multi-step conversion funnels (click → cart → purchase → non-return), and fine-grained SKU assortment instead of optimizing raw product clicks.
 2. **Why it helps:** Distinguishing curiosity clicks from real purchase willingness and accounting for total price (including fees and shipping) aligns ranking with net completed transactions and customer satisfaction.
 3. **Why that matters (`incentive_or_proxy_gap`):** Retail ranking hits an incentive_or_proxy_gap limit: cheap-looking or clickbait listings draw high click rates but fail to convert or trigger high returns, diverging sharply from true purchase value.
-4. **Simple picture:** Putting a flashy $500 jacket in the store window draws lots of people inside to look, but stocking well-priced coats people actually buy and keep pays the rent.
+4. **Where you see it:** A clothing site sees that a flashy $500 jacket gets many clicks but few sales. Its ranking tracks each step: click, add to cart, purchase, and no return. It also counts the full price, including fees and shipping. Products that people buy and keep move up. Products that only draw curious clicks move down.
 5. **Disproof test:** Track post-purchase return rates, host/seller acceptance, and net bookings alongside click-through rate; if a ranker boosts clicks while net completed orders or trip quality drop, the funnel proxy is misaligned.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `click`, `buy`, `price`, `keep`, `window`, `fit`
 
-**Question & purpose:** Why do online stores get burned if they rank products solely by how many people click on them?
+**Question & purpose:** Why do online stores get hurt if they rank products only by how many people click on them?
 
-**Plain answer:** People click on flashy items out of curiosity without buying, or return items whose hidden fees or fit disappoint them. Ranking by real price fit and completed, kept orders aligns the shelf with what buyers actually want.
+**Plain answer:** People click flashy items out of curiosity without planning to buy. Others buy, then return items when hidden fees or poor fit disappoint them. Ranking by real price fit and orders people keep shows buyers what they actually want.
 
-**Answer-changing condition:** Full-funnel ranking matters when buying is rarer and costlier than clicking. If every click already represents a finished action, click rate is close enough.
+**Answer-changing condition:** Ranking on every step matters when buying is rarer and costlier than a click. If every click already is a finished action, click rate is close enough.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A home-rental host noticing that low headline prices with huge hidden cleaning fees get lots of views but almost zero completed bookings.
+**Where you see it:** You browse a home-rental site and see a low nightly price. At checkout a large cleaning fee appears, and you close the tab. Many guests do the same. These listings get lots of views but almost no completed bookings.
 
-**What the analogy does not preserve:** A host sees bookings directly within days, whereas in travel or durable goods (like Airbnb stays or furniture), true satisfaction feedback arrives weeks or months after checkout.
+**What this example does not show:** In travel and durable goods, such as Airbnb stays or furniture, true satisfaction feedback arrives weeks or months after checkout. The ranking must act long before it learns whether buyers were happy.
 
 **Transfer puzzle:** An e-commerce ranker adds a strong boost for high-click-rate items and sees clicks jump 14%, while completed purchases fall 3% and returns rise. What caused the split?
 

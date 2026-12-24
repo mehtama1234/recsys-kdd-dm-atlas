@@ -14,7 +14,7 @@
 1. **What changed:** Verification and social-integrity pipelines combine multi-step evidence retrieval, claim decomposition, and social-cascade network analysis instead of judging isolated posts from surface writing style alone.
 2. **Why it helps:** Checking atomic sub-claims against credible external evidence and spotting coordinated amplification networks catches plausible, fluent fabrications that style-only classifiers miss.
 3. **Why that matters (`information`):** Misinformation detection hits an information limit: modern synthetic or edited rumors look stylistically identical to real news, so veracity cannot be determined from text style alone without external evidence and provenance.
-4. **Simple picture:** A counterfeit $100 bill printed on crisp paper fools a quick glance; checking the watermark against official records and tracing who dumped 500 identical bills at once exposes the fake.
+4. **Where you see it:** A post claims a store is giving away $100 gift cards, and 500 identical copies appear within minutes. The writing looks polished and real. A checking system splits the post into single claims. It searches the store's official pages for proof. It also notices that brand-new accounts posted the copies at the same time. Both signals mark the post as fake.
 5. **Disproof test:** Test a fact-checker on newly emerging breaking events with conflicting early reports and adversarial paraphrases; if accuracy collapses outside static benchmark datasets (CHEF/HOVER), the verifier relies on dataset artifacts rather than grounded evidence.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why can't a detector spot fake news just by reading how a post is written?
 
-**Plain answer:** False claims can be written in calm, polished language that looks just like real reporting. Checking each claim against trusted sources and watching for coordinated fake crowds gives real proof instead of style guesses.
+**Plain answer:** False claims can be written in calm, polished language that reads the same as real reporting. Checking each claim against trusted sources gives real proof. Watching for coordinated fake crowds shows how a lie spreads.
 
-**Answer-changing condition:** Source checking works when reliable evidence exists to check against. During fast-breaking events before verified facts exist, automated labels can be wrong and need clear uncertainty notices.
+**Answer-changing condition:** Source checking works when reliable evidence exists. During fast-breaking events, verified facts do not exist yet. Automated labels then go wrong and need clear notes about uncertainty.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Checking a shocking viral screenshot by looking up the original official announcement and seeing whether five brand-new accounts posted the exact same wording at the same second.
+**Where you see it:** A person sees a shocking screenshot shared widely on social media. They look up the original official announcement. They also notice five brand-new accounts posted the exact same wording at the same second.
 
-**What the analogy does not preserve:** A human investigator understands sarcasm and shifting breaking news, whereas automated verifiers struggle when trusted sources themselves disagree or update over time.
+**What this example does not show:** Automated checkers struggle with sarcasm. They also struggle when trusted sources disagree or update their reports over time. Early in breaking news, no settled source exists to check against.
 
 **Transfer puzzle:** A social platform trains a rumor detector on 2023 clickbait headlines and deploys it in 2026 against fluent LLM-written health misinformation; detection recall plunges. Why?
 

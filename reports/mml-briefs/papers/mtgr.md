@@ -14,24 +14,24 @@
 1. **What changed:** MTGR is an encoder-based candidate ranker (predicting CTR/CTCVR) that aggregates multiple candidates per user request to share HSTU-style user-history computation while keeping domain cross features via group layer normalization and masked attention.
 2. **Why it helps:** Sharing heavy user-sequence encoding once across all candidates in a request cuts serving cost while preserving real-time cross features that pure sequence models drop.
 3. **Why that matters (`waiting_or_movement`):** Industrial ranking hits a waiting_or_movement limit: recomputing a deep user transformer separately for every candidate item is too slow, so user-level aggregation plus masked cross-feature attention is needed for real-time local-commerce serving.
-4. **Simple picture:** Reading a customer's thick order history once at the start of their visit, then quickly checking 50 nearby menu items against that single summary instead of re-reading the history 50 times.
+4. **Where you see it:** On a local food delivery app, a user opens the home screen. MTGR processes the user's long order history once for that request. It then scores 50 nearby candidate stores or dishes against that shared work, not 50 separate times. Each candidate keeps its own real-time cross features, which describe this user and this item together. A masking rule stops candidates from seeing each other while they are scored.
 5. **Disproof test:** Disable user-level candidate aggregation or drop cross features on local-commerce traffic; if latency spikes linearly with candidate count or conversion drops, both shared user compute and cross features are load-bearing.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `once`, `share`, `many`, `live`, `facts`, `fast`
 
-**Question & purpose:** How can a heavy history reader score dozens of candidate items without repeating the slow work?
+**Question & purpose:** How can a heavy history model score many candidate items without repeating the slow work?
 
-**Plain answer:** Read the user's long history once per visit and share that work across all candidate items in the request, while keeping each item's live facts attached. That keeps serving fast without dropping key local context.
+**Plain answer:** It reads the user's long history once per visit. It shares that work across all candidate items in the request. Each item keeps its own live facts attached, so serving stays fast without losing local context.
 
-**Answer-changing condition:** Sharing user work pays off when each request scores many candidates for the same person. Also note MTGR scores supplied candidates rather than writing open-ended text.
+**Answer-changing condition:** Sharing pays off when each request scores many candidates for the same person. MTGR scores candidates it is given; it does not write open-ended text.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A librarian reviewing your reading list once and then quickly comparing ten books on the cart against it, rather than re-reading your list ten separate times.
+**Where you see it:** You open a food delivery app and see nearby restaurants ranked for you. The app scores many restaurants in that one moment. It reads your past orders once and reuses that work for every restaurant. That reuse lets the list appear quickly.
 
-**What the analogy does not preserve:** MTGR uses careful attention masking so candidates cannot peek at each other during scoring while still attending to static history and dynamic recent events.
+**What this example does not show:** MTGR uses attention masking, a rule that limits which inputs each item looks at during scoring. Candidates cannot see each other. Each candidate still sees the user's stored history and recent real-time events.
 
 **Transfer puzzle:** An engineer describes MTGR as an autoregressive decoder that replaces candidate retrieval with open-ended text generation. What did they get wrong?
 

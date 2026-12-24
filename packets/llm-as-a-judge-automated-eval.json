@@ -15,7 +15,7 @@
     "why_it_helps": "Automated judges score thousands of open-ended answers or visual layouts quickly, expanding evaluation coverage where human labeling is too slow or expensive.",
     "why_that_matters": "Automated judging hits an incentive_or_proxy_gap limit: an LLM judge's preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "Hiring a fast grading assistant lets a teacher score 500 essays overnight, but if the assistant quietly gives extra points to long essays with fancy words, students learn to pad instead of write clearly.",
+    "simple_picture": "A search team changes its ranking and needs to grade the new results. Human raters cannot grade thousands of results each day. The team asks a language model to grade 500 answers overnight with a written scoring guide. People then check a sample of the same answers. If the model favors long answers or its own writing style, the sample shows the gap.",
     "disproof_test": "Audit the LLM judge on held-out human-labeled pairs testing length swaps, position flips, and self-family preference; if judge agreement drops sharply on adversarial or out-of-family answers, uncalibrated judge scores cannot stand in for human evaluation."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "check",
         "human"
       ],
-      "question_and_purpose": "When is it safe to let an automated judge grade search or recommendation quality instead of real people?",
-      "layer_1_plain_answer": "Automated judges grade thousands of outputs fast where human review is too slow. They are only safe when anchored to human checks that catch habits like favoring longer text or familiar style.",
-      "answer_changing_condition": "Automated judging works well for quick screening when human spot-checks keep it honest. When teams optimize straight against the judge's score with no human check, models learn to flatter the judge instead of helping people."
+      "question_and_purpose": "When is it safe to let an automated judge grade search or recommendation quality instead of people?",
+      "layer_1_plain_answer": "An automated judge grades thousands of outputs fast where human review is too slow. It is safe only when human checks anchor it. Those checks catch habits such as favoring longer text or familiar style.",
+      "answer_changing_condition": "Automated judging works for quick screening when human spot-checks keep it honest. When teams tune straight against the judge's score with no human check, models learn to please the judge instead of helping people."
     },
     "layer_2": {
-      "familiar_situation": "Using a spell-and-grammar checker to pre-screen drafts before a human editor checks whether the article is actually true and useful.",
-      "what_analogy_does_not_preserve": "A spell-checker follows explicit rules you can see, whereas an LLM judge carries hidden preferences (order bias, self-preference, length bias) that shift silently across tasks.",
+      "familiar_situation": "A person rates a chatbot answer with a thumbs-up or thumbs-down. Teams use such human ratings to check whether an automated grader agrees with people.",
+      "what_analogy_does_not_preserve": "An automated grader has hidden preferences that its written rules do not show. It favors answers shown first, longer answers, or text from its own model family. These preferences shift silently from task to task.",
       "transfer": {
         "puzzle": "A search team replaces human relevance raters with an LLM judge and trains its answer model directly to maximize the judge's score; judge scores soar 25% while live user satisfaction drops. Why?",
         "rubric": {

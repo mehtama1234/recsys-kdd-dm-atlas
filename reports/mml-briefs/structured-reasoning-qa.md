@@ -14,24 +14,24 @@
 1. **What changed:** Models decompose multi-step logic, math, and complex QA into explicit intermediate verification steps (chain-of-thought, programmatic checks, evidence filtering) rather than jumping directly to a final answer token.
 2. **Why it helps:** Allocating intermediate scratchpad steps breaks deep compositional problems into small verifiable sub-steps that fit within a single forward pass's computational depth.
 3. **Why that matters (`boundary_constraint`):** Direct one-step answering hits a boundary_constraint limit: a fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.
-4. **Simple picture:** Doing long division on scratch paper one step at a time works reliably, whereas trying to shout the six-digit quotient in one second produces random errors.
+4. **Where you see it:** A user asks a chat assistant a math word problem. The model writes out each step: what is known, each calculation, and a check of the result. Each step is small enough for one pass of the model. Some systems also run a short program to check the arithmetic. The final answer is built from those checked steps.
 5. **Disproof test:** Test whether the model's printed reasoning steps actually determine its final answer by perturbing an intermediate step; if the final answer stays unchanged despite a broken middle step, the explanation is post-hoc rationalization rather than genuine reasoning.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `steps`, `scratch`, `paper`, `check`, `small`, `jump`
 
-**Question & purpose:** Why does writing out middle steps help a system solve hard puzzles that it misses when forced to answer right away?
+**Question & purpose:** Why does writing out middle steps help a system solve hard puzzles it misses when made to answer at once?
 
-**Plain answer:** Jumping straight to a final answer packs too much work into one move. Writing out small middle steps on scratch paper lets each step stay simple and checkable.
+**Plain answer:** Jumping straight to a final answer packs too much work into one move. Writing small middle steps out first keeps each step simple. Each step can then be checked before the next one.
 
-**Answer-changing condition:** Middle steps only help if each step is actually checked and drives the final answer. Long, unchecked rambling can still end in a wrong guess.
+**Answer-changing condition:** Middle steps help only if each step is checked and actually drives the final answer. Long, unchecked rambling can still end in a wrong guess.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Balancing a household budget line by line on paper instead of eyeballing the bank total in your head.
+**Where you see it:** You ask a chat assistant how much you will pay on a loan. It shows its working line by line. You can follow each step and spot an error yourself.
 
-**What the analogy does not preserve:** A person writing on paper uses each line to compute the next, whereas a language model can occasionally write plausible-looking steps that do not actually cause its final answer.
+**What this example does not show:** The written steps do not always cause the final answer. A language model can write steps that look right but that its answer does not use. Checking the steps does not prove the answer came from them.
 
 **Transfer puzzle:** An automated grading assistant prints five neat math steps and a correct final answer, but when an auditor intentionally swaps a plus to a minus in step 2, it still prints the old final answer. What does that reveal?
 

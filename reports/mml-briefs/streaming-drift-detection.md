@@ -14,24 +14,24 @@
 1. **What changed:** Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.
 2. **Why it helps:** Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.
 3. **Why that matters (`feedback_or_delay`):** Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.
-4. **Simple picture:** A sailor checking wind direction every minute adjusts the sail right away instead of locking the rudder based on yesterday morning's forecast.
+4. **Where you see it:** A payment company scores each card purchase for fraud as it happens. Fraud patterns change from week to week. The system keeps compact summaries of recent purchases and compares them with older ones. When the mix of purchases shifts, it updates the model in small steps. A model trained once and rerun monthly would keep missing new fraud.
 5. **Disproof test:** Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `stream`, `shift`, `stale`, `watch`, `adapt`, `late`
 
-**Question & purpose:** Why does a model that worked great last month quietly get worse on live traffic without any code changing?
+**Question & purpose:** Why does a model that worked well last month quietly get worse on live traffic with no code change?
 
-**Plain answer:** Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.
+**Plain answer:** People's habits and outside events keep changing, but a frozen model goes stale. The system watches the incoming stream for real shifts. It then updates bit by bit to adapt. This keeps predictions in line with today.
 
-**Answer-changing condition:** Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic updates.
+**Answer-changing condition:** Fast updates help when real habits change. If updates react to brief random noise, the model wobbles and does worse than steady, scheduled updates.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Adjusting your commute route when road construction starts, without rerouting every time a single red light slows you down for ten seconds.
+**Where you see it:** A shopping app keeps recommending winter coats after spring arrives. A news app misses a topic that everyone suddenly cares about. Both happen when a model stops matching how people behave now.
 
-**What the analogy does not preserve:** Road construction is visible right away, whereas in streaming ML, ground-truth labels (like loan default or 30-day churn) arrive weeks after the shift begins.
+**What this example does not show:** The true outcome often arrives late. A loan default, or a 30-day churn label that says whether a customer left, shows up weeks after the shift begins. Until then, the system must spot change from the inputs alone.
 
 **Transfer puzzle:** A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?
 

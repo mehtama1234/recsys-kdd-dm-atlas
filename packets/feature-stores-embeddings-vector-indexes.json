@@ -15,7 +15,7 @@
     "why_it_helps": "Eliminating hash collisions preserves rare-item representations, fast vector indexes cut billion-scale lookup from seconds to milliseconds, and shared feature stores prevent silent training-serving skew.",
     "why_that_matters": "Serving millions of entities hits a waiting_or_movement limit: moving terabytes of sparse embeddings across memory tiers or recomputing features live violates millisecond SLAs, while naive hashing corrupts tail items.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "Organizing a warehouse with clear aisle indexes and keeping the exact same part labels on the order form and the shelf lets workers grab the right box in seconds without grabbing the wrong twin.",
+    "simple_picture": "A video app stores a list of numbers for each user and each video. A simple table forces two different videos into the same row when it runs out of slots. A rare video then gets mixed up with a popular one. A collision-free table gives each ID its own row and removes dead IDs. A shared feature store computes each input the same way for training and for live serving.",
     "disproof_test": "Compare collisionless/eviction-managed embedding tables and unified feature stores against simple hashed tables on memory footprint, tail-latency p99, and training-serving parity; if catalog cardinality is small (<100k IDs), simple in-memory tables achieve zero collisions with far less complexity."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "memory",
         "match"
       ],
-      "question_and_purpose": "How do large apps store billions of user and item numbers and fetch the right ones in a few milliseconds without mix-ups?",
-      "layer_1_plain_answer": "Cramming billions of IDs into a tiny hashed table causes mix-ups, while scanning everything live is too slow. Filtering out dead IDs, indexing nearby vectors, and using one shared feature shelf keeps lookups fast and exact.",
-      "answer_changing_condition": "Heavy index and table engineering pays off at millions of IDs and strict millisecond deadlines. When a catalog easily fits in plain memory, simple tables avoid extra operational risk."
+      "question_and_purpose": "How do large apps store billions of user and item numbers and fetch the right ones in milliseconds without mix-ups?",
+      "layer_1_plain_answer": "Squeezing billions of IDs into a small table causes mix-ups between items. Scanning everything live is too slow. Removing dead IDs and indexing nearby entries keeps lookups fast. Computing inputs one shared way makes training inputs match live inputs.",
+      "answer_changing_condition": "This heavy engineering pays off with millions of IDs and strict millisecond deadlines. When a catalog fits easily in plain memory, simple tables avoid extra risk."
     },
     "layer_2": {
-      "familiar_situation": "Using a clean phone directory where old disconnected numbers are cleared out and two people never get forced onto the same line.",
-      "what_analogy_does_not_preserve": "A phone directory only does exact name lookups, whereas vector indexes (HNSW/IVF) perform approximate geometry search where recall must be tuned against memory and latency.",
+      "familiar_situation": "A person opens a shopping app and the home page fills in a fraction of a second. Behind it, the app looks up stored numbers for that person and many products. A mix-up in those lookups gives wrong suggestions.",
+      "what_analogy_does_not_preserve": "A plain lookup by ID returns one exact entry. A vector index finds the nearest stored entries by approximate search. The team trades how many true matches it finds against memory use and speed.",
       "transfer": {
         "puzzle": "A team hashes 50 million product IDs into a 1-million-slot embedding table to save RAM, and notices rare niche products suddenly inherit the scores of popular unrelated items. What happened?",
         "rubric": {

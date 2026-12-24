@@ -14,24 +14,24 @@
 1. **What changed:** NVIDIA co-located hierarchical GPU/host parameter servers, FP8/INT8 quantization, and fused CUDA kernels for embedding lookup and ranking instead of CPU-bound inference clusters.
 2. **Why it helps:** Keeping hot embeddings and fused matrix operations directly on GPUs removes CPU-GPU transfer stalls and multiplies throughput per watt under sub-20ms SLAs.
 3. **Why that matters (`waiting_or_movement`):** Terabyte-scale recommender serving hits a waiting_or_movement limit: shuttling sparse embeddings over slow CPU memory buses violates millisecond latency and energy budgets.
-4. **Simple picture:** Putting your busiest parts bins right next to the high-speed press instead of trucking them across town for every single stamp.
+4. **Where you see it:** A large app serves recommendations with NVIDIA Merlin and HugeCTR. The most-used parts of its huge lookup tables stay in the memory of graphics chips (GPUs), next to the chips doing the math. Less-used parts sit in slower main memory. Numbers are stored with fewer bits, and several math steps run as one. Requests finish within tight deadlines without waiting on transfers from the main processor.
 5. **Disproof test:** Benchmark tail latency (p99.9) under sudden cold-item cache misses when embeddings spill from GPU HBM to host RAM; if memory-tier misses spike p99.9 latency, tiering policy needs tuning.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `close`, `fast`, `power`, `time`, `tables`, `speed`
 
-**Question & purpose:** How do GPU serving stacks keep giant recommendation models fast and affordable under strict millisecond deadlines?
+**Question & purpose:** How do graphics-chip servers keep giant recommendation models fast and affordable under strict millisecond deadlines?
 
-**Plain answer:** Copying giant tables back and forth from slow memory wastes time and power. Keeping hot tables right beside the fast math chips and shrinking number precision multiplies speed per watt.
+**Plain answer:** Copying giant tables back and forth from slow memory wastes time and power. Keeping the busiest tables close to the fast math chips avoids that wait. Storing numbers with less precision raises speed per watt further.
 
-**Answer-changing condition:** Specialized hardware paths shine at high traffic and tight millisecond targets. For small low-traffic apps, standard servers are simpler and cheaper to run.
+**Answer-changing condition:** Special hardware paths pay off at high traffic and tight millisecond targets. For small apps with low traffic, standard servers are simpler and cheaper to run.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A short-order cook keeping salt, oil, and butter within arm's reach of the stove instead of walking to the pantry for every egg.
+**Where you see it:** You open a shopping or video app and the suggestions appear almost at once. Behind that, servers look up huge tables of item data for each request. They score many items before a deadline of a few milliseconds.
 
-**What the analogy does not preserve:** A stove counter holds everything needed, whereas terabyte embedding tables exceed GPU memory and still risk sudden tail-latency spikes when a request misses the hot cache.
+**What this example does not show:** The full lookup tables are terabytes in size and do not fit in GPU memory. When a request needs a rarely used item, its data must come from slower main memory. Those misses cause sudden spikes in the slowest response times.
 
 **Transfer puzzle:** A serving team moves embeddings to GPU HBM with host-RAM fallback; median latency drops 5x, yet p99.9 latency doubles during sudden viral item spikes. Why?
 

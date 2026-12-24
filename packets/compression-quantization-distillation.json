@@ -15,7 +15,7 @@
     "why_it_helps": "Shrinking weight precision and model depth slashes memory bandwidth and inference latency by 4–10x while retaining most of the teacher's ranking or verification decisions.",
     "why_that_matters": "High-QPS production serving hits a waiting_or_movement limit: moving full-precision weights for huge models across GPU memory on every user request exceeds both millisecond latency budgets and hardware cost ceilings.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "A master chef writes a crisp one-page prep card so line cooks can plate 200 dinners an hour at almost the same quality instead of having the master chef cook every single dish alone.",
+    "simple_picture": "A shopping site has a large, accurate model for ranking search results. Running it on every search is too slow and too costly. The team uses the large model's answers to train a small model. They also store the small model's numbers with fewer digits. When 200 searches arrive at once, the small model answers each within milliseconds. Most of its rankings match the large model.",
     "disproof_test": "Measure not just average NDCG/accuracy after distillation or quantization, but tail-slice accuracy on rare/hard queries and calibration error; if compression preserves easy head queries while quietly collapsing on hard tail slices, the student lost the teacher's hardest decisions."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "keep",
         "small"
       ],
-      "question_and_purpose": "How do apps use the smarts of a giant model when serving it live to millions of people would be too slow and expensive?",
-      "layer_1_plain_answer": "Train the giant model offline, then have it teach a small fast model and shrink its numbers so it runs cheaply in milliseconds. That keeps most of the good decisions at a fraction of the time and cost.",
-      "answer_changing_condition": "Shrinking works best when the small model is tested on hard edge cases, not just easy averages. If compression quietly breaks rare or safety-critical cases, the speedup is a false saving."
+      "question_and_purpose": "How do apps use a giant model's skill when running it live for millions of people is too slow and costly?",
+      "layer_1_plain_answer": "The team trains the giant model offline first. It then teaches a small, fast model by showing it its answers. The team also shrinks the numbers inside the small model. The result keeps most good decisions at a fraction of the time and cost.",
+      "answer_changing_condition": "Shrinking works when the small model passes tests on hard rare cases, not only easy common ones. If compression quietly breaks rare or safety-critical cases, the speedup is a false saving."
     },
     "layer_2": {
-      "familiar_situation": "Compressing a huge raw studio audio file into a compact streaming file that sounds almost identical while downloading ten times faster.",
-      "what_analogy_does_not_preserve": "Audio compression degrades smoothly across the whole track, whereas model quantization or distillation can look spotless on average while abruptly breaking rare long-tail or safety edge cases.",
+      "familiar_situation": "A person types a query into a shopping app and results appear almost at once. Behind that speed, a small model trained by a larger one does the ranking. The larger model did its work earlier, away from live traffic.",
+      "what_analogy_does_not_preserve": "Compression errors are not spread evenly. A compressed model scores well on average across common queries. It still breaks on rare, hard or safety-critical cases. Average scores hide those failures.",
       "transfer": {
         "puzzle": "A team distills a huge fact-checking LLM into a 10x smaller student model; average test accuracy drops only 0.4%, so they ship it — then discover it misses 40% of subtle multi-hop contradictions. Why?",
         "rubric": {

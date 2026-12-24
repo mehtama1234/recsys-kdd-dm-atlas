@@ -14,24 +14,24 @@
 1. **What changed:** Experimentation platforms apply pre-experiment covariate adjustment (CUPED), cluster/graph randomization, and surrogate metrics instead of relying on raw unadjusted difference-in-means over user splits.
 2. **Why it helps:** Subtracting predictable pre-experiment user variation shrinks measurement noise without biasing the average, letting teams detect small real effects with far fewer users or days.
 3. **Why that matters (`sample_support`):** Online experiments hit a sample_support limit: real user metrics have huge natural variance (heavy users vs. casual users), drowning out true 0.5% product improvements unless noise is reduced.
-4. **Simple picture:** Comparing two running shoes by measuring each runner's improvement over their own previous time reveals a real 2-second edge that disappears if you just average fast pros and slow beginners together.
+4. **Where you see it:** A shopping app tests a faster checkout page on half its users. Some users shop daily and some once a month, so raw averages swing a lot. The team subtracts each user's own activity from before the test. What is left is closer to the change caused by the new page. This way a small real effect, such as a 2-second gain, stands out instead of getting lost.
 5. **Disproof test:** Run an A/A test (identical treatment and control) with the variance-reduction pipeline enabled; if false-positive rates exceed 5% at alpha=0.05 or pre-experiment covariates leak post-treatment state, the estimator is invalid.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `noise`, `before`, `after`, `test`, `fair`, `small`
 
-**Question & purpose:** Why can a real improvement disappear inside a live test, and how do teams spot small gains faster?
+**Question & purpose:** Why can a real gain vanish inside a live test, and how do teams spot small gains faster?
 
-**Plain answer:** People vary wildly in how much they use an app, so raw averages are noisy. Comparing each person against their own before-test baseline strips out that noise so real small gains stand out cleanly.
+**Plain answer:** People vary hugely in how much they use an app, so raw averages carry a lot of noise. Teams compare each person's behavior after the change with their own behavior before the test. This strips out much of the noise. Small real gains then stand out sooner.
 
-**Answer-changing condition:** Using before-test habits helps when people behave fairly consistently from week to week. For brand-new visitors with no prior history, there is no baseline to subtract.
+**Answer-changing condition:** Using before-test habits helps when people behave about the same from week to week. For brand-new visitors with no history, there is nothing to subtract.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Testing a new study method by measuring how much each student's score rose from their own prior quiz instead of comparing raw final scores across two random classrooms.
+**Where you see it:** Apps you use often run tests where you and a friend see different versions of a screen. The company compares how each group behaves. It uses each person's past behavior to spot small real effects with fewer users or days.
 
-**What the analogy does not preserve:** Students in separate classrooms rarely affect each other's grades, whereas users on social networks or marketplaces interact, creating spillover that plain baseline subtraction cannot fix.
+**What this example does not show:** Subtracting each user's past behavior assumes users do not affect each other. On social networks and marketplaces, users interact. A change in one group spills over to the other group, and baseline subtraction cannot fix that.
 
 **Transfer puzzle:** A social app launches a new sharing button and wants to detect a 0.3% engagement lift in 7 days, while friends in treatment and control share links with each other. What two experimental tools are needed?
 

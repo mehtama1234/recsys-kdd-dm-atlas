@@ -15,7 +15,7 @@
     "why_it_helps": "Similar items share leading code digits, letting newly added or rare items inherit meaning from neighboring items instead of starting with a blank random ID vector.",
     "why_that_matters": "Flat item ID tables hit an information limit: random IDs carry zero shared structure across items, so cold-start items have no signal until they accumulate many interactions.",
     "fundamental_limit": "information",
-    "simple_picture": "Replacing random coat-check tickets with four-digit library shelf codes so any new book immediately sits next to similar books.",
+    "simple_picture": "In Google's TIGER design, each item gets a short code built from its content features, the facts that describe it. Items with similar content share the first parts of the code. A model reads the codes of items a user viewed and writes out the code of the next item, part by part. A new item gets its code on day one. Because it shares code parts with similar items, the model can recommend it before anyone clicks it.",
     "disproof_test": "Disable constrained decoding or skip codebook updates on a changing catalog; if the generator outputs invalid codes or misplaces new items, codebook upkeep and trie constraints are non-negotiable."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "blank",
         "valid"
       ],
-      "question_and_purpose": "How can a recommender understand a brand-new item before anyone has clicked on it?",
-      "layer_1_plain_answer": "Turn each item's traits into a short multi-part shelf code where similar items share the first parts. Then a brand-new item carries useful clues from day one instead of a blank random number.",
-      "answer_changing_condition": "This depends on keeping the shelf map updated and blocking invalid codes. If the map goes stale or decoding is unconstrained, the model invents codes for items that do not exist."
+      "question_and_purpose": "How can a recommender understand a new item before anyone has clicked on it?",
+      "layer_1_plain_answer": "It turns each item's traits into a short code made of several parts. Similar items have shared first parts. So a new item carries useful clues from day one, not a blank random number.",
+      "answer_changing_condition": "This depends on keeping the codes up to date and blocking codes that are not valid. If the codes go stale or nothing blocks bad codes, the model invents codes for items that do not exist."
     },
     "layer_2": {
-      "familiar_situation": "Assigning zip codes to houses so a delivery driver immediately knows the neighborhood of a brand-new house on an existing street.",
-      "what_analogy_does_not_preserve": "Zip codes rarely change, whereas learned item codebooks must be periodically rebuilt as catalogs shift.",
+      "familiar_situation": "A store adds a new product to its site today. Nobody has bought or clicked it yet. You still see it among suggestions next to similar items you viewed. That happens because its code shares parts with those similar items.",
+      "what_analogy_does_not_preserve": "Item codes are learned from the catalog. When the catalog shifts, the codes stop fitting the items. The code table must be rebuilt from time to time.",
       "transfer": {
         "puzzle": "A team adopts TIGER's hierarchical codes for a music catalog but lets the generator output any 4-digit code freely; 15% of outputs match no real song. What piece is missing?",
         "rubric": {

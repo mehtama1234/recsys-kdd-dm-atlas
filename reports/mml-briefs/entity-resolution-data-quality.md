@@ -14,24 +14,24 @@
 1. **What changed:** Pipelines pair blocking, schema matching, and learned entity alignment (including LLM-assisted verification) to merge duplicate records and repair missing fields before downstream modeling.
 2. **Why it helps:** Linking scattered records of the same real-world entity stops downstream models from splitting one customer or product across fragmented histories and prevents garbage inputs from corrupting training.
 3. **Why that matters (`information`):** Raw enterprise and web data hits an information limit: when the same person, store, or product appears under five spellings with missing fields, downstream learners receive fractured, contradictory evidence.
-4. **Simple picture:** If a doctor keeps three separate folders for 'J. Smith', 'John Smith', and 'Johnny Smith', nobody sees the full allergy history until the folders are merged into one chart.
+4. **Where you see it:** A store's customer data comes from its website, its app, and its shops. One customer appears as 'J. Smith', 'John Smith', and 'Johnny Smith'. A matching system compares names, emails, and addresses. It merges records that belong to the same person and fills missing fields. The recommender then sees one full purchase history instead of three partial ones.
 5. **Disproof test:** Measure downstream ranking or forecasting metrics before and after entity deduplication on a clean, single-ID dataset; if duplicate rates are near zero, extra resolution steps add latency and false-merge risk without lifting downstream quality.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `records`, `same`, `merge`, `gaps`, `clean`, `split`
 
-**Question & purpose:** Why do smart models fail when the same item or person is listed under slightly different names?
+**Question & purpose:** Why do smart models fail when the same item or person appears under slightly different names?
 
-**Plain answer:** When one person is split across three messy records, each record looks incomplete and sends mixed signals. Checking and merging matching records first gives every later step one clean history.
+**Plain answer:** When one person is split across three messy records, each record looks incomplete. The records also send mixed signals. Checking and merging matching records first gives every later step one clean history.
 
-**Answer-changing condition:** This pays off whenever data comes from many messy feeds. If every record already shares one strict ID, merging adds risk of wrong matches for no gain.
+**Answer-changing condition:** This pays off whenever data comes from many messy sources with gaps. If every record already shares one strict ID, merging adds the risk of wrong matches for no gain.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Combining two phone contact lists so your friend's work number and home number live under one card instead of two half-empty entries.
+**Where you see it:** A person merges two phone contact lists. Their friend's work number and home number end up on one card. Before, there were two half-empty entries for the same friend.
 
-**What the analogy does not preserve:** Merging two contact cards is easy to undo by hand, whereas an automated false merge across millions of customer records silently corrupts billing, fraud, and personalization.
+**What this example does not show:** One wrong merge on a phone is easy to undo by hand. An automated wrong merge across millions of customer records goes unnoticed. It corrupts billing, fraud checks, and personal suggestions.
 
 **Transfer puzzle:** An e-commerce marketplace merges seller catalogs where the same headphones appear under 12 slightly different titles and missing brand fields. What breaks if they skip deduplication, and what is the risk of over-merging?
 

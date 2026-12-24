@@ -15,7 +15,7 @@
     "why_it_helps": "Balancing demand across finite couriers and kitchens prevents delivery bottlenecks, while switchback testing measures true market-wide impact without treatment stealing couriers from control.",
     "why_that_matters": "Physical delivery marketplaces hit a boundary_constraint limit: couriers and kitchen prep slots are finite and shared, so naive user-level ranking and user-level A/B tests both fail from congestion and cannibalization.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "Routing diners across several good kitchens instead of piling 100 orders onto one tiny grill, and testing a new dispatch rule on whole neighborhoods by hour instead of letting half the neighbors steal all the drivers.",
+    "simple_picture": "A food-delivery app such as DoorDash ranks restaurants for hungry customers. It weighs how busy each kitchen is and how many couriers are nearby, not only what the customer likes. So it spreads orders across several good kitchens instead of piling 100 orders onto one small kitchen. To test a new dispatch rule, it switches the rule on for whole areas during set hours, then off. The test group and the control group never compete for the same couriers at the same time.",
     "disproof_test": "Compare a user-randomized dispatch test against a geographic-temporal switchback test; if the user-level lift disappears in switchback, the apparent win was pure supply cannibalization."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "sides",
         "fair"
       ],
-      "question_and_purpose": "Why can't delivery and ride apps rank options or run A/B tests the same way video apps do?",
-      "layer_1_plain_answer": "Drivers and kitchens are limited and shared, so speeding up one person's order steals time from someone else. Ranking must balance both sides, and tests must flip whole areas over time to see the real gain.",
-      "answer_changing_condition": "Whole-area time-flip tests cut false wins from stolen supply, but they have fewer test windows, so small gains take longer to confirm."
+      "question_and_purpose": "Why can't delivery and ride apps rank options or run tests the same way video apps do?",
+      "layer_1_plain_answer": "Drivers and kitchens are limited and shared by everyone. Speeding up one order makes someone else wait longer. So ranking must weigh both sides of the market. Tests must switch whole areas on and off over time to see the real gain.",
+      "answer_changing_condition": "Whole-area tests over time remove false wins from stolen supply. But they give fewer test windows. So small gains take longer to confirm."
     },
     "layer_2": {
-      "familiar_situation": "Testing a new traffic-light timing across an entire downtown block for alternating hours instead of giving green lights only to red cars.",
-      "what_analogy_does_not_preserve": "Traffic lights have no carry-over between distant days, whereas delivery switchbacks can still leak carry-over when couriers stay displaced across consecutive time windows.",
+      "familiar_situation": "You order dinner on a delivery app on a busy Friday night. The app shows restaurants that can cook and deliver soon, not only your favorites. If your favorite kitchen is swamped, it appears lower, so your wait stays shorter.",
+      "what_analogy_does_not_preserve": "Switching whole areas by hour does not fully separate the test from the control. Couriers moved during one time window often stay out of place into the next window. That carry-over still leaks between windows.",
       "transfer": {
         "puzzle": "A ride-hailing team runs a user-level A/B test giving treatment riders closer drivers; treatment bookings rise 6%, so they launch globally and see +0.2%. Why?",
         "rubric": {

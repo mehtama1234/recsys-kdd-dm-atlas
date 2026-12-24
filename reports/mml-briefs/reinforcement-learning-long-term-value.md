@@ -14,24 +14,24 @@
 1. **What changed:** Sequential decision policies use bandits and offline reinforcement learning to optimize cumulative multi-session value (LTV, retention) rather than greedily maximizing immediate next-click reward.
 2. **Why it helps:** Explicitly valuing future states allows the policy to invest in exploratory, trust-building, or low-fatigue actions today that pay off across later sessions.
 3. **Why that matters (`feedback_or_delay`):** Myopic optimization hits a feedback_or_delay limit: actions taken today (like sending too many push notifications or showing repetitive content) cause delayed churn or loyalty days later.
-4. **Simple picture:** A good personal trainer does not push you to exhaustion on day one for a big workout score; they pace intensity so you actually come back all month.
+4. **Where you see it:** A news app decides how many alerts to send each user. Sending many alerts gets more taps today. It also makes some users turn alerts off or delete the app. The system scores each choice by its total value across future visits, not just the next tap. So it paces alerts and tries new topics to keep users coming back.
 5. **Disproof test:** Evaluate an offline RL policy using high-confidence off-policy bounds and a multi-week online holdout; if cumulative 28-day retention does not beat a tuned multi-objective greedy ranker, high variance in long-horizon credit assignment is erasing the theoretical gain.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `today`, `later`, `pace`, `return`, `burn`, `value`
 
-**Question & purpose:** Why can maximizing what happens right now hurt how much people use a service next month?
+**Question & purpose:** Why can chasing what happens right now hurt how much people use a service next month?
 
-**Plain answer:** Pushing hard for a click today — like sending constant alerts — can burn people out so they leave next week. Scoring actions by their total value across future visits keeps today's choice aligned with lasting return.
+**Plain answer:** Pushing hard for a click today, for example with constant alerts, can burn people out. Then they leave next week. Scoring actions by their total value across later visits keeps today's choice in line with people's return.
 
-**Answer-changing condition:** Long-horizon planning pays off when today's choice changes whether someone comes back later. When visits are rare one-offs, planning far ahead mostly adds noise.
+**Answer-changing condition:** Long-range planning pays off when today's choice changes whether someone comes back later. When visits are rare one-offs, planning far ahead mostly adds noise.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A coffee shop giving a friendly quick refill instead of hard-selling pastries every morning so regular customers keep coming back all year.
+**Where you see it:** You install a shopping app and it sends a few useful alerts instead of one every hour. You keep the app instead of deleting it. The app gave up some taps that day and kept you as a user.
 
-**What the analogy does not preserve:** A barista sees a regular's annoyance right away, whereas offline RL policies learn from logged data where rarely taken long-term actions have huge uncertainty.
+**What this example does not show:** The system learns from logged past data. Actions it rarely took in the past have very few examples. So its estimate of their long-term effect is very uncertain.
 
 **Transfer puzzle:** A mobile app trains a push-notification model to maximize same-day opens; opens jump 20% in week 1, then 30% of users disable notifications by week 4. How does long-term value optimization frame this?
 

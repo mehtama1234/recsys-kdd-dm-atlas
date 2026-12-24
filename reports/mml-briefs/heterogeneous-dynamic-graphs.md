@@ -14,24 +14,24 @@
 1. **What changed:** Graph learners explicitly model multiple node/edge types and time-stamped edge streams rather than flattening a network into one static, single-type adjacency snapshot.
 2. **Why it helps:** Separating edge types and timestamps stops distinct behaviors (e.g., clicks vs. purchases, or old vs. recent links) from canceling each other out and prevents future edges from leaking into past state.
 3. **Why that matters (`feedback_or_delay`):** Real networks hit a feedback_or_delay limit: edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.
-4. **Simple picture:** A traffic map that averages rush hour and midnight together into one picture hides every jam; keeping time stamps and separating cars from trains shows what is actually moving right now.
+4. **Where you see it:** A shopping site records clicks, cart adds, and purchases as links between users and products, each with a time stamp. An older model merges them into one static snapshot. A click from last year then counts the same as a purchase from this morning. A time-aware model keeps link types separate and processes links in time order. It also never uses a future link to explain a past choice.
 5. **Disproof test:** Evaluate on a slowly changing single-type network (such as a static road grid): if a time-aware multi-type graph model adds overhead without beating a static GNN, dynamic heterogeneity is not the bottleneck.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `time`, `links`, `types`, `fresh`, `stale`, `order`
 
-**Question & purpose:** Why does a frozen snapshot of a network mislead you when people and links keep changing every hour?
+**Question & purpose:** Why does a frozen snapshot of a network mislead when people and links change every hour?
 
-**Plain answer:** A frozen map mixes stale links with fresh ones and lumps different link types together. Tracking the exact time and type of each link keeps the order straight so recent shifts are not drowned out.
+**Plain answer:** A frozen snapshot mixes stale links with fresh ones. It also lumps different link types together. Tracking the exact time and type of each link keeps the order straight. Recent shifts then stand out instead of getting lost.
 
-**Answer-changing condition:** This matters when links change quickly or mean different things. On a network that barely changes, a simple static map works just as well.
+**Answer-changing condition:** This matters when links change quickly or mean different things. On a network that barely changes, a simple static view works equally well.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Looking at a live subway board with arrival times and separate lines instead of a printed list of every train that ran all month.
+**Where you see it:** A person bought a tent yesterday after months of browsing books. Their shopping app now shows camping gear first. It weighs the fresh purchase above old book clicks.
 
-**What the analogy does not preserve:** Subway schedules follow fixed tracks, whereas social and commerce networks constantly invent brand-new nodes and sudden bursts of links.
+**What this example does not show:** Social and shopping networks constantly add brand-new users and items. Links arrive in sudden bursts. No fixed schedule tells the system what comes next.
 
 **Transfer puzzle:** A bank tracks transfers, logins, and device changes as one static monthly network and misses fast account takeovers. How does adding time and link types fix this, and when would it not help?
 

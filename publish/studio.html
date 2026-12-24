@@ -140,7 +140,7 @@
               <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;">
               <p><strong>Plain Answer (Layer 1):</strong> ${esc(l1.layer_1_plain_answer)}</p>
               <p><strong>When it changes:</strong> ${esc(l1.answer_changing_condition)}</p>
-              <p><strong>Simple Picture:</strong> ${esc(wl.simple_picture)}</p>
+              <p><strong>Where you see it:</strong> ${esc(wl.simple_picture)}</p>
             </div>
           `;
           document.getElementById('st-ans').addEventListener('input', e => {
@@ -165,10 +165,11 @@
             <p><strong>1. What changed:</strong> ${esc(wl.what_changed)}</p>
             <p><strong>2. Why it helps:</strong> ${esc(wl.why_it_helps)}</p>
             <p><strong>3. Fundamental limit (${esc(wl.fundamental_limit)}):</strong> ${esc(wl.why_that_matters)}</p>
-            <p><strong>4. Simple picture:</strong> ${esc(wl.simple_picture)}</p>
+            <p><strong>4. Where you see it:</strong> ${esc(wl.simple_picture)}</p>
             <p><strong>5. Disproof test:</strong> ${esc(wl.disproof_test)}</p>
             <p><strong>Layer 1 Plain Answer:</strong> ${esc(l1.layer_1_plain_answer)} <em>(${esc(l1.answer_changing_condition)})</em></p>
-            <p><strong>Analogy &amp; Boundary:</strong> ${esc(l2.familiar_situation)} — <em>Does not preserve: ${esc(l2.what_analogy_does_not_preserve)}</em></p>
+            <p><strong>Where you see it:</strong> ${esc(l2.familiar_situation)}</p>
+            <p><strong>What this example does not show:</strong> ${esc(l2.what_analogy_does_not_preserve)}</p>
             <textarea id="st-note" rows="2" placeholder="Optional human review note..." style="width:100%;padding:0.55rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:var(--t-label);">${esc(st.note || '')}</textarea>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;">
               <button class="dec-btn" data-d="accept" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Accept (Approve Meaning)</button>

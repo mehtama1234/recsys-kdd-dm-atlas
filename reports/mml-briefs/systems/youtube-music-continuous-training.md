@@ -14,24 +14,24 @@
 1. **What changed:** YouTube Music evaluated serving-time freshness and diversity interventions under live continuous retraining while holding candidate generation fixed, separating new releases from unlistened catalog items.
 2. **Why it helps:** Testing interventions over extended retraining cycles reveals whether a serving tweak creates lasting discovery or gets quietly undone by the model's own daily updates.
 3. **Why that matters (`feedback_or_delay`):** Production feeds hit a feedback_or_delay limit: continuous retraining adapts to live interaction feedback, so static serving-time diversity boosts can be neutralized over days, and reducing popularity dominance does not automatically create discovery.
-4. **Simple picture:** Turning down the thermostat by hand while an automatic heater immediately cranks back up to its old target leaves the room just as hot an hour later.
+4. **Where you see it:** YouTube Music added a serving rule that pushed new releases and unheard catalog songs into listeners' feeds. Meanwhile, the model kept retraining every day on new listening data. Over several days, the retrained model learned around the rule and its effect faded. Fewer plays of famous hits also did not mean listeners found new songs they kept playing.
 5. **Disproof test:** Compare a 3-day A/B test of a serving diversity boost against a 21-day test under continuous retraining; if day-3 gains vanish by day 21, short-window tests masked adaptation neutralization.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `loop`, `undo`, `fresh`, `famous`, `days`, `real`
 
-**Question & purpose:** Why can a serving rule meant to boost variety stop working a few days after launch?
+**Question & purpose:** Why can a serving rule meant to add variety stop working a few days after launch?
 
-**Plain answer:** When a system keeps updating on live clicks every day, it quickly adapts around a fixed serving tweak and undoes it. Even cutting famous hits does not automatically mean listeners found new favorites.
+**Plain answer:** The system keeps updating on live clicks every day. It adapts around a fixed serving rule and quietly undoes it. Also, fewer plays of famous hits do not mean listeners found real new favorites.
 
-**Answer-changing condition:** You only spot this problem when you measure over weeks under live daily updates, not just a quick two-day test.
+**Answer-changing condition:** You only see this when you measure over weeks while the daily updates keep running. A quick two-day test misses it.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Pushing down one bulge on a waterbed only to watch the water shift and push up right beside your hand.
+**Where you see it:** A music app shows a few unfamiliar songs in your mix for a while. Then your mix drifts back to the same popular tracks. The app's daily model updates have adjusted around the change.
 
-**What the analogy does not preserve:** A waterbed shifts instantly in plain sight, whereas continuous training adaptation happens silently over days inside model weights.
+**What this example does not show:** The model's adjustment does not happen in plain sight. It happens slowly over days, inside the model's learned weights. A short test can end before it shows.
 
 **Transfer puzzle:** A podcast app adds a serving-time boost for small creators, celebrates a +12% small-creator share on day 2, and stops measuring. Two weeks later small-creator plays are back to baseline. Why?
 

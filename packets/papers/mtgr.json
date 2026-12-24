@@ -15,7 +15,7 @@
     "why_it_helps": "Sharing heavy user-sequence encoding once across all candidates in a request cuts serving cost while preserving real-time cross features that pure sequence models drop.",
     "why_that_matters": "Industrial ranking hits a waiting_or_movement limit: recomputing a deep user transformer separately for every candidate item is too slow, so user-level aggregation plus masked cross-feature attention is needed for real-time local-commerce serving.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "Reading a customer's thick order history once at the start of their visit, then quickly checking 50 nearby menu items against that single summary instead of re-reading the history 50 times.",
+    "simple_picture": "On a local food delivery app, a user opens the home screen. MTGR processes the user's long order history once for that request. It then scores 50 nearby candidate stores or dishes against that shared work, not 50 separate times. Each candidate keeps its own real-time cross features, which describe this user and this item together. A masking rule stops candidates from seeing each other while they are scored.",
     "disproof_test": "Disable user-level candidate aggregation or drop cross features on local-commerce traffic; if latency spikes linearly with candidate count or conversion drops, both shared user compute and cross features are load-bearing."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "facts",
         "fast"
       ],
-      "question_and_purpose": "How can a heavy history reader score dozens of candidate items without repeating the slow work?",
-      "layer_1_plain_answer": "Read the user's long history once per visit and share that work across all candidate items in the request, while keeping each item's live facts attached. That keeps serving fast without dropping key local context.",
-      "answer_changing_condition": "Sharing user work pays off when each request scores many candidates for the same person. Also note MTGR scores supplied candidates rather than writing open-ended text."
+      "question_and_purpose": "How can a heavy history model score many candidate items without repeating the slow work?",
+      "layer_1_plain_answer": "It reads the user's long history once per visit. It shares that work across all candidate items in the request. Each item keeps its own live facts attached, so serving stays fast without losing local context.",
+      "answer_changing_condition": "Sharing pays off when each request scores many candidates for the same person. MTGR scores candidates it is given; it does not write open-ended text."
     },
     "layer_2": {
-      "familiar_situation": "A librarian reviewing your reading list once and then quickly comparing ten books on the cart against it, rather than re-reading your list ten separate times.",
-      "what_analogy_does_not_preserve": "MTGR uses careful attention masking so candidates cannot peek at each other during scoring while still attending to static history and dynamic recent events.",
+      "familiar_situation": "You open a food delivery app and see nearby restaurants ranked for you. The app scores many restaurants in that one moment. It reads your past orders once and reuses that work for every restaurant. That reuse lets the list appear quickly.",
+      "what_analogy_does_not_preserve": "MTGR uses attention masking, a rule that limits which inputs each item looks at during scoring. Candidates cannot see each other. Each candidate still sees the user's stored history and recent real-time events.",
       "transfer": {
         "puzzle": "An engineer describes MTGR as an autoregressive decoder that replaces candidate retrieval with open-ended text generation. What did they get wrong?",
         "rubric": {

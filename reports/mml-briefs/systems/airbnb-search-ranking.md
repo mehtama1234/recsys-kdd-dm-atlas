@@ -14,24 +14,24 @@
 1. **What changed:** Airbnb combined listing/user representations with multi-task rankers modeling total price sensitivity, trip context, host acceptance, and post-stay quality rather than raw listing views.
 2. **Why it helps:** Factoring in total price, host reliability, and trip context surfaces homes guests actually book and enjoy instead of photogenic listings that get clicked and abandoned.
 3. **Why that matters (`feedback_or_delay`):** High-stakes travel search hits a feedback_or_delay limit: bookings are rare and ground-truth trip satisfaction arrives weeks or months after the search click, forcing careful multi-stage funnel modeling.
-4. **Simple picture:** Helping a traveler pick a home they can actually afford and where the host reliably says yes, rather than just showing mansions everyone likes to daydream-click.
+4. **Where you see it:** A traveler searches Airbnb for a weekend stay. Airbnb's ranking weighs the total price, the trip details, how often the host accepts requests, and how past stays were rated. Homes the traveler can afford and actually get booked into move up. Listings that draw clicks but rarely end in a completed stay move down.
 5. **Disproof test:** Track completed stays, host rejections, and post-stay review quality alongside booking clicks; if a ranker lifts clicks while raising cancellations or lowering stay ratings, short-term proxies are misaligned.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `price`, `book`, `stay`, `later`, `fit`, `trust`
 
-**Question & purpose:** Why is ranking vacation homes much harder than ranking quick clicks on a web page?
+**Question & purpose:** Why is ranking homes for a trip harder than ranking quick clicks on a web page?
 
-**Plain answer:** Each home is unique, total price matters deeply, the host has to accept, and you only learn if the trip went well weeks later. Ranking by real booking fit, price, and host trust beats chasing daydream clicks.
+**Plain answer:** Each home is unique, and the total price matters a lot to the guest. The host also has to accept the booking. You only learn if the stay went well weeks later. So the ranking favors homes that fit the guest's price and trip, with hosts guests can trust.
 
-**Answer-changing condition:** Long-delay quality signals are vital for expensive, infrequent trips. When the outcome finishes immediately after a click, delayed-trip modeling is less critical.
+**Answer-changing condition:** Signals that arrive later matter most for costly trips people book rarely. When the outcome is known right after a click, waiting for later signals matters less.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Choosing a wedding venue where price, availability, and real past reviews matter far more than which brochure had the prettiest cover.
+**Where you see it:** You search a home-rental site for a family trip. The first results are homes within your total budget, with hosts who usually accept, and with good reviews from past guests. Pretty homes far over budget, or with hosts who often decline, appear lower.
 
-**What the analogy does not preserve:** A traveler searches once a year, whereas Airbnb's ranker must balance millions of unique listings whose availability changes instantaneously after every single booking.
+**What this example does not show:** A single traveler searches only now and then. Airbnb's ranking must handle millions of unique listings at once. Each listing's open dates change right after every single booking.
 
 **Transfer puzzle:** A travel platform optimizes search strictly for listing-page clicks and sees clicks jump 18% while completed bookings drop 5%. Why?
 

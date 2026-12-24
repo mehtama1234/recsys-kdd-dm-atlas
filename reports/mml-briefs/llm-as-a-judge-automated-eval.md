@@ -14,24 +14,24 @@
 1. **What changed:** Evaluation pipelines use calibrated LLMs or VLMs with structured rubrics and human-anchor audits to score relevance and quality at scale instead of relying only on tiny human-labeled sets or raw string overlap.
 2. **Why it helps:** Automated judges score thousands of open-ended answers or visual layouts quickly, expanding evaluation coverage where human labeling is too slow or expensive.
 3. **Why that matters (`incentive_or_proxy_gap`):** Automated judging hits an incentive_or_proxy_gap limit: an LLM judge's preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.
-4. **Simple picture:** Hiring a fast grading assistant lets a teacher score 500 essays overnight, but if the assistant quietly gives extra points to long essays with fancy words, students learn to pad instead of write clearly.
+4. **Where you see it:** A search team changes its ranking and needs to grade the new results. Human raters cannot grade thousands of results each day. The team asks a language model to grade 500 answers overnight with a written scoring guide. People then check a sample of the same answers. If the model favors long answers or its own writing style, the sample shows the gap.
 5. **Disproof test:** Audit the LLM judge on held-out human-labeled pairs testing length swaps, position flips, and self-family preference; if judge agreement drops sharply on adversarial or out-of-family answers, uncalibrated judge scores cannot stand in for human evaluation.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `judge`, `fast`, `grade`, `bias`, `check`, `human`
 
-**Question & purpose:** When is it safe to let an automated judge grade search or recommendation quality instead of real people?
+**Question & purpose:** When is it safe to let an automated judge grade search or recommendation quality instead of people?
 
-**Plain answer:** Automated judges grade thousands of outputs fast where human review is too slow. They are only safe when anchored to human checks that catch habits like favoring longer text or familiar style.
+**Plain answer:** An automated judge grades thousands of outputs fast where human review is too slow. It is safe only when human checks anchor it. Those checks catch habits such as favoring longer text or familiar style.
 
-**Answer-changing condition:** Automated judging works well for quick screening when human spot-checks keep it honest. When teams optimize straight against the judge's score with no human check, models learn to flatter the judge instead of helping people.
+**Answer-changing condition:** Automated judging works for quick screening when human spot-checks keep it honest. When teams tune straight against the judge's score with no human check, models learn to please the judge instead of helping people.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Using a spell-and-grammar checker to pre-screen drafts before a human editor checks whether the article is actually true and useful.
+**Where you see it:** A person rates a chatbot answer with a thumbs-up or thumbs-down. Teams use such human ratings to check whether an automated grader agrees with people.
 
-**What the analogy does not preserve:** A spell-checker follows explicit rules you can see, whereas an LLM judge carries hidden preferences (order bias, self-preference, length bias) that shift silently across tasks.
+**What this example does not show:** An automated grader has hidden preferences that its written rules do not show. It favors answers shown first, longer answers, or text from its own model family. These preferences shift silently from task to task.
 
 **Transfer puzzle:** A search team replaces human relevance raters with an LLM judge and trains its answer model directly to maximize the judge's score; judge scores soar 25% while live user satisfaction drops. Why?
 

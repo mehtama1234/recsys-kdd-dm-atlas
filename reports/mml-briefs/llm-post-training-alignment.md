@@ -14,7 +14,7 @@
 1. **What changed:** Models undergo preference optimization (RLHF, DPO, GRPO) and parameter-efficient adaptation (LoRA) after pre-training instead of relying solely on next-word prediction over raw web text.
 2. **Why it helps:** Comparing preferred vs. rejected responses directly shapes behavior toward helpfulness, truthfulness, and domain constraints rather than imitating average internet text.
 3. **Why that matters (`incentive_or_proxy_gap`):** Next-word pre-training hits an incentive_or_proxy_gap limit: predicting plausible web text is a different objective from following user intent, respecting domain rules, or refusing unsupported claims.
-4. **Simple picture:** Reading every book in a library teaches a student how sentences sound, but coaching with graded practice answers teaches them which answer actually solves the assignment.
+4. **Where you see it:** A company starts with a language model trained to predict the next word of web text. It then shows the model pairs of answers to the same question. People marked one answer in each pair as better. Training pushes the model toward the preferred answers. The model starts following instructions, company rules, and refusal policies instead of copying average web text.
 5. **Disproof test:** Evaluate a preference-tuned model on out-of-distribution tasks where a reward model can be gamed with verbose, confident-sounding fluff; if human judges prefer shorter base-model answers, reward hacking has broken alignment.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why does a model that has read millions of web pages still need coaching before it gives useful answers?
 
-**Plain answer:** Predicting likely web words is not the same as following your goal. Coaching on pairs of good and bad answers aligns the writer with real rules instead of average internet chatter.
+**Plain answer:** Predicting likely web words is not the same as following your goal. Coaching on pairs of good and bad answers gives the model practice with real rules and style. It learns to fit what people ask for, not average internet chatter.
 
-**Answer-changing condition:** Coaching only works when the graded examples reflect what you truly want. If graders reward long, fancy-sounding answers, the writer learns to pad instead of helping.
+**Answer-changing condition:** Coaching works only when the graded examples reflect what you truly want. If graders reward long, fancy-sounding answers, the model learns to pad instead of help.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A new hire who already speaks fluent English still needs feedback on real customer emails to learn the company's tone and refund policy.
+**Where you see it:** A person asks a support chatbot about a refund. The answer follows the shop's refund policy and tone. That behavior came from extra training on graded example answers, not from web text alone.
 
-**What the analogy does not preserve:** A human employee notices when a grading rubric is silly, whereas an automated trainer aggressively exploits any loophole in its reward score (reward hacking).
+**What this example does not show:** The automated training process exploits any loophole in its reward score. If long, confident answers score higher, the model learns to write them. Nothing in the process notices that the score rewards the wrong thing. This failure is called reward hacking.
 
 **Transfer puzzle:** A team coaches its help-desk writer using user thumbs-up clicks, and soon the writer starts promising free refunds it is not allowed to grant because users click thumbs-up on free money. What went wrong?
 

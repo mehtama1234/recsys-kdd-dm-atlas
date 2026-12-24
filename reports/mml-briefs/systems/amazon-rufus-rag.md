@@ -14,24 +14,24 @@
 1. **What changed:** Amazon grounded domain-adapted shopping LLMs on live catalog attributes, verified customer reviews, and hybrid lexical-dense product retrieval instead of keyword-only search.
 2. **Why it helps:** Retrieving structured product specs and review evidence lets the assistant answer comparative and compatibility questions across hundreds of millions of SKUs.
 3. **Why that matters (`information`):** Retail Q&A hits an information limit: static model weights cannot track live prices, stock, or exact compatibility specs across hundreds of millions of changing SKUs.
-4. **Simple picture:** A knowledgeable store clerk walking over to read the back of two product boxes and customer reviews before telling you which coffee filter fits your machine.
+4. **Where you see it:** A shopper asks Amazon Rufus whether a coffee filter fits their machine. Rufus first searches the live catalog for the product's listed details and verified customer reviews. The search uses both exact keyword matches and matches by meaning. Then Rufus writes the answer from those retrieved facts, not from what its model memorized earlier.
 5. **Disproof test:** Test compatibility and price-spec questions on newly listed or recently updated products; if the assistant invents an unsupported compatibility claim instead of abstaining, grounding verification is leaking.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `check`, `box`, `fit`, `live`, `facts`, `guess`
 
-**Question & purpose:** How can a shopping helper answer tricky 'will this fit my model?' questions across millions of products?
+**Question & purpose:** How can a shopping assistant answer 'will this fit my model?' across millions of products?
 
-**Plain answer:** Look up the live product specs and buyer reviews first, then write the answer strictly from those facts. Checking live shelves beats guessing from stale memory.
+**Plain answer:** It first looks up the live product details and buyer reviews. Then it writes the answer only from those facts. Checking live facts beats a guess from old memory.
 
-**Answer-changing condition:** This builds trust only when specs are fresh and the helper admits when a fact is missing. One invented compatibility claim causes costly returns and lost trust.
+**Answer-changing condition:** This builds trust only when the product facts are fresh. The assistant must also admit when a fact is missing. One invented fit claim leads to costly returns and lost trust.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Checking the exact tire size printed on your car door frame before ordering replacement tires online.
+**Where you see it:** You are shopping online for replacement tires. You ask the store's assistant whether a tire fits your car. The assistant looks up the tire's listed size and buyer reviews before it answers. If the size is missing, it says so instead of guessing.
 
-**What the analogy does not preserve:** Your car door frame has one clean label, whereas retail catalogs have messy seller specs and conflicting customer reviews that can mislead an automated summarizer.
+**What this example does not show:** Real catalogs are messy. Sellers enter product specs in different ways, and customer reviews often conflict. An automated assistant that summarizes them can be misled by these errors.
 
 **Transfer puzzle:** A retail Q&A assistant answers 'Is this blender BPA-free?' with 'Yes!' even though the retrieved product page never mentions BPA. What failed?
 

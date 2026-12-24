@@ -14,24 +14,24 @@
 1. **What changed:** Search interfaces support multi-turn dialogue, clarifying questions, and stateful session refinement instead of forcing users to pack an entire complex need into one static keyword box.
 2. **Why it helps:** Asking a targeted clarifying question or refining across turns elicits hidden constraints (budget, skill level, context) that a two-word query omits.
 3. **Why that matters (`information`):** One-shot search hits an information limit: short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.
-4. **Simple picture:** When you walk into a hardware store and say 'I need tape', the clerk asks 'for painting walls or fixing pipes?' instead of dumping 200 rolls on the counter.
+4. **Where you see it:** A person types 'tape' into a hardware store's website. Instead of listing 200 kinds of tape, the search asks 'for painting walls or fixing pipes?'. The answer adds a need the first query left out. The site then ranks only tapes that fit that use.
 5. **Disproof test:** Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries ('weather Seattle'); if extra turns increase time-to-success without improving satisfaction, dialogue adds friction.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `ask`, `turns`, `clues`, `narrow`, `box`, `goal`
 
-**Question & purpose:** Why can a two-turn back-and-forth beat a single search box on tricky questions?
+**Question & purpose:** Why can a short back-and-forth beat a single search box on tricky questions?
 
-**Plain answer:** A short search box rarely holds all your hidden constraints, so the system has to guess. Asking one quick follow-up question pulls out the missing clues and narrows the results to your real goal.
+**Plain answer:** A short query in a search box rarely holds all your hidden needs, so the system guesses. One quick follow-up question pulls out the missing clues. The results then narrow to your real goal.
 
-**Answer-changing condition:** Back-and-forth helps when your goal is vague or complex. When you already know the exact page you want, extra questions just slow you down.
+**Answer-changing condition:** Asking helps when your goal is vague or complex. When you already know the exact page you want, extra turns slow you down.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Talking to a travel agent who asks your dates and budget before showing flights, instead of printing every flight leaving your city.
+**Where you see it:** A person asks a travel site's assistant for flights. The assistant asks for dates and budget before showing results. The list then holds only flights that fit.
 
-**What the analogy does not preserve:** A human agent reads impatience instantly and stops asking questions, whereas automated search dialogues can ask annoying or redundant questions that drive users back to plain keyword search.
+**What this example does not show:** A human helper notices impatience and stops asking. Automated search assistants sometimes ask annoying or repeated questions. Those questions push users back to plain keyword search.
 
 **Transfer puzzle:** A support portal adds a chatbot that always asks three clarifying questions before showing any help articles, even when users type 'reset password'. Why did user satisfaction drop?
 

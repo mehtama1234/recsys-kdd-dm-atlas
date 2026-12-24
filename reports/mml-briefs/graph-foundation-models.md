@@ -14,24 +14,24 @@
 1. **What changed:** Graph models pre-train across many networks using shared text-attributed node encoders and prompt templates instead of training a separate GNN from scratch for every new graph.
 2. **Why it helps:** New networks with sparse labels inherit structural and text patterns learned across prior graphs rather than fitting every weight from a few local examples.
 3. **Why that matters (`sample_support`):** Training per-graph hits a sample_support limit: small or newly launched networks lack enough labeled nodes to separate real community structure from noise.
-4. **Simple picture:** An experienced city planner arriving in a new town recognizes bottlenecks and neighborhoods from street shapes right away, instead of waiting years to count traffic on every corner.
+4. **Where you see it:** A payment company launches in a new market with a fresh network of accounts and transfers. Few accounts there carry labels such as 'fraud' or 'safe'. A graph model learns from points and the links between them. One pre-trained on many earlier networks already knows common link patterns and text clues. It applies those shared patterns to the new network right away instead of learning everything from a few local examples.
 5. **Disproof test:** Compare a pre-trained graph foundation model against a small task-specific GNN on a graph whose node features have no text meaning and whose edge rules differ sharply from pre-training graphs; if transfer gives zero lift or negative transfer, the shared-structure assumption fails.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `map`, `shape`, `new`, `labels`, `shared`, `hints`
 
-**Question & purpose:** How can a system read a brand-new network when almost nobody has labeled what the nodes mean yet?
+**Question & purpose:** How can a system understand a new network when almost nobody has labeled what its points mean yet?
 
-**Plain answer:** Train one reader on many past maps first so it learns common shapes and text hints. When a new map arrives with few labels, it reuses those shared patterns instead of starting blind.
+**Plain answer:** First train one model on many past networks so it learns common link shapes and text hints. When a new network arrives with few labels, the model reuses those shared patterns. It does not start blind.
 
-**Answer-changing condition:** This helps when the new map obeys similar link rules and has readable labels. If the new map uses secret codes or totally different link rules, starting fresh can match it.
+**Answer-changing condition:** This helps when the new network follows similar link rules and has readable text labels. If the new network uses hidden codes or very different link rules, starting fresh matches it.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A doctor trained on thousands of patient charts spots an unusual pattern in a small rural clinic right away, even with very few local records.
+**Where you see it:** A newly launched online forum suggests groups to join from its first week. Few members have labeled their interests yet. The suggestion model reuses patterns learned on other networks.
 
-**What the analogy does not preserve:** Human medical anatomy stays stable across clinics, whereas two graphs (say, a citation web and a payment network) can have opposite link meanings where shared weights mislead.
+**What this example does not show:** Links mean different things in different networks. In a citation network, a link means one paper cites another. In a payment network, a link means money moved. Shared patterns mislead when link meanings differ.
 
 **Transfer puzzle:** A logistics company opens in a new country with almost no past delivery-delay labels, only road maps and store descriptions. How would you apply this mechanism, and when could it backfire?
 

@@ -15,7 +15,7 @@
     "why_it_helps": "Allocating intermediate scratchpad steps breaks deep compositional problems into small verifiable sub-steps that fit within a single forward pass's computational depth.",
     "why_that_matters": "Direct one-step answering hits a boundary_constraint limit: a fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "Doing long division on scratch paper one step at a time works reliably, whereas trying to shout the six-digit quotient in one second produces random errors.",
+    "simple_picture": "A user asks a chat assistant a math word problem. The model writes out each step: what is known, each calculation, and a check of the result. Each step is small enough for one pass of the model. Some systems also run a short program to check the arithmetic. The final answer is built from those checked steps.",
     "disproof_test": "Test whether the model's printed reasoning steps actually determine its final answer by perturbing an intermediate step; if the final answer stays unchanged despite a broken middle step, the explanation is post-hoc rationalization rather than genuine reasoning."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "small",
         "jump"
       ],
-      "question_and_purpose": "Why does writing out middle steps help a system solve hard puzzles that it misses when forced to answer right away?",
-      "layer_1_plain_answer": "Jumping straight to a final answer packs too much work into one move. Writing out small middle steps on scratch paper lets each step stay simple and checkable.",
-      "answer_changing_condition": "Middle steps only help if each step is actually checked and drives the final answer. Long, unchecked rambling can still end in a wrong guess."
+      "question_and_purpose": "Why does writing out middle steps help a system solve hard puzzles it misses when made to answer at once?",
+      "layer_1_plain_answer": "Jumping straight to a final answer packs too much work into one move. Writing small middle steps out first keeps each step simple. Each step can then be checked before the next one.",
+      "answer_changing_condition": "Middle steps help only if each step is checked and actually drives the final answer. Long, unchecked rambling can still end in a wrong guess."
     },
     "layer_2": {
-      "familiar_situation": "Balancing a household budget line by line on paper instead of eyeballing the bank total in your head.",
-      "what_analogy_does_not_preserve": "A person writing on paper uses each line to compute the next, whereas a language model can occasionally write plausible-looking steps that do not actually cause its final answer.",
+      "familiar_situation": "You ask a chat assistant how much you will pay on a loan. It shows its working line by line. You can follow each step and spot an error yourself.",
+      "what_analogy_does_not_preserve": "The written steps do not always cause the final answer. A language model can write steps that look right but that its answer does not use. Checking the steps does not prove the answer came from them.",
       "transfer": {
         "puzzle": "An automated grading assistant prints five neat math steps and a correct final answer, but when an auditor intentionally swaps a plus to a minus in step 2, it still prints the old final answer. What does that reveal?",
         "rubric": {

@@ -15,7 +15,7 @@
     "why_it_helps": "Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.",
     "why_that_matters": "Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).",
     "fundamental_limit": "information",
-    "simple_picture": "Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them 'no meat, something spicy'.",
+    "simple_picture": "A music app lets a listener type a request such as 'same vibe, less intense, shorter'. The assistant reads the request and changes the playlist in one step. Without this, the app sees only silent skips. A skip does not say whether the song was too slow, already heard, or wrong for the moment.",
     "disproof_test": "Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "clear"
       ],
       "question_and_purpose": "Why is letting people say what they want in plain words so different from guessing from silent clicks?",
-      "layer_1_plain_answer": "A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.",
-      "answer_changing_condition": "Talking helps when you have a specific mood or constraint you can name. When you just want to lean back and scroll effortlessly, typing feels like extra chores."
+      "layer_1_plain_answer": "A silent skip does not tell the app why you passed on an item. Letting you state your mood or limit in plain words gives clear feedback in one turn. That replaces dozens of blind guesses.",
+      "answer_changing_condition": "Talking helps when you have a specific mood or limit you can name. When you just want to scroll without effort, typing feels like extra work."
     },
     "layer_2": {
-      "familiar_situation": "Telling a music store clerk 'something upbeat for running, no lyrics' instead of listening to twenty random tracks and shaking your head.",
-      "what_analogy_does_not_preserve": "A store clerk never invents albums that do not exist, whereas language-based recommendation agents can hallucinate nonexistent catalog items unless strictly grounded to live inventory.",
+      "familiar_situation": "A person asks a music app's assistant for 'upbeat songs for running, no lyrics'. The next playlist fits the request. Before such features, the person skipped track after track and hoped the app noticed.",
+      "what_analogy_does_not_preserve": "A language-based assistant sometimes names items that the catalog does not have. It needs strict checks against live inventory to prevent this.",
       "transfer": {
         "puzzle": "A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?",
         "rubric": {

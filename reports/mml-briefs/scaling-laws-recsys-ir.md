@@ -14,24 +14,24 @@
 1. **What changed:** Industrial labs replace heterogeneous hand-crafted DLRM stacks with homogeneous sequence-transformer architectures (e.g., Meta HSTU/ULTRA-HSTU) that exhibit smooth compute-and-data scaling laws.
 2. **Why it helps:** Removing irregular memory-bound feature bottlenecks lets additional training FLOPs and longer user histories convert predictably into measurable quality gains.
 3. **Why that matters (`boundary_constraint`):** Traditional recommendation architectures hit a boundary_constraint limit: giant sparse ID embedding tables are memory-bandwidth bound rather than compute bound, so throwing more GPUs at them yields flat returns until the architecture itself becomes compute-scalable.
-4. **Simple picture:** Widening a highway only speeds up traffic if you also remove the single-lane tollbooth choking every car at the entrance.
+4. **Where you see it:** Older recommendation systems were built from many hand-made feature parts. Much of their time went to looking up huge tables of item IDs in memory. Adding more computers barely helped, because memory was the bottleneck. Meta's HSTU design replaced those parts with one uniform model that reads long user histories. With that design, extra training compute and longer histories turned into steady quality gains.
 5. **Disproof test:** Measure quality gain per 10x compute increase on a small-catalog or low-traffic domain while accounting for serving FLOPs and memory cost; if the scaling slope flattens early or serving cost outstrips business lift, large-scale compute scaling does not pay off in that regime.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `scale`, `choke`, `more`, `power`, `payoff`, `shape`
 
-**Question & purpose:** Why did adding more computing power make language tools much smarter while old recommendation systems barely budged?
+**Question & purpose:** Why did more computing power make language tools much smarter while old recommendation systems barely changed?
 
-**Plain answer:** Old recommendation systems spent most of their time looking up giant ID tables, so extra power sat idle at a memory choke point. Giving the system a uniform step-by-step shape lets more power turn into steady payoff as you scale.
+**Plain answer:** Old recommendation systems spent most of their time looking up giant tables of item IDs. Extra power sat idle at that memory choke point. A uniform, step-by-step shape removes the choke point. Then more power turns into steady payoff as you scale.
 
-**Answer-changing condition:** Bigger scale only gives a real payoff when you have huge event streams and enough traffic to cover the bill. On a small catalog, a compact setup hits the ceiling cheaply.
+**Answer-changing condition:** Bigger scale pays off only with huge streams of user events and enough traffic to cover the cost. On a small catalog, a compact setup reaches its limit cheaply.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Upgrading a kitchen with four extra ovens only produces more meals if you also widen the tiny prep counter where cooks were waiting in line.
+**Where you see it:** When you scroll a feed in a large social app, a recommendation model picks each post. It bases the pick on your past activity. A model that can read more of that activity has more to go on when it picks.
 
-**What the analogy does not preserve:** Kitchen throughput is easy to count in meals per hour, whereas in recommendation scaling, offline log-loss slopes can keep improving even when live user engagement plateaus.
+**What this example does not show:** Offline error scores can keep falling as the model grows. At the same time, live user engagement can stop rising. Gains measured offline do not guarantee gains for real users.
 
 **Transfer puzzle:** A mid-sized e-commerce site with 50,000 products copies a trillion-parameter generative scaling architecture from a giant social platform, spends 20x more on GPUs, and sees no online lift over its gradient-boosted + small transformer ranker. Why?
 

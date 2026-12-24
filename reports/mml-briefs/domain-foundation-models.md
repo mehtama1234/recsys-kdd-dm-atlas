@@ -14,24 +14,24 @@
 1. **What changed:** Specialized foundation models pre-train on domain-native structures (molecules, clinical records, climate grids, financial filings, scientific literature) instead of applying generic web-text models out of the box.
 2. **Why it helps:** Domain-native tokenization and pre-training encode physical, biological, or regulatory regularities that generic web text rarely sees, enabling transfer to scarce specialized tasks.
 3. **Why that matters (`sample_support`):** High-stakes scientific and enterprise domains hit a sample_support limit: labeled experiments (drug trials, rare diseases, extreme weather) are costly and sparse, while generic web corpora lack domain invariants.
-4. **Simple picture:** A general reader can pronounce medical words, but a specialist trained on thousands of lab scans spots subtle warning signs that never appear in everyday news articles.
+4. **Where you see it:** A hospital uses a model pre-trained on many clinical records and lab results. A general web-text model rarely saw such data. The hospital has few labeled cases of a rare disease. The pre-trained model starts from patterns common across clinical records. So it needs fewer local examples to flag warning signs of that disease.
 5. **Disproof test:** Compare a domain-specialized foundation model against a strong domain-specific physical/statistical baseline (e.g., physics simulator or XGBoost on clinical features) on prospective out-of-time splits; if the domain FM fails to beat the lightweight baseline, pre-training has not captured transferable domain laws.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `field`, `rare`, `rules`, `trained`, `scans`, `plain`
 
-**Question & purpose:** Why do general web models struggle on specialized fields like medicine, weather, or chemistry?
+**Question & purpose:** Why do general web models struggle in specialized fields such as medicine, weather, or chemistry?
 
-**Plain answer:** Everyday web text rarely contains the exact rules and rare patterns of labs, clinics, or weather grids. Training directly on field data builds a shared base for scarce local problems.
+**Plain answer:** Everyday web text rarely contains the exact rules and rare patterns of labs, clinics, or weather readings. A model trained directly on field data, such as scans and records, learns those patterns. It then serves as a shared base for small local problems with few examples.
 
-**Answer-changing condition:** Field pre-training pays off when local labeled examples are scarce and field rules stay consistent. When a simple physics formula already works well, a huge model may add cost without gain.
+**Answer-changing condition:** Field pre-training pays off when local labeled examples are scarce and field rules stay steady. When a simple physics formula already works well, a huge model adds cost without gain.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Training a weather forecaster on decades of radar and pressure maps rather than newspaper articles about storms.
+**Where you see it:** A weather service trains a forecast model on decades of radar and pressure readings, not on news articles about storms. A person sees the result in the forecast on their phone.
 
-**What the analogy does not preserve:** Meteorologists combine radar with explicit laws of fluid physics, whereas purely data-driven domain models can still violate conservation laws or clinical safety rules outside their training distribution.
+**What this example does not show:** Weather experts combine radar data with explicit physics laws. A model trained only on data does not know those laws. Outside its training data, it breaks conservation laws or clinical safety rules.
 
 **Transfer puzzle:** A hospital trains a clinical foundation model on ten years of adult ICU charts and deploys it directly to a pediatric ward with few labeled cases, seeing dangerous dosing suggestions. Why?
 

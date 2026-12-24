@@ -14,7 +14,7 @@
 1. **What changed:** Mobility and urban models jointly encode road/region topology, multi-scale spatial hierarchies, and time-of-day dynamics (including volunteer/web signals when GPS is sparse) instead of treating coordinates as isolated points.
 2. **Why it helps:** Respecting physical road connectivity and coarse-to-fine regional patterns reconstructs missing trajectory segments and predicts travel times even where direct GPS pings are sparse.
 3. **Why that matters (`information`):** Geospatial data hits an information limit: GPS traces drop out in tunnels, rural areas, or disasters, and straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.
-4. **Simple picture:** If a delivery van's GPS blinks out for five minutes, knowing the one-way street map and rush-hour pattern lets you trace its exact route instead of drawing a straight line through buildings.
+4. **Where you see it:** A delivery service loses a van's GPS signal for five minutes. The system knows the road network, including one-way streets. It also knows typical traffic for that time of day. It fills the gap with the most likely route along real roads. Its travel time estimates follow real streets, not straight lines through buildings.
 5. **Disproof test:** Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth (not just simulated masking on clean urban datasets); if recovered paths violate physical road constraints or fail across travel modes, the model overfit urban regularity.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** How can a system estimate travel time or fill missing location gaps when GPS signals drop out?
 
-**Plain answer:** Raw map dots ignore real roads, bridges, and rush-hour jams. Reading the road layout and time of day together lets the system fill gaps along real paths instead of guessing straight lines.
+**Plain answer:** Raw map dots ignore real roads, bridges and rush-hour jams. The system reads the road layout and the time of day together. It then fills gaps along real routes instead of drawing straight lines.
 
-**Answer-changing condition:** This relies on maps and normal traffic patterns staying valid. During a flood or road closure that breaks the normal map, past patterns can route people into blocked streets.
+**Answer-changing condition:** This relies on maps and normal traffic patterns staying valid. During a flood or road closure, past patterns can send people into blocked streets.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Guessing where a friend's train is between two stations by looking at the rail line and schedule rather than drawing a straight arrow across a river.
+**Where you see it:** You track a food order in an app, and the driver's dot moves along streets, not across blocks. The arrival time grows at rush hour. Both come from the app reading the road map and the time of day.
 
-**What the analogy does not preserve:** Trains stay on fixed rails, whereas people switch between walking, bikes, buses, and cars and take detours during real emergencies.
+**What this example does not show:** People do not stay on one fixed network. They switch between walking, bikes, buses and cars. In real emergencies they take detours that past patterns do not show.
 
 **Transfer puzzle:** A disaster-response team deploys a trajectory-recovery model trained on normal weekday city commutes to locate stranded travelers after an earthquake destroys two bridges. What breaks?
 

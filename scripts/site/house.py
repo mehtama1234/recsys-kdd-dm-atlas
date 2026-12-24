@@ -70,6 +70,8 @@ def svg_defs() -> str:
 CSS = """\
 /* Site layer over the house kit (vendor/house-kit). Colours and sizes come only from the kit's tokens.
    Old names below are kept as aliases so inline styles written by the generators resolve to house tokens. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.guide-more{display:inline-flex;align-items:center;min-height:44px;margin-top:0.35rem;font-size:var(--t-label);font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 :root {
   --bg: var(--paper);
   --surface: var(--card);
@@ -329,7 +331,7 @@ def ladder_drawing() -> str:
     """Guides page: the five-rung why-ladder drawn as five steps up to a wall, the fundamental limit."""
     S = Scene(14, gp=False)
     S.slab(-1, -1, 24, 9, .5, grid=2)
-    rungs = ["What changed", "Why it helps", "Why that matters", "Simple picture", "Disproof test"]
+    rungs = ["What changed", "Why it helps", "Why that matters", "Where you see it", "Disproof test"]
     for i, n in enumerate(rungs):
         x = i * 3.4
         S.sub(n)
@@ -346,7 +348,7 @@ def ladder_drawing() -> str:
     S.callout((1.3, 5.5, 1), -30, 40, "1", "What changed", side="below")
     S.callout((4.7, 1.5, 2.7), -20, -50, "2", "Why it helps", side="above", phone=False)
     S.callout((8.1, 5.5, 2.9), 0, 54, "3", "Why that matters", state="focus", side="below")
-    S.callout((11.5, 1.5, 5.1), -10, -56, "4", "Simple picture", side="above", phone=False)
+    S.callout((11.5, 1.5, 5.1), -10, -56, "4", "Where you see it", side="above", phone=False)
     S.callout((14.9, 5.5, 5.3), 20, 60, "5", "Disproof test", side="below", phone=False)
     S.callout((18, 0, 9), 30, -40, "L", "One of six limits", side="above")
     S.callout((20.7, 5.5, .5), 40, 30, "R", "Human meaning review", "Not run", state="notrun", side="below")

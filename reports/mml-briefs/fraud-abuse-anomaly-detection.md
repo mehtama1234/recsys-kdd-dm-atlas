@@ -14,24 +14,24 @@
 1. **What changed:** Fraud and abuse detectors combine graph/relational context, multi-instance or weakly supervised anomaly scoring, and cross-domain transfer instead of waiting for thousands of labeled examples of every new scam.
 2. **Why it helps:** Connecting shared devices, payment rails, and abnormal behavioral neighborhoods spots coordinated rings and novel attack shapes even when confirmed fraud labels are tiny and delayed.
 3. **Why that matters (`sample_support`):** Abuse detection hits a sample_support limit: true fraud is rare (<1%), confirmed chargebacks arrive weeks late, and adversaries actively mutate tactics so yesterday's exact signature stops matching.
-4. **Simple picture:** A bank teller might not recognize a brand-new scam script, but seeing 40 brand-new accounts all sending money to the exact same phone number in ten minutes immediately flags a ring.
+4. **Where you see it:** A bank's system watches account activity. Within ten minutes, 40 brand-new accounts all send money to the same phone number. No single transfer looks unusual by itself. The shared phone number links the accounts into a group. The system flags the group as a likely fraud ring before any customer reports a loss.
 5. **Disproof test:** Evaluate on chronologically later fraud waves (strict out-of-time split) measuring false-positive friction on legitimate users alongside recall; if precision collapses when attackers change one feature, the detector memorized static surface artifacts.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `rare`, `ring`, `hide`, `links`, `new`, `flags`
 
-**Question & purpose:** How can a service catch brand-new scams when real fraud is rare and cheaters keep changing tactics?
+**Question & purpose:** How can a service catch new scams when real fraud is rare and cheaters keep changing tactics?
 
-**Plain answer:** Waiting for thousands of labeled copies of each new scam is too slow. Looking for unusual links — like many fresh accounts sharing one phone or payout path — flags new rings early.
+**Plain answer:** Waiting for thousands of labeled copies of each new scam takes too long. The service looks for unusual links instead. Many fresh accounts sharing one phone or payout path flag a new ring early.
 
-**Answer-changing condition:** Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even if fraud drops.
+**Answer-changing condition:** Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even when fraud drops.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Airport customs noticing five travelers who claim not to know each other yet all booked tickets on the exact same credit card ten minutes apart.
+**Where you see it:** A person opens a payment app and finds a transfer held for review. The app noticed that the receiving account shares a device with many recently flagged accounts.
 
-**What the analogy does not preserve:** Customs officers can interview people on the spot, whereas automated fraud blockers act on millions of transactions per minute where every false block locks out a real customer.
+**What this example does not show:** Automated fraud systems act on millions of transactions per minute. Every wrong block locks out a real customer. Nobody questions each person on the spot before the system decides.
 
 **Transfer puzzle:** A payment app trains a fraud classifier on last year's labeled phishing scams and gets 99% test accuracy on a random split, yet misses a new wave of account takeovers in production. Why?
 

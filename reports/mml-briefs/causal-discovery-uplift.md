@@ -14,7 +14,7 @@
 1. **What changed:** Targeting systems estimate incremental treatment effects (uplift / CATE) and causal graphs rather than targeting whoever has the highest raw predicted conversion probability.
 2. **Why it helps:** Separating persuadable users from 'sure things' (who would buy anyway) and 'do-not-disturbs' focuses subsidies, coupons, or nudges where the action actually changes the outcome.
 3. **Why that matters (`incentive_or_proxy_gap`):** Predictive targeting hits an incentive_or_proxy_gap limit: correlation predicts who *will* convert, not who converts *because* of the coupon — wasting budget on people who would have bought anyway.
-4. **Simple picture:** Handing a 20% off coupon to someone already walking up to the cash register with the item gives away margin without creating a single extra sale.
+4. **Where you see it:** An online store plans to send a 20% off coupon. A simple system picks the shoppers most likely to buy. Many of them buy anyway, so the coupon only cuts the store's profit. An uplift system estimates how much the coupon changes each shopper's chance of buying. It sends coupons to shoppers whose choice actually depends on the discount.
 5. **Disproof test:** Run a randomized holdout comparing uplift targeting against raw conversion-probability targeting at equal coupon budget; if uplift targeting fails to generate higher incremental profit per dollar spent, unmeasured confounding broke the causal estimate.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why is giving coupons to your most likely buyers often a waste of money?
 
-**Plain answer:** Likely buyers were already going to buy without a discount, so paying them creates no extra sales. Estimating who actually changes their mind because of the nudge puts budget where it makes a real difference.
+**Plain answer:** Likely buyers would buy without a discount. Paying them creates no extra sales. Estimating who changes their mind because of the nudge puts the budget where it causes a real difference.
 
-**Answer-changing condition:** This works only when past data lets you separate real cause from coincidence, or when you test with a random holdout group. Hidden differences between groups can fool the estimate.
+**Answer-changing condition:** This works only when past data separates real cause from coincidence. It also works when you test on a random group that gets no coupon. Hidden differences between groups fool the estimate.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Watering only the dry plants that will perk up, instead of pouring extra water on plants sitting in a puddle.
+**Where you see it:** A shopper gets a discount code by email for an item already sitting in their cart. They were going to buy it at full price. The store paid for a sale it already had.
 
-**What the analogy does not preserve:** You can see dry soil directly, whereas for any single customer you can never observe both worlds (with coupon and without coupon) at the exact same moment.
+**What this example does not show:** For any single customer, you never see both outcomes at the same moment. You see what happened with the coupon or without it, never both. So the effect for one person is always an estimate.
 
 **Transfer puzzle:** A streaming app emails retention discounts to users predicted to renew next month and celebrates a 92% renewal rate among emailed users. Why is that metric misleading?
 

@@ -15,7 +15,7 @@
     "why_it_helps": "Tracking how user trust shifts with transparency framing and ongoing use prevents short-term engagement tactics from eroding long-term comfort on personal mobile social apps.",
     "why_that_matters": "Mobile social personalization hits a boundary_constraint limit: personal privacy norms, device limits, and situated user trust bound what signals can be used and how transparently systems must behave.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "A close friend who remembers your preferences respectfully earns trust, while a stranger reciting private details about your day creeps you out even if the guess is accurate.",
+    "simple_picture": "Snap personalizes Spotlight and My AI on users' phones. It uses signals that respect privacy, plus the phone's context. Snap also runs long-term studies of how much users trust My AI as they keep using it. A feature that raises clicks while trust falls gets caught instead of counted as a win.",
     "disproof_test": "Measure longitudinal user trust and comfort ratings alongside engagement clicks across different transparency framings; if high engagement co-occurs with falling trust, clicks are hiding trust erosion."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "clicks",
         "comfort"
       ],
-      "question_and_purpose": "Why can accurate personalization on a personal mobile app still lose user trust?",
-      "layer_1_plain_answer": "On a personal phone app, how private and clear a system feels matters as much as whether a pick is accurate. Measuring user trust directly over time catches discomfort that click counts hide.",
-      "answer_changing_condition": "Trust depends on the setting and how clearly the app explains itself. A feature that feels helpful in a public feed can feel creepy in a private chat."
+      "question_and_purpose": "Why can accurate personal picks on a phone app still lose user trust?",
+      "layer_1_plain_answer": "On a personal phone app, how private and clear a system feels matters as much as accuracy. A correct guess about private details still makes users uneasy. Measuring user trust directly over time catches discomfort that clicks alone hide.",
+      "answer_changing_condition": "Trust depends on the setting and how clearly the app explains itself. A feature that feels helpful in a public feed feels creepy in a private chat."
     },
     "layer_2": {
-      "familiar_situation": "A local shopkeeper remembering your usual coffee order feels friendly, while them knowing where you drove yesterday feels intrusive.",
-      "what_analogy_does_not_preserve": "Human social norms are felt immediately in a conversation, whereas mobile apps must run explicit longitudinal user studies because silent clicks never measure creepiness.",
+      "familiar_situation": "You chat with an assistant inside a social app. It remembers a show you mentioned last week, and that feels helpful. If it brought up where you drove yesterday without being asked, that would feel intrusive, even if it was right.",
+      "what_analogy_does_not_preserve": "In a face-to-face talk, people sense discomfort right away. An app gets no such signal. Clicks stay silent about creepiness, so the app must run long-term user studies to measure it.",
       "transfer": {
         "puzzle": "A social chat assistant adds hyper-personalized memory and sees message replies rise 5% in week 1, while a survey shows 22% of users feel uncomfortable with how much it remembers. Why didn't clicks catch it?",
         "rubric": {

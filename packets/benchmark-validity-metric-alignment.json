@@ -15,7 +15,7 @@
     "why_it_helps": "Removing future-data leakage and sampled-candidate distortions ensures reported offline gains reflect genuine generalization rather than benchmark artifacts.",
     "why_that_matters": "Offline leaderboards hit an incentive_or_proxy_gap limit: convenient academic shortcuts (like ranking 1 true item among 99 random negatives or random time splits) reward models that game the benchmark instead of improving real serving.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "Giving a student an answer key where the right choice is always the only full sentence produces 99% test scores that tell you nothing about whether they learned the subject.",
+    "simple_picture": "A research team tests a new recommender on past shopping logs. The test hides one item each user bought and mixes it with a small pool of random items. The model only has to rank the bought item above random ones. A score of 99% on such a test says little about real use. On a shopping site, real users choose among all products, and the easy test score does not carry over.",
     "disproof_test": "Re-evaluate top leaderboard methods under strict global time splits, full-catalog ranking, and hyperparameter-tuned simple baselines (e.g., ItemKNN/BM25); if complex models lose their lead once leakage and sampling shortcuts are removed, the original benchmark was invalid."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "match"
       ],
       "question_and_purpose": "Why do models that win academic test tables often fail to beat simple rules in real use?",
-      "layer_1_plain_answer": "Many shortcuts in offline tests — like peeking at future clicks or picking from a tiny fake pool — make scores look high for the wrong reasons. Strict time splits and full-catalog tests align offline scores with real use.",
-      "answer_changing_condition": "Clean offline tests are trustworthy when they mirror how the system actually serves users. Even a clean offline score still cannot prove real human satisfaction until tested live."
+      "layer_1_plain_answer": "Many offline tests contain shortcuts. Some let the model peek at clicks from the future, which is a leak. Others ask it to pick from a tiny pool of random items. Strict time splits and tests over the full catalog make offline scores match real use.",
+      "answer_changing_condition": "Clean offline tests are fair when they copy how the system actually serves users. Even a clean offline score cannot prove real user satisfaction until a live test runs."
     },
     "layer_2": {
-      "familiar_situation": "Testing a firefighter in full gear inside a smoky training house instead of a multiple-choice quiz in an air-conditioned room.",
-      "what_analogy_does_not_preserve": "Firefighting drills test one clear physical skill, whereas recommendation benchmarks must proxy shifting human tastes across millions of items.",
+      "familiar_situation": "A streaming app reports that a new recommender won an offline test. After launch, people watch about as much as before. The offline test used shortcuts that real use does not offer.",
+      "what_analogy_does_not_preserve": "Even a clean offline test only estimates human taste from past logs. People's tastes shift over time, and the catalog holds millions of items. A test score therefore cannot fully stand in for live user satisfaction.",
       "transfer": {
         "puzzle": "A paper reports a +12% NDCG jump by randomly holding out 1 click per user and ranking it against 99 randomly sampled items. Why might this fail completely in production?",
         "rubric": {
