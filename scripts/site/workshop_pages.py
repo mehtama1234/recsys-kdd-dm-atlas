@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Callable
 
+import house as H
+
 
 def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = None) -> str:
     proof_rows = "".join(
@@ -32,9 +34,26 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
     </div>
     """ if proof_rows else ""
 
-    body = """
-    <h1>6 Live Toy Experiments &amp; Runnable Python Proof Pack</h1>
+    info = next((p for p in ((proofs or {}).get("proofs") or []) if p.get("id") == "proof_information"), None)
+    if info:
+        m = info["metrics"]
+        rows = [("Fresh shelf codes", m["fresh_shelf_code_hit5_pct"]), ("Stale codebook, day 30", m["stale_codebook_day30_hit5_pct"]),
+                ("Flat random IDs", m["flat_random_id_hit5_pct"])]
+        proof_chart = H.chart_figure(
+            "Top-5 hit rate on brand-new items",
+            H.bar_chart([(n, v, f"{v:.1f}%") for n, v in rows], 100.0, "Top-5 hit rate on brand-new items, out of 100%"),
+            "Simulated", 2, "Lab 1 proof run, bars out of 100%",
+            "From data/proofs.json, written by scripts/proofs/run_all_proofs.py with seed 42.",
+        )
+    else:
+        proof_chart = '<div class="hk-zone"><span><b>Not run.</b> The proof pack has no output yet.</span></div>'
+    head = f"""
+    <p class="hk-kicker"><span>Labs</span><span>Zero GPU</span></p>
+    <h1>6 Live Toy Experiments &amp; <em>Runnable Python Proof Pack</em></h1>
     <p class="lead">Move the sliders to play with each of the 6 fundamental limits right in your browser, or scroll down to inspect the real measured Python simulation outputs verified in CI.</p>
+    <div class="fig-row">{H.labs_drawing()}{proof_chart}</div>
+"""
+    body = head + """
 
     <div class="grid-2">
       <!-- LAB 1: INFORMATION -->
@@ -45,7 +64,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Shelf Codes vs. Random IDs (and Codebook Drift)</h3>
         <div class="meta">See why shared prefix codes beat random IDs on brand-new items — and how stale codebooks decay when items churn fast.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>New items arriving daily: <strong id="l1-churn-v">12%</strong>
             <input id="l1-churn" type="range" min="1" max="35" value="12" style="width:100%;">
           </label>
@@ -56,7 +75,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
             <input id="l1-trait" type="range" min="20" max="95" value="75" style="width:100%;">
           </label>
         </div>
-        <svg id="l1-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:8px;"></svg>
+        <p class="lab-key" id="l1-key"></p>
+        <svg id="l1-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:var(--r);"></svg>
         <div id="l1-out" class="meta"></div>
       </section>
 
@@ -68,7 +88,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Daily Retraining Undoing a Variety Boost</h3>
         <div class="meta">Reproduces the YouTube Music finding: a serving-time variety boost looks great on Day 2, then fades as daily updates adapt around it.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>Serving variety boost: <strong id="l2-boost-v">30%</strong>
             <input id="l2-boost" type="range" min="5" max="60" value="30" style="width:100%;">
           </label>
@@ -79,7 +99,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
             <input id="l2-fam" type="range" min="20" max="95" value="70" style="width:100%;">
           </label>
         </div>
-        <svg id="l2-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:8px;"></svg>
+        <p class="lab-key" id="l2-key"></p>
+        <svg id="l2-svg" width="100%" height="150" viewBox="0 0 420 150" style="background:var(--surface-alt);border-radius:var(--r);"></svg>
         <div id="l2-out" class="meta"></div>
       </section>
 
@@ -91,7 +112,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Shared-Courier Delivery Test: User A/B vs. Switchback</h3>
         <div class="meta">Leave True Demand Lift at 0% and watch a user-level A/B test still report a fake win by stealing couriers from control users.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>Courier supply tightness: <strong id="l3-tight-v">80%</strong>
             <input id="l3-tight" type="range" min="10" max="98" value="80" style="width:100%;">
           </label>
@@ -114,7 +135,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Automated Judge Calibration (Rogan–Gladen)</h3>
         <div class="meta">See how raw LLM-judge pass rates mislead and how error bars explode when the human check set <code>m</code> is tiny or the judge is noisy.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>Raw automated judge pass rate (p̂): <strong id="l4-p-v">80%</strong>
             <input id="l4-p" type="range" min="20" max="95" value="80" style="width:100%;">
           </label>
@@ -128,7 +149,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
             <input id="l4-m" type="range" min="30" max="1000" step="10" value="150" style="width:100%;">
           </label>
         </div>
-        <div id="l4-out" style="background:var(--surface-alt);padding:0.75rem;border-radius:8px;font-size:0.9rem;"></div>
+        <div id="l4-out" style="background:var(--surface-alt);padding:0.75rem;border-radius:8px;font-size:var(--t-label);"></div>
       </section>
 
       <!-- LAB 5: WAITING OR MOVEMENT -->
@@ -139,7 +160,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Multi-Stage Funnel Alignment</h3>
         <div class="meta">When an early click filter disagrees with the final watch-time picker, it drops the best videos before the final picker runs.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>Pre-filter shortlist kept (out of 10,000): <strong id="l5-k-v">200</strong>
             <input id="l5-k" type="range" min="20" max="1000" step="20" value="200" style="width:100%;">
           </label>
@@ -159,7 +180,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         </div>
         <h3 style="margin:0.2rem 0;">Coupons: Likely Buyers vs. Mind-Changers (Uplift)</h3>
         <div class="meta">Giving coupons to likely buyers looks like a high conversion rate, yet wastes margin on people who would have bought anyway.</div>
-        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:0.86rem;">
+        <div style="display:grid;gap:0.45rem;margin:0.5rem 0;font-size:var(--t-label);">
           <label>Share of "sure-thing" buyers in top clickers: <strong id="l6-sure-v">70%</strong>
             <input id="l6-sure" type="range" min="20" max="90" value="70" style="width:100%;">
           </label>
@@ -179,7 +200,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
     (function(){
       function lineSvg(svgEl, series, yMax, labels){
         const w=420, h=150, pad=24;
-        let html = `<line x1="${pad}" y1="${h-pad}" x2="${w-10}" y2="${h-pad}" stroke="#d4d4d8" />`;
+        let html = `<line x1="${pad}" y1="${h-pad}" x2="${w-10}" y2="${h-pad}" style="stroke:var(--line-strong)" />`;
         series.forEach(s => {
           const pts = s.vals.map((v,i)=>{
             const x = pad + i*(w-pad-14)/(s.vals.length-1);
@@ -188,11 +209,12 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
           }).join(' ');
           html += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" points="${pts}" />`;
         });
-        html += `<text x="${pad}" y="14" font-size="11" fill="#52525b">${labels}</text>`;
         svgEl.innerHTML = html;
+        const key = document.getElementById(svgEl.id.replace('-svg','-key'));
+        if (key) key.textContent = labels;
       }
       function barRow(label, pct, color, txt){
-        return `<div><div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>${label}</span><strong>${txt}</strong></div>
+        return `<div><div style="display:flex;justify-content:space-between;font-size:var(--t-label);"><span>${label}</span><strong>${txt}</strong></div>
         <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2,Math.min(100,pct))}%;background:${color};"></div></div></div>`;
       }
 
@@ -248,8 +270,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         const userAB = trueLift + stolen;
         const switchback = trueLift;
         document.getElementById('l3-bars').innerHTML =
-          barRow('User-Level A/B Reported Lift (Biased)', userAB*3, '#dc2626', `+${userAB.toFixed(1)}%`) +
-          barRow('Whole-City Switchback Lift (True Net)', switchback*3, '#16a34a', `+${switchback.toFixed(1)}%`);
+          barRow('User-Level A/B Reported Lift (Biased)', userAB*3, 'var(--mute)', `+${userAB.toFixed(1)}%`) +
+          barRow('Whole-City Switchback Lift (True Net)', switchback*3, 'var(--ink)', `+${switchback.toFixed(1)}%`);
         document.getElementById('l3-out').innerHTML = `Fake lift from stealing control's couriers: <strong>+${stolen.toFixed(1)}%</strong>. Even with 0% real demand gain, user-level A/B reports a false launch win.`;
       }
 
@@ -282,8 +304,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         const survival = Math.min(99, 100 * (1 - Math.exp(-align * (k/140) * 1.45)));
         const dropped = 100 - survival;
         document.getElementById('l5-bars').innerHTML =
-          barRow('Best final-goal items surviving pre-filter', survival, '#0891b2', `${survival.toFixed(1)}%`) +
-          barRow('Lost at early hand-off (invisible to final picker)', dropped, '#ea580c', `${dropped.toFixed(1)}%`);
+          barRow('Best final-goal items surviving pre-filter', survival, 'var(--ink)', `${survival.toFixed(1)}%`) +
+          barRow('Lost at early hand-off (invisible to final picker)', dropped, 'var(--mute)', `${dropped.toFixed(1)}%`);
         document.getElementById('l5-out').innerHTML = `No matter how smart your final picker is, it can never rescue the <strong>${dropped.toFixed(1)}%</strong> of top items cut upstream.`;
       }
 
@@ -303,8 +325,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         const netUplift = n * (0.42 * (marg - disc) - 0.20 * disc);
         const scaleMax = Math.max(1000, Math.abs(netLikely), Math.abs(netUplift));
         document.getElementById('l6-bars').innerHTML =
-          barRow('Target Likely Buyers (Net Profit Impact)', Math.max(4, (netLikely/scaleMax)*100), netLikely>=0?'#ca8a04':'#dc2626', `${netLikely>=0?'+':''}$${Math.round(netLikely).toLocaleString()}`) +
-          barRow('Target Mind-Changers / Uplift (Net Profit Impact)', Math.max(4, (netUplift/scaleMax)*100), '#16a34a', `${netUplift>=0?'+':''}$${Math.round(netUplift).toLocaleString()}`);
+          barRow('Target Likely Buyers (Net Profit Impact)', Math.max(4, (netLikely/scaleMax)*100), 'var(--mute)', `${netLikely>=0?'+':''}$${Math.round(netLikely).toLocaleString()}`) +
+          barRow('Target Mind-Changers / Uplift (Net Profit Impact)', Math.max(4, (netUplift/scaleMax)*100), 'var(--ink)', `${netUplift>=0?'+':''}$${Math.round(netUplift).toLocaleString()}`);
         document.getElementById('l6-out').innerHTML = `Targeting likely buyers gives away <strong>$${Math.round(n*sure*disc).toLocaleString()}</strong> to people who were already buying.`;
       }
 
@@ -353,7 +375,7 @@ def build_studio_page(page_shell: Callable, esc: Callable) -> str:
         <option value="boundary_constraint">boundary_constraint</option>
         <option value="incentive_or_proxy_gap">incentive_or_proxy_gap</option>
       </select>
-      <button id="st-next" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;">Next Unfinished →</button>
+      <button id="st-next" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;">Next Unfinished →</button>
       <button id="st-export" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);font-weight:600;cursor:pointer;">Export Review Ledger JSON</button>
     </div>
 
@@ -400,10 +422,10 @@ def build_studio_page(page_shell: Callable, esc: Callable) -> str:
         listEl.innerHTML = items.map(p => {
           const st = state[p.id] || {};
           const tag = st.decision ? `[${st.decision}]` : (st.grade ? `[${st.grade}]` : '');
-          const active = p.id === currentId ? 'background:var(--accent-soft);border-color:var(--accent);' : '';
+          const active = p.id === currentId ? 'background:var(--sand);border-color:var(--ink);' : '';
           return `<button type="button" data-id="${esc(p.id)}" style="text-align:left;padding:0.45rem 0.6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;${active}">
-            <div style="font-weight:600;font-size:0.84rem;color:var(--ink);">${esc(p.title)}</div>
-            <div class="meta" style="font-size:0.74rem;">${esc(p.why_ladder.fundamental_limit)} ${esc(tag)}</div>
+            <div style="font-weight:600;font-size:var(--t-label);color:var(--ink);">${esc(p.title)}</div>
+            <div class="meta" style="font-size:var(--t-label);">${esc(p.why_ladder.fundamental_limit)} ${esc(tag)}</div>
           </button>`;
         }).join('');
         listEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { currentId = b.dataset.id; renderList(); renderStage(); }));
@@ -427,14 +449,14 @@ def build_studio_page(page_shell: Callable, esc: Callable) -> str:
               <div class="meta" style="font-weight:700;">Transfer Puzzle (Try answering in your own words first):</div>
               <p style="margin:0.4rem 0 0;">${esc(l2.transfer.puzzle)}</p>
             </div>
-            <textarea id="st-ans" rows="4" placeholder="Write your reasoning here before revealing the rubric..." style="width:100%;padding:0.65rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.9rem;">${esc(st.answer || '')}</textarea>
+            <textarea id="st-ans" rows="4" placeholder="Write your reasoning here before revealing the rubric..." style="width:100%;padding:0.65rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:var(--t-label);">${esc(st.answer || '')}</textarea>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.7rem 0;">
-              <button id="st-reveal" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;">Reveal Rubric &amp; Plain Answer</button>
-              <button class="grade-btn" data-g="strong" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #16a34a;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Self-Grade: Strong</button>
-              <button class="grade-btn" data-g="partial" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #ca8a04;background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Partial</button>
-              <button class="grade-btn" data-g="missed" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid #dc2626;background:#fef2f2;color:#dc2626;font-weight:600;cursor:pointer;">Missed</button>
+              <button id="st-reveal" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;">Reveal Rubric &amp; Plain Answer</button>
+              <button class="grade-btn" data-g="strong" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Self-Grade: Strong</button>
+              <button class="grade-btn" data-g="partial" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Partial</button>
+              <button class="grade-btn" data-g="missed" type="button" style="padding:0.45rem 0.8rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;">Missed</button>
             </div>
-            <div id="st-rubric" style="display:none;border-top:1px solid var(--line);padding-top:0.8rem;font-size:0.9rem;">
+            <div id="st-rubric" style="display:none;border-top:1px solid var(--line);padding-top:0.8rem;font-size:var(--t-label);">
               <p><strong>Strong:</strong> ${esc(l2.transfer.rubric.strong)}</p>
               <p><strong>Partial:</strong> ${esc(l2.transfer.rubric.partial)}</p>
               <p><strong>Misconception:</strong> ${esc(l2.transfer.rubric.misconception)}</p>
@@ -470,11 +492,11 @@ def build_studio_page(page_shell: Callable, esc: Callable) -> str:
             <p><strong>5. Disproof test:</strong> ${esc(wl.disproof_test)}</p>
             <p><strong>Layer 1 Plain Answer:</strong> ${esc(l1.layer_1_plain_answer)} <em>(${esc(l1.answer_changing_condition)})</em></p>
             <p><strong>Analogy &amp; Boundary:</strong> ${esc(l2.familiar_situation)} — <em>Does not preserve: ${esc(l2.what_analogy_does_not_preserve)}</em></p>
-            <textarea id="st-note" rows="2" placeholder="Optional human review note..." style="width:100%;padding:0.55rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.88rem;">${esc(st.note || '')}</textarea>
+            <textarea id="st-note" rows="2" placeholder="Optional human review note..." style="width:100%;padding:0.55rem;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:var(--t-label);">${esc(st.note || '')}</textarea>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;">
-              <button class="dec-btn" data-d="accept" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #16a34a;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Accept (Approve Meaning)</button>
-              <button class="dec-btn" data-d="revise" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #ca8a04;background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Needs Revision</button>
-              <button class="dec-btn" data-d="reject" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid #dc2626;background:#fef2f2;color:#dc2626;font-weight:600;cursor:pointer;">Reject</button>
+              <button class="dec-btn" data-d="accept" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer;">Accept (Approve Meaning)</button>
+              <button class="dec-btn" data-d="revise" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--warn-bg);color:var(--warn);font-weight:600;cursor:pointer;">Needs Revision</button>
+              <button class="dec-btn" data-d="reject" type="button" style="padding:0.45rem 0.9rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;">Reject</button>
             </div>
           `;
           document.getElementById('st-note').addEventListener('input', e => {
@@ -624,17 +646,17 @@ def build_advisor_page(page_shell: Callable, esc: Callable) -> str:
         tests.push('<strong>Human-anchored check if using LLM judges:</strong> Adjust raw judge pass rates with Rogan–Gladen error bars on ≥150 human labels.');
 
         document.getElementById('ad-out').innerHTML = `
-          <article class="card" style="border-top:3px solid #16a34a;">
+          <article class="card">
             <h3 style="margin:0;">What to Build</h3>
-            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${use.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:var(--t-label);">${use.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
           </article>
-          <article class="card" style="border-top:3px solid #dc2626;">
+          <article class="card">
             <h3 style="margin:0;">Big-Tech Tricks to Skip</h3>
-            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${skip.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('') || '<li>At hyperscaler scale with fast churn, most industrial patterns apply — still guard against codebook drift and feedback loops.</li>'}</ul>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:var(--t-label);">${skip.map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('') || '<li>At hyperscaler scale with fast churn, most industrial patterns apply — still guard against codebook drift and feedback loops.</li>'}</ul>
           </article>
-          <article class="card" style="border-top:3px solid #1d4ed8;">
+          <article class="card">
             <h3 style="margin:0;">First Tests Before Launch</h3>
-            <ul style="margin:0.4rem 0 0 1.1rem;font-size:0.9rem;">${tests.slice(0,4).map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
+            <ul style="margin:0.4rem 0 0 1.1rem;font-size:var(--t-label);">${tests.slice(0,4).map(x=>`<li style="margin-bottom:0.45rem;">${x}</li>`).join('')}</ul>
             <div class="meta" style="margin-top:auto;"><a href="labs.html">Try these limits in the 6 Live Toy Experiments →</a></div>
           </article>
         `;
