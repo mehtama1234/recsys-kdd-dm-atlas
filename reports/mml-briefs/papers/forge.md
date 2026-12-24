@@ -14,24 +14,24 @@
 1. **What changed:** FORGE builds multimodal + behavioral contrastive semantic IDs at industrial scale (131M users, 251M items, 14B interactions) and runs generative retrieval asynchronously after item-detail clicks, caching candidates in 200 ms while keeping a downstream ranker.
 2. **Why it helps:** Running generative retrieval asynchronously into a cache absorbs decoding latency off the critical request path while preserving a specialized downstream ranker for final scoring.
 3. **Why that matters (`waiting_or_movement`):** Billion-scale generative retrieval hits a waiting_or_movement limit: synchronous autoregressive decoding over 251M items is too slow for the main request path, so real industrial deployment decouples it asynchronously and keeps downstream ranking.
-4. **Simple picture:** As soon as you pick up a book in a store, a quiet assistant fetches 20 related titles onto a side cart in 200 milliseconds so they are already waiting before you turn the corner.
+4. **Where you see it:** On a large shopping app, a user taps an item to open its detail page. That tap starts FORGE's item generator in the background. Within 200 milliseconds it produces 20 related items and stores them in fast memory. When the user moves on, those items are already waiting. A separate ranking stage still orders them before they appear.
 5. **Disproof test:** Move FORGE's 200 ms generative retrieval onto the synchronous critical serving path or remove the downstream ranker; if p99 latency spikes or ranking quality drops, asynchronous caching and downstream ranking are doing essential work.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `wait`, `ahead`, `cache`, `click`, `ready`, `stage`
 
-**Question & purpose:** How do giant shopping apps use slow code-generating retrieval without making users wait?
+**Question & purpose:** How do huge shopping apps use a slow item-suggestion generator without making users wait?
 
-**Plain answer:** Run the slow code generator quietly right after a user taps an item. Stash its picks on a fast ready shelf, and let the final picker order them without delaying the screen.
+**Plain answer:** The slow generator runs in the background right after a user's click on an item. Its picks are stored ahead of time, ready for the next page. A later ranking stage orders them, so the screen does not wait.
 
-**Answer-changing condition:** Background prep works when user clicks give a brief head start before the next page loads. For cold first-screen loads with no prior tap, it cannot pre-fill in advance.
+**Answer-changing condition:** This works when a click gives a short head start before the next page loads. For a first screen with no earlier click, nothing is prepared ahead.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A waiter noticing you just ordered spicy tacos and bringing extra napkins to the table before you even ask.
+**Where you see it:** You tap a product on a shopping app and read its page. When you go back, related items are already loaded. They were prepared right after your tap, while you were reading. You do not wait for the slow suggestion step.
 
-**What the analogy does not preserve:** FORGE does not replace the downstream ranker — it feeds candidates into a cache that a separate ranking stage still scores.
+**What this example does not show:** FORGE does not replace the final ranking step. It only places candidate items in fast storage. A separate ranking stage still scores them before anything is shown.
 
 **Transfer puzzle:** A team cites FORGE to argue they should delete their downstream ranker and run 200 ms generative decoding synchronously on every homepage request. What did they misread?
 

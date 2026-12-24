@@ -14,24 +14,24 @@
 1. **What changed:** AIOps pipelines parse unstructured system logs, distributed microservice traces, and metrics jointly (often with LLM-assisted root-cause localization) instead of relying on brittle hand-written regex alerts.
 2. **Why it helps:** Correlating call-graph traces with log anomalies pinpoints the single failing upstream service rather than burying engineers under hundreds of cascading downstream symptom alerts.
 3. **Why that matters (`information`):** Modern cloud systems hit an information limit: one failing database triggers thousands of noisy downstream timeouts across microservices, hiding the true root cause inside raw log volume.
-4. **Simple picture:** When one circuit breaker trips in a house, ten appliances turn off at once; tracing the wiring diagram leads you straight to the breaker box instead of repairing ten working lamps.
+4. **Where you see it:** A database inside a large web app fails. Every service that calls it times out, and hundreds of alerts fire. A log-mining system reads logs and call traces together. A trace records which service called which during one request. Following the traces backward points to the database as the first failure. Engineers fix that one part instead of chasing every alert.
 5. **Disproof test:** Inject novel fault types (unseen latency spikes, partial packet loss) into a microservice testbed and measure time-to-root-cause against simple service-dependency rule alerts; if the model only spots previously seen log templates, it has memorized past outages rather than causal traces.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `logs`, `trace`, `root`, `noise`, `chain`, `fault`
 
-**Question & purpose:** When a big web app slows down and fires 500 alarms at once, how do engineers find the one broken piece?
+**Question & purpose:** When a big web app slows down and fires 500 alarms at once, how do engineers find the one broken part?
 
-**Plain answer:** One broken part causes a chain of alarms across every service that calls it. Following the call trace back through the noise points straight to the first failing piece instead of chasing symptoms.
+**Plain answer:** One broken part causes a chain of alarms in every service that calls it. Each call leaves a trace in the logs. Following those traces back through the noise points to the first fault instead of the symptoms.
 
-**Answer-changing condition:** Tracing works only when services actually log linked trace markers. If key services drop trace notes or change formats without notice, the trail breaks.
+**Answer-changing condition:** Tracing works only when services record linked trace markers. If key services drop trace notes or change log formats without notice, the trail breaks.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Following a power outage back along the utility line from dark houses to the one fallen tree branch.
+**Where you see it:** A person tries to pay in a shopping app and checkout hangs. Search and order history also stop loading. One failing service behind the scenes causes all three symptoms.
 
-**What the analogy does not preserve:** Power lines follow a simple tree, whereas cloud microservices have retries, caches, and circular dependencies where a symptom can loop back and look like the cause.
+**What this example does not show:** Cloud services retry failed calls, store copies of results, and depend on each other in circles. A symptom loops back and looks like the cause. The path from symptom to cause is not a simple one-way branch.
 
 **Transfer puzzle:** A cloud team trains a log-only outage classifier on last year's crash messages, but when a slow memory leak hits a new service, it blames the healthy frontend gateway that logged timeout errors. Why?
 

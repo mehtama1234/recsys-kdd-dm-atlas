@@ -14,24 +14,24 @@
 1. **What changed:** Systems replace flat random item ID lookup tables and separate retrieve-then-rerank funnels with hierarchical multi-token item codes (Semantic IDs) and a single sequence model that directly generates the next item code from a user's action history (e.g., TIGER's RQ-VAE codes, Meta HSTU's unified action transduction, Kuaishou OneRec's encoder-decoder with preference alignment, and Meituan MTGR's hybrid cross-feature generator).
 2. **Why it helps:** Two concrete causal shifts occur: (1) because similar items share leading code tokens, brand-new or rare items inherit meaning from neighboring items instead of starting from an unlearned flat ID row; and (2) generating the recommendation inside one model removes the hand-off where an upstream candidate filter discards items before a downstream ranker can score them.
 3. **Why that matters (`information`):** Recommendation systems hit a fundamental information limit: flat random IDs carry zero shared structure until an exact item gathers many clicks, and multi-stage funnels discard candidate context at each stage boundary. Shared hierarchical codes preserve similarity information across sparse or newly uploaded items, while unified generation keeps full sequence context intact through the final selection.
-4. **Simple picture:** Imagine a huge library where every new book gets a random ticket number from 1 to 10 million, and one clerk hands 50 guesses to a second clerk who can only rank those 50. Replacing random tickets with a four-part shelf address lets a single librarian read your past reading list, immediately understand brand-new books from their leading shelf digits, and spell out the exact shelf address without losing the right book at a hand-off.
+4. **Where you see it:** A video app has millions of items, and each has a random ID from 1 to 10 million. In the old setup, one model picks 50 candidates. A second model can only rank those 50. Good items dropped in the first step never get a chance. In the new setup, each item gets a short multi-part code, and similar items share the first parts. One model reads the user's watch history and writes out the next item's code part by part. A new item's code tells the model what it resembles from day one.
 5. **Disproof test:** Hold compute budget, catalog size, and real-time context features fixed, and test on (a) a stable catalog with abundant clicks per item or (b) a fast-churning catalog without periodic codebook retraining. If hierarchical code generation fails to beat a tuned flat-ID retrieve-and-rank stack once cold-start churn and codebook staleness are measured, the information-preservation advantage does not hold in that regime.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `code`, `shelf`, `guess`, `new`, `hand-off`, `list`
 
-**Question & purpose:** How can a service pick the right next video or song from millions of choices when new items arrive every minute?
+**Question & purpose:** How does a service pick the right next video or song from millions of choices when new items arrive every minute?
 
-**Plain answer:** Give each item a short multi-part code where similar items share the first parts, like a library shelf address. Then let one reader look at your past list and spell out the next code step by step. This avoids blank guesses on new items and stops good picks from being dropped at a hand-off.
+**Plain answer:** Each item gets a short code with several parts. Similar items share the first parts. One model reads your past list and writes out the next code part by part. This avoids blank guesses on new items and keeps good picks from being dropped at a hand-off.
 
-**Answer-changing condition:** This only pays off when new items share clear traits with old ones and the shelf map stays fresh. If the catalog rarely changes or the map goes stale, a plain lookup list can match it for less work.
+**Answer-changing condition:** This pays off only when new items share clear traits with old ones and the codes stay up to date. If the catalog rarely changes or the codes go stale, a plain ID lookup list matches it for less work.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A bookstore labels every book with a four-part shelf address (section, topic, subtopic, author) instead of a random barcode number. Even when a brand-new cookbook arrives with zero sales history, its shelf address immediately tells the clerk what it resembles and which regular readers will want it.
+**Where you see it:** A person watches several cooking videos on a short-video app. A cooking video uploaded minutes ago appears in their feed with no views yet. Its code shares its first parts with cooking videos the person already watched.
 
-**What the analogy does not preserve:** Physical library shelf addresses are set by humans and stay valid for decades. Learned item codes drift as short-video trends and catalogs churn, and a generator can spell an address that matches no real item unless decoding is constrained to valid codes.
+**What this example does not show:** The item codes are learned from data, not set by people. They drift as trends and catalogs change, so they need regular refreshing. The model also writes out codes that match no real item. Limiting its output to valid codes prevents this.
 
 **Transfer puzzle:** A busy hospital triage desk assigns every incoming case a random serial number and asks a junior intake clerk to hand a shortlist of 20 numbers to a specialist. Rare symptom combinations have almost no past serial matches. Using the same mechanism, how would you redesign the case code and routing step, and when could your redesign fail?
 

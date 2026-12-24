@@ -15,7 +15,7 @@
     "why_it_helps": "Pre-computing document vectors and indexing them lets the engine fetch semantically related passages in milliseconds while lexical terms preserve exact names, codes, and rare identifiers.",
     "why_that_matters": "Web-scale search hits a waiting_or_movement limit: scoring millions of documents deeply per query takes far too long, while pure keyword matching misses paraphrases and pure dense vectors miss exact codes.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "A library uses both an alphabetical index card drawer for exact book codes and a topic map for related ideas so you find the right shelf in seconds without reading every book.",
+    "simple_picture": "A shopper searches an electronics site for 'quiet laptop for travel'. One index finds pages with those exact words. A second index stores each page as a list of numbers that captures its meaning. It also finds pages about 'silent lightweight notebooks'. The engine blends both result lists in milliseconds. Exact codes such as part numbers still match through the word index.",
     "disproof_test": "Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations) and against pure dense retrieval on conceptual queries; if hybrid fusion weights degrade either slice or fail to beat the simpler index, the fusion rule is miscalibrated."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "blend",
         "seconds"
       ],
-      "question_and_purpose": "How can a search box find the right page out of millions in a fraction of a second even when you use different words?",
-      "layer_1_plain_answer": "Exact word indexes are fast for names and codes, while meaning maps catch different wording. Blending both pre-built indexes pulls the right candidates in milliseconds without reading every page live.",
-      "answer_changing_condition": "Blending beats a single index when users mix exact codes with loose questions. If every search is an exact part number, a plain word index is faster and just as good."
+      "question_and_purpose": "How does a search box find the right page among millions in a fraction of a second, even with different words?",
+      "layer_1_plain_answer": "An exact word index is fast for names and codes. A meaning index catches different wording. Blending both pre-built indexes pulls the right pages in milliseconds without reading every page live.",
+      "answer_changing_condition": "Blending beats a single index when users mix exact codes with loose questions. If every search is an exact part number, a plain word index is faster and equally good."
     },
     "layer_2": {
-      "familiar_situation": "Searching your notes by exact file name when you know it, or by general topic folder when you only remember the idea.",
-      "what_analogy_does_not_preserve": "Human folders hold one topic per file, whereas hybrid vector indexes place every passage in a continuous multi-dimensional space where approximate search can occasionally miss a true nearest neighbor.",
+      "familiar_situation": "A person searches a help site with their own words, not the official terms. The results still show the right article. If they type an exact error code, that article appears too.",
+      "what_analogy_does_not_preserve": "The meaning index uses approximate search to stay fast. It sometimes misses the page that is truly the closest match. Each page is stored as a point described by many numbers, not filed under one topic.",
       "transfer": {
         "puzzle": "A medical records search tool switched from keyword search to pure meaning-based vector search; doctors now find symptom descriptions easily but miss exact drug dosage codes like 'B12-500'. Why, and how do you fix it?",
         "rubric": {

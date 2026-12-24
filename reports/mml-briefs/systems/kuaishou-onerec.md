@@ -14,7 +14,7 @@
 1. **What changed:** Kuaishou replaced its multi-stage retrieve-and-rank short-video funnel with a single encoder-decoder generative recommender using semantic session codes and iterative preference alignment.
 2. **Why it helps:** Generating the final session picks inside one model eliminates stage-to-stage hand-offs where an upstream retriever discards videos before the downstream ranker sees them.
 3. **Why that matters (`waiting_or_movement`):** Production short-video stacks hit a waiting_or_movement limit that historically forced multi-stage funnels, creating objective mismatch between retrieval and ranking; unified session generation collapses those stages.
-4. **Simple picture:** Instead of three separate kitchen workers passing half-written order slips down a counter and dropping dishes along the way, one chef reads the table's full order and plates the course directly.
+4. **Where you see it:** On Kuaishou's short-video app, OneRec replaces separate steps that first gather candidate videos and then rank them. One model reads a viewer's history and writes out the list of videos for the session. It names each video by a short code shared with similar videos. No early step can drop a good video before the final choice is made.
 5. **Disproof test:** Freeze OneRec's semantic codebook for two weeks on a fast-churning short-video feed and compare online watch time against a freshly updated cascade; if codebook drift erodes gains, continuous codebook refresh is essential.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** How can a short-video app skip the usual three-stage funnel and still pick videos fast?
 
-**Plain answer:** Give videos short shared codes and train one model to generate the whole session list directly. That removes the stage hand-offs where early filters accidentally drop the best videos.
+**Plain answer:** Give each video one of a set of short codes shared with similar videos. Train one model to write the whole session list directly. That removes the hand-offs between stages, where early steps drop the best videos.
 
-**Answer-changing condition:** This works only if the shared video codes stay fresh as new videos flood in every hour. If the code map goes stale, brand-new videos get misfiled.
+**Answer-changing condition:** This works only if the video codes stay fresh as new videos arrive every hour. If the codes go stale, new videos get the wrong codes and fail to match the right viewers.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Booking a flight and hotel together in one smart package instead of having two separate agents pick incompatible dates.
+**Where you see it:** You open a short-video app and swipe through a session of clips. In a split design, a first step gathers candidates and a second step ranks them. A video cut by the first step never reaches you. With OneRec, one model picks the whole session.
 
-**What the analogy does not preserve:** Flight schedules are finite and clean, whereas short-video catalogs churn by millions of uploads per day, making semantic code drift operationally hard.
+**What this example does not show:** Short-video catalogs change by millions of uploads per day. The video codes drift as the catalog changes. Keeping them up to date is hard work to run day to day.
 
 **Transfer puzzle:** A short-video platform unifies retrieval and ranking into one code-generating model, sees strong week-1 watch time, then watches new-creator views collapse in week 3. What drifted?
 

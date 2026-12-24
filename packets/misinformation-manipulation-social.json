@@ -15,7 +15,7 @@
     "why_it_helps": "Checking atomic sub-claims against credible external evidence and spotting coordinated amplification networks catches plausible, fluent fabrications that style-only classifiers miss.",
     "why_that_matters": "Misinformation detection hits an information limit: modern synthetic or edited rumors look stylistically identical to real news, so veracity cannot be determined from text style alone without external evidence and provenance.",
     "fundamental_limit": "information",
-    "simple_picture": "A counterfeit $100 bill printed on crisp paper fools a quick glance; checking the watermark against official records and tracing who dumped 500 identical bills at once exposes the fake.",
+    "simple_picture": "A post claims a store is giving away $100 gift cards, and 500 identical copies appear within minutes. The writing looks polished and real. A checking system splits the post into single claims. It searches the store's official pages for proof. It also notices that brand-new accounts posted the copies at the same time. Both signals mark the post as fake.",
     "disproof_test": "Test a fact-checker on newly emerging breaking events with conflicting early reports and adversarial paraphrases; if accuracy collapses outside static benchmark datasets (CHEF/HOVER), the verifier relies on dataset artifacts rather than grounded evidence."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "crowd"
       ],
       "question_and_purpose": "Why can't a detector spot fake news just by reading how a post is written?",
-      "layer_1_plain_answer": "False claims can be written in calm, polished language that looks just like real reporting. Checking each claim against trusted sources and watching for coordinated fake crowds gives real proof instead of style guesses.",
-      "answer_changing_condition": "Source checking works when reliable evidence exists to check against. During fast-breaking events before verified facts exist, automated labels can be wrong and need clear uncertainty notices."
+      "layer_1_plain_answer": "False claims can be written in calm, polished language that reads the same as real reporting. Checking each claim against trusted sources gives real proof. Watching for coordinated fake crowds shows how a lie spreads.",
+      "answer_changing_condition": "Source checking works when reliable evidence exists. During fast-breaking events, verified facts do not exist yet. Automated labels then go wrong and need clear notes about uncertainty."
     },
     "layer_2": {
-      "familiar_situation": "Checking a shocking viral screenshot by looking up the original official announcement and seeing whether five brand-new accounts posted the exact same wording at the same second.",
-      "what_analogy_does_not_preserve": "A human investigator understands sarcasm and shifting breaking news, whereas automated verifiers struggle when trusted sources themselves disagree or update over time.",
+      "familiar_situation": "A person sees a shocking screenshot shared widely on social media. They look up the original official announcement. They also notice five brand-new accounts posted the exact same wording at the same second.",
+      "what_analogy_does_not_preserve": "Automated checkers struggle with sarcasm. They also struggle when trusted sources disagree or update their reports over time. Early in breaking news, no settled source exists to check against.",
       "transfer": {
         "puzzle": "A social platform trains a rumor detector on 2023 clickbait headlines and deploys it in 2026 against fluent LLM-written health misinformation; detection recall plunges. Why?",
         "rubric": {

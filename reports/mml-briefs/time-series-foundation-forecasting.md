@@ -14,7 +14,7 @@
 1. **What changed:** Forecasting shifts from per-series ARIMA/ETS fitting to patched transformers and zero-shot time-series foundation models trained across thousands of diverse series with explicit seasonal and exogenous signals.
 2. **Why it helps:** Sharing temporal shapes (weekly cycles, holiday spikes, trend ramps) across many series enables reasonable forecasts for new or short series that lack years of own history.
 3. **Why that matters (`feedback_or_delay`):** Forecasting hits a feedback_or_delay limit: future outcomes are only observed after time passes, and short series cannot reveal annual cycles or rare regime shifts on their own.
-4. **Simple picture:** A new ice-cream shop with only three weeks of receipts borrows seasonal summer-and-winter curves from hundreds of older shops instead of guessing that July sales will last into January.
+4. **Where you see it:** A grocery chain adds a new ice-cream product with three weeks of sales. A forecasting model trained on thousands of other products already knows weekly cycles, summer peaks and holiday spikes. It applies those shapes to the new product. The forecast rises into summer and falls in winter instead of copying the last three weeks.
 5. **Disproof test:** Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows; if simple seasonal persistence matches it on stable series, heavy foundation inference is unnecessary.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** How can you forecast next month's demand for a brand-new product that only has two weeks of history?
 
-**Plain answer:** Two weeks of numbers cannot show yearly seasons or holiday jumps on their own. Borrowing shared wave shapes learned from thousands of older series fills in the missing pattern right away.
+**Plain answer:** Two weeks of numbers cannot show yearly seasons or holiday jumps. A model can borrow shared shapes from thousands of older product histories. These shapes fill in the missing cycles right away, so the future forecast follows the right season.
 
-**Answer-changing condition:** Borrowing shapes works when the new series follows similar calendar cycles. If a sudden shock or policy change breaks past cycles, no past shape can predict it alone.
+**Answer-changing condition:** Borrowing shapes works when the new product follows the same calendar cycles. If a sudden shock or policy change breaks past cycles, no past shape can predict it.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Estimating how busy a brand-new beach hotel will be in August by looking at seasonal occupancy curves of nearby hotels.
+**Where you see it:** A new hotel opens near the beach and must plan staff for August before it has any August history. The plan comes from the seasonal booking patterns of nearby hotels.
 
-**What the analogy does not preserve:** Hotels share clear weather seasons, whereas financial or web traffic series experience sudden regime breaks (new competitors, viral shocks) that break borrowed historical shapes.
+**What this example does not show:** Some series have no steady seasons. Financial and web traffic series can break suddenly, for example when a new competitor arrives or something goes viral. Borrowed past shapes fail after such breaks.
 
 **Transfer puzzle:** A retail chain uses a pre-trained demand forecaster that predicts every store's weekly sales well, but misses a sudden 3x spike during an unannounced local festival. Why?
 

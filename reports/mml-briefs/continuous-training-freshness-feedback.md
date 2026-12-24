@@ -14,24 +14,24 @@
 1. **What changed:** Large feeds run minute-level streaming/online training (e.g., ByteDance Monolith, YouTube Music continuous training) with explicit freshness and feedback-loop monitoring instead of daily or weekly batch retrains.
 2. **Why it helps:** Updating weights within minutes lets models capture breaking trends, sudden viral videos, and newly launched items before their relevance window closes.
 3. **Why that matters (`feedback_or_delay`):** Fast-moving platforms hit a feedback_or_delay limit: waiting 24 hours to retrain misses short-lived trends, yet continuous retraining on live logs tightly couples the model to its own serving decisions, which can neutralize diversity tweaks or amplify runaway loops.
-4. **Simple picture:** Steering a speedboat with instant rudder feedback lets you dodge sudden waves, but over-correcting every ripple makes the boat fishtail unless you damp the feedback.
+4. **Where you see it:** A short-video app updates its model every few minutes from live viewing logs. A video that goes viral at noon reaches more feeds quickly. Each update also learns from videos the app itself chose to show. So popular videos get shown more, then learned from more. Without checks, this loop cancels the app's own rules for keeping variety in the feed.
 5. **Disproof test:** Measure both immediate engagement and multi-week discovery/diversity under continuous retraining vs. periodic holdout snapshots (as in the YouTube Music industry study); if continuous retraining erodes discovery or neutralizes serving interventions within days, feedback-loop controls are missing.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `live`, `fresh`, `loop`, `fast`, `drift`, `undo`
 
-**Question & purpose:** Why does updating a live model every few minutes boost freshness yet sometimes undo your own diversity rules?
+**Question & purpose:** Why does updating a live model every few minutes keep it fresh yet sometimes undo your own variety rules?
 
-**Plain answer:** Minute-by-minute updates catch fresh trends before they fade. Because each update immediately learns from what the app just showed, that tight loop can quickly amplify hits and undo serving tweaks meant to keep variety alive.
+**Plain answer:** Updates every few minutes catch fresh trends before they fade. Each update learns from what the app just showed. That tight loop quickly boosts hits. It undoes changes meant to keep variety in the feed.
 
-**Answer-changing condition:** Minute-level updates pay off when items go stale in hours, like short video or news. For slow-changing catalogs like books or appliances, daily updates avoid tight feedback loops for much less work.
+**Answer-changing condition:** Fast updates pay off when items go stale in hours, such as short videos or news. For slow-changing catalogs such as books or appliances, daily updates avoid tight loops with much less work.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A microphone placed too close to its own speaker: instant amplification works until the tight loop starts feeding back on itself.
+**Where you see it:** A person opens a video app and sees a clip that started trending an hour ago. Later that week, their feed shows more of the same kind of clip. Fewer new topics appear over time.
 
-**What the analogy does not preserve:** Audio feedback squeals loudly right away so you unplug it in one second, whereas recommender feedback loops drift quietly over days and can look like healthy short-term click gains while hollowing out discovery.
+**What this example does not show:** These loops do not show an obvious failure right away. They drift quietly over days. Short-term clicks rise while discovery of new items shrinks. A team sees healthy numbers and misses the damage.
 
 **Transfer puzzle:** A short-video app moves from daily retraining to 5-minute streaming updates; day-1 watch time jumps +3%, then by day 14 new-creator discovery drops 18% even though a serving-time diversity boost is still turned on. Why?
 

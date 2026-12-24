@@ -14,24 +14,24 @@
 1. **What changed:** ByteDance paired Cuckoo-hash collisionless embedding tables (with frequency filtering and expiration) with minute-level online streaming parameter sync instead of batch daily retrains and hashed tables.
 2. **Why it helps:** Minute-level updates capture fast-moving short-video trends immediately, while collisionless tables prevent popular IDs from overwriting rare items' learned vectors.
 3. **Why that matters (`feedback_or_delay`):** Short-video feeds hit a feedback_or_delay limit: waiting hours for batch retrains misses viral peaks, while naive hashed tables corrupt rare items under memory pressure.
-4. **Simple picture:** Updating a live traffic board every minute while giving every active car its own clean lane marker instead of reusing crowded numbers.
+4. **Where you see it:** ByteDance's short-video app shows each viewer a feed of clips. Monolith updates the model with new viewing data every minute, not once a day. So a clip that suddenly gets popular reaches more feeds within minutes. Each active video or user ID also gets its own slot in the model's memory table. A popular ID can no longer overwrite what the model learned about a rare one.
 5. **Disproof test:** Compare minute-level streaming sync against 12-hour batch updates on a slow-moving catalog (e.g., appliances or books); if engagement lift is negligible, streaming sync adds operational complexity without payoff.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `live`, `fresh`, `minute`, `mix-up`, `stale`, `clean`
 
-**Question & purpose:** Why did ByteDance build minute-by-minute live training and collision-free ID tables for short video?
+**Question & purpose:** Why did ByteDance build minute-by-minute live updates and ID tables without mix-ups for short video?
 
-**Plain answer:** Short-video trends flare up and fade within hours, so daily updates arrive too late. Updating live every minute and keeping each active ID in its own clean slot keeps picks fresh without mix-ups.
+**Plain answer:** Short-video trends rise and fade within hours, so daily updates arrive too late. Updating live every minute keeps picks fresh. Giving each active ID its own clean slot stops popular IDs from overwriting rare ones.
 
-**Answer-changing condition:** Minute-level live training pays off when trends change by the hour. On slow catalogs, it adds heavy upkeep and risks amplifying quick loops for little gain.
+**Answer-changing condition:** Minute-level live updates pay off when trends change by the hour. On a slow catalog, such as books, they add heavy upkeep for little gain. They also risk making quick feedback loops stronger.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A live sports ticker updating scores every minute instead of printing them in tomorrow morning's newspaper.
+**Where you see it:** You watch a few clips about a new trend on a short-video app. Within minutes, your feed shows more clips on that trend. A model updated once a day would show them tomorrow, after the trend has faded.
 
-**What the analogy does not preserve:** A sports ticker only reports scores, whereas live recommender updates immediately reshape what users see next, risking runaway feedback loops.
+**What this example does not show:** Live updates do more than report new data. Each update changes what viewers see next. That choice then shapes the next data the model learns from. This loop can run away and keep pushing the same kind of clip.
 
 **Transfer puzzle:** An online bookstore with steady evergreen titles wants to copy Monolith's minute-level streaming parameter sync. Should they?
 

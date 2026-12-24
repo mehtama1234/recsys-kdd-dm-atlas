@@ -14,24 +14,24 @@
 1. **What changed:** Production funnels co-optimize retrieval, pre-ranking, ranking, and reranking objectives (e.g., calibrating pre-ranker rewards directly against downstream ranker outcomes) instead of training each stage in isolation.
 2. **Why it helps:** Aligning early-stage scores with what the final ranker and user actually value prevents the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.
 3. **Why that matters (`waiting_or_movement`):** Large platforms hit a waiting_or_movement limit: serving a million items in 50 milliseconds forces a multi-stage funnel, yet training stages independently creates sample selection bias and stage-to-stage objective drift.
-4. **Simple picture:** If a soccer scout only filters players by sprint speed while the head coach only picks players by passing skill, the scout cuts the coach's best prospects before tryouts even start.
+4. **Where you see it:** A video app has millions of videos but only a moment to fill a feed. A fast first stage pulls a large set of candidates. Each later stage keeps fewer items and spends more time on each one. A heavy final model orders the last few. If an early stage scores by a different goal than the final model, it throws away videos the final model would rank high.
 5. **Disproof test:** Hold retrieval and the main ranker fixed while changing only the pre-ranker calibration, then measure end-to-end online outcomes; if recalibration breaks whenever the main ranker's objective changes, the cascade proxy is environment-bound.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `funnel`, `stages`, `filter`, `match`, `drop`, `fast`
 
-**Question & purpose:** Why do big apps split picking items into three or four stages, and what goes wrong between them?
+**Question & purpose:** Why do big apps pick items in three or four stages, and what goes wrong between them?
 
-**Plain answer:** Scoring millions of items with a heavy model takes too long, so apps use a fast funnel of stages. If an early filter scores by a different rule than the final picker, it drops the best items early.
+**Plain answer:** Scoring millions of items with a heavy model takes too long. So apps use a fast funnel of stages, and each stage keeps fewer items. If an early filter scores by a different rule than the final stage, it drops the best items early. Tuning the stages to match fixes that.
 
-**Answer-changing condition:** Calibrating the stages together works while the final goal stays steady. Whenever the final stage's goal changes, early filters must be re-aligned or they drift again.
+**Answer-changing condition:** Tuning the stages together works while the final goal stays steady. When the final stage's goal changes, early filters must be tuned to match again.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** An airport security line with a fast ticket scan, then bag screening, then manual inspection — each step narrows the crowd so the slow check only runs on a few bags.
+**Where you see it:** When you open a shopping app, the products you see were picked in steps. The feed loads quickly because only the last step uses a slow, careful model. A product you would love can be missing because an early step dropped it.
 
-**What the analogy does not preserve:** Airport security stages all share one fixed safety rule, whereas recommendation stages often optimize different proxies (clicks vs. watch time vs. revenue) that pull against each other.
+**What this example does not show:** The stages often aim at different goals, such as clicks, watch time or revenue. These goals can pull against each other. A stage tuned for clicks can drop items that would earn long watch time.
 
 **Transfer puzzle:** A video app upgrades its final ranker to reward long watch time instead of clicks, but online watch time barely moves. Its pre-ranker was never retrained and still filters by click rate. What happened?
 

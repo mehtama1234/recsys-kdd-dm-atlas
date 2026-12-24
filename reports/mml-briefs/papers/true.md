@@ -14,24 +14,24 @@
 1. **What changed:** TRUE generates label-specific relevance rubrics from 10% labeled query-document samples of each evaluated dataset before running a 'zero-shot' judging prompt.
 2. **Why it helps:** Explicit data-derived rubrics make automated judging criteria inspectable and reproducible across runs instead of relying on ad-hoc hand-written prompts.
 3. **Why that matters (`information`):** Evaluation pipelines hit an information boundary: labeling the judging prompt 'zero-shot' while deriving its rubric from labeled examples of the evaluated dataset leaks dataset-specific label information, and rubric reproducibility is different from true ranking agreement.
-4. **Simple picture:** Writing a neat grading checklist after peeking at 10% of the answer key makes grading consistent, but it is no longer a blind zero-shot test.
+4. **Where you see it:** A search team uses a language model to judge whether documents answer search queries. TRUE first writes a grading checklist from 10% of the human-labeled query-document pairs in the test data. The judge then grades with that checklist and no examples in its prompt. Grading becomes consistent across runs. But the judge is not blind to the test data, so it is not truly zero-shot.
 5. **Disproof test:** Generate TRUE's rubric strictly on Dataset A and evaluate blind on an unseen Dataset B with zero Dataset B examples; if agreement drops sharply, the rubric relied on in-dataset label information.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `peek`, `rules`, `blind`, `check`, `same`, `fair`
 
-**Question & purpose:** If an automated judge uses a plain prompt built from a checklist learned on 10% of the test data, is it truly blind?
+**Question & purpose:** If an automated judge uses a checklist learned from 10% of the test data, is it truly blind?
 
-**Plain answer:** No. Even if the final prompt has no examples inside it, building the checklist from labeled examples of the same test collection already passed clues in. Consistent checklists also do not automatically mean accurate rankings.
+**Plain answer:** No. The final prompt holds no examples, but the checklist came from labeled examples of the same test data. That peek already passed in clues. Consistent rules also do not prove accurate rankings.
 
-**Answer-changing condition:** Data-built checklists are genuinely blind only when learned strictly on separate collections with zero overlap with the test set.
+**Answer-changing condition:** Data-built checklists are truly blind only when learned on separate collections with no overlap with the test items. Only then is the comparison fair.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Calling a quiz 'closed-book' when you wrote the study guide directly from 10% of the actual exam questions.
+**Where you see it:** A company reports that its AI judge rated search results without seeing labeled examples. You then learn its grading checklist was written from 10% of the same labeled test data. Its results do not show how it does on truly unseen data.
 
-**What the analogy does not preserve:** TRUE's pipeline is transparent and reproducible, which is valuable — the boundary is simply not mislabeling dataset-derived rubrics as zero-shot.
+**What this example does not show:** Writing grading rules from data is open and repeatable, which is useful. The problem is only the label. A checklist built from the test data should not be called zero-shot, meaning built without labeled examples from that data.
 
 **Transfer puzzle:** A team builds an LLM grading rubric using 10% of their production benchmark and reports 'zero-shot judge accuracy of 88%'. Why is that label misleading?
 

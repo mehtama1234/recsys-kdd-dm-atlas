@@ -14,24 +14,24 @@
 1. **What changed:** Alibaba modeled day-long ad auto-bidding as conditional diffusion trajectory generation trained on logged auction histories rather than myopic step-by-step RL.
 2. **Why it helps:** Planning the whole day's bidding trajectory jointly respects hard budget and ROI constraints across changing traffic waves instead of reacting greedily to single auctions.
 3. **Why that matters (`boundary_constraint`):** Ad auto-bidding hits a boundary_constraint limit: advertisers face strict daily spend caps and ROI floors inside shifting auctions where greedy early bids starve afternoon opportunities.
-4. **Simple picture:** Mapping out your spending plan for an entire day-long auction before the doors open so you stay inside your cash envelope and save bids for the best lots.
+4. **Where you see it:** An advertiser on a shopping site sets a daily budget and a minimum return on ad spend. Each ad slot is sold in an auction, and the system bids for the advertiser. Alibaba AIGB plans the bids for the whole day at once, learned from past auction records. This saves money for busy afternoon hours instead of spending it all on early auctions.
 5. **Disproof test:** Deploy generative auto-bidders for multiple competing advertisers simultaneously in a live or multi-agent market; if clearing prices shift so single-agent offline gains shrink, equilibrium adaptation must be modeled.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `plan`, `day`, `budget`, `bids`, `limits`, `market`
 
-**Question & purpose:** How can an ad bidder plan an entire day's spend under strict budget and return limits?
+**Question & purpose:** How can an ad system plan a whole day of bids under strict budget and return limits?
 
-**Plain answer:** Instead of guessing one bid at a time, generate a full-day pacing plan from past auction curves that fits inside the cash limit and return floor.
+**Plain answer:** It does not guess one bid at a time. It builds a plan for the full day from past auction records. The plan spreads spending across the day. It stays inside the budget and above the minimum return.
 
-**Answer-changing condition:** Whole-day planning works well when daily auction prices stay familiar. When many rival bidders upgrade at the same time, market prices shift and old curves stop matching.
+**Answer-changing condition:** Whole-day planning holds when daily auction prices stay familiar. When many rival bidders change their methods at the same time, market prices shift. Then the old records stop matching.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Planning a grocery budget for the whole week ahead so you do not run out of money by Wednesday.
+**Where you see it:** A small shop owner runs ads on a shopping site with a fixed daily budget. If the ads spend the whole budget by noon, the shop gets no ad slots in the evening. A plan for the whole day spreads the spending across the hours.
 
-**What the analogy does not preserve:** Grocery prices are fixed tags, whereas in ad auctions your own and rivals' bidding plans actively move the prices.
+**What this example does not show:** In ad auctions, prices are not fixed. Your own bids and your rivals' bids push the prices up or down. A plan learned from past prices stops matching when rivals change how they bid.
 
 **Transfer puzzle:** An ad platform validates a diffusion auto-bidder on logged historical auctions (+12% ROI) and rolls it out to all advertisers, where average ROI rises only +1.5%. Why?
 

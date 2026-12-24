@@ -15,7 +15,7 @@
     "why_it_helps": "Optimizing the whole slate balances competing goals and prevents ten near-identical clickbait items from crowding out discovery, novelty, and long-term return.",
     "why_that_matters": "Single-metric ranking hits an incentive_or_proxy_gap limit: short-term click probability is a noisy proxy for true satisfaction, so greedily maximizing it degrades diversity and long-term user retention.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "A great DJ does not play your single favorite song ten times in a row; they sequence familiar hits, fresh tracks, and different tempos across the whole set.",
+    "simple_picture": "A video app fills a home page with about ten slots. If it picks each slot by click chance alone, it shows near-identical clickbait videos. Instead it scores the whole page together. It weighs clicks, watch time, finished views, variety and freshness. The page ends up with a mix that keeps people coming back.",
     "disproof_test": "Track 14-day voluntary return and satisfaction alongside immediate clicks when tuning multi-objective weights; if a diversity boost lowers clicks without lifting return or satisfaction, the proxy weights are mis-specified."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "return"
       ],
       "question_and_purpose": "Why shouldn't a feed just show the ten items you are most likely to click right now?",
-      "layer_1_plain_answer": "Picking ten items by click chance alone fills your screen with repeats and clickbait. Scoring the whole page at once balances clicks, variety, and fresh picks so you actually want to return.",
-      "answer_changing_condition": "Whole-page balancing helps when items compete for the same screen and repeat choices bore people. If you only need one exact answer, variety just gets in the way."
+      "layer_1_plain_answer": "Picking each item by click chance alone fills the page with repeats and clickbait. Scoring the whole page at once lets the app balance clicks, variety and fresh picks. People then find something new and want to return.",
+      "answer_changing_condition": "Whole-page balance helps when items compete for the same screen and repeats bore people. If you only need one exact answer, variety just gets in the way."
     },
     "layer_2": {
-      "familiar_situation": "Packing a balanced lunchbox with a main dish, fruit, and water instead of five identical chocolate bars, even if chocolate wins every one-on-one vote.",
-      "what_analogy_does_not_preserve": "Nutrition rules are known in advance, whereas apps must guess how to weight clicks, watch time, and diversity without directly observing true user happiness.",
+      "familiar_situation": "You open a video app and the home page shows a mix. There is a video from a topic you follow, one from a new creator, and something recent. The app did not just stack the ten things you were most likely to tap.",
+      "what_analogy_does_not_preserve": "The app cannot directly see whether people are truly happy. It must guess how much weight to give clicks, watch time and variety. Nobody knows the right weights in advance.",
       "transfer": {
         "puzzle": "A news app optimizes only click-through rate and sees clicks rise 8% in week 1, while 30-day active readers drop 4%. Why did that happen, and how does slate ranking address it?",
         "rubric": {

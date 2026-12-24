@@ -15,7 +15,7 @@
     "why_it_helps": "Accounting for limited supply (drivers, kitchen capacity, creator attention) prevents sending every consumer to one overloaded supplier and measures true marketplace equilibrium.",
     "why_that_matters": "Two-sided platforms hit a boundary_constraint limit: physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "Sending every hungry diner in town to the single highest-rated tiny cafe creates a two-hour line that ruins the meal for everyone, while great cafes next door sit empty.",
+    "simple_picture": "A food delivery app has one small, top-rated cafe and many good cafes nearby. If it shows the top cafe first to everyone, that kitchen gets a two-hour backlog. Food arrives late and cold while the other cafes sit idle. So the app ranks with kitchen capacity and courier supply in mind. It tests changes by switching whole areas or time blocks, because one user's order affects others.",
     "disproof_test": "Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market; if the user-level test shows a huge lift that vanishes under switchback, the apparent gain was cannibalized from control users."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "sides",
         "crowded"
       ],
-      "question_and_purpose": "Why can recommending the single best restaurant or driver to everyone make the whole marketplace worse?",
-      "layer_1_plain_answer": "Real kitchens, drivers, and seats are limited and shared. Pushing everyone toward the same top pick creates long lines and delays, so ranking must balance both sides of the market at once.",
-      "answer_changing_condition": "Supply balancing is vital whenever items or slots are scarce (rides, tables, couriers). For digital files with unlimited copies, one user watching does not block another."
+      "question_and_purpose": "Why can sending everyone to the single best restaurant or driver make the whole marketplace worse?",
+      "layer_1_plain_answer": "Kitchens, drivers and seats are limited and shared. Sending everyone to the same top pick creates a long line and delays. So ranking must balance both sides of the market at once: buyers and the supply that serves them.",
+      "answer_changing_condition": "Balancing supply matters when items or slots are scarce, such as rides, tables or couriers. For digital files with unlimited copies, one user watching does not block another."
     },
     "layer_2": {
-      "familiar_situation": "Directing highway traffic across two bridges instead of sending every car onto the shortest bridge until it gridlocks.",
-      "what_analogy_does_not_preserve": "Bridges do not quit if they get too few cars, whereas creators, merchants, and drivers leave a platform permanently if they receive too little demand or income.",
+      "familiar_situation": "You open a delivery app at dinner time and your favorite restaurant shows a long wait. The app suggests other nearby places with shorter waits. It is spreading orders across kitchens and drivers.",
+      "what_analogy_does_not_preserve": "Suppliers can leave. Creators, merchants and drivers who get too little demand or income quit the platform for good. So the ranking must also keep enough work flowing to each supplier.",
       "transfer": {
         "puzzle": "A food-delivery app runs a user-level A/B test where treatment users get faster courier priority and order 10% more. Leadership projects +10% company-wide orders upon full launch, but orders stay flat. Why?",
         "rubric": {

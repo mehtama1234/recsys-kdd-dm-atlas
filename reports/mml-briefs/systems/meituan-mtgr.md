@@ -14,24 +14,24 @@
 1. **What changed:** Meituan built an HSTU-style encoder ranker (MTGR) that retains real-time heterogeneous cross features alongside user action sequences using group layer normalization and user-level candidate aggregation.
 2. **Why it helps:** Keeping live cross features (location, store ETA, inventory) inside a sequence encoder prevents local-commerce ranking from losing critical real-time context while sharing user computation across candidates.
 3. **Why that matters (`information`):** Local-commerce ranking hits an information limit: pure sequence-only generative models drop real-time physical cross features (distance, kitchen busyness, price) that decide whether a diner actually orders.
-4. **Simple picture:** Remembering a diner's favorite noodle shops is useless if you ignore that one shop is 20 miles away or closed right now; checking both history and live facts together gets the order right.
+4. **Where you see it:** A diner opens Meituan to order food. MTGR reads the diner's past orders and keeps live facts for each store, such as distance, delivery time, price, and stock. A favorite noodle shop that is 20 miles away or closed right now drops down. The model also computes the diner's history once and shares it across all candidate stores, which saves serving time.
 5. **Disproof test:** Measure serving memory and latency alongside CTR/CVR as cross-feature token count grows; if added sequence length busts QPS latency budgets without incremental conversion lift over a compact cross-feature ranker, hybridization is too costly.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `live`, `facts`, `past`, `share`, `cost`, `fit`
 
-**Question & purpose:** Why couldn't a local food-and-services app just drop its real-time cross features when adopting a history reader?
+**Question & purpose:** Why couldn't a local food-and-services app drop its live store facts when it switched to a model built on past history?
 
-**Plain answer:** In local services, live facts like distance, price, and store open status matter as much as past tastes. Keeping those live facts inside the ordered history reader while sharing user work across candidates preserves accuracy at high speed.
+**Plain answer:** In local services, live facts such as distance, price, and open hours matter as much as past tastes. MTGR keeps those live facts next to the diner's history. It also shares one diner's work across all candidate stores. This keeps choices fit to the moment while serving stays fast.
 
-**Answer-changing condition:** Mixing live facts with long history pays off when physical context drives choices. Adding too many live items stretches list length and serving memory, so budgets stay tight.
+**Answer-changing condition:** Mixing live facts with long history pays off when location and timing drive choices. Each added live fact makes the input longer and uses more serving memory. So the cost must stay inside tight limits.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Picking lunch by combining what you usually crave with which nearby spots are open and have short lines right now.
+**Where you see it:** You open a food-delivery app at lunchtime. It suggests places you often order from that are nearby, open, and fast right now. A favorite shop that is closed or far away does not appear at the top.
 
-**What the analogy does not preserve:** A person checks two nearby spots effortlessly, whereas a high-QPS ranking server must share user computation across hundreds of candidate stores per request to stay within millisecond limits.
+**What this example does not show:** A ranking server gets a very large number of requests each second. For each request it scores hundreds of candidate stores. It must share the diner's computation across those stores to finish within milliseconds.
 
 **Transfer puzzle:** A delivery app replaces its feature-rich ranker with a pure user-history sequence model and sees conversion fall during rainy rush hours. Why?
 

@@ -14,24 +14,24 @@
 1. **What changed:** Spotify paired LLM conversational agents grounded in music catalog retrieval with synthetic-data self-improvement loops for open-ended mood and context discovery.
 2. **Why it helps:** Letting listeners describe nuanced moods and constraints in natural language elicits intent that static playlist browsing hides.
 3. **Why that matters (`information`):** Static music feeds hit an information limit: silent skips never explain a listener's specific mood or occasion, yet evaluating conversational agents requires separating the UX shift from the underlying training loop.
-4. **Simple picture:** Asking a knowledgeable music friend for 'calm rainy-day jazz with no vocals' instead of skipping twenty random playlists.
+4. **Where you see it:** A listener opens Spotify's chat assistant and types 'calm rainy-day jazz with no vocals'. The assistant searches the music catalog for matching tracks and builds a list. Spotify also trains the assistant on made-up practice conversations so it keeps improving. To credit a gain correctly, a test must keep the chat screen the same and switch off only that training.
 5. **Disproof test:** Run a matched-experience ablation keeping the conversational UI identical while turning off the synthetic-data self-improvement loop; if online lift disappears, the UX change — not the self-improvement loop — drove the gain.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `mood`, `ask`, `skip`, `words`, `test`, `fair`
 
-**Question & purpose:** How do conversational music agents help with open-ended moods, and what makes their online gains tricky to credit?
+**Question & purpose:** How do chat-based music assistants help with open-ended moods, and why are their gains hard to credit?
 
-**Plain answer:** Plain words let listeners ask for an exact mood in one turn instead of skipping tracks blindly. Still, when a brand-new chat screen beats an old page, you need a matched test to tell whether the chat screen or the training loop caused the win.
+**Plain answer:** Plain words let listeners ask for an exact mood in one turn instead of skipping tracks. But a new chat screen and a new training loop often launch together. A fair test keeps the screen the same and turns off only the loop. Only then do you know which one caused the gain.
 
-**Answer-changing condition:** Conversational discovery shines when you know a mood you want to describe. When you just want instant background music, typing feels slower than tapping play.
+**Answer-changing condition:** Chat-based discovery helps most when you have a mood you want to describe. When you just want background music right away, typing is slower than tapping play.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Opening a new cafe with both a nicer patio and new coffee beans — if sales rise, you cannot tell whether the patio or the beans drove the jump until you test one at a time.
+**Where you see it:** You want music for a quiet evening of reading. Instead of skipping through playlists, you type what you want into the music app. It returns tracks that fit that mood.
 
-**What the analogy does not preserve:** A cafe owner can swap beans cleanly in a day, whereas conversational agents intertwine prompt wording, retrieval catalog grounding, and UI flow.
+**What this example does not show:** In a chat assistant, many parts change together. The wording of instructions to the model, the catalog search, and the screen flow are tied to each other. So one part is hard to swap out cleanly and test alone.
 
 **Transfer puzzle:** A music app tests a new conversational agent with synthetic self-training against its old static search bar and reports +9% session satisfaction, crediting synthetic training. What is missing?
 

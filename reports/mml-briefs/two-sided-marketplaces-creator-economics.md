@@ -14,24 +14,24 @@
 1. **What changed:** Marketplace ranking and dispatch systems jointly optimize both sides of the market (consumers + couriers/merchants/creators) and evaluate with cluster or switchback tests instead of consumer-only ranking.
 2. **Why it helps:** Accounting for limited supply (drivers, kitchen capacity, creator attention) prevents sending every consumer to one overloaded supplier and measures true marketplace equilibrium.
 3. **Why that matters (`boundary_constraint`):** Two-sided platforms hit a boundary_constraint limit: physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).
-4. **Simple picture:** Sending every hungry diner in town to the single highest-rated tiny cafe creates a two-hour line that ruins the meal for everyone, while great cafes next door sit empty.
+4. **Where you see it:** A food delivery app has one small, top-rated cafe and many good cafes nearby. If it shows the top cafe first to everyone, that kitchen gets a two-hour backlog. Food arrives late and cold while the other cafes sit idle. So the app ranks with kitchen capacity and courier supply in mind. It tests changes by switching whole areas or time blocks, because one user's order affects others.
 5. **Disproof test:** Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market; if the user-level test shows a huge lift that vanishes under switchback, the apparent gain was cannibalized from control users.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `supply`, `shared`, `line`, `both`, `sides`, `crowded`
 
-**Question & purpose:** Why can recommending the single best restaurant or driver to everyone make the whole marketplace worse?
+**Question & purpose:** Why can sending everyone to the single best restaurant or driver make the whole marketplace worse?
 
-**Plain answer:** Real kitchens, drivers, and seats are limited and shared. Pushing everyone toward the same top pick creates long lines and delays, so ranking must balance both sides of the market at once.
+**Plain answer:** Kitchens, drivers and seats are limited and shared. Sending everyone to the same top pick creates a long line and delays. So ranking must balance both sides of the market at once: buyers and the supply that serves them.
 
-**Answer-changing condition:** Supply balancing is vital whenever items or slots are scarce (rides, tables, couriers). For digital files with unlimited copies, one user watching does not block another.
+**Answer-changing condition:** Balancing supply matters when items or slots are scarce, such as rides, tables or couriers. For digital files with unlimited copies, one user watching does not block another.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Directing highway traffic across two bridges instead of sending every car onto the shortest bridge until it gridlocks.
+**Where you see it:** You open a delivery app at dinner time and your favorite restaurant shows a long wait. The app suggests other nearby places with shorter waits. It is spreading orders across kitchens and drivers.
 
-**What the analogy does not preserve:** Bridges do not quit if they get too few cars, whereas creators, merchants, and drivers leave a platform permanently if they receive too little demand or income.
+**What this example does not show:** Suppliers can leave. Creators, merchants and drivers who get too little demand or income quit the platform for good. So the ranking must also keep enough work flowing to each supplier.
 
 **Transfer puzzle:** A food-delivery app runs a user-level A/B test where treatment users get faster courier priority and order 10% more. Leadership projects +10% company-wide orders upon full launch, but orders stay flat. Why?
 

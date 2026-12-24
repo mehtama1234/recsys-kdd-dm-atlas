@@ -14,24 +14,24 @@
 1. **What changed:** Parajuli, Barenji, and Ekstrand evaluated 45 LensKit recommender variants against denser feedback references rather than assuming sparse full-candidate offline splits are automatically valid ground truth.
 2. **Why it helps:** Checking whether different offline designs agree with a denser reference exposes when sparse test splits rank models inconsistently or depend heavily on implicit-threshold choices.
 3. **Why that matters (`sample_support`):** Offline evaluation hits a sample_support limit: sparse interaction matrices miss most true user preferences, so even full-candidate offline metrics are noisy measurements rather than exact truth.
-4. **Simple picture:** Checking two bathroom scales against a calibrated clinic scale reveals that even the fancier home scale still drifts by a few pounds.
+4. **Where you see it:** A team building a movie or shopping recommender tests models on held-back past ratings before going live. Each user has rated only a few items, so the test data is sparse. Parajuli, Barenji, and Ekstrand compared several offline test designs against a denser set of feedback. They checked whether each design ranks the models the same way the denser feedback does. Even the better designs still disagreed in places, so every offline score carries noise.
 5. **Disproof test:** Compare rankings of the 45 LensKit variants across implicit-feedback thresholds and denser reference sets; if rank correlation shifts materially across thresholds, no single sparse offline setup is a gold-standard oracle.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `scale`, `check`, `sparse`, `agree`, `noisy`, `truth`
 
-**Question & purpose:** If we remove obvious shortcuts from an offline test, does that mean its model rankings are finally guaranteed to be right?
+**Question & purpose:** If an offline test is cleaned of obvious shortcuts, are its model rankings sure to be right?
 
-**Plain answer:** Even a cleaner offline test only sees a tiny slice of what users actually like. Checking whether different test setups agree with denser feedback shows that every offline score is still a noisy gauge, not final truth.
+**Plain answer:** No. Even a cleaner test sees only a sparse slice of what users like. Checking whether test setups agree with denser feedback shows that every offline score is still noisy. It is a measurement, not the truth.
 
-**Answer-changing condition:** Comparing against denser feedback improves confidence in offline checks, yet even denser offline logs still cannot prove live human satisfaction.
+**Answer-changing condition:** Checking against denser feedback raises confidence in offline tests. Yet even denser offline records cannot prove that live users are satisfied.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Comparing two weather apps against a backyard rain gauge — closer agreement helps, yet one backyard gauge still does not measure rainfall across the whole county.
+**Where you see it:** A streaming service shows you a list of picks. Before launch, its team scored the recommender on your past ratings. You rated only a small share of what you would enjoy. So the score misses most of your real tastes. A model that looks best offline is not certain to serve you best.
 
-**What the analogy does not preserve:** Rainfall is a direct physical quantity, whereas offline recommendation splits depend on arbitrary rating-to-implicit thresholds that change which model looks best.
+**What this example does not show:** Offline test results depend on a chosen cutoff that turns star ratings into 'liked' or 'not liked'. Changing that cutoff changes which model looks best. The denser feedback is also a sample, not a full record of every user's tastes.
 
 **Transfer puzzle:** A team switches from sampled offline metrics to full-candidate sparse offline evaluation and declares their offline leaderboard 'ground truth'. What warning does this paper raise?
 

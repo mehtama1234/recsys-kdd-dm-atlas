@@ -15,7 +15,7 @@
     "why_it_helps": "Checking whether different offline designs agree with a denser reference exposes when sparse test splits rank models inconsistently or depend heavily on implicit-threshold choices.",
     "why_that_matters": "Offline evaluation hits a sample_support limit: sparse interaction matrices miss most true user preferences, so even full-candidate offline metrics are noisy measurements rather than exact truth.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "Checking two bathroom scales against a calibrated clinic scale reveals that even the fancier home scale still drifts by a few pounds.",
+    "simple_picture": "A team building a movie or shopping recommender tests models on held-back past ratings before going live. Each user has rated only a few items, so the test data is sparse. Parajuli, Barenji, and Ekstrand compared several offline test designs against a denser set of feedback. They checked whether each design ranks the models the same way the denser feedback does. Even the better designs still disagreed in places, so every offline score carries noise.",
     "disproof_test": "Compare rankings of the 45 LensKit variants across implicit-feedback thresholds and denser reference sets; if rank correlation shifts materially across thresholds, no single sparse offline setup is a gold-standard oracle."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "noisy",
         "truth"
       ],
-      "question_and_purpose": "If we remove obvious shortcuts from an offline test, does that mean its model rankings are finally guaranteed to be right?",
-      "layer_1_plain_answer": "Even a cleaner offline test only sees a tiny slice of what users actually like. Checking whether different test setups agree with denser feedback shows that every offline score is still a noisy gauge, not final truth.",
-      "answer_changing_condition": "Comparing against denser feedback improves confidence in offline checks, yet even denser offline logs still cannot prove live human satisfaction."
+      "question_and_purpose": "If an offline test is cleaned of obvious shortcuts, are its model rankings sure to be right?",
+      "layer_1_plain_answer": "No. Even a cleaner test sees only a sparse slice of what users like. Checking whether test setups agree with denser feedback shows that every offline score is still noisy. It is a measurement, not the truth.",
+      "answer_changing_condition": "Checking against denser feedback raises confidence in offline tests. Yet even denser offline records cannot prove that live users are satisfied."
     },
     "layer_2": {
-      "familiar_situation": "Comparing two weather apps against a backyard rain gauge — closer agreement helps, yet one backyard gauge still does not measure rainfall across the whole county.",
-      "what_analogy_does_not_preserve": "Rainfall is a direct physical quantity, whereas offline recommendation splits depend on arbitrary rating-to-implicit thresholds that change which model looks best.",
+      "familiar_situation": "A streaming service shows you a list of picks. Before launch, its team scored the recommender on your past ratings. You rated only a small share of what you would enjoy. So the score misses most of your real tastes. A model that looks best offline is not certain to serve you best.",
+      "what_analogy_does_not_preserve": "Offline test results depend on a chosen cutoff that turns star ratings into 'liked' or 'not liked'. Changing that cutoff changes which model looks best. The denser feedback is also a sample, not a full record of every user's tastes.",
       "transfer": {
         "puzzle": "A team switches from sampled offline metrics to full-candidate sparse offline evaluation and declares their offline leaderboard 'ground truth'. What warning does this paper raise?",
         "rubric": {

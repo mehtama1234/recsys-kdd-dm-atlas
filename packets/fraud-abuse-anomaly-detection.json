@@ -15,7 +15,7 @@
     "why_it_helps": "Connecting shared devices, payment rails, and abnormal behavioral neighborhoods spots coordinated rings and novel attack shapes even when confirmed fraud labels are tiny and delayed.",
     "why_that_matters": "Abuse detection hits a sample_support limit: true fraud is rare (<1%), confirmed chargebacks arrive weeks late, and adversaries actively mutate tactics so yesterday's exact signature stops matching.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "A bank teller might not recognize a brand-new scam script, but seeing 40 brand-new accounts all sending money to the exact same phone number in ten minutes immediately flags a ring.",
+    "simple_picture": "A bank's system watches account activity. Within ten minutes, 40 brand-new accounts all send money to the same phone number. No single transfer looks unusual by itself. The shared phone number links the accounts into a group. The system flags the group as a likely fraud ring before any customer reports a loss.",
     "disproof_test": "Evaluate on chronologically later fraud waves (strict out-of-time split) measuring false-positive friction on legitimate users alongside recall; if precision collapses when attackers change one feature, the detector memorized static surface artifacts."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "new",
         "flags"
       ],
-      "question_and_purpose": "How can a service catch brand-new scams when real fraud is rare and cheaters keep changing tactics?",
-      "layer_1_plain_answer": "Waiting for thousands of labeled copies of each new scam is too slow. Looking for unusual links — like many fresh accounts sharing one phone or payout path — flags new rings early.",
-      "answer_changing_condition": "Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even if fraud drops."
+      "question_and_purpose": "How can a service catch new scams when real fraud is rare and cheaters keep changing tactics?",
+      "layer_1_plain_answer": "Waiting for thousands of labeled copies of each new scam takes too long. The service looks for unusual links instead. Many fresh accounts sharing one phone or payout path flag a new ring early.",
+      "answer_changing_condition": "Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even when fraud drops."
     },
     "layer_2": {
-      "familiar_situation": "Airport customs noticing five travelers who claim not to know each other yet all booked tickets on the exact same credit card ten minutes apart.",
-      "what_analogy_does_not_preserve": "Customs officers can interview people on the spot, whereas automated fraud blockers act on millions of transactions per minute where every false block locks out a real customer.",
+      "familiar_situation": "A person opens a payment app and finds a transfer held for review. The app noticed that the receiving account shares a device with many recently flagged accounts.",
+      "what_analogy_does_not_preserve": "Automated fraud systems act on millions of transactions per minute. Every wrong block locks out a real customer. Nobody questions each person on the spot before the system decides.",
       "transfer": {
         "puzzle": "A payment app trains a fraud classifier on last year's labeled phishing scams and gets 99% test accuracy on a random split, yet misses a new wave of account takeovers in production. Why?",
         "rubric": {

@@ -15,7 +15,7 @@
     "why_it_helps": "Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.",
     "why_that_matters": "Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.",
     "fundamental_limit": "information",
-    "simple_picture": "Having a quiz contestant circle 'sure' or 'guessing' next to each answer lets you trust their sure picks first — even if 'sure' means 'more likely than my other guesses' rather than an exact 90% probability.",
+    "simple_picture": "A shopping or review app uses a language model that writes out item codes to recommend items. UGR trains the model to also state how sure it is about each pick. Rewards depend on that confidence, and hard user histories are treated differently from easy ones. The app then shows surer picks first. The confidence means 'more likely than my other picks', not an exact chance such as 90%.",
     "disproof_test": "Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "trust",
         "chance"
       ],
-      "question_and_purpose": "Can a generative recommender tell you which of its own picks it is most sure about?",
-      "layer_1_plain_answer": "Training the model to express how sure it feels lets you put its surer picks ahead of wild guesses. That improves relative ordering, even though the score is not an exact true chance.",
-      "answer_changing_condition": "Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true chances for pricing or risk math, you still need a separate check."
+      "question_and_purpose": "Can a recommender that writes out its picks tell you which ones it is most sure about?",
+      "layer_1_plain_answer": "Training the model to state how sure it is lets you put surer picks ahead of each guess. That improves the order of picks. The score is still not an exact true chance.",
+      "answer_changing_condition": "Relative confidence helps when you only need to rank strong guesses ahead of shaky ones. Pricing or risk math needs exact true chances, which require a separate check."
     },
     "layer_2": {
-      "familiar_situation": "A friend ranking their three movie picks from 'definitely your style' to 'wild guess' without claiming exact percentages.",
-      "what_analogy_does_not_preserve": "People understand 'definitely' is informal, whereas engineers easily mistake numerical confidence outputs for true calibrated probabilities.",
+      "familiar_situation": "A shopping app shows a row of suggested items. Some match your past purchases closely, and others are long shots. A model that knows which is which puts the strong matches first.",
+      "what_analogy_does_not_preserve": "A confidence number is easy to read as a true probability, but here it is not one. UGR trains the order of confidence between picks, not exact chances. Engineers often mistake such numbers for true probabilities.",
       "transfer": {
         "puzzle": "An ads team takes UGR's confidence output and multiplies it directly by ad bid price as if it were an exact calibrated click probability. What mistake did they make?",
         "rubric": {

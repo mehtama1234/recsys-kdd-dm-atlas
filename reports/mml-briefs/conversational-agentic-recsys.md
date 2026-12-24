@@ -14,7 +14,7 @@
 1. **What changed:** Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.
 2. **Why it helps:** Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.
 3. **Why that matters (`information`):** Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
-4. **Simple picture:** Instead of silently handing back plate after plate to a chef until they guess you are vegetarian, you just tell them 'no meat, something spicy'.
+4. **Where you see it:** A music app lets a listener type a request such as 'same vibe, less intense, shorter'. The assistant reads the request and changes the playlist in one step. Without this, the app sees only silent skips. A skip does not say whether the song was too slow, already heard, or wrong for the moment.
 5. **Disproof test:** Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning.
 
 ## MML Layer 1 — Everyday Words First
@@ -23,15 +23,15 @@
 
 **Question & purpose:** Why is letting people say what they want in plain words so different from guessing from silent clicks?
 
-**Plain answer:** A silent skip hides why you passed on an item. Letting you say your mood or limit in plain words gives clear feedback in one turn instead of forcing dozens of blind guesses.
+**Plain answer:** A silent skip does not tell the app why you passed on an item. Letting you state your mood or limit in plain words gives clear feedback in one turn. That replaces dozens of blind guesses.
 
-**Answer-changing condition:** Talking helps when you have a specific mood or constraint you can name. When you just want to lean back and scroll effortlessly, typing feels like extra chores.
+**Answer-changing condition:** Talking helps when you have a specific mood or limit you can name. When you just want to scroll without effort, typing feels like extra work.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Telling a music store clerk 'something upbeat for running, no lyrics' instead of listening to twenty random tracks and shaking your head.
+**Where you see it:** A person asks a music app's assistant for 'upbeat songs for running, no lyrics'. The next playlist fits the request. Before such features, the person skipped track after track and hoped the app noticed.
 
-**What the analogy does not preserve:** A store clerk never invents albums that do not exist, whereas language-based recommendation agents can hallucinate nonexistent catalog items unless strictly grounded to live inventory.
+**What this example does not show:** A language-based assistant sometimes names items that the catalog does not have. It needs strict checks against live inventory to prevent this.
 
 **Transfer puzzle:** A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?
 

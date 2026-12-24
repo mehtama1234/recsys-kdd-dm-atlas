@@ -14,24 +14,24 @@
 1. **What changed:** AIGP trains a double critic with expectile value regression and 3-step TD on 5M historical transitions (LTVE), then uses its action rankings to construct preference pairs for DPO alignment of pricing policies.
 2. **Why it helps:** Anchoring preference alignment to a multi-step long-term value critic aligns pricing decisions with 7-to-14-day GMV, ROI, and milestone outcomes rather than myopic single-transaction margin.
 3. **Why that matters (`feedback_or_delay`):** Dynamic pricing hits a feedback_or_delay limit: today's price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.
-4. **Simple picture:** Coaching a store manager on pricing using two-week repeat-customer totals instead of judging every discount solely on the next ten minutes at the register.
+4. **Where you see it:** An online shopping platform sets a price or discount on each order. A plain pricing system judges each choice only by the profit from that single sale. AIGP first trains a scoring model on past records to estimate what each price brings in over the following weeks, including repeat orders. It then shows the pricing system pairs of choices, one scored higher than the other. The system is trained to prefer the higher one. As a result, a discount that earns a little less today but brings customers back can win.
 5. **Disproof test:** Validate the LTVE critic's value rankings against true 14-day randomized holdouts; if 14-day live GMV/ROI fails to match offline critic rankings, DPO inherited flawed critic labels.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `price`, `later`, `value`, `coach`, `weeks`, `check`
 
-**Question & purpose:** How can a pricing system optimize two-week customer value instead of chasing quick one-time sales?
+**Question & purpose:** How can a pricing system choose a price that pays off over weeks, not just on the next sale?
 
-**Plain answer:** Train a value estimator on millions of past multi-step histories to score which prices pay off over weeks, then coach the pricing policy on those better-vs-worse pairs. Checking real multi-week results keeps the estimator honest.
+**Plain answer:** First, a scoring model learns from millions of past price choices what value each one brought over later weeks. Then the pricing system is coached with pairs: a better-scored price and a worse-scored one. Checking real results over several weeks keeps the scores honest.
 
-**Answer-changing condition:** Coaching from a value estimator only works as well as the estimator itself. If the estimator misjudges long-term retention, the coached pricing policy inherits that exact blind spot.
+**Answer-changing condition:** The coaching is only as good as the scoring model. If that model misjudges which customers come back later, the pricing system learns the same mistake.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Training a chess player using a coach who scores positions by who wins ten moves later, not who grabs a pawn right now.
+**Where you see it:** You open a shopping app and see a discount on your first order. The shop accepts a smaller profit on that order. It expects you to come back and order again over the next weeks. AIGP trains pricing to count those later repeat orders, not only the profit from today's sale.
 
-**What the analogy does not preserve:** Chess has fixed rules and a clear checkmate, whereas multi-week pricing value (7-day and 14-day GMV/ROI) still faces shifting competitors and requires layered reward validation.
+**What this example does not show:** Long-term value here is measured as 7-day and 14-day GMV (total sales) and ROI (return on spending). These results keep shifting when competitors change their own prices. So the value scores need checks at several layers of reward, not against one fixed final outcome.
 
 **Transfer puzzle:** A pricing team copies AIGP's critic-to-DPO pipeline, sees high offline DPO reward scores, and ships without a 14-day online holdout. What layered validation risk did they skip?
 

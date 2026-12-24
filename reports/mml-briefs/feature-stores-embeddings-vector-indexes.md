@@ -14,24 +14,24 @@
 1. **What changed:** Systems deploy collisionless/filtered embedding tables (e.g., ByteDance Monolith), hierarchical HNSW/IVF vector indexes, and unified online-offline feature stores instead of ad-hoc hashed tables and mismatched offline/serving feature scripts.
 2. **Why it helps:** Eliminating hash collisions preserves rare-item representations, fast vector indexes cut billion-scale lookup from seconds to milliseconds, and shared feature stores prevent silent training-serving skew.
 3. **Why that matters (`waiting_or_movement`):** Serving millions of entities hits a waiting_or_movement limit: moving terabytes of sparse embeddings across memory tiers or recomputing features live violates millisecond SLAs, while naive hashing corrupts tail items.
-4. **Simple picture:** Organizing a warehouse with clear aisle indexes and keeping the exact same part labels on the order form and the shelf lets workers grab the right box in seconds without grabbing the wrong twin.
+4. **Where you see it:** A video app stores a list of numbers for each user and each video. A simple table forces two different videos into the same row when it runs out of slots. A rare video then gets mixed up with a popular one. A collision-free table gives each ID its own row and removes dead IDs. A shared feature store computes each input the same way for training and for live serving.
 5. **Disproof test:** Compare collisionless/eviction-managed embedding tables and unified feature stores against simple hashed tables on memory footprint, tail-latency p99, and training-serving parity; if catalog cardinality is small (<100k IDs), simple in-memory tables achieve zero collisions with far less complexity.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `shelf`, `fast`, `mix-up`, `labels`, `memory`, `match`
 
-**Question & purpose:** How do large apps store billions of user and item numbers and fetch the right ones in a few milliseconds without mix-ups?
+**Question & purpose:** How do large apps store billions of user and item numbers and fetch the right ones in milliseconds without mix-ups?
 
-**Plain answer:** Cramming billions of IDs into a tiny hashed table causes mix-ups, while scanning everything live is too slow. Filtering out dead IDs, indexing nearby vectors, and using one shared feature shelf keeps lookups fast and exact.
+**Plain answer:** Squeezing billions of IDs into a small table causes mix-ups between items. Scanning everything live is too slow. Removing dead IDs and indexing nearby entries keeps lookups fast. Computing inputs one shared way makes training inputs match live inputs.
 
-**Answer-changing condition:** Heavy index and table engineering pays off at millions of IDs and strict millisecond deadlines. When a catalog easily fits in plain memory, simple tables avoid extra operational risk.
+**Answer-changing condition:** This heavy engineering pays off with millions of IDs and strict millisecond deadlines. When a catalog fits easily in plain memory, simple tables avoid extra risk.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Using a clean phone directory where old disconnected numbers are cleared out and two people never get forced onto the same line.
+**Where you see it:** A person opens a shopping app and the home page fills in a fraction of a second. Behind it, the app looks up stored numbers for that person and many products. A mix-up in those lookups gives wrong suggestions.
 
-**What the analogy does not preserve:** A phone directory only does exact name lookups, whereas vector indexes (HNSW/IVF) perform approximate geometry search where recall must be tuned against memory and latency.
+**What this example does not show:** A plain lookup by ID returns one exact entry. A vector index finds the nearest stored entries by approximate search. The team trades how many true matches it finds against memory use and speed.
 
 **Transfer puzzle:** A team hashes 50 million product IDs into a 1-million-slot embedding table to save RAM, and notices rare niche products suddenly inherit the scores of popular unrelated items. What happened?
 

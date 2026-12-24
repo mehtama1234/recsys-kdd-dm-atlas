@@ -15,7 +15,7 @@
     "why_it_helps": "Updating weights within minutes lets models capture breaking trends, sudden viral videos, and newly launched items before their relevance window closes.",
     "why_that_matters": "Fast-moving platforms hit a feedback_or_delay limit: waiting 24 hours to retrain misses short-lived trends, yet continuous retraining on live logs tightly couples the model to its own serving decisions, which can neutralize diversity tweaks or amplify runaway loops.",
     "fundamental_limit": "feedback_or_delay",
-    "simple_picture": "Steering a speedboat with instant rudder feedback lets you dodge sudden waves, but over-correcting every ripple makes the boat fishtail unless you damp the feedback.",
+    "simple_picture": "A short-video app updates its model every few minutes from live viewing logs. A video that goes viral at noon reaches more feeds quickly. Each update also learns from videos the app itself chose to show. So popular videos get shown more, then learned from more. Without checks, this loop cancels the app's own rules for keeping variety in the feed.",
     "disproof_test": "Measure both immediate engagement and multi-week discovery/diversity under continuous retraining vs. periodic holdout snapshots (as in the YouTube Music industry study); if continuous retraining erodes discovery or neutralizes serving interventions within days, feedback-loop controls are missing."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "drift",
         "undo"
       ],
-      "question_and_purpose": "Why does updating a live model every few minutes boost freshness yet sometimes undo your own diversity rules?",
-      "layer_1_plain_answer": "Minute-by-minute updates catch fresh trends before they fade. Because each update immediately learns from what the app just showed, that tight loop can quickly amplify hits and undo serving tweaks meant to keep variety alive.",
-      "answer_changing_condition": "Minute-level updates pay off when items go stale in hours, like short video or news. For slow-changing catalogs like books or appliances, daily updates avoid tight feedback loops for much less work."
+      "question_and_purpose": "Why does updating a live model every few minutes keep it fresh yet sometimes undo your own variety rules?",
+      "layer_1_plain_answer": "Updates every few minutes catch fresh trends before they fade. Each update learns from what the app just showed. That tight loop quickly boosts hits. It undoes changes meant to keep variety in the feed.",
+      "answer_changing_condition": "Fast updates pay off when items go stale in hours, such as short videos or news. For slow-changing catalogs such as books or appliances, daily updates avoid tight loops with much less work."
     },
     "layer_2": {
-      "familiar_situation": "A microphone placed too close to its own speaker: instant amplification works until the tight loop starts feeding back on itself.",
-      "what_analogy_does_not_preserve": "Audio feedback squeals loudly right away so you unplug it in one second, whereas recommender feedback loops drift quietly over days and can look like healthy short-term click gains while hollowing out discovery.",
+      "familiar_situation": "A person opens a video app and sees a clip that started trending an hour ago. Later that week, their feed shows more of the same kind of clip. Fewer new topics appear over time.",
+      "what_analogy_does_not_preserve": "These loops do not show an obvious failure right away. They drift quietly over days. Short-term clicks rise while discovery of new items shrinks. A team sees healthy numbers and misses the damage.",
       "transfer": {
         "puzzle": "A short-video app moves from daily retraining to 5-minute streaming updates; day-1 watch time jumps +3%, then by day 14 new-creator discovery drops 18% even though a serving-time diversity boost is still turned on. Why?",
         "rubric": {

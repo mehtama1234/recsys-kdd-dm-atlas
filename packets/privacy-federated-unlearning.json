@@ -15,7 +15,7 @@
     "why_it_helps": "Bounding how much any single user's data can leak through gradients or weights satisfies legal deletion rights and reduces breach blast radius without abandoning personalization.",
     "why_that_matters": "Personalization hits a boundary_constraint limit: legal regulations (like GDPR right-to-be-forgotten) and user privacy expectations strictly bound what raw personal data may leave a device or remain memorized in weights.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "A neighborhood survey collects anonymous tallies at each house instead of posting everyone's private diary on a central bulletin board, and erases your card cleanly if you ask to opt out.",
+    "simple_picture": "A phone keyboard app learns to suggest the next word. Your typing stays on your phone. The phone computes a small model update and adds random noise to it. Only that blurred update goes to the company's server, where it is combined with updates from many phones. If you delete your account, an unlearning step removes your influence from the model.",
     "disproof_test": "Run gradient-inversion or membership-inference attacks against a federated or unlearned model (even with LoRA adapters); if an attacker can still reconstruct user text or tell whether a forgotten user was in training, the privacy claim fails."
   },
   "mml": {
@@ -28,13 +28,13 @@
         "leak",
         "safe"
       ],
-      "question_and_purpose": "How can an app learn useful patterns from millions of people without hoarding everyone's private data in one place?",
-      "layer_1_plain_answer": "Each device learns small updates locally and shares only blurred summaries, while forget-steps scrub a user's trace when they opt out. That keeps raw private data off central servers while still learning group patterns.",
-      "answer_changing_condition": "Local updates only protect privacy when blurred enough to block reconstruction attacks. Unprotected updates can still leak private text even when raw files never leave the phone."
+      "question_and_purpose": "How can an app learn from millions of people without storing everyone's private data in one place?",
+      "layer_1_plain_answer": "Each device learns small updates from its own data and shares only blurred summaries. The server combines these to learn group patterns. When someone opts out, a forget step removes their trace from the model. Raw private data stays off central servers.",
+      "answer_changing_condition": "Local updates keep data safe only when they are blurred enough to block rebuilding attacks. Unblurred updates can still leak private text even when raw files never leave the phone."
     },
     "layer_2": {
-      "familiar_situation": "Voting by secret ballot so the town learns the total count without anyone seeing how a single neighbor voted.",
-      "what_analogy_does_not_preserve": "A paper ballot count cannot be reverse-engineered into individual votes, whereas high-dimensional neural weight updates can sometimes be inverted back into private user sentences unless formally bounded.",
+      "familiar_situation": "Your phone suggests words as you type, and the suggestions improve over time. Apps also offer a button to delete your data. Behind that button, the company must remove your records and, in some systems, their effect on the model.",
+      "what_analogy_does_not_preserve": "A model update holds many numbers, and it can sometimes be turned back into private sentences. The added noise must be large enough, with a formal limit, to block this. Without that limit, private text can leak even if raw files never leave the device.",
       "transfer": {
         "puzzle": "A messaging app freezes its large language model and uses federated LoRA adapters so users never upload raw texts — only small adapter updates. A security team still recovers private sentences from the updates. Why?",
         "rubric": {

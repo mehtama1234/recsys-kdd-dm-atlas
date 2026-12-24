@@ -15,7 +15,7 @@
     "why_it_helps": "Separating fast multi-index retrieval and distilled reranking from grounded synthesis keeps end-to-end web answers fresh and interactive under strict latency budgets.",
     "why_that_matters": "Web-scale grounded search hits a waiting_or_movement limit: searching billions of fresh web pages and synthesizing cited answers live requires tightly budgeted orchestration across fast indexes and distilled rerankers.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "A newsroom desk where fast researchers pull five verified clippings in two seconds and hand them to a writer who drafts a brief paragraph with footnotes.",
+    "simple_picture": "A person types a question into Microsoft Bing. Fast indexes pull candidate pages from the web, and a compact scoring model picks the top few. A language model then writes a short answer from only those pages. Each claim carries a citation to the page it came from. The whole process runs within seconds.",
     "disproof_test": "Audit multi-document synthesized answers for citation entailment (does the cited page actually support the exact merged sentence?); if cross-page synthesis introduces ungrounded blends, citation checks are failing."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "check"
       ],
       "question_and_purpose": "How can a web search engine pull fresh pages from billions of sites and write a cited answer in seconds?",
-      "layer_1_plain_answer": "Split the job: fast indexes pull fresh pages, a compact scorer picks the top few, and the writer summarizes only those pages with clear citations. That keeps live web answers fast and checkable.",
-      "answer_changing_condition": "Cited summaries stay trustworthy only when every blended claim actually matches its cited page. Merging facts from several pages still risks subtle mix-ups."
+      "layer_1_plain_answer": "It splits the job into steps. Fast indexes pull fresh pages, and a compact scoring model picks the top few. Then a writer summarizes only those pages and cites each one. That keeps live web answers fast and easy to check.",
+      "answer_changing_condition": "Cited answers stay trustworthy only when each blended claim matches its cited page. Merging facts from several pages still risks subtle mix-ups."
     },
     "layer_2": {
-      "familiar_situation": "An executive assistant handing you a three-bullet brief with sticky notes marking the exact source pages.",
-      "what_analogy_does_not_preserve": "A careful assistant flags when two pages disagree, whereas automated web synthesizers can smoothly blend two conflicting pages under one footnote.",
+      "familiar_situation": "You ask a search engine a question and get a short written answer at the top. Each sentence has a small link to the page it came from. You can click a link to check that the page says what the answer claims.",
+      "what_analogy_does_not_preserve": "Two source pages sometimes disagree. The automated writer can blend them smoothly into one sentence under one citation. It does not always flag the conflict.",
       "transfer": {
         "puzzle": "A grounded web search engine cites two valid articles in one sentence, yet the combined sentence states a date that appears in neither article. Where did the pipeline fail?",
         "rubric": {

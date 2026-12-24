@@ -14,24 +14,24 @@
 1. **What changed:** The paper systematically separates item encoding, quantization, and sequence recommendation to test scaling each component independently across SID transformers and textual LLMs.
 2. **Why it helps:** Isolating the three stages reveals that bottlenecks in dense semantic encoding and codebook quantization cap downstream scaling even when the sequence model itself grows larger.
 3. **Why that matters (`information`):** Quantized generative pipelines hit an information limit: compressing rich item semantics into a small discrete codebook discards detail that scaling the downstream generator alone cannot recover.
-4. **Simple picture:** Buying a bigger cinema projector cannot make a blurry, low-resolution video file look sharp; the detail was already lost when the file was compressed.
+4. **Where you see it:** A shopping or video app recommends items using short ID codes. First, a model turns each item's text and features into a long list of numbers. Next, a compression step turns that list into a few short codes. Finally, a recommender predicts the next item's codes. Making the final recommender bigger helps little when the compression step has already thrown away item detail.
 5. **Disproof test:** Scale only the downstream SID sequence transformer 10x while keeping the item encoder and codebook frozen; if accuracy flattens compared to enlarging a textual LLM or injecting richer dense semantics, the codebook is the information bottleneck.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `blur`, `bigger`, `shrink`, `detail`, `lost`, `stage`
 
-**Question & purpose:** Why doesn't making a code-based recommender bigger always produce the same gains as making a text model bigger?
+**Question & purpose:** Why does making a code-based recommender bigger not always bring the gains seen when text models get bigger?
 
-**Plain answer:** Shrinking rich item traits into short codes throws away fine detail up front. Making the later step-by-step reader bigger cannot bring back detail that was already lost during shrinking.
+**Plain answer:** Turning rich item traits into short codes shrinks them and throws away fine detail at the first stage. A bigger model at the later stage cannot bring back detail that was already lost.
 
-**Answer-changing condition:** Scaling the later reader only pays off once the upfront item reader and code chart preserve enough detail. Otherwise, bigger models just spin on blurry inputs.
+**Answer-changing condition:** Growing the later model pays off only once the item model and the code table keep enough detail. Otherwise, the bigger model works on inputs whose detail is already lost.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Zooming in on a tiny thumbnail photo with an expensive magnifying glass only shows bigger pixels, not sharper faces.
+**Where you see it:** Two different products on a shopping app can end up with nearly the same short code. The recommender then cannot tell them apart, however large it is. You get suggestions that miss the small differences you care about.
 
-**What the analogy does not preserve:** A photo's resolution is obvious to the eye, whereas codebook information loss hides silently until you ablate encoder, codebook, and recommender sizes separately.
+**What this example does not show:** This loss of detail is not visible in the outputs. It shows only when the item model, the code table (the fixed list of allowed codes), and the recommender are resized separately.
 
 **Transfer puzzle:** An engineering team doubles their SID recommender parameters and sees almost zero gain, while upgrading the upstream item encoder gives a clear jump. Why?
 

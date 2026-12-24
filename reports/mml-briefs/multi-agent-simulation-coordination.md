@@ -14,24 +14,24 @@
 1. **What changed:** Systems split complex tasks across specialized or opposing agent roles (e.g., proposer vs. critic debate, or simulated multi-actor populations) instead of relying on a single monolithic pass.
 2. **Why it helps:** Forcing separate roles to challenge assumptions or simulate distinct stakeholder incentives surfaces blind spots and failure modes that one self-consistent prompt tends to gloss over.
 3. **Why that matters (`information`):** Single-pass reasoning hits an information limit: once a single text stream commits to an early assumption, subsequent tokens condition on that commitment and rarely self-correct without an opposing signal.
-4. **Simple picture:** A courtroom uses both a prosecutor and a defense lawyer before a judge instead of asking one person to argue both sides in a single monologue.
+4. **Where you see it:** A research team uses an AI system to answer hard questions. One copy of the model writes a proposed answer. A second copy is told to act as a critic and find every weak claim. The first copy then revises its answer. Errors that a single pass would skip get named and fixed before anyone reads the result.
 5. **Disproof test:** Compare a multi-agent debate setup against a single model given the same total token budget (e.g., best-of-N sampling or a single self-critique pass); if matched-budget single-model sampling equals or beats multi-agent debate, the extra orchestration adds cost without genuine diversity.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `roles`, `debate`, `blind`, `check`, `split`, `views`
 
-**Question & purpose:** When does splitting a task across two or more arguing helpers beat asking one helper to do everything?
+**Question & purpose:** When does it help to split one task into separate roles that check and debate each other?
 
-**Plain answer:** One writer quickly locks onto its first guess and rarely spots its own blind spots. Splitting roles so a second voice challenges the first brings hidden flaws into the open.
+**Plain answer:** One AI helper tends to stick with its first guess and misses its own blind spots. Splitting the work into roles fixes part of this. One role writes an answer, and another role tries to find what is wrong with it. This debate brings hidden flaws into the open.
 
-**Answer-changing condition:** Splitting roles only helps when the voices truly see different angles or rules. If both copies share the same blind spot, they just agree louder while costing more time.
+**Answer-changing condition:** This helps only when the roles truly bring different views or rules. If both copies share the same blind spot, they agree with each other and just use more time.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Two editors reviewing a risky news story — one checks the story flow while a separate fact-checker tries to poke holes in every claim.
+**Where you see it:** You ask a chat assistant to plan a day trip. Behind the scenes, one step drafts the plan and a second step reviews it. The review flags a closed museum or a train change that is too tight. The plan you see has those problems fixed.
 
-**What the analogy does not preserve:** Human fact-checkers have independent life experience and external sources, whereas two copies of the same base model share the same training biases and can reinforce shared errors.
+**What this example does not show:** The critic helps only when it sees the problem differently from the writer. Two copies of the same base model share the same training biases. They can agree on a shared error and make it look more certain.
 
 **Transfer puzzle:** A team runs five copies of the exact same model with identical context to 'vote' on a complex legal claim, paying 5x the latency, yet all five miss the same obscure exception. Why?
 

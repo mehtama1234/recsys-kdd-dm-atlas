@@ -14,24 +14,24 @@
 1. **What changed:** Ad platforms replace myopic per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB) that pace spend across the full day under strict ROI and budget constraints.
 2. **Why it helps:** Planning bids across the entire horizon avoids burning the daily budget on expensive morning auctions and balances winning impressions against ROI targets.
 3. **Why that matters (`boundary_constraint`):** Real-time ad auctions hit a boundary_constraint limit: every advertiser has a hard daily budget and ROI floor competing against other strategic bidders whose prices shift hour by hour.
-4. **Simple picture:** Going to a day-long estate auction with a strict $500 envelope means saving bids for afternoon bargains instead of spending all $500 in the first ten minutes.
+4. **Where you see it:** An advertiser on a shopping site sets a daily budget of $500. Ad slots are sold in auctions, one auction each time a user loads a page. A simple bidder spends all $500 on costly morning auctions. A pacing system plans bids across the whole day. It holds money back for cheaper afternoon auctions while still meeting the advertiser's return target.
 5. **Disproof test:** Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids simultaneously; if offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `budget`, `pace`, `bid`, `day`, `limit`, `rivals`
 
-**Question & purpose:** Why can't an ad bidder just pay what each click is worth on every single auction?
+**Question & purpose:** Why can't an ad bidder just pay what each click is worth in every auction?
 
-**Plain answer:** A hard daily budget means overspending early leaves nothing for better bargains later in the day. Pacing bids across the whole day balances winning good spots while staying inside budget and return limits.
+**Plain answer:** Each advertiser has a hard daily budget. Spending too much early leaves nothing for cheaper auctions later in the day. Pacing bids across the whole day wins good ad spots while staying inside the budget and return limits.
 
-**Answer-changing condition:** Trajectory pacing works well when daily traffic patterns are steady. When rival bidders suddenly change tactics at the same time, yesterday's price curve breaks.
+**Answer-changing condition:** Day-long pacing works well when daily traffic patterns are steady. When rival bidders suddenly change tactics at the same time, yesterday's price pattern no longer holds.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Pacing your energy over a full marathon so you do not sprint the first mile and walk the last ten.
+**Where you see it:** A person searching for running shoes sees a sponsored product at the top of the results. That ad won an auction a moment earlier. Ads whose budget runs out by noon stop showing in the afternoon.
 
-**What the analogy does not preserve:** In a marathon your own legs set the limit, whereas in ad auctions every rival's pacing strategy directly changes the price you have to pay.
+**What this example does not show:** Other advertisers adjust their own bids at the same time. Their choices change the price you pay in each auction. A plan built on yesterday's prices stops working when rivals change tactics together.
 
 **Transfer puzzle:** An ad team trains a new auto-bidder on last month's logged auction prices and sees +15% simulated revenue, but live revenue rises only +1% once rolled out to all advertisers. Why?
 

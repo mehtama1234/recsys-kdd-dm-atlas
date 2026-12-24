@@ -14,24 +14,24 @@
 1. **What changed:** Ranking systems explicitly model position, familiarity, and popularity biases and audit multi-day exposure drift (e.g., controlled-account audits) rather than treating raw click counts as unbiased preference.
 2. **Why it helps:** Separating 'clicked because it was placed #1 and already famous' from genuine fit slows rich-get-richer feedback loops and surfaces overlooked long-tail items.
 3. **Why that matters (`feedback_or_delay`):** Interactive feeds hit a feedback_or_delay limit: showing popular items at the top generates more clicks, which trains tomorrow's model to show them even more, creating self-reinforcing exposure skew and drift.
-4. **Simple picture:** If a bookstore puts only last week's top-10 bestsellers by the front door and hides new authors in the back corner, next week's sales receipts simply confirm the same 10 books.
+4. **Where you see it:** A music app puts last week's 10 most-played songs at the top of every home screen. People tap the top items more because they see them first. Those taps feed into next week's training data. The model concludes the same 10 songs are best and pushes them harder. Modeling position and fame separately gives new songs a fair chance.
 5. **Disproof test:** Run a multi-week live study under continuous retraining (like the YouTube Music industry study) measuring both popularity concentration and genuine discovery; if continuous retraining neutralizes a serving-time debiasing boost within days, static debiasing is insufficient.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `top`, `famous`, `loop`, `hidden`, `drift`, `fair`
 
-**Question & purpose:** Why do already-famous items keep dominating feeds even when users might love lesser-known ones?
+**Question & purpose:** Why do already famous items keep winning in feeds even when people would love lesser-known ones?
 
-**Plain answer:** Items placed at the top get clicked more simply because people see them first, and those extra clicks tell tomorrow's model to push them even harder. Adjusting for position and fame breaks that one-way loop.
+**Plain answer:** Items at the top get more clicks simply because people see them first. Those extra clicks tell the next model to push them even higher. Adjusting for position and fame breaks this one-way loop. Good items that stayed hidden get a fair chance.
 
-**Answer-changing condition:** Debiasing helps when good lesser-known items are being hidden by the loop. If a famous item is popular simply because almost everyone truly prefers it, hiding it hurts users.
+**Answer-changing condition:** This helps when good lesser-known items are hidden by the loop. If a famous item wins because almost everyone truly prefers it, pushing it down hurts people.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A radio station playing only the top-5 chart songs every hour, so listeners only ever request those same 5 songs.
+**Where you see it:** You open a video app and the top row shows the same 5 famous videos you saw yesterday. Newer videos you would enjoy sit far down the page. Few people scroll that far, so those videos rarely get clicks.
 
-**What the analogy does not preserve:** A radio DJ notices repetition right away, whereas continuous retraining in production feeds can quietly undo a serving-time diversity tweak over several days.
+**What this example does not show:** A live system trains its model again on fresh logs, over and over. Over several days, that training can quietly undo a fix that added variety at serving time. Teams must check exposure across days to catch this drift.
 
 **Transfer puzzle:** A music app adds a serving-time penalty on popular artists; in week 1 long-tail plays rise, but by week 3 the effect disappears under continuous daily retraining. What happened?
 

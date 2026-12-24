@@ -12,10 +12,10 @@ Every technical explanation must climb all five rungs until it hits one of the s
 1. **What changed** — The exact method or design change.
 2. **Why it helps** — The immediate mechanism. Never use circular result-words (*more robust, more efficient, works better, better performance, higher accuracy, more scalable*).
 3. **Why that matters** — Which of the six fundamental limits it removes or relaxes.
-4. **Simple picture** — A concrete physical or human scene anyone can visualize.
+4. **Where you see it** (field `simple_picture`) — The real mechanism in a real situation: who does what, in which product, and what happens because of it. Never an analogy or a comparison to something else.
 5. **Disproof test** — The exact test or condition that would show the explanation is wrong.
 
 ## 3. MML 3-Layer Plain-Language Contract (Everyday Words First)
 - **Layer 1 (Everyday Words First):** Start from an everyday puzzle. State the plain answer and the answer-changing condition using 4–6 declared ordinary words. Zero technical jargon, zero marketing clichés (*revolutionary, paradigm shift, state-of-the-art, holistic, unlocks, seamless, game-changer, synergy*), and average sentence length <= 26 words.
-- **Layer 2 (Analogy, Limits & Transfer):** Give a familiar situation, explicitly name what the analogy does **not** preserve, and include one unfamiliar transfer puzzle with `strong / partial / misconception` rubric anchors.
+- **Layer 2 (Real Example, Limits & Transfer):** Give a real situation where an ordinary reader meets the real mechanism or its effect (field `familiar_situation`). Never use an analogy or a comparison to another field. State plainly what this example does **not** show, or where the mechanism stops holding (field `what_analogy_does_not_preserve`). Include one unfamiliar transfer puzzle with `strong / partial / misconception` rubric anchors.
 - **Layer 3 (Precise Terms & Evidence Boundaries):** Attach technical terms only after the everyday meaning is clear, anchor every term to its plain meaning, and state exact evidence boundaries.

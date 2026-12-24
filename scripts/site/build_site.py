@@ -404,9 +404,10 @@ def render_mml_box(pkt: dict) -> str:
           <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
           <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
           <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}):</strong> {esc(wl['why_that_matters'])}</p>
-          <p><strong>4. Everyday example:</strong> {esc(wl['simple_picture'])}</p>
+          <p><strong>4. Where you see it:</strong> {esc(wl['simple_picture'])}</p>
           <p><strong>5. Test that would prove this wrong:</strong> {esc(wl['disproof_test'])}</p>
-          <p><strong>Everyday example:</strong> {esc(l2['familiar_situation'])} <em>(Where it stops matching: {esc(l2['what_analogy_does_not_preserve'])})</em></p>
+          <p><strong>Where you see it:</strong> {esc(l2['familiar_situation'])}</p>
+          <p><strong>What this example does not show:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
           <p><strong>Check question:</strong> {esc(l2['transfer']['puzzle'])}</p>
           <ul style="margin:0.4rem 0 0.6rem 1.2rem;">{terms_html}</ul>
           <div class="meta">Provenance: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
@@ -421,6 +422,7 @@ def build_mml_index(
     packets: dict[str, dict],
     system_packets: list[dict],
     paper_packets: list[dict],
+    guide_href: dict[str, str],
 ) -> str:
     limit_names = [
         ("information", "Missing information"),
@@ -434,29 +436,10 @@ def build_mml_index(
     pillar_opts = "".join(f'<option value="{esc(p["id"])}">{esc(p["name"])}</option>' for p in trends["pillars"])
 
     def expandable_details(pkt: dict) -> str:
-        wl = pkt["why_ladder"]
-        l2 = pkt["mml"]["layer_2"]
-        l3 = pkt["mml"]["layer_3"]
-        terms_html = "".join(
-            f"<li><strong>{esc(t['term'])}</strong> (<em>{esc(t['plain_anchor'])}</em>): {esc(t['definition'])}</li>"
-            for t in l3["precise_terms"]
-        )
-        return f"""
-        <details style="margin-top:0.45rem;">
-          <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Show the five steps and the check question</summary>
-          <div style="margin-top:0.5rem;font-size:var(--t-label);">
-            <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
-            <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
-            <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}):</strong> {esc(wl['why_that_matters'])}</p>
-            <p><strong>4. Everyday example:</strong> {esc(wl['simple_picture'])}</p>
-            <p><strong>5. Test that would prove this wrong:</strong> {esc(wl['disproof_test'])}</p>
-            <p><strong>Where the example stops matching:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
-            <p><strong>Check question:</strong> {esc(l2['transfer']['puzzle'])}</p>
-            <ul style="margin:0.3rem 0 0.4rem 1.1rem;">{terms_html}</ul>
-            <div class="meta">Source: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
-          </div>
-        </details>
-        """
+        href = guide_href.get(pkt["id"])
+        if not href:
+            return ""
+        return f'<a class="guide-more" href="{esc(href)}">Read the full guide<span class="sr-only">: {esc(pkt.get("title") or pkt["id"])}</span></a>'
 
     cards = []
     for p in trends["pillars"]:
@@ -522,6 +505,16 @@ def build_mml_index(
         )
 
     total_mml = len(cards)
+    n_sub = total_mml - len(system_packets) - len(paper_packets)
+    groups_html = "".join(
+        f'<details class="hk-fold guide-group"><summary><span>{label} ({len(chunk)})</span></summary>'
+        f'<div class="hk-fold__body"><div class="grid-2">{"".join(chunk)}</div></div></details>'
+        for label, chunk in (
+            ("Subthemes from the conference papers", cards[:n_sub]),
+            ("Systems that companies run", cards[n_sub:n_sub + len(system_packets)]),
+            ("Research papers read in full", cards[n_sub + len(system_packets):]),
+        )
+    )
     all_pkts = list(packets.values()) + system_packets + paper_packets
     per_limit = {k: sum(1 for x in all_pkts if x["why_ladder"]["fundamental_limit"] == k) for k, _ in limit_names}
     limit_rows = sorted(((v, per_limit[k]) for k, v in limit_names), key=lambda r: -r[1])
@@ -540,7 +533,7 @@ def build_mml_index(
       <p class="lead">The guides are for anyone new to the field. They are drafts: no person has checked their meaning yet, so none of them is a claim. In the files this shows as <code>draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code>.</p>
     </div>
     <details class="hk-fold"><summary><span>What the five steps and the six limits are</span></summary><div class="hk-fold__body">
-      <p>The five steps are: what changed, why it helps, why that matters, an everyday example, and a test that would prove the explanation wrong.</p>
+      <p>Each guide has five steps. They are what changed, why it helps, and why that matters. Then comes where you see it in real life. Last is a test that would prove the explanation wrong.</p>
       <p>The third step names one of six basic limits. A limit is a reason a system cannot simply do better. There are six limits. They are missing information, waiting or movement, feedback or delay, too few examples, a fixed constraint, and a gap between the measure and the goal.</p>
     </div></details>
     <div class="fig-row">{H.ladder_drawing()}{limit_chart}</div>
@@ -548,15 +541,15 @@ def build_mml_index(
       <input id="q" type="search" aria-label="Search the guides" placeholder="Search titles, answers, examples and limits">
       <select id="fk" aria-label="Kind of guide">
         <option value="">All {total_mml} guides</option>
-        <option value="conference_topic">48 Subthemes</option>
-        <option value="deployed_system">{len(system_packets)} Deployed Industrial Systems</option>
-        <option value="research_paper">{len(paper_packets)} Audited Full-Paper Reviews</option>
+        <option value="conference_topic">48 subthemes</option>
+        <option value="deployed_system">{len(system_packets)} systems that companies run</option>
+        <option value="research_paper">{len(paper_packets)} papers read in full</option>
       </select>
       <select id="fl" aria-label="Limit"><option value="">All 6 limits</option>{limit_opts}</select>
       <select id="fp" aria-label="Pillar"><option value="">All 9 pillars (subthemes only)</option>{pillar_opts}</select>
     </div>
-    <div id="mml-count" class="meta" style="margin-bottom:0.8rem;">Showing {total_mml} of {total_mml} guides</div>
-    <div class="grid-2" id="mml-grid">{''.join(cards)}</div>
+    <div id="mml-count" class="meta" style="margin-bottom:0.8rem;">Showing {total_mml} of {total_mml} guides. Open a group, or search, to see them.</div>
+    <div id="mml-grid">{groups_html}</div>
     <nav class="next-step" aria-label="Where to go next">
       <a class="hk-btn" href="studio.html">Practise with the check questions</a>
       <a class="hk-btn hk-btn--line" href="library/index.html#briefs">Read the full briefs in the library</a>
@@ -578,6 +571,12 @@ def build_mml_index(
           if(ok) shown++;
         }});
         cnt.textContent = `Showing ${{shown}} of ${{cards.length}} guides`;
+        const active = t || fk.value || fl.value || fp.value;
+        document.querySelectorAll('.guide-group').forEach(g=>{{
+          const n=[...g.querySelectorAll('.mml-card')].filter(c=>c.style.display!=='none').length;
+          g.style.display = n ? '' : 'none';
+          if(active) g.open = true;
+        }});
       }}
       [q,fk,fl,fp].forEach(el=>el.addEventListener('input',apply));
     }})();
@@ -797,15 +796,19 @@ def main() -> None:
     packets: dict[str, dict] = {}
     system_packets: list[dict] = []
     paper_packets: list[dict] = []
+    guide_href: dict[str, str] = {}
     if PACKETS_DIR.exists():
         for pf in sorted(PACKETS_DIR.glob("*.json")):
             packets[pf.stem] = json.loads(pf.read_text(encoding="utf-8"))
+            guide_href[packets[pf.stem]["id"]] = f"library/briefs/{pf.stem}.html"
         if (PACKETS_DIR / "systems").exists():
             for pf in sorted((PACKETS_DIR / "systems").glob("*.json")):
                 system_packets.append(json.loads(pf.read_text(encoding="utf-8")))
+                guide_href[system_packets[-1]["id"]] = f"library/systems/{pf.stem}.html"
         if (PACKETS_DIR / "papers").exists():
             for pf in sorted((PACKETS_DIR / "papers").glob("*.json")):
                 paper_packets.append(json.loads(pf.read_text(encoding="utf-8")))
+                guide_href[paper_packets[-1]["id"]] = f"library/papers/{pf.stem}.html"
 
     radar = json.loads(RADAR_PATH.read_text(encoding="utf-8")) if RADAR_PATH.exists() else {}
     proofs = json.loads(PROOFS_PATH.read_text(encoding="utf-8")) if PROOFS_PATH.exists() else {}
@@ -822,7 +825,7 @@ def main() -> None:
 
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")
-    (PUBLISH_DIR / "mml.html").write_text(build_mml_index(trends, packets, system_packets, paper_packets), encoding="utf-8")
+    (PUBLISH_DIR / "mml.html").write_text(build_mml_index(trends, packets, system_packets, paper_packets, guide_href), encoding="utf-8")
     (PUBLISH_DIR / "labs.html").write_text(WP.build_labs_page(page_shell, esc, proofs), encoding="utf-8")
     (PUBLISH_DIR / "compare.html").write_text(EP.build_compare_page(page_shell, esc), encoding="utf-8")
     (PUBLISH_DIR / "tracks.html").write_text(EP.build_tracks_page(page_shell, esc), encoding="utf-8")

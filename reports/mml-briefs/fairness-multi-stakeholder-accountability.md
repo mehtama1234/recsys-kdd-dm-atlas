@@ -14,24 +14,24 @@
 1. **What changed:** Ranking and decision systems incorporate multi-stakeholder fairness constraints, participatory input, and transparent explanations (e.g., LinkedIn representative job exposure, FAccT participatory ranking) instead of optimizing consumer clicks alone.
 2. **Why it helps:** Explicitly representing providers, job seekers, and affected communities surfaces trade-offs between short-term engagement and equitable opportunity before harm scales.
 3. **Why that matters (`incentive_or_proxy_gap`):** Consumer-only optimization hits an incentive_or_proxy_gap limit: maximizing one stakeholder's immediate metric can systematically starve minority providers, candidates, or viewpoints unless multi-stakeholder constraints are explicitly encoded.
-4. **Simple picture:** A city transit board cannot design bus routes solely around the fastest express line for downtown commuters if it leaves outer neighborhoods with zero buses.
+4. **Where you see it:** A job site ranks job seekers for recruiters. Ranking only by past recruiter clicks keeps showing the same kinds of candidates. Qualified people from smaller groups get little exposure. The site adds rules that keep exposure representative across groups. It also asks affected groups for input and explains how the ranking works.
 5. **Disproof test:** Audit both consumer satisfaction and provider exposure parity across tiers over time; if parity constraints hold only on static tests or if transparency controls fail when gamed adversarially (as in FAccT 2026), the fairness guarantee breaks.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `fair`, `groups`, `voice`, `balance`, `open`, `harm`
 
-**Question & purpose:** Why does making one group of users click more sometimes treat another group unfairly?
+**Question & purpose:** Why does pushing one group of users to click more sometimes treat another group unfairly?
 
-**Plain answer:** Optimizing only for quick consumer clicks can quietly starve smaller creators or underrepresented groups of visibility. Setting explicit balance rules and giving affected groups a voice keeps trade-offs open instead of hidden.
+**Plain answer:** Ranking only for quick clicks quietly starves smaller creators or underrepresented groups of views. Explicit balance rules set how much exposure each group gets. Giving affected groups a voice keeps the trade-offs open instead of hidden.
 
-**Answer-changing condition:** Balance rules work only when teams agree on which groups and outcomes matter and guard against people gaming the rules. Vague fairness goals with no clear measure change nothing.
+**Answer-changing condition:** Balance rules work only when teams agree on which groups and outcomes matter. They also need guards against people gaming the rules. Vague fairness goals with no clear measure change nothing and leave the harm in place.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A school science fair giving every grade a dedicated display table so older students' flashy projects do not crowd out younger entrants.
+**Where you see it:** A small seller on a shopping site gets almost no views. Big brands with many past clicks fill the top results. Exposure rules give the small seller a real chance to appear.
 
-**What the analogy does not preserve:** Fairness definitions in algorithmic ranking can conflict mathematically (you cannot satisfy every parity rule at once), requiring explicit policy choices rather than pure math.
+**What this example does not show:** Different fairness definitions conflict mathematically. No ranking satisfies every equal-treatment rule at once. People have to make an explicit policy choice, because math alone does not settle it.
 
 **Transfer puzzle:** A job-matching site adds a post-processing rule to ensure qualified candidates from underrepresented groups appear proportionally in recruiter searches, and short-term recruiter clicks dip 1% while qualified hires stay flat or rise. How should leadership judge it?
 

@@ -14,24 +14,24 @@
 1. **What changed:** UGR adds confidence-sensitive rewards, difficulty-aware optimization, and explicit confidence expression to generative recommendation (tested with Qwen3-8B and 4-level codes on Amazon and Yelp).
 2. **Why it helps:** Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.
 3. **Why that matters (`information`):** Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.
-4. **Simple picture:** Having a quiz contestant circle 'sure' or 'guessing' next to each answer lets you trust their sure picks first — even if 'sure' means 'more likely than my other guesses' rather than an exact 90% probability.
+4. **Where you see it:** A shopping or review app uses a language model that writes out item codes to recommend items. UGR trains the model to also state how sure it is about each pick. Rewards depend on that confidence, and hard user histories are treated differently from easy ones. The app then shows surer picks first. The confidence means 'more likely than my other picks', not an exact chance such as 90%.
 5. **Disproof test:** Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `sure`, `guess`, `order`, `rank`, `trust`, `chance`
 
-**Question & purpose:** Can a generative recommender tell you which of its own picks it is most sure about?
+**Question & purpose:** Can a recommender that writes out its picks tell you which ones it is most sure about?
 
-**Plain answer:** Training the model to express how sure it feels lets you put its surer picks ahead of wild guesses. That improves relative ordering, even though the score is not an exact true chance.
+**Plain answer:** Training the model to state how sure it is lets you put surer picks ahead of each guess. That improves the order of picks. The score is still not an exact true chance.
 
-**Answer-changing condition:** Relative confidence helps when you only need to sort better guesses ahead of shaky ones. If you need exact true chances for pricing or risk math, you still need a separate check.
+**Answer-changing condition:** Relative confidence helps when you only need to rank strong guesses ahead of shaky ones. Pricing or risk math needs exact true chances, which require a separate check.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A friend ranking their three movie picks from 'definitely your style' to 'wild guess' without claiming exact percentages.
+**Where you see it:** A shopping app shows a row of suggested items. Some match your past purchases closely, and others are long shots. A model that knows which is which puts the strong matches first.
 
-**What the analogy does not preserve:** People understand 'definitely' is informal, whereas engineers easily mistake numerical confidence outputs for true calibrated probabilities.
+**What this example does not show:** A confidence number is easy to read as a true probability, but here it is not one. UGR trains the order of confidence between picks, not exact chances. Engineers often mistake such numbers for true probabilities.
 
 **Transfer puzzle:** An ads team takes UGR's confidence output and multiplies it directly by ad bid price as if it were an exact calibrated click probability. What mistake did they make?
 

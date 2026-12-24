@@ -15,7 +15,7 @@
     "why_it_helps": "Respecting physical road connectivity and coarse-to-fine regional patterns reconstructs missing trajectory segments and predicts travel times even where direct GPS pings are sparse.",
     "why_that_matters": "Geospatial data hits an information limit: GPS traces drop out in tunnels, rural areas, or disasters, and straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.",
     "fundamental_limit": "information",
-    "simple_picture": "If a delivery van's GPS blinks out for five minutes, knowing the one-way street map and rush-hour pattern lets you trace its exact route instead of drawing a straight line through buildings.",
+    "simple_picture": "A delivery service loses a van's GPS signal for five minutes. The system knows the road network, including one-way streets. It also knows typical traffic for that time of day. It fills the gap with the most likely route along real roads. Its travel time estimates follow real streets, not straight lines through buildings.",
     "disproof_test": "Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth (not just simulated masking on clean urban datasets); if recovered paths violate physical road constraints or fail across travel modes, the model overfit urban regularity."
   },
   "mml": {
@@ -29,12 +29,12 @@
         "trace"
       ],
       "question_and_purpose": "How can a system estimate travel time or fill missing location gaps when GPS signals drop out?",
-      "layer_1_plain_answer": "Raw map dots ignore real roads, bridges, and rush-hour jams. Reading the road layout and time of day together lets the system fill gaps along real paths instead of guessing straight lines.",
-      "answer_changing_condition": "This relies on maps and normal traffic patterns staying valid. During a flood or road closure that breaks the normal map, past patterns can route people into blocked streets."
+      "layer_1_plain_answer": "Raw map dots ignore real roads, bridges and rush-hour jams. The system reads the road layout and the time of day together. It then fills gaps along real routes instead of drawing straight lines.",
+      "answer_changing_condition": "This relies on maps and normal traffic patterns staying valid. During a flood or road closure, past patterns can send people into blocked streets."
     },
     "layer_2": {
-      "familiar_situation": "Guessing where a friend's train is between two stations by looking at the rail line and schedule rather than drawing a straight arrow across a river.",
-      "what_analogy_does_not_preserve": "Trains stay on fixed rails, whereas people switch between walking, bikes, buses, and cars and take detours during real emergencies.",
+      "familiar_situation": "You track a food order in an app, and the driver's dot moves along streets, not across blocks. The arrival time grows at rush hour. Both come from the app reading the road map and the time of day.",
+      "what_analogy_does_not_preserve": "People do not stay on one fixed network. They switch between walking, bikes, buses and cars. In real emergencies they take detours that past patterns do not show.",
       "transfer": {
         "puzzle": "A disaster-response team deploys a trajectory-recovery model trained on normal weekday city commutes to locate stranded travelers after an earthquake destroys two bridges. What breaks?",
         "rubric": {

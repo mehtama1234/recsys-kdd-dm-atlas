@@ -14,24 +14,24 @@
 1. **What changed:** Pipelines run expensive cross-encoder or listwise LLM rerankers only on the top 20–100 candidates returned by a fast retriever, while correcting for positional bias in long candidate lists.
 2. **Why it helps:** Jointly attending to the query and each candidate lets the reranker catch subtle negation, comparison, and multi-aspect fit that independent bi-encoder vectors miss, while keeping compute bounded to a tiny shortlist.
 3. **Why that matters (`waiting_or_movement`):** Deep query-document comparison hits a waiting_or_movement limit: cross-attention over millions of documents is physically too slow for interactive search, so deep comparison must be concentrated on a small top slice.
-4. **Simple picture:** A hiring team scans 1,000 resumes quickly to pick 15 finalists, then interviews only those 15 in depth because interviewing all 1,000 would take months.
+4. **Where you see it:** A search engine first runs a fast filter over its whole collection. For example, the fast filter finds 1,000 matching pages and keeps the top 15. Then a slow, careful model reads the question and each kept page together. It catches details the fast filter misses, such as 'not' or 'cheaper than'. Because it reads only a few pages, the wait stays short.
 5. **Disproof test:** Shuffle the input order of the same top-20 candidates fed to a listwise LLM reranker; if the top-5 output changes substantially with input order (positional bias) or fails to beat a distilled cross-encoder at 10x lower latency, the LLM reranker is unreliable.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `shortlist`, `compare`, `deep`, `order`, `slow`, `top`
 
-**Question & purpose:** If a careful reader judges pages so well, why not let it read every page on the site for every search?
+**Question & purpose:** If a careful model judges pages so well, why not let it check every page for every search?
 
-**Plain answer:** Reading every page carefully against your question is far too slow. Instead, a fast filter picks a small shortlist first, and the careful reader compares only those top picks side by side.
+**Plain answer:** A deep, careful check of every page against your question is far too slow. Instead, a fast filter picks a small shortlist of top candidates. The careful model then compares only those few and sets their final order.
 
-**Answer-changing condition:** This only works if the fast filter actually puts the right page on the shortlist and the careful reader does not favor whatever appears first in the list.
+**Answer-changing condition:** This works only if the fast filter puts the right page on the shortlist. It also fails if the careful model favors whatever appears first or last in the list.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Skimming restaurant ratings to pick five finalists, then reading the full reviews of only those five before choosing dinner.
+**Where you see it:** You type a detailed question into a search box, such as a laptop that is light but not expensive. The first results fit both parts of your question. A careful second step reordered the top results after a fast first pass found them.
 
-**What the analogy does not preserve:** A human reading five reviews rarely gets fooled by which one was printed first, whereas LLM listwise rerankers show strong positional bias toward candidates placed at the start or end of the prompt.
+**What this example does not show:** Language-model rerankers often favor items placed at the start or end of the list they are given. Changing the order of the same shortlist can change the result. The system must correct for this position bias.
 
 **Transfer puzzle:** A legal search team puts an LLM reranker on top of a fast retriever, but notices that reversing the shortlist order changes which court case ranks #1. What went wrong, and what is the upstream limit?
 

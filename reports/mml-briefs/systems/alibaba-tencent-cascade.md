@@ -14,24 +14,24 @@
 1. **What changed:** Production funnels calibrate pre-ranking objectives directly against downstream ranker and online reward outcomes instead of training pre-rankers solely on raw impression clicks.
 2. **Why it helps:** Teaching the fast early filter what the final ranker actually promotes stops the pre-ranker from cutting high-value candidates before the main ranker runs.
 3. **Why that matters (`waiting_or_movement`):** Web-scale serving hits a waiting_or_movement limit that forces a multi-stage funnel; without cross-stage calibration, sample selection bias causes early stages to discard items the final stage wants.
-4. **Simple picture:** Giving the fast front-door bouncer the exact same guest list as the VIP host inside so VIPs are never turned away at the curb.
+4. **Where you see it:** In large apps at Alibaba and Tencent, the system picks a few items to show from a huge catalog. A fast early filter cuts the catalog to a short list. A slower final model then orders that list. The early filter is trained on what the final model and users reward, not only on raw clicks. So it stops cutting items the final model would have put near the top.
 5. **Disproof test:** Change the final ranker's business objective without recalibrating the pre-ranker; if end-to-end recall drops, the cascade proxy is strictly coupled to its surrounding environment.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `funnel`, `early`, `match`, `drop`, `fast`, `list`
 
-**Question & purpose:** How do giant apps stop fast early filters from throwing away the items their best final picker would choose?
+**Question & purpose:** How do large apps stop a fast early filter from dropping items the final step would choose?
 
-**Plain answer:** Train the fast early filter directly on what the final picker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.
+**Plain answer:** They train the fast early filter on what the final step and users actually reward. This makes the early filter's choices match the final step. Good items then stay on the short list instead of being cut early.
 
-**Answer-changing condition:** This alignment holds only while the final stage's goal stays steady. Whenever the final picker changes what it values, early filters must be re-aligned right away.
+**Answer-changing condition:** This match holds only while the final step's goal stays the same. When the final step changes what it values, the early filter must be trained again right away.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** Syncing a junior recruiter's screening checklist with the hiring manager's real criteria so strong candidates are not rejected before interviews.
+**Where you see it:** You open a shopping app and scroll the home feed. Before showing you a few items, the app looked at a huge number of them in a fraction of a second. A fast first step cut most of them, and a slower step ordered the rest. If the first step cut an item you wanted, it never reaches your screen.
 
-**What the analogy does not preserve:** A recruiter handles dozens of resumes, whereas production cascades filter tens of thousands of items in milliseconds and drift whenever downstream weights update.
+**What this example does not show:** Production systems filter tens of thousands of items in milliseconds. The final model's weights are updated often. Each update pulls the early filter out of line with the final model again.
 
 **Transfer puzzle:** A feed team updates its final ranker to reward long-term user satisfaction, forgets to recalibrate its pre-ranker, and sees zero movement in satisfaction. What happened?
 

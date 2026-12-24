@@ -14,24 +14,24 @@
 1. **What changed:** Tabular foundation models and structured cross-feature networks learn explicit feature interactions and in-context table priors rather than treating table rows as plain text or independent flat numbers.
 2. **Why it helps:** Capturing sharp threshold splits and cross-column combinations preserves non-smooth relational signals (like exact price-to-income ratios or category pairs) that smooth text encoders blur.
 3. **Why that matters (`information`):** Structured tables hit an information limit: crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.
-4. **Simple picture:** Checking whether a loan is safe requires reading income and debt together at an exact cutoff, not skimming each column alone as a fuzzy paragraph.
+4. **Where you see it:** A bank decides whether a loan is safe. The answer depends on income and debt read together, at an exact cutoff. A table model learns this rule from rows of past loans. It checks the two columns as a pair against the cutoff. A text model that reads the row as a sentence tends to blur that exact line.
 5. **Disproof test:** Compare a tabular foundation model against gradient-boosted trees on large high-cardinality tables with shifting schemas; if boosted trees match or beat it at a fraction of serving cost, tabular pre-training adds no net value there.
 
 ## MML Layer 1 — Everyday Words First
 
 - **Declared everyday words (6):** `table`, `rows`, `columns`, `pairs`, `cutoff`, `rules`
 
-**Question & purpose:** Why do models that read sentences well still stumble on simple spreadsheets?
+**Question & purpose:** Why do models that read sentences well still stumble on simple tables?
 
-**Plain answer:** Spreadsheets hide their meaning in sharp cutoffs and pairs of columns read together. Models built for tables check exact column pairs and cutoffs directly instead of blurring rows into loose text.
+**Plain answer:** Tables hide their meaning in sharp cutoffs and pairs of columns read together. Models built for tables check exact column pairs and cutoffs directly. Text models blur each row into loose words and miss these rules.
 
-**Answer-changing condition:** This matters most when a table has strict numeric cutoffs or small row counts. When columns are mostly free-form text, a plain text reader can match it.
+**Answer-changing condition:** This matters most when a table has strict number cutoffs or few rows. When columns are mostly free-form text, a plain text model can do as well.
 
-## MML Layer 2 — Analogy, Boundary & Transfer
+## MML Layer 2 — Real Example, Limits & Transfer
 
-**Familiar situation:** A tax form where two boxes combined cross a strict bracket cutoff; reading the numbers as prose misses the exact rule.
+**Where you see it:** You fill out a tax form where two boxes added together decide your bracket. Going just over the cutoff changes the rule that applies to you.
 
-**What the analogy does not preserve:** Tax brackets are written down explicitly, whereas real business tables contain noisy, correlated, and missing entries whose cutoffs must be learned from data.
+**What this example does not show:** Most business tables have no written rule. Their entries are noisy, linked to each other, and often missing. The cutoffs must be learned from the data.
 
 **Transfer puzzle:** An insurance team feeds spreadsheet claims (age, vehicle type, deductible, zip code) as plain English sentences into a general text model and sees poor risk scores. Why did that happen, and what fixes it?
 
