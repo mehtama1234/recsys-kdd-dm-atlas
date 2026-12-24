@@ -24,11 +24,12 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         for p in ((proofs or {}).get("proofs") or [])
     )
     proof_section = f"""
-    <h2>Real Measured Python Proof Pack (Zero-GPU, CI-Verified)</h2>
-    <p class="lead">Every interactive toy experiment above is also backed by a real, deterministic Python simulation run on every push in GitHub Actions (<code>python3 scripts/proofs/run_all_proofs.py</code>):</p>
+    <h2>What the six Python simulations found</h2>
+    <p class="lead">Each experiment above also has a Python simulation. A simulation is a small program that makes up data by fixed rules and measures what happens. Each one uses a fixed random seed (42), so it gives the same result every time. The repo runs all six on every change through GitHub Actions, its automatic build service. These results are Simulated: they come from made-up data, not from real systems.</p>
+    <p class="fig-note">Run them yourself with <code>python3 scripts/proofs/run_all_proofs.py</code>.</p>
     <div class="table-wrap" style="margin-bottom:2rem;">
       <table>
-        <thead><tr><th>Runnable Experiment &amp; Limit</th><th>Measured Output (Seed 42)</th><th>Reproduce Locally</th></tr></thead>
+        <thead><tr><th>Simulation and the limit it shows</th><th>Simulated result (seed 42)</th><th>Command to run it</th></tr></thead>
         <tbody>{proof_rows}</tbody>
       </table>
     </div>
@@ -40,7 +41,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
         rows = [("Fresh shelf codes", m["fresh_shelf_code_hit5_pct"]), ("Stale codebook, day 30", m["stale_codebook_day30_hit5_pct"]),
                 ("Flat random IDs", m["flat_random_id_hit5_pct"])]
         proof_chart = H.chart_figure(
-            "Top-5 hit rate on brand-new items",
+            "How often the right item is in the top 5, for brand-new items",
             H.bar_chart([(n, v, f"{v:.1f}%") for n, v in rows], 100.0, "Top-5 hit rate on brand-new items, out of 100%"),
             "Simulated", 2, "Lab 1 proof run, bars out of 100%",
             "From data/proofs.json, written by scripts/proofs/run_all_proofs.py with seed 42.",
@@ -48,9 +49,12 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
     else:
         proof_chart = '<div class="hk-zone"><span><b>Not run.</b> The proof pack has no output yet.</span></div>'
     head = f"""
-    <p class="hk-kicker"><span>Labs</span><span>Zero GPU</span></p>
-    <h1>6 Live Toy Experiments &amp; <em>Runnable Python Proof Pack</em></h1>
-    <p class="lead">Move the sliders to play with each of the 6 fundamental limits right in your browser, or scroll down to inspect the real measured Python simulation outputs verified in CI.</p>
+    <p class="hk-kicker"><span>Labs</span><span>Runs in your browser</span></p>
+    <h1>Six small experiments <em>you can run in your browser</em></h1>
+    <div class="opening">
+      <p class="lead">Each experiment shows one of the six basic limits that the guides explain. You move the sliders, and a simple model in the page redraws the result at once. Nothing is sent anywhere, and no special hardware is needed.</p>
+      <p class="lead">This page is for anyone who wants to see a limit happen. You will see how each limit changes a result, and what the repo's Python simulations found for the same six questions.</p>
+    </div>
     <div class="fig-row">{H.labs_drawing()}{proof_chart}</div>
 """
     body = head + """
@@ -207,7 +211,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
             const y = (h-pad) - (Math.max(0,Math.min(yMax,v))/yMax)*(h-2*pad);
             return `${x.toFixed(1)},${y.toFixed(1)}`;
           }).join(' ');
-          html += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" points="${pts}" />`;
+          html += `<polyline fill="none" style="stroke:${s.dash?'var(--mute)':'var(--ink)'}" stroke-width="2.4"${s.dash?' stroke-dasharray="6 5"':''} points="${pts}" />`;
         });
         svgEl.innerHTML = html;
         const key = document.getElementById(svgEl.id.replace('-svg','-key'));
@@ -234,7 +238,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
           const semHit = Math.max(10, 62 * (0.35 + 0.65 * trait) * drift + 8);
           flat.push(flatHit); sem.push(semHit);
         }
-        lineSvg(document.getElementById('l1-svg'), [{vals:sem,color:'#1d4ed8'},{vals:flat,color:'#9ca3af'}], 80, 'Blue: Shelf Codes (Semantic IDs) · Gray: Flat Random IDs');
+        lineSvg(document.getElementById('l1-svg'), [{vals:sem},{vals:flat,dash:true}], 80, 'Solid line: shelf codes (Semantic IDs) · Dashed line: flat random IDs');
         const avgS = (sem.reduce((a,b)=>a+b,0)/30).toFixed(1), avgF = (flat.reduce((a,b)=>a+b,0)/30).toFixed(1);
         document.getElementById('l1-out').innerHTML = `30-day avg cold-start hit rate: <strong>${avgS}%</strong> (Shelf Codes) vs <strong>${avgF}%</strong> (Random IDs). Notice the sawtooth drops when refresh interval is long under high churn.`;
       }
@@ -254,7 +258,7 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
           div.push(base + boost * decay);
           refLine.push(base);
         }
-        lineSvg(document.getElementById('l2-svg'), [{vals:div,color:'#7c3aed'},{vals:refLine,color:'#9ca3af'}], 90, 'Purple: Variety Share Over 28 Days · Gray: Baseline');
+        lineSvg(document.getElementById('l2-svg'), [{vals:div},{vals:refLine,dash:true}], 90, 'Solid line: variety share over 28 days · Dashed line: level without the boost');
         document.getElementById('l2-out').innerHTML = `Day 2 variety: <strong>${div[1].toFixed(1)}%</strong> (+${(div[1]-base).toFixed(1)} pts) → Day 21: <strong>${div[20].toFixed(1)}%</strong> (+${(div[20]-base).toFixed(1)} pts). Daily updates quietly undo ${Math.round(100*(1-(div[20]-base)/boost))}% of the serving tweak.`;
       }
 
@@ -340,7 +344,13 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
     })();
     </script>
     """
-    return page_shell("6 Live Toy Experiments & Proof Pack", "labs", body + proof_section)
+    next_step = """
+    <nav class="next-step" aria-label="Where to go next">
+      <a class="hk-btn" href="mml.html">Read the guide behind each limit</a>
+      <a class="hk-btn hk-btn--line" href="advisor.html">Pick what to build for your own system</a>
+    </nav>
+    """
+    return page_shell("6 Live Toy Experiments & Proof Pack", "labs", body + proof_section + next_step)
 
 
 def build_studio_page(page_shell: Callable, esc: Callable) -> str:

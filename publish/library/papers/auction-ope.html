@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Determinism: Off-Policy Evaluation for Ad Auctions (WSDM 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">Breaking Determinism: Off-Policy Evaluation for Ad Auctions (WSDM 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/auction-ope.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:auction-ope</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/auction-ope-review.md</code></li><li><strong>SHA-256:</strong> <code>02e1482f931ed2ce33643ccdaeca671557f596d5c11499dbf170ecd3b0c1f87a</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/auction-ope-review.md (23 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> DPM-OPE splits auction market scores into adaptive quantile bins, estimates a non-parametric bin hazard in place of missing policy propensities for SNIPS, and clips weights at the 99th percentile.</li><li><strong>Why it helps:</strong> Exploiting natural stochasticity in competing auction bids enables off-policy evaluation even when the platform's own bidding policy is deterministic.</li><li><strong>Why that matters (<code>sample_support</code>):</strong> Deterministic auction policies hit a sample_support limit: standard IPS fails when the policy never randomizes its own bids, so DPM-OPE leverages market-price randomness via bin hazards — while 99th-percentile clipping trades bias for variance.</li><li><strong>Simple picture:</strong> Even if you always bid the exact same fixed price at a flea market, because other buyers' bids vary from day to day, you can still estimate how often a slightly different bid would have won.</li><li><strong>Disproof test:</strong> Test DPM-OPE when competing bids are tightly concentrated or when weight clipping at the 99th percentile truncates large tail bids; if clipping hides rare high-value auctions, bias grows sharply.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>fixed</code>, <code>rivals</code>, <code>bins</code>, <code>cap</code>, <code>chance</code>, <code>bias</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can you evaluate a new ad-bidding rule from past logs when the old bidder never randomized its bids?</p>
+<p><strong>Plain answer:</strong> Even when your own bid rule is fixed, rival bids bounce around naturally. Grouping market prices into smart bins lets you estimate winning chances from rival movement, while capping extreme weights keeps the estimate steady.</p>
+<p><strong>Answer-changing condition:</strong> This works only when rival bids vary enough to cover the prices your new rule wants to test, and capping extreme weights can still hide rare high-value bids.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Estimating how often your fixed commute time beats rush hour by watching how much surrounding traffic varies across weekdays.</p>
+<p><strong>What the analogy does not preserve:</strong> Traffic fluctuations do not react strategically to your car, whereas in ad auctions, changing a major bidder's policy can shift competing bids too.</p>
+<p><strong>Transfer puzzle:</strong> An ad team uses DPM-OPE with 99th-percentile weight capping to evaluate a policy that bids aggressively on rare high-value holiday clicks. What risk should they watch?</p>
+<ul><li><strong>Strong:</strong> DPM-OPE uses market randomness to overcome deterministic-policy support limits (sample_support), but 99th-percentile weight clipping trades variance for bias and can underestimate rare high-value tail bids.</li><li><strong>Partial:</strong> Notes clipping can bias rare bids without framing deterministic logging vs. market-hazard estimation.</li><li><strong>Misconception:</strong> Assumes non-parametric bin hazards completely eliminate clipping bias and overlap limits.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>DPM-OPE (Bin-Hazard SNIPS)</strong> — <em>using rival bid randomness when your own bidder is fixed</em>: Estimating effective propensities from adaptive quantile bins of competing market scores.</li><li><strong>Weight Clipping (99th Percentile)</strong> — <em>capping extreme reweighting ratios</em>: Variance-reduction cap that introduces downward bias on rare high-weight tail events.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: Breaking Determinism: auction OPE (WSDM 2026).</li><li>Pinned review source: recsys-kdd-research/papers/auction-ope-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/aigp.html" rel="prev">Previous: AIGP: Long-Term Value Alignment for Pricing (KDD 2026 ADS)</a><a class="hk-btn" href="../../library/papers/bonsai.html" rel="next">Next: BONSAI: Optimizing Textual Decoding Tries in LLM-Based Generative Recommendation (RecSys 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

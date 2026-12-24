@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-Series Foundation Models &amp; Forecasting — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Time-Series Foundation Models &amp; Forecasting</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/time-series-foundation-forecasting.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:time-series-foundation-forecasting</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code></li><li><strong>SHA-256:</strong> <code>d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Time-Series Foundation Models &amp; Forecasting' section in reports/pillars/time-series-spatiotemporal-anomaly.md (282 records, Plateauing, Academia-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Forecasting shifts from per-series ARIMA/ETS fitting to patched transformers and zero-shot time-series foundation models trained across thousands of diverse series with explicit seasonal and exogenous signals.</li><li><strong>Why it helps:</strong> Sharing temporal shapes (weekly cycles, holiday spikes, trend ramps) across many series enables reasonable forecasts for new or short series that lack years of own history.</li><li><strong>Why that matters (<code>feedback_or_delay</code>):</strong> Forecasting hits a feedback_or_delay limit: future outcomes are only observed after time passes, and short series cannot reveal annual cycles or rare regime shifts on their own.</li><li><strong>Simple picture:</strong> A new ice-cream shop with only three weeks of receipts borrows seasonal summer-and-winter curves from hundreds of older shops instead of guessing that July sales will last into January.</li><li><strong>Disproof test:</strong> Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows; if simple seasonal persistence matches it on stable series, heavy foundation inference is unnecessary.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>past</code>, <code>cycles</code>, <code>future</code>, <code>short</code>, <code>borrow</code>, <code>season</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can you forecast next month's demand for a brand-new product that only has two weeks of history?</p>
+<p><strong>Plain answer:</strong> Two weeks of numbers cannot show yearly seasons or holiday jumps on their own. Borrowing shared wave shapes learned from thousands of older series fills in the missing pattern right away.</p>
+<p><strong>Answer-changing condition:</strong> Borrowing shapes works when the new series follows similar calendar cycles. If a sudden shock or policy change breaks past cycles, no past shape can predict it alone.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Estimating how busy a brand-new beach hotel will be in August by looking at seasonal occupancy curves of nearby hotels.</p>
+<p><strong>What the analogy does not preserve:</strong> Hotels share clear weather seasons, whereas financial or web traffic series experience sudden regime breaks (new competitors, viral shocks) that break borrowed historical shapes.</p>
+<p><strong>Transfer puzzle:</strong> A retail chain uses a pre-trained demand forecaster that predicts every store's weekly sales well, but misses a sudden 3x spike during an unannounced local festival. Why?</p>
+<ul><li><strong>Strong:</strong> Past time-series shapes address delayed seasonal feedback (feedback_or_delay), but purely historical waves cannot anticipate unobserved external shocks unless exogenous event signals are supplied.</li><li><strong>Partial:</strong> Says the model didn't know about the festival without connecting historical wave borrowing to exogenous-event limits.</li><li><strong>Misconception:</strong> Thinks training on more historical years of normal weeks will let a forecaster predict unannounced one-off events.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Time-Series Foundation Model</strong> — <em>shared wave-shape forecaster</em>: A model pre-trained across large collections of diverse time series to perform zero-shot or few-shot forecasting.</li><li><strong>Rolling-Origin Evaluation</strong> — <em>testing forecasts strictly forward in time</em>: Repeatedly forecasting future horizons from moving historical cutoffs to prevent future data leakage.</li><li><strong>Exogenous Signal</strong> — <em>outside calendar or event clues</em>: External known variables (holidays, promotions, weather) that drive spikes invisible in past values alone.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Time-Series Foundation Models &amp; Forecasting: 282 records (265 academia, 5 industry track, 11 industrial lab, 1 engineering blog); share shifted from 4.67% (2022–23) to 3.57% (2025–26) (0.77x velocity, 6.0% industry share, Plateauing, Academia-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Macro-Micro Collaborative Learning for Logical Data Center Microservice Indicators Forecasting (WWW 2026, deep_essay); Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Coverage Mapping using Dynamic Graph Attention Networks (WWW 2026, deep_essay); Aura: Universal Multi-dimensional Exogenous Integration for Aviation Time Series (KDD 2026, abstract).</li><li>Academic frontier exemplars in source dossier: QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting (WWW 2026, full_paper_review); Stationarity-Aware Retrieval-Augmented Time Series Forecasting (KDD 2026, full_paper_review); GFMixer: Decoupled Temporal Gradient and Fourier-Aware Attention for Time Series Forecasting (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Macro-Micro Collaborative Learning for Logical Data Center M): Several assumptions must hold. The Macro Graph must describe real service relationships; if shared-function, backup, or cooperation links are wrong or stale, message passing can spread error. The Micro Matrix must captur</li><li>Recorded exemplar limit (Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Cov): The claims depend on the multi-level 5G dataset representing the kinds of high-rise environments where the method would be used. If a new building has different materials, layouts, antenna placements, or exterior sensing</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/tabular-learning-foundation-models.html" rel="prev">Previous: Tabular Learning &amp; Foundation Models</a><a class="hk-btn" href="../../library/briefs/tool-using-analytical-agents.html" rel="next">Next: Tool-Using &amp; Analytical Agents</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

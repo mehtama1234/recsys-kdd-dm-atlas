@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba &amp; Tencent: Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Deployed-system briefs</span></p>
+    <h1 class="doc-title">Alibaba &amp; Tencent: Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one system that a company runs in production. It is built from the repo&#x27;s own registry of production systems. It is for engineers and curious readers who want to know what the system changed and why that matters. You will get what the system changed, the limit it works against, a test that would disprove the explanation, and its sources.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/systems/alibaba-tencent-cascade.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>deployed_system</code> · <strong>ID:</strong> <code>deployed_system:alibaba-tencent-cascade</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>data/industrial_production_registry.json</code></li><li><strong>SHA-256:</strong> <code>15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Registry entry #10: Large-Scale Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment (https://kdd.org/).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Production funnels calibrate pre-ranking objectives directly against downstream ranker and online reward outcomes instead of training pre-rankers solely on raw impression clicks.</li><li><strong>Why it helps:</strong> Teaching the fast early filter what the final ranker actually promotes stops the pre-ranker from cutting high-value candidates before the main ranker runs.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Web-scale serving hits a waiting_or_movement limit that forces a multi-stage funnel; without cross-stage calibration, sample selection bias causes early stages to discard items the final stage wants.</li><li><strong>Simple picture:</strong> Giving the fast front-door bouncer the exact same guest list as the VIP host inside so VIPs are never turned away at the curb.</li><li><strong>Disproof test:</strong> Change the final ranker's business objective without recalibrating the pre-ranker; if end-to-end recall drops, the cascade proxy is strictly coupled to its surrounding environment.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>funnel</code>, <code>early</code>, <code>match</code>, <code>drop</code>, <code>fast</code>, <code>list</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How do giant apps stop fast early filters from throwing away the items their best final picker would choose?</p>
+<p><strong>Plain answer:</strong> Train the fast early filter directly on what the final picker and users actually reward. Matching the early filter's rule to the final stage stops good picks from being cut at the door.</p>
+<p><strong>Answer-changing condition:</strong> This alignment holds only while the final stage's goal stays steady. Whenever the final picker changes what it values, early filters must be re-aligned right away.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Syncing a junior recruiter's screening checklist with the hiring manager's real criteria so strong candidates are not rejected before interviews.</p>
+<p><strong>What the analogy does not preserve:</strong> A recruiter handles dozens of resumes, whereas production cascades filter tens of thousands of items in milliseconds and drift whenever downstream weights update.</p>
+<p><strong>Transfer puzzle:</strong> A feed team updates its final ranker to reward long-term user satisfaction, forgets to recalibrate its pre-ranker, and sees zero movement in satisfaction. What happened?</p>
+<ul><li><strong>Strong:</strong> Latency forces a multi-stage funnel (waiting_or_movement); the uncalibrated pre-ranker kept filtering by old click proxies and dropped satisfaction-rich candidates upstream.</li><li><strong>Partial:</strong> Notes the pre-ranker wasn't updated without framing stage-boundary candidate loss.</li><li><strong>Misconception:</strong> Assumes upgrading the final ranker alone guarantees end-to-end funnel gains.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Pre-Ranking Reward Calibration</strong> — <em>aligning fast early filters with final outcomes</em>: Training pre-rankers against downstream ranker/reranker reward proxies to reduce funnel loss.</li><li><strong>Environment-Bound Approximation</strong> — <em>calibration only holds while neighbors stay fixed</em>: The limit that a pre-ranker proxy must be re-fit whenever retrieval or final ranking changes.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>System: Large-Scale Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment (Alibaba, Tencent · KDD 2025 · ADS).</li><li>Author-reported outcome: Production cascade systems reported higher end-to-end recall and revenue without increasing full-ranker latency.</li><li>Mapped canonical subtheme: retrieval-search-ranking / multi-stage-cascade-ranking.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Calibrated proxies must be re-fit whenever retrieval or final ranking objectives change.</li><li>Production metrics are author-reported; no independent deployment reproduction was performed.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/systems/alibaba-aigb.html" rel="prev">Previous: Alibaba AIGB: Generative Auto-Bidding in Online Advertising Auctions</a><a class="hk-btn" href="../../library/systems/amazon-rufus-rag.html" rel="next">Next: Amazon Rufus: E-Commerce Hybrid Retrieval-Augmented Shopping Assistants</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

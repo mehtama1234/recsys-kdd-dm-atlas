@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatio-Temporal &amp; Mobility Mining — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Spatio-Temporal &amp; Mobility Mining</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/spatiotemporal-mobility-mining.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:spatiotemporal-mobility-mining</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code></li><li><strong>SHA-256:</strong> <code>d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Spatio-Temporal &amp; Mobility Mining' section in reports/pillars/time-series-spatiotemporal-anomaly.md (109 records, Mature, Academia-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Mobility and urban models jointly encode road/region topology, multi-scale spatial hierarchies, and time-of-day dynamics (including volunteer/web signals when GPS is sparse) instead of treating coordinates as isolated points.</li><li><strong>Why it helps:</strong> Respecting physical road connectivity and coarse-to-fine regional patterns reconstructs missing trajectory segments and predicts travel times even where direct GPS pings are sparse.</li><li><strong>Why that matters (<code>information</code>):</strong> Geospatial data hits an information limit: GPS traces drop out in tunnels, rural areas, or disasters, and straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.</li><li><strong>Simple picture:</strong> If a delivery van's GPS blinks out for five minutes, knowing the one-way street map and rush-hour pattern lets you trace its exact route instead of drawing a straight line through buildings.</li><li><strong>Disproof test:</strong> Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth (not just simulated masking on clean urban datasets); if recovered paths violate physical road constraints or fail across travel modes, the model overfit urban regularity.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>map</code>, <code>roads</code>, <code>gaps</code>, <code>time</code>, <code>route</code>, <code>trace</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can a system estimate travel time or fill missing location gaps when GPS signals drop out?</p>
+<p><strong>Plain answer:</strong> Raw map dots ignore real roads, bridges, and rush-hour jams. Reading the road layout and time of day together lets the system fill gaps along real paths instead of guessing straight lines.</p>
+<p><strong>Answer-changing condition:</strong> This relies on maps and normal traffic patterns staying valid. During a flood or road closure that breaks the normal map, past patterns can route people into blocked streets.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Guessing where a friend's train is between two stations by looking at the rail line and schedule rather than drawing a straight arrow across a river.</p>
+<p><strong>What the analogy does not preserve:</strong> Trains stay on fixed rails, whereas people switch between walking, bikes, buses, and cars and take detours during real emergencies.</p>
+<p><strong>Transfer puzzle:</strong> A disaster-response team deploys a trajectory-recovery model trained on normal weekday city commutes to locate stranded travelers after an earthquake destroys two bridges. What breaks?</p>
+<ul><li><strong>Strong:</strong> Normal road topology and commute priors fill missing GPS gaps (information limit), but destroyed bridges invalidate the learned spatial graph — requiring live local sensor/map validation rather than simulated-dataset trust.</li><li><strong>Partial:</strong> Notes the bridges are out without tying it to stale spatial-graph assumptions vs. simulated benchmarks.</li><li><strong>Misconception:</strong> Assumes high accuracy on simulated GPS-masking benchmarks proves safety in real emergencies.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Spatio-Temporal Graph Mining</strong> — <em>combining road layout with live time waves</em>: Modeling entities whose state evolves over both spatial network topology and temporal dynamics.</li><li><strong>Trajectory Recovery</strong> — <em>filling missing route segments</em>: Reconstructing fine-grained movement paths from sparse, noisy, or interrupted location observations.</li><li><strong>Estimated Time of Arrival (ETA) / Travel-Time Estimation</strong> — <em>predicting trip duration under traffic</em>: Forecasting route duration by combining road-segment structure, driver/vehicle context, and time-varying congestion.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Spatio-Temporal &amp; Mobility Mining: 109 records (96 academia, 10 industry track, 3 industrial lab, 0 engineering blog); share shifted from 1.02% (2022–23) to 1.43% (2025–26) (1.38x velocity, 11.9% industry share, Mature, Academia-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation (KDD 2026, deep_essay); Towards Rare Social Event Prediction via Mediator Learning (WWW 2026, deep_essay); Language Disparities in Moderation Workforce Allocation by Social Media Platforms (FAccT 2026, abstract).</li><li>Academic frontier exemplars in source dossier: TRACE: Trajectory Recovery with State Propagation Diffusion for Urban Mobility (WWW 2026, deep_essay); LLM-Enhanced Web-Centric Spatio-Temporal Intelligence: Methods, Applications, and Frontier Research (WWW 2026, deep_essay); Incident-Guided Spatiotemporal Traffic Forecasting (KDD 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adap): The method assumes that expert specialization by road type captures the main sources of heterogeneity. If traffic dynamics are determined by other factors (weather, special events, construction), the expert design may no</li><li>Recorded exemplar limit (Towards Rare Social Event Prediction via Mediator Learning): The claim depends on the event streams containing real precursor structure. If rare social events occur because of outside shocks not visible in the web-based streams, the router may find weak or misleading mediators. It</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/session-context-collaborative-filtering.html" rel="prev">Previous: Session, Context &amp; Collaborative Filtering</a><a class="hk-btn" href="../../library/briefs/streaming-drift-detection.html" rel="next">Next: Streaming &amp; Concept Drift</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

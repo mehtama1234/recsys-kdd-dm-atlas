@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud, Abuse &amp; Anomaly Detection — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Fraud, Abuse &amp; Anomaly Detection</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/fraud-abuse-anomaly-detection.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:fraud-abuse-anomaly-detection</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code></li><li><strong>SHA-256:</strong> <code>d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Fraud, Abuse &amp; Anomaly Detection' section in reports/pillars/time-series-spatiotemporal-anomaly.md (68 records, Plateauing, Academia-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Fraud and abuse detectors combine graph/relational context, multi-instance or weakly supervised anomaly scoring, and cross-domain transfer instead of waiting for thousands of labeled examples of every new scam.</li><li><strong>Why it helps:</strong> Connecting shared devices, payment rails, and abnormal behavioral neighborhoods spots coordinated rings and novel attack shapes even when confirmed fraud labels are tiny and delayed.</li><li><strong>Why that matters (<code>sample_support</code>):</strong> Abuse detection hits a sample_support limit: true fraud is rare (&lt;1%), confirmed chargebacks arrive weeks late, and adversaries actively mutate tactics so yesterday's exact signature stops matching.</li><li><strong>Simple picture:</strong> A bank teller might not recognize a brand-new scam script, but seeing 40 brand-new accounts all sending money to the exact same phone number in ten minutes immediately flags a ring.</li><li><strong>Disproof test:</strong> Evaluate on chronologically later fraud waves (strict out-of-time split) measuring false-positive friction on legitimate users alongside recall; if precision collapses when attackers change one feature, the detector memorized static surface artifacts.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>rare</code>, <code>ring</code>, <code>hide</code>, <code>links</code>, <code>new</code>, <code>flags</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can a service catch brand-new scams when real fraud is rare and cheaters keep changing tactics?</p>
+<p><strong>Plain answer:</strong> Waiting for thousands of labeled copies of each new scam is too slow. Looking for unusual links — like many fresh accounts sharing one phone or payout path — flags new rings early.</p>
+<p><strong>Answer-changing condition:</strong> Flagging odd clusters works only if false alarms stay low. If strict flags block normal families or travelers, users leave even if fraud drops.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Airport customs noticing five travelers who claim not to know each other yet all booked tickets on the exact same credit card ten minutes apart.</p>
+<p><strong>What the analogy does not preserve:</strong> Customs officers can interview people on the spot, whereas automated fraud blockers act on millions of transactions per minute where every false block locks out a real customer.</p>
+<p><strong>Transfer puzzle:</strong> A payment app trains a fraud classifier on last year's labeled phishing scams and gets 99% test accuracy on a random split, yet misses a new wave of account takeovers in production. Why?</p>
+<ul><li><strong>Strong:</strong> Random splits leak old scam patterns; real fraud faces scarce novel labels (sample_support) and adaptive adversaries, requiring relational/graph anomaly signals and strict out-of-time evaluation.</li><li><strong>Partial:</strong> Notes attackers changed tactics without explaining random-split leakage or why relational/anomaly structure helps scarce novel attacks.</li><li><strong>Misconception:</strong> Believes 99% accuracy on a random historical split guarantees readiness against new fraud waves.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Anomaly / Outlier Detection</strong> — <em>spotting behavior far from normal patterns</em>: Identifying rare events or entities that deviate sharply from normal distributions without needing exhaustive labeled attack classes.</li><li><strong>Relational / Graph Fraud Detection</strong> — <em>catching rings through shared links</em>: Using device, IP, payment, and account graphs to uncover coordinated abuse networks.</li><li><strong>Adversarial Concept Drift</strong> — <em>cheaters actively changing their disguises</em>: Non-stationarity driven by attackers deliberately adapting to evade deployed detectors.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Fraud, Abuse &amp; Anomaly Detection: 68 records (63 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 0.78% (2025–26) (0.46x velocity, 7.4% industry share, Plateauing, Academia-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Real or Rogue? Detecting Malicious Miniapps with Deceptive Reporting Interface (WWW 2026, deep_essay); Unveiling the Underground Phishing Ecosystem: A 12-Year Longitudinal Study of Deep and Dark Web Forums (WWW 2026, deep_essay); Rethinking Weak Supervision in Anomaly Detection: A Comprehensive Benchmark (KDD 2026, abstract).</li><li>Academic frontier exemplars in source dossier: Netting Phish in the IPFS Ocean: Real-Time Monitoring and Characterization of Decentralized Phishing Campaigns (WWW 2026, deep_essay); Revisiting Graph-Level Anomaly Detection: From Partially to Fully Unsupervised Learning (WWW 2026, deep_essay); Collusion-Aware Set-level Learning Framework for Detecting Spamming Activities (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Real or Rogue? Detecting Malicious Miniapps with Deceptive R): The abstract supports the existence and scale of the threat, but it does not describe every detection rule, labeling procedure, or error rate. The claims depend on the collected miniapps being representative of the super</li><li>Recorded exemplar limit (Unveiling the Underground Phishing Ecosystem: A 12-Year Long): The claims depend on the forums being a useful window into the phishing market. If important activity moved to private chats, closed groups, or platforms outside the 13 forums, the picture may miss parts of the ecosystem</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/feature-stores-embeddings-vector-indexes.html" rel="prev">Previous: Feature Stores, Embeddings &amp; Vector Indexes</a><a class="hk-btn" href="../../library/briefs/generative-recommendation-semantic-ids.html" rel="next">Next: Generative Recommendation &amp; Semantic IDs</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

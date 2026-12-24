@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming &amp; Concept Drift — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Streaming &amp; Concept Drift</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/streaming-drift-detection.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:streaming-drift-detection</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/time-series-spatiotemporal-anomaly.md</code></li><li><strong>SHA-256:</strong> <code>d5f555472c077d520e6580aae0794af3ae95d36d29ab84c865588533dfd72f22</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Streaming &amp; Concept Drift' section in reports/pillars/time-series-spatiotemporal-anomaly.md (54 records, Scaling / Productionizing, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.</li><li><strong>Why it helps:</strong> Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.</li><li><strong>Why that matters (<code>feedback_or_delay</code>):</strong> Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.</li><li><strong>Simple picture:</strong> A sailor checking wind direction every minute adjusts the sail right away instead of locking the rudder based on yesterday morning's forecast.</li><li><strong>Disproof test:</strong> Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>stream</code>, <code>shift</code>, <code>stale</code>, <code>watch</code>, <code>adapt</code>, <code>late</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why does a model that worked great last month quietly get worse on live traffic without any code changing?</p>
+<p><strong>Plain answer:</strong> Live habits and events keep shifting while a frozen model stays stuck in the past. Watching the stream for real shifts and updating bit by bit keeps predictions lined up with today.</p>
+<p><strong>Answer-changing condition:</strong> Fast updates help when true habits shift. If updates react to brief random noise, the model wobbles and performs worse than steady periodic updates.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Adjusting your commute route when road construction starts, without rerouting every time a single red light slows you down for ten seconds.</p>
+<p><strong>What the analogy does not preserve:</strong> Road construction is visible right away, whereas in streaming ML, ground-truth labels (like loan default or 30-day churn) arrive weeks after the shift begins.</p>
+<p><strong>Transfer puzzle:</strong> A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?</p>
+<ul><li><strong>Strong:</strong> Streaming updates solve distribution drift (feedback_or_delay), but adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.</li><li><strong>Partial:</strong> Notes 5-minute updates are too fast without connecting label delay to proxy over-reaction.</li><li><strong>Misconception:</strong> Assumes faster continuous updates are always safer than slower batch retraining.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Concept Drift</strong> — <em>when the relationship between inputs and outcomes changes</em>: A shift in the underlying conditional distribution P(y|x) over time.</li><li><strong>Streaming Sketch</strong> — <em>compact live summary of a fast data stream</em>: Sub-linear memory data structures (e.g., Count-Min Sketch, HyperLogLog) tracking stream statistics in one pass.</li><li><strong>Delayed Feedback</strong> — <em>when the true outcome arrives long after the prediction</em>: The gap between serving time and label observation (e.g., conversions, chargebacks, or churn).</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Streaming &amp; Concept Drift: 54 records (44 academia, 6 industry track, 4 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.72% (2025–26) (1.22x velocity, 18.5% industry share, Scaling / Productionizing, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Live or Lie: Action-Aware Capsule Multiple Instance Learning for Risk Assessment in Live Streaming Platforms (KDD 2026, deep_essay); Multi-Objective Ranking for Live-Streaming: Balancing Fresh and Delayed Signals with Segment-Aware Targeting (RecSys 2026, abstract); TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery (RecSys 2026, abstract).</li><li>Academic frontier exemplars in source dossier: Anomaly Detection of Interaction Behaviors in Streaming Graphs (WWW 2026, deep_essay); JitterSketch: Finding Jittery Flows in Network Streams (WWW 2026, deep_essay); CREAM: Continual Retrieval on Dynamic Streaming Corpora with Adaptive Soft Memory (KDD 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Live or Lie: Action-Aware Capsule Multiple Instance Learning): The method assumes room-level labels are accurate; if the labeling process is noisy (risky rooms mislabeled as safe, safe rooms mislabeled as risky), the learned model inherits and propagates that noise. The paper is eva</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/spatiotemporal-mobility-mining.html" rel="prev">Previous: Spatio-Temporal &amp; Mobility Mining</a><a class="hk-btn" href="../../library/briefs/structured-reasoning-qa.html" rel="next">Next: Structured Reasoning &amp; QA</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

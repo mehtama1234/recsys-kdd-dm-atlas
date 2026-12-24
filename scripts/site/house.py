@@ -92,7 +92,7 @@ body { font-size: var(--t-body); line-height: 1.6; }
 .site-nav { border-bottom: 1px solid var(--line); background: var(--paper); }
 .site-nav ul { list-style: none; margin: 0 auto; padding: var(--s1) var(--s3); max-width: 1180px; display: flex; flex-wrap: wrap; gap: var(--s0); }
 .site-nav a {
-  display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s15);
+  display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s1);
   font: 500 var(--t-label)/1.2 var(--font-ui); color: var(--mute); text-decoration: none; border-radius: var(--r);
   box-shadow: inset 0 -2px 0 transparent;
 }
@@ -213,6 +213,34 @@ input[type="radio"] { width: 22px; height: 22px; accent-color: var(--ink); }
 .chart-fig .hk-figplate { margin-top: var(--s15); }
 .lab-key { font: 400 var(--t-label)/1.4 var(--font-ui); color: var(--mute); margin: 0; min-height: 1.4em; }
 
+/* ---- library and long reading ---- */
+.fig-row--solo { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.doc-title { font-size: var(--t-board); max-width: 30ch; }
+.doc-open { max-width: 72ch; margin: var(--s2) 0 var(--s3); }
+.doc-src { font: 400 var(--t-label)/1.5 var(--font-ui); color: var(--quiet); }
+.prose { max-width: 72ch; font: 400 var(--t-read)/1.7 var(--font-read); }
+.prose h2 { font-size: var(--t-h2); margin-top: var(--s5); }
+.prose h3 { font-size: var(--t-h3); margin-top: var(--s4); }
+.prose h4, .prose h5, .prose h6 { font: 600 var(--t-body)/1.4 var(--font-ui); margin: var(--s3) 0 var(--s1); }
+.prose ul, .prose ol { padding-left: var(--s3); margin: 0 0 var(--s2); }
+.prose li { margin: var(--s0) 0; }
+.prose li > ul, .prose li > ol { margin: var(--s0) 0; }
+.prose .table-wrap { margin: var(--s2) 0 var(--s3); max-width: none; }
+.prose table { font-size: var(--t-label); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--s4) 0; }
+.md-note { margin: var(--s2) 0; padding: var(--s15) var(--s2); background: var(--sand); border-radius: var(--r); font: 400 var(--t-label)/1.6 var(--font-ui); color: var(--mute); }
+.md-note p { margin: 0; }
+.md-pre { background: var(--sand); padding: var(--s2); border-radius: var(--r); overflow-x: auto; font: 400 var(--t-label)/1.5 var(--font-mono); }
+.md-pre code { background: none; padding: 0; }
+.next-step { display: flex; flex-wrap: wrap; gap: var(--s15); margin: var(--s5) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.next-step .hk-btn { max-width: 100%; white-space: normal; text-align: left; }
+.lib-group h2 .lib-n { font-size: var(--t-body); color: var(--mute); font-family: var(--font-ui); }
+.lib-list { columns: 2 320px; column-gap: var(--s4); padding: 0; list-style: none; margin: 0; }
+.lib-list li { break-inside: avoid; border-top: 1px solid var(--line); }
+.lib-list a { display: flex; align-items: center; min-height: var(--hit); padding: var(--s1) 0; font: 400 var(--t-body)/1.4 var(--font-ui); }
+.opening { max-width: 72ch; }
+.opening .lead { margin-bottom: var(--s15); }
+
 @media (max-width: 640px) {
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr) !important; }
 }
@@ -323,8 +351,8 @@ def ladder_drawing() -> str:
     S.callout((18, 0, 9), 30, -40, "L", "One of six limits", side="above")
     S.callout((20.7, 5.5, .5), 40, 30, "R", "Human meaning review", "Not run", state="notrun", side="below")
     return S.figure(
-        "Five steps rise toward a wall that stands for one fundamental limit; the third step, why that matters, "
-        "is where the climb meets the limit; the human meaning review beside the wall has not been run",
+        "Five steps of rising height in front of a wall labelled as one fundamental limit; the third step, why that matters, "
+        "is the step that touches the wall; the human meaning review beside the wall has not been run",
         "Illustrative", n=1, caption="The five-rung why-ladder", labels_ok=LABELS,
     )
 
@@ -356,4 +384,32 @@ def labs_drawing() -> str:
     return S.figure(
         "Six small benches on one floor, one toy experiment for each fundamental limit; the first bench, shelf codes, is in focus",
         "Illustrative", n=1, caption="Six toy experiments, one per limit", labels_ok=LABELS,
+    )
+
+
+def library_drawing() -> str:
+    """Library page: one long shelf of documents, from thick surveys on the left to thin briefs on the right.
+    Each group is one continuous block, so nothing in the drawing can be counted."""
+    S = Scene(13, gp=False)
+    S.slab(-1, -1, 40, 9, .5, grid=2)
+    S.sub("Shelf")
+    S.box(0, 2, .5, 37, 5, .5, key=1)
+    blocks = [("Deep surveys", 4.5, 6.5), ("Pillar reports", 4, 5.6), ("Summaries and write-ups", 4.5, 4.4),
+              ("Subtheme briefs", 7, 3.8), ("System and paper briefs", 6.5, 3.4), ("About", 2, 2.6)]
+    x = .5
+    for i, (name, w, h) in enumerate(blocks):
+        S.sub(name)
+        S.box(x, 2.6, 1, w, 3.8, h, cls="focus" if i == 0 else "", key=10 + i)
+        for k in range(1, int(w)):
+            S.line((x + k, 2.6, 1 + h), (x + k, 6.4, 1 + h), "ln", key=10 + i + .5)
+        x += w + .9
+    S.halo((2.75, 4.5, .5), 4)
+    S.callout((2.75, 2.6, 7.5), -10, -40, "1", "Deep surveys", state="focus", side="above")
+    S.callout((8.9, 6.4, 3.5), -20, 50, "2", "Pillar reports", side="below", phone=False)
+    S.callout((14.5, 2.6, 5.4), 10, -50, "3", "Summaries and write-ups", side="above")
+    S.callout((21.2, 6.4, 2.8), 0, 50, "4", "Subtheme briefs", side="below")
+    S.callout((28.6, 2.6, 4.4), 20, -44, "5", "System and paper briefs", side="above", phone=False)
+    return S.figure(
+        "A long shelf of documents, from thick surveys on the left to thin one-page briefs on the right; the surveys are in focus",
+        "Illustrative", n=1, caption="The written reports, longest first", labels_ok=LABELS,
     )

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversational &amp; Interactive Search — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Conversational &amp; Interactive Search</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/conversational-interactive-search.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:conversational-interactive-search</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/retrieval-search-ranking.md</code></li><li><strong>SHA-256:</strong> <code>956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Conversational &amp; Interactive Search' section in reports/pillars/retrieval-search-ranking.md (18 records, Plateauing, Academia-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Search interfaces support multi-turn dialogue, clarifying questions, and stateful session refinement instead of forcing users to pack an entire complex need into one static keyword box.</li><li><strong>Why it helps:</strong> Asking a targeted clarifying question or refining across turns elicits hidden constraints (budget, skill level, context) that a two-word query omits.</li><li><strong>Why that matters (<code>information</code>):</strong> One-shot search hits an information limit: short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.</li><li><strong>Simple picture:</strong> When you walk into a hardware store and say 'I need tape', the clerk asks 'for painting walls or fixing pipes?' instead of dumping 200 rolls on the counter.</li><li><strong>Disproof test:</strong> Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries ('weather Seattle'); if extra turns increase time-to-success without improving satisfaction, dialogue adds friction.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>ask</code>, <code>turns</code>, <code>clues</code>, <code>narrow</code>, <code>box</code>, <code>goal</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why can a two-turn back-and-forth beat a single search box on tricky questions?</p>
+<p><strong>Plain answer:</strong> A short search box rarely holds all your hidden constraints, so the system has to guess. Asking one quick follow-up question pulls out the missing clues and narrows the results to your real goal.</p>
+<p><strong>Answer-changing condition:</strong> Back-and-forth helps when your goal is vague or complex. When you already know the exact page you want, extra questions just slow you down.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Talking to a travel agent who asks your dates and budget before showing flights, instead of printing every flight leaving your city.</p>
+<p><strong>What the analogy does not preserve:</strong> A human agent reads impatience instantly and stops asking questions, whereas automated search dialogues can ask annoying or redundant questions that drive users back to plain keyword search.</p>
+<p><strong>Transfer puzzle:</strong> A support portal adds a chatbot that always asks three clarifying questions before showing any help articles, even when users type 'reset password'. Why did user satisfaction drop?</p>
+<ul><li><strong>Strong:</strong> Clarifying turns only help when the query is underspecified (information limit); forcing turns on clear, navigational intents adds pure friction.</li><li><strong>Partial:</strong> Says the bot asks too many questions without distinguishing underspecified vs. clear intents.</li><li><strong>Misconception:</strong> Assumes conversational search is always superior to one-shot search regardless of query clarity.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Conversational Search</strong> — <em>multi-turn search with memory</em>: Interactive IR where queries, clarifications, and results evolve across stateful dialogue turns.</li><li><strong>Clarifying Question Generation</strong> — <em>asking one question to split ambiguous intents</em>: Selecting a minimal follow-up question that maximizes information gain over candidate user intents.</li><li><strong>Exploratory Search</strong> — <em>learning what you want as you search</em>: Open-ended search tasks where the user's own goal refines as they inspect intermediate results.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Conversational &amp; Interactive Search: 18 records (16 academia, 0 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.2% (2025–26) (0.4x velocity, 11.1% industry share, Plateauing, Academia-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Can LLMs Really Help Query Understanding In Web Search? A Practical Perspective (CIKM 2025, title); Leveraging Generative Models for Real-Time Query-Driven Text Summarization in Large-Scale Web Search (CIKM 2025, title).</li><li>Academic frontier exemplars in source dossier: (Everything You Never Knew You Needed To Know About) Rank-Biased Measurement For Web Search (WWW 2026, deep_essay); Cognitive Style Shapes Search Behaviours: An fNIRS Study of Exploratory Search (SIGIR 2026, deep_essay); Evaluating Proactivity in Conversational Search through Anticipatory Retrieval (SIGIR 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/conversational-agentic-recsys.html" rel="prev">Previous: Conversational &amp; Agentic RecSys</a><a class="hk-btn" href="../../library/briefs/dense-hybrid-retrieval.html" rel="next">Next: Dense &amp; Hybrid Retrieval</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

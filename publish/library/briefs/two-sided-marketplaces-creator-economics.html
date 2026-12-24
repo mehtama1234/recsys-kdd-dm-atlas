@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Sided Marketplaces &amp; Creator Economics — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Two-Sided Marketplaces &amp; Creator Economics</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/two-sided-marketplaces-creator-economics.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:two-sided-marketplaces-creator-economics</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/causal-auctions-ads-marketplaces.md</code></li><li><strong>SHA-256:</strong> <code>33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Two-Sided Marketplaces &amp; Creator Economics' section in reports/pillars/causal-auctions-ads-marketplaces.md (75 records, Mature, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Marketplace ranking and dispatch systems jointly optimize both sides of the market (consumers + couriers/merchants/creators) and evaluate with cluster or switchback tests instead of consumer-only ranking.</li><li><strong>Why it helps:</strong> Accounting for limited supply (drivers, kitchen capacity, creator attention) prevents sending every consumer to one overloaded supplier and measures true marketplace equilibrium.</li><li><strong>Why that matters (<code>boundary_constraint</code>):</strong> Two-sided platforms hit a boundary_constraint limit: physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).</li><li><strong>Simple picture:</strong> Sending every hungry diner in town to the single highest-rated tiny cafe creates a two-hour line that ruins the meal for everyone, while great cafes next door sit empty.</li><li><strong>Disproof test:</strong> Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market; if the user-level test shows a huge lift that vanishes under switchback, the apparent gain was cannibalized from control users.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>supply</code>, <code>shared</code>, <code>line</code>, <code>both</code>, <code>sides</code>, <code>crowded</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why can recommending the single best restaurant or driver to everyone make the whole marketplace worse?</p>
+<p><strong>Plain answer:</strong> Real kitchens, drivers, and seats are limited and shared. Pushing everyone toward the same top pick creates long lines and delays, so ranking must balance both sides of the market at once.</p>
+<p><strong>Answer-changing condition:</strong> Supply balancing is vital whenever items or slots are scarce (rides, tables, couriers). For digital files with unlimited copies, one user watching does not block another.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Directing highway traffic across two bridges instead of sending every car onto the shortest bridge until it gridlocks.</p>
+<p><strong>What the analogy does not preserve:</strong> Bridges do not quit if they get too few cars, whereas creators, merchants, and drivers leave a platform permanently if they receive too little demand or income.</p>
+<p><strong>Transfer puzzle:</strong> A food-delivery app runs a user-level A/B test where treatment users get faster courier priority and order 10% more. Leadership projects +10% company-wide orders upon full launch, but orders stay flat. Why?</p>
+<ul><li><strong>Strong:</strong> Couriers are a finite shared resource (boundary_constraint); treatment users simply stole courier capacity from control users (network interference), which a switchback or cluster experiment would expose.</li><li><strong>Partial:</strong> Notes there aren't enough drivers for everyone without naming network interference or switchback testing.</li><li><strong>Misconception:</strong> Assumes a 10% lift in a user-randomized marketplace A/B test scales linearly to 100% rollout.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Two-Sided Marketplace Optimization</strong> — <em>balancing both buyers and limited suppliers</em>: Jointly optimizing consumer demand, supplier utilization, and long-term creator/provider retention.</li><li><strong>Network Interference / Cannibalization</strong> — <em>treatment users stealing shared supply from control</em>: Violation of SUTVA in A/B tests when treatment and control share finite supply.</li><li><strong>Switchback Experiment</strong> — <em>alternating the whole region over time windows</em>: Clustered time-region randomization used by platforms like DoorDash and Uber to measure true marketplace effects.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Two-Sided Marketplaces &amp; Creator Economics: 75 records (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog); share shifted from 0.88% (2022–23) to 0.96% (2025–26) (1.09x velocity, 13.3% industry share, Mature, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Two-Sided Marketplace Ranking &amp; Real-Time Dispatch Optimization at DoorDash and Uber (KDD 2024, deployed_system); LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenue in Ranking-Dependent DeFi (WWW 2026, deep_essay); Quantum-Safe, Efficient, and AI-Enhanced Blockchains for the Web: A Cooperative Tutorial on Quantum Computing, Blockchain Applications, and Data Standards (WWW 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Alzo: Auto-Tuning with Reinforcement Learning for DAG-based Blockchains (WWW 2026, deep_essay); Decentralized Video Provenance at the Edge: Blockchain-Assisted Integrity for Security Camera Streams (WWW 2026, deep_essay); ZABAPAD 2026: 1st Workshop on Zero-knowledge Proof and Blockchain for WEB 4.0: Advancing the Post-quantum and Decentralized Era (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Two-Sided Marketplace Ranking &amp; Real-Time Dispatch Optimizat): Switchback experiments have lower statistical power and require careful geographic/temporal clustering.</li><li>Recorded exemplar limit (LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenu): The available abstract does not provide the payoff equation, leader/follower timing, information assumptions, stability proof details, Ethereum sample period, pool fees, governance, withdrawal rules, or the definition of</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/tool-using-analytical-agents.html" rel="prev">Previous: Tool-Using &amp; Analytical Agents</a><a class="hk-btn" href="../../library/briefs/user-simulators-synthetic-eval.html" rel="next">Next: User Simulators &amp; Synthetic Environments</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

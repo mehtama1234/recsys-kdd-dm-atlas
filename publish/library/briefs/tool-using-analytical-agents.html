@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-Using &amp; Analytical Agents — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Tool-Using &amp; Analytical Agents</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/tool-using-analytical-agents.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:tool-using-analytical-agents</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/foundation-models-agents-reasoning.md</code></li><li><strong>SHA-256:</strong> <code>d3781ac9c6014e492781776ee9a0120ba9c3b039621ee9985f161699d2104d58</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Tool-Using &amp; Analytical Agents' section in reports/pillars/foundation-models-agents-reasoning.md (51 records, Scaling / Productionizing, Industry-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Agents plan multi-step workflows and call external deterministic tools (SQL engines, Python, search APIs, browsers) rather than trying to compute exact answers purely inside text generation.</li><li><strong>Why it helps:</strong> Delegating arithmetic, database joins, and live lookups to exact tools prevents silent calculation errors and lets the model inspect real intermediate outputs before deciding the next step.</li><li><strong>Why that matters (<code>boundary_constraint</code>):</strong> Pure text prediction hits a boundary_constraint limit: exact database aggregation, live web state, and deterministic code execution cannot be reliably simulated inside fixed-precision next-token weights.</li><li><strong>Simple picture:</strong> An analyst does not multiply 50,000 sales rows in their head; they write a spreadsheet formula, check the total, and then explain what it means.</li><li><strong>Disproof test:</strong> Run an analytical agent on multi-table benchmarks (like FDABench) with strict execution checks and noisy schemas; if tool-call errors compound across steps so a single-pass SQL template beats the agent, open-ended agent planning is brittle there.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>tools</code>, <code>check</code>, <code>steps</code>, <code>exact</code>, <code>plan</code>, <code>head</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why should a language helper run real calculators and database queries instead of guessing numbers from memory?</p>
+<p><strong>Plain answer:</strong> Doing exact math or scanning huge tables in your head leads to quiet mistakes. Handing exact steps to real tools and checking each result keeps numbers right while the helper plans what to do next.</p>
+<p><strong>Answer-changing condition:</strong> Tool use helps when answers depend on exact math or live tables. If a tool fails or schemas are messy, chained steps can snowball into wrong conclusions unless checked.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> A carpenter measuring wood with a tape measure and cutting with a saw instead of eyeballing every length.</p>
+<p><strong>What the analogy does not preserve:</strong> A carpenter immediately notices if the saw slips, whereas an automated agent can misread a silent empty SQL result as 'zero sales' and write a confident report around it.</p>
+<p><strong>Transfer puzzle:</strong> A financial data agent queries a database for Q3 revenue, gets an empty table because the column was renamed, and reports '$0 revenue' to executives. Where did the design fail?</p>
+<ul><li><strong>Strong:</strong> Tools overcome the exact-computation boundary_constraint, but multi-step agents require schema/empty-result verification and explicit failure handling so silent tool errors do not become fabricated reports.</li><li><strong>Partial:</strong> Says the agent should check column names without framing tool-verification vs. silent-error propagation.</li><li><strong>Misconception:</strong> Assumes connecting a language model to a SQL database guarantees accurate financial answers.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Tool-Using / Function-Calling Agent</strong> — <em>planner that invokes external calculators and queries</em>: An LLM loop that generates structured calls to external APIs, SQL databases, or code sandboxes and reasons over their outputs.</li><li><strong>Analytical Agent Benchmark (e.g., FDABench)</strong> — <em>testing multi-step data analysis end to end</em>: Benchmarks measuring whether agents can write valid queries, handle messy schemas, and produce grounded conclusions.</li><li><strong>Compound Step Error</strong> — <em>small early mistakes snowballing across turns</em>: Multiplicative drop in end-to-end success when multi-turn agent loops lack intermediate verification.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Tool-Using &amp; Analytical Agents: 51 records (34 academia, 5 industry track, 8 industrial lab, 4 engineering blog); share shifted from 0.15% (2022–23) to 0.75% (2025–26) (4.0x velocity, 33.3% industry share, Scaling / Productionizing, Industry-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data (KDD 2026, full_paper_review); SOMIN: Agentic AI for Automating Professional Visibility and Countering Content Homogenization (SIGIR 2026, deep_essay); ATVG: Agentic System for Factually Grounded Travel Advertisement Video Generation (SIGIR 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Bridging the Language Gap in Text-to-SQL: Adapting LLMs for Chichewa in a Low-Resource Setting (SIGIR 2026, deep_essay); Tool-Star: Empowering Multi-Tool Collaborative Web Agent via Reinforcement Learning (SIGIR 2026, deep_essay); SQL-Checker: Error Detection and Labeling for Text-to-SQL with Interpretability Analysis (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (SOMIN: Agentic AI for Automating Professional Visibility and): The system depends on finding good retrieval examples—if the corpus is all generic content, the agent learns from generic. It also assumes that the model can be steered toward distinctiveness through prompting and planni</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/time-series-foundation-forecasting.html" rel="prev">Previous: Time-Series Foundation Models &amp; Forecasting</a><a class="hk-btn" href="../../library/briefs/two-sided-marketplaces-creator-economics.html" rel="next">Next: Two-Sided Marketplaces &amp; Creator Economics</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiTab: Conditional Evidence for Tabular Model Selection (KDD 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">MultiTab: Conditional Evidence for Tabular Model Selection (KDD 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/multitab.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:multitab</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/multitab-review.md</code></li><li><strong>SHA-256:</strong> <code>f30f7c4a34076f4cc386234b7330d1ad35da636619dfbe2f858c9e883c3bc4a4</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/multitab-review.md (9 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> MultiTab benchmarked 13 tabular models across 196 datasets grouped by seven dataset-characteristic axes, distinguishing feature-interaction models from sample-similarity models after cleaning missing columns.</li><li><strong>Why it helps:</strong> Stratifying results by dataset traits shows <em>when</em> tree/interaction models beat similarity/neural models instead of declaring one universal winner across all tables.</li><li><strong>Why that matters (<code>sample_support</code>):</strong> Tabular benchmarking hits a sample_support limit: aggregate averages across arbitrary datasets mask sharp regime differences, and normalized min-max scores shift whenever the comparator list or missing-data preprocessing changes.</li><li><strong>Simple picture:</strong> Testing 13 vehicles across mud, highways, snow, and city alleys shows why no single vehicle wins everywhere — and why dropping trucks from the test changes every car's relative rank.</li><li><strong>Disproof test:</strong> Add or remove one strong comparator or retain heavily missing raw columns without quantile preprocessing; if normalized relative rankings shift, model selection is strictly conditional on preprocessing and comparator set.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>table</code>, <code>traits</code>, <code>winner</code>, <code>group</code>, <code>clean</code>, <code>shift</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Is there one best model for every spreadsheet problem, or does the winner depend on the shape of the table?</p>
+<p><strong>Plain answer:</strong> No single model wins on every table. Grouping results by table traits shows which model fits which kind of data, while reminding you that cleaning steps and which rivals are included can shift the ranks.</p>
+<p><strong>Answer-changing condition:</strong> Test-suite lessons carry over only when your real table matches the cleaned test setup. If your table has heavy missing entries that the test suite dropped, test on your raw data directly.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Picking running shoes vs. hiking boots depending on whether you are on a track or a rocky trail.</p>
+<p><strong>What the analogy does not preserve:</strong> Terrain is visible before you start, whereas MultiTab's normalized scores depend mathematically on the exact set of 13 models compared and on removing heavily missing columns first.</p>
+<p><strong>Transfer puzzle:</strong> A team picks the #1 average model from a cleaned tabular benchmark and deploys it straight onto messy enterprise tables with 40% missing values, where it loses to simple trees. Why?</p>
+<ul><li><strong>Strong:</strong> Tabular wins are conditional on dataset traits, preprocessing (dropping missing columns), and comparator set (sample_support / regime dependence), not universal across messy raw tables.</li><li><strong>Partial:</strong> Notes the benchmark dropped missing columns without noting comparator-set sensitivity.</li><li><strong>Misconception:</strong> Assumes the highest average-ranked model on a 196-dataset benchmark is automatically best on any new table.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Conditional Model Selection</strong> — <em>matching model family to table traits</em>: Evaluating tabular models across seven dataset-characteristic axes rather than a single global average.</li><li><strong>Comparator-Dependent Normalization</strong> — <em>relative scores shifting when the rival list changes</em>: Min-max error normalization within each dataset that depends on which baseline models were included.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: MultiTab: conditional evidence for tabular model selection (KDD 2026).</li><li>Pinned review source: recsys-kdd-research/papers/multitab-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/mtgr.html" rel="prev">Previous: MTGR: Industrial-Scale Generative Recommendation Retaining Cross Features (CIKM 2025)</a><a class="hk-btn" href="../../library/papers/od-llm.html" rel="next">Next: OD-LLM: Task-Adaptive Compression for On-Device LLM Recommendation (WSDM 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Stage Cascade Ranking — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Multi-Stage Cascade Ranking</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/multi-stage-cascade-ranking.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:multi-stage-cascade-ranking</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/retrieval-search-ranking.md</code></li><li><strong>SHA-256:</strong> <code>956ca2a3e69356d74a19b6ef0e1db4b6be47a9d58371e213bc81da0e6e5bb33a</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Multi-Stage Cascade Ranking' section in reports/pillars/retrieval-search-ranking.md (22 records, Scaling / Productionizing, Industry-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Production funnels co-optimize retrieval, pre-ranking, ranking, and reranking objectives (e.g., calibrating pre-ranker rewards directly against downstream ranker outcomes) instead of training each stage in isolation.</li><li><strong>Why it helps:</strong> Aligning early-stage scores with what the final ranker and user actually value prevents the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Large platforms hit a waiting_or_movement limit: serving a million items in 50 milliseconds forces a multi-stage funnel, yet training stages independently creates sample selection bias and stage-to-stage objective drift.</li><li><strong>Simple picture:</strong> If a soccer scout only filters players by sprint speed while the head coach only picks players by passing skill, the scout cuts the coach's best prospects before tryouts even start.</li><li><strong>Disproof test:</strong> Hold retrieval and the main ranker fixed while changing only the pre-ranker calibration, then measure end-to-end online outcomes; if recalibration breaks whenever the main ranker's objective changes, the cascade proxy is environment-bound.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>funnel</code>, <code>stages</code>, <code>filter</code>, <code>match</code>, <code>drop</code>, <code>fast</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why do big apps split picking items into three or four stages, and what goes wrong between them?</p>
+<p><strong>Plain answer:</strong> Scoring millions of items with a heavy model takes too long, so apps use a fast funnel of stages. If an early filter scores by a different rule than the final picker, it drops the best items early.</p>
+<p><strong>Answer-changing condition:</strong> Calibrating the stages together works while the final goal stays steady. Whenever the final stage's goal changes, early filters must be re-aligned or they drift again.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> An airport security line with a fast ticket scan, then bag screening, then manual inspection — each step narrows the crowd so the slow check only runs on a few bags.</p>
+<p><strong>What the analogy does not preserve:</strong> Airport security stages all share one fixed safety rule, whereas recommendation stages often optimize different proxies (clicks vs. watch time vs. revenue) that pull against each other.</p>
+<p><strong>Transfer puzzle:</strong> A video app upgrades its final ranker to reward long watch time instead of clicks, but online watch time barely moves. Its pre-ranker was never retrained and still filters by click rate. What happened?</p>
+<ul><li><strong>Strong:</strong> Identifies cascade misalignment: because the waiting_or_movement budget forces a multi-stage funnel, the click-trained pre-ranker drops high-watch-time videos before the upgraded final ranker ever sees them.</li><li><strong>Partial:</strong> Notes the pre-ranker is outdated without connecting it to stage-boundary candidate dropping or sample selection bias.</li><li><strong>Misconception:</strong> Thinks making the final ranker deeper will fix candidates that were already discarded upstream.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Multi-Stage Cascade</strong> — <em>narrowing funnel from millions to tens</em>: A sequential serving pipeline (retrieval → pre-ranking → ranking → reranking) that trades model complexity against candidate count.</li><li><strong>Cascade Calibration / Pre-Ranker Alignment</strong> — <em>teaching early filters what the final stage values</em>: Distilling or calibrating upstream stage scores against downstream ranker/online rewards (e.g., Alibaba/Tencent KDD ADS work).</li><li><strong>Sample Selection Bias (SSB)</strong> — <em>training only on items that survived earlier filters</em>: Distortion caused when a ranker is trained solely on impressed items rather than the full candidate pool it must score at serving time.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Multi-Stage Cascade Ranking: 22 records (13 academia, 8 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.29% (2025–26) (0.69x velocity, 40.9% industry share, Scaling / Productionizing, Industry-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Large-Scale Multi-Stage Cascade Calibration &amp; Pre-Ranking Reward Alignment (KDD 2025, deployed_system); Alignment + Accuracy: The Cascade Reward Representation for Preranking (RecSys 2026, abstract); PinEqualizer: Full Funnel Content Exploration and Debiasing System at Pinterest (KDD 2026, abstract).</li><li>Academic frontier exemplars in source dossier: Not All Candidates are Created Equal: A Heterogeneity-Aware Approach to Pre-ranking in Recommender Systems (WWW 2026, deep_essay); Query-Attention Dual-Stream Framework with Cross-Category Transfer for Efficient Fine-Grained Interest Pre-Ranking (SIGIR 2026, deep_essay); Many Hands Make Light Work: Group-based Information Diffusion Prediction over Long-Context Cascades (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Large-Scale Multi-Stage Cascade Calibration &amp; Pre-Ranking Re): Calibrated proxies must be re-fit whenever retrieval or final ranking objectives change.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/multi-objective-slate-ranking.html" rel="prev">Previous: Multi-Objective &amp; Slate Ranking</a><a class="hk-btn" href="../../library/briefs/multimodal-cross-modal-representations.html" rel="next">Next: Multimodal &amp; Cross-Modal Representations</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

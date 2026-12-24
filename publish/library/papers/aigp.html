@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGP: Long-Term Value Alignment for Pricing (KDD 2026 ADS) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">AIGP: Long-Term Value Alignment for Pricing (KDD 2026 ADS)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/aigp.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:aigp</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/aigp-review.md</code></li><li><strong>SHA-256:</strong> <code>b6aa8a7de533bb392b271e59f9ec13cd95670cce49517299c7f755c645a17830</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/aigp-review.md (20 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> AIGP trains a double critic with expectile value regression and 3-step TD on 5M historical transitions (LTVE), then uses its action rankings to construct preference pairs for DPO alignment of pricing policies.</li><li><strong>Why it helps:</strong> Anchoring preference alignment to a multi-step long-term value critic aligns pricing decisions with 7-to-14-day GMV, ROI, and milestone outcomes rather than myopic single-transaction margin.</li><li><strong>Why that matters (<code>feedback_or_delay</code>):</strong> Dynamic pricing hits a feedback_or_delay limit: today's price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.</li><li><strong>Simple picture:</strong> Coaching a store manager on pricing using two-week repeat-customer totals instead of judging every discount solely on the next ten minutes at the register.</li><li><strong>Disproof test:</strong> Validate the LTVE critic's value rankings against true 14-day randomized holdouts; if 14-day live GMV/ROI fails to match offline critic rankings, DPO inherited flawed critic labels.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>price</code>, <code>later</code>, <code>value</code>, <code>coach</code>, <code>weeks</code>, <code>check</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can a pricing system optimize two-week customer value instead of chasing quick one-time sales?</p>
+<p><strong>Plain answer:</strong> Train a value estimator on millions of past multi-step histories to score which prices pay off over weeks, then coach the pricing policy on those better-vs-worse pairs. Checking real multi-week results keeps the estimator honest.</p>
+<p><strong>Answer-changing condition:</strong> Coaching from a value estimator only works as well as the estimator itself. If the estimator misjudges long-term retention, the coached pricing policy inherits that exact blind spot.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Training a chess player using a coach who scores positions by who wins ten moves later, not who grabs a pawn right now.</p>
+<p><strong>What the analogy does not preserve:</strong> Chess has fixed rules and a clear checkmate, whereas multi-week pricing value (7-day and 14-day GMV/ROI) still faces shifting competitors and requires layered reward validation.</p>
+<p><strong>Transfer puzzle:</strong> A pricing team copies AIGP's critic-to-DPO pipeline, sees high offline DPO reward scores, and ships without a 14-day online holdout. What layered validation risk did they skip?</p>
+<ul><li><strong>Strong:</strong> Long-term pricing faces delayed outcomes (feedback_or_delay); because DPO aligns to the LTVE critic's rankings, any error in critic estimation propagates straight into the policy unless validated on multi-week online holdouts.</li><li><strong>Partial:</strong> Notes the critic could be wrong without connecting it to delayed multi-week reward validation.</li><li><strong>Misconception:</strong> Assumes high offline DPO alignment against a learned LTV critic guarantees true 14-day business gains.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>LTVE Double Critic (Expectile + 3-Step TD)</strong> — <em>estimating multi-week value from 5M past transitions</em>: Offline long-term value estimator supplying action rankings for pricing preference alignment.</li><li><strong>Critic-to-DPO Preference Alignment</strong> — <em>turning value rankings into coaching pairs</em>: Constructing preferred-vs-rejected pricing pairs from LTVE to align a generative/policy model (reporting 7-day GMV +8.3%, ROI +7.2%).</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: AIGP: long-term value alignment for pricing (KDD 2026 ADS).</li><li>Pinned review source: recsys-kdd-research/papers/aigp-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn" href="../../library/papers/auction-ope.html" rel="next">Next: Breaking Determinism: Off-Policy Evaluation for Ad Auctions (WSDM 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

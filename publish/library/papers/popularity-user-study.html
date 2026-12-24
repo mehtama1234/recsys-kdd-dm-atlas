@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popularity Bias Mitigation: A User-Centric Music Study (RecSys 2024) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">Popularity Bias Mitigation: A User-Centric Music Study (RecSys 2024)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/popularity-user-study.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:popularity-user-study</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/popularity-user-study-review.md</code></li><li><strong>SHA-256:</strong> <code>408893b235efcd7723cb753d467cf905efe4a4ffef356062a83d227c917e6322</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/popularity-user-study-review.md (17 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> A 40-participant user study compared RankALS, Calibrated Popularity, and FA*IR across three randomly ordered playlist tasks, finding no statistically significant direct satisfaction difference (p=0.687–0.756) while linking lower familiarity to lower satisfaction.</li><li><strong>Why it helps:</strong> Directly asking real listeners tests whether offline popularity-debiasing gains actually feel good to humans rather than assuming lower popularity equals happier users.</li><li><strong>Why that matters (<code>sample_support</code>):</strong> Small human studies hit a sample_support limit: with 40 participants and zero identified mainstream listeners, 'no statistically significant difference' is NOT proof of 'no harm' or lasting artist benefit.</li><li><strong>Simple picture:</strong> Asking 40 indie-music fans to taste-test three playlists and seeing no huge complaint does not prove mainstream radio listeners will be happy or that small bands will gain lasting fans.</li><li><strong>Disproof test:</strong> Replicate with a larger powered sample that explicitly includes mainstream listeners and tracks 14-day voluntary return plus artist discovery; if mainstream listeners drop satisfaction when familiarity falls, the null result was underpowered and sample-skewed.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>small</code>, <code>proof</code>, <code>harm</code>, <code>known</code>, <code>happy</code>, <code>group</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> If a 40-person music study finds no clear drop in happiness when hiding popular songs, does that prove hiding hits is harmless?</p>
+<p><strong>Plain answer:</strong> No. A small test of 40 people with no mainstream listeners cannot prove there is no harm. In fact, less-known songs still felt less satisfying in the same study, so absence of proof is not proof of safety.</p>
+<p><strong>Answer-changing condition:</strong> A null difference only becomes reassuring when the study is large enough to catch real drops and actually includes every listener group affected.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Testing a spicy new recipe on 10 spice-lovers, hearing no complaints, and claiming the whole cafeteria will love it.</p>
+<p><strong>What the analogy does not preserve:</strong> Cafeteria diners give instant feedback on one meal, whereas music popularity changes also affect whether listeners return weeks later and whether niche artists gain lasting audiences.</p>
+<p><strong>Transfer puzzle:</strong> A product manager cites a 40-user niche study with p=0.70 to argue that cutting mainstream hits by 50% has zero risk to user satisfaction. What two evidence limits did they miss?</p>
+<ul><li><strong>Strong:</strong> Low statistical power (sample_support: n=40) means 'no detected difference' is not 'no harm', and the missing mainstream listener segment plus familiarity-satisfaction link prevent generalizing to all users.</li><li><strong>Partial:</strong> Notes 40 people is small without mentioning missing mainstream listeners or the familiarity link.</li><li><strong>Misconception:</strong> Treats a non-significant p-value (p=0.70) in a small skewed study as proof of zero user harm.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Null Result vs. Proof of No Harm</strong> — <em>failing to detect a drop does not prove zero drop</em>: Statistical distinction between non-significance in an underpowered sample (n=40) and established equivalence.</li><li><strong>Sample Coverage Limit</strong> — <em>zero identified mainstream listeners in the study</em>: External validity boundary preventing generalization from niche-skewed participants to mainstream audiences.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: Popularity mitigation: what did listeners experience? (RecSys 2024).</li><li>Pinned review source: recsys-kdd-research/papers/popularity-user-study-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/od-llm.html" rel="prev">Previous: OD-LLM: Task-Adaptive Compression for On-Device LLM Recommendation (WSDM 2026)</a><a class="hk-btn" href="../../library/papers/quizsf.html" rel="next">Next: QuiZSF: External Retrieval Under Two Zero-Shot Forecasting Protocols (WWW 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

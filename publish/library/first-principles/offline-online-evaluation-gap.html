@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Offline Recommendation Scores Disagree with Live A/B Tests — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>First-principles brief</span></p>
+    <h1 class="doc-title">Why Offline Recommendation Scores Disagree with Live A/B Tests</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a first-principles brief. It explains one question by going down to the basic limit underneath it. It is for readers who want to know why offline scores and live tests can disagree. You will get the five-step explanation, its source and how much of that source was read.</p></aside>
+    <p class="doc-src">Source file: <code>first-principles/offline-online-evaluation-gap.brief.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> | <strong>Claims allowed:</strong> <code>false</code><br> <strong>Packet ID:</strong> <code>research_topic:offline-online-evaluation-gap</code> | <strong>Kind:</strong> <code>research_topic</code><br> <strong>Source:</strong> <code>reports/pillars/evaluation-experimentation-offline-online.md</code> (<code>sha256: 3e0882b9593476c935f3b8b60e97ea106f675f942f89f916de2ba0fd2fc6962f</code>)<br> <strong>Inspection scope:</strong> <code>selected_sections_read</code></p></blockquote>
+<hr>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Evaluation work pairs historical click benchmarks with causal estimators, variance-reduced live A/B tests, and calibrated relevance judges instead of trusting offline ranking scores alone.</li><li><strong>Why it helps:</strong> Historical logs only record clicks on items the old system chose to show; testing against those static logs rewards copying the old system's exposure bias rather than discovering better items.</li><li><strong>Why that matters (Fundamental limit: <code>incentive_or_proxy_gap</code>):</strong> Offline click replay is a narrow stand-in for real user satisfaction, so optimizing offline scores widens the gap between benchmark wins and live user outcomes.</li><li><strong>Simple picture:</strong> Judging a new restaurant menu only by how well it predicts what regulars ordered from last year's menu — any brand-new dish looks like a mistake.</li><li><strong>Disproof test:</strong> If ranking changes that raise offline click scores consistently produce matching gains in live randomized user retention tests, then offline replay is already a faithful proxy.</li></ol>
+<hr>
+<h3>Mental-Model-Lab (MML) 3-Layer Plain-Language Brief</h3>
+<h4>Layer 1 — Everyday Words First</h4>
+<ul><li><strong>Declared everyday words:</strong> <code>past</code>, <code>clicks</code>, <code>shown</code>, <code>guess</code>, <code>live</code>, <code>match</code></li><li><strong>Question &amp; purpose:</strong> Why can a new feed ranker win on past click logs and still lose when real people try it?</li><li><strong>Plain answer:</strong> Past logs only show clicks on items that were actually shown. A new ranker can score high by matching old habits while missing what people would enjoy live.</li><li><strong>When the answer changes:</strong> When past logs include randomized exploration across items, offline estimates track live results much more closely.</li></ul>
+<h4>Layer 2 — Analogy, Limits &amp; Transfer</h4>
+<ul><li><strong>Familiar situation:</strong> Rating a new DJ only on whether they play songs the old DJ already got cheers for, never letting the crowd hear new tracks.</li><li><strong>What the analogy does not preserve:</strong> Live feeds also suffer from network and supply effects where showing one item to everyone changes what is available for other users.</li><li><strong>Unfamiliar transfer puzzle:</strong> An online store tests a new search ranker on last month's purchase logs and sees a big jump, then launches it live and sales drop. What hidden trap explains the flip?</li><li><strong>Rubric:</strong><ul><li><strong>Strong:</strong> Identifies that past logs reflect what the old ranker exposed, so offline replay rewards mimicking old exposure or clickbait instead of true live conversion.</li><li><strong>Partial:</strong> Says past data is outdated without naming exposure bias or proxy mismatch.</li><li><strong>Misconception:</strong> Assumes the live A/B test must have a software bug because the offline score went up.</li></ul></li></ul>
+<h4>Layer 3 — Precise Terms &amp; Evidence Boundaries</h4>
+<ul><li><strong>Offline-to-online gap</strong> — the mismatch between scores on historical logs and outcomes in live user tests</li><li><strong>Exposure bias</strong> — only seeing reactions to items the old system chose to display</li><li><strong>A/B experiment</strong> — randomly splitting live users between the old and new system to measure real impact</li><li><strong>Evidence boundaries:</strong> Grounded in reports/pillars/evaluation-experimentation-offline-online.md (448 records across KDD, SIGIR, RecSys, CIKM, WWW; 11.4% industry share).</li><li><strong>Verification note:</strong> Pinned to reports/pillars/evaluation-experimentation-offline-online.md; awaiting human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>
