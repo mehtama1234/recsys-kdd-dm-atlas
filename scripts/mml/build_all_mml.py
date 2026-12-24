@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,9 @@ import batch5_fullpapers_20 as b5
 
 DOSSIERS_PATH = ROOT / "data" / "dossiers.json"
 REGISTRY_PATH = ROOT / "data" / "industrial_production_registry.json"
-RECSYS_PAPERS_DIR = Path("/home/antigravity/mehtama1234/recsys-kdd-research/papers")
+# The 20 full-paper review cards live in the sibling repo recsys-kdd-research, checked out next to this one
+# (the packets record them as ../recsys-kdd-research/papers/...). Set RECSYS_PAPERS_DIR to use another checkout.
+RECSYS_PAPERS_DIR = Path(os.environ.get("RECSYS_PAPERS_DIR") or ROOT.parent / "recsys-kdd-research" / "papers")
 PACKETS_DIR = ROOT / "packets"
 BRIEFS_DIR = ROOT / "reports" / "mml-briefs"
 WHY_LADDER = ROOT / "scripts" / "why_ladder.py"
@@ -196,17 +199,31 @@ def main() -> None:
         pkt_path.write_text(json.dumps(pkt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # 3. All 20 canonical full-paper reviews
+    missing_reviews: list[str] = []
     for entry in b5.PAPERS:
         slug = entry["slug"]
         rev_path = RECSYS_PAPERS_DIR / entry["review_file"]
         pkt_path = PACKETS_DIR / "papers" / f"{slug}.json"
         brief_path = BRIEFS_DIR / "papers" / f"{slug}.md"
         targets.append((pkt_path, brief_path))
-        rev_sha = sha256_file(rev_path) if rev_path.exists() else hashlib.sha256(entry["review_file"].encode()).hexdigest()
-        rev_lines = [ln.strip() for ln in rev_path.read_text(encoding="utf-8").splitlines() if ln.strip()] if rev_path.exists() else []
-        header_line = rev_lines[0].lstrip("# ") if rev_lines else entry["title"]
+        if rev_path.exists():
+            rev_sha = sha256_file(rev_path)
+            rev_lines = [ln.strip() for ln in rev_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            header_line = rev_lines[0].lstrip("# ") if rev_lines else entry["title"]
+            sections = f"Full-paper review card recsys-kdd-research/papers/{entry['review_file']} ({len(rev_lines)} non-empty lines)."
+            first_claim = f"Audited full-paper review card: {header_line} ({entry['venue']})."
+        elif pkt_path.exists():
+            # Review repo not checked out (for example in CI): keep the provenance pinned when the card was read,
+            # instead of hashing the file name and reporting 0 lines.
+            old = json.loads(pkt_path.read_text(encoding="utf-8"))
+            rev_sha = old["provenance"]["sha256"]
+            sections = old["provenance"]["sections_inspected"]
+            first_claim = old["mml"]["layer_3"]["evidence"]["supported_claims"][0]
+            missing_reviews.append(entry["review_file"])
+        else:
+            raise SystemExit(f"Review card not found and no pinned packet to keep: {rev_path}")
         claims = [
-            f"Audited full-paper review card: {header_line} ({entry['venue']}).",
+            first_claim,
             f"Pinned review source: recsys-kdd-research/papers/{entry['review_file']}.",
         ]
         limits = [
@@ -219,7 +236,7 @@ def main() -> None:
             kind="research_paper",
             source=f"../recsys-kdd-research/papers/{entry['review_file']}",
             sha256=rev_sha,
-            sections_inspected=f"Full-paper review card recsys-kdd-research/papers/{entry['review_file']} ({len(rev_lines)} non-empty lines).",
+            sections_inspected=sections,
             entry=entry,
             claims=claims,
             limits=limits,
@@ -248,6 +265,9 @@ def main() -> None:
                 "full_paper_reviews": len(b5.PAPERS),
                 "validated": validated,
                 "failures": len(failures),
+                "paper_reviews_read": len(b5.PAPERS) - len(missing_reviews),
+                "paper_reviews_kept_pinned": len(missing_reviews),
+                "papers_dir": str(RECSYS_PAPERS_DIR),
             },
             indent=2,
         )
