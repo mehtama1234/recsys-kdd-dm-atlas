@@ -1,0 +1,6 @@
+Measured
+Simulated
+Planning estimate
+Assumed
+Not known
+Illustrative

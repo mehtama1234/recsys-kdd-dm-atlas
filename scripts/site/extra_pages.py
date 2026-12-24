@@ -82,7 +82,7 @@ def build_tracks_page(page_shell: Callable, esc: Callable) -> str:
             "beginner",
             "Track 1: New to RecSys, Search & Data Mining",
             "Start with zero background. Build clean mental models in plain words before touching technical terms.",
-            "#16a34a",
+            "var(--ink)",
             [
                 ("b1", "Browse the 9 Pillars on the Landscape page", "index.html", "See the whole field as 9 simple building blocks."),
                 ("b2", "Play with the 6 Live Toy Experiments", "labs.html", "Move the sliders to see shelf codes, funnels, and feedback loops live."),
@@ -96,7 +96,7 @@ def build_tracks_page(page_shell: Callable, esc: Callable) -> str:
             "engineer",
             "Track 2: Production ML & Systems Engineer",
             "Focus on what actually ships at scale, what breaks in production, and which big-tech tricks to skip.",
-            "#1d4ed8",
+            "var(--ink)",
             [
                 ("e1", "Run the 'What Should I Build?' Picker for your real stack", "advisor.html", "Get a tailored stack, anti-pattern warnings, and first tests."),
                 ("e2", "Compare Meta HSTU vs. Kuaishou OneRec vs. Meituan MTGR", "compare.html", "Contrast compute scaling, unified generation, and retained cross features."),
@@ -110,7 +110,7 @@ def build_tracks_page(page_shell: Callable, esc: Callable) -> str:
             "researcher",
             "Track 3: PhD & Research Scientist",
             "Focus on 2022–2026 breakout velocity, evaluation validity, falsification tests, and open research bets.",
-            "#7c3aed",
+            "var(--ink)",
             [
                 ("r1", "Inspect the 2022–2026 Multi-Year Trend Atlas", "trends.html", "Find Breakout vs. Plateauing subthemes and Industry-Led vs. Academia-Led gaps."),
                 ("r2", "Read Convergent Validity, ReDial & Rogan–Gladen Judge Reporting", "mml.html", "Filter by '20 Audited Full-Paper Reviews' to inspect exact methodological limits."),

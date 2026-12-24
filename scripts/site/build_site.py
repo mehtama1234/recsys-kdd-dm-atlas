@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import workshop_pages as WP
 import extra_pages as EP
+import house as H
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
@@ -24,210 +25,7 @@ ONT_AUDIT_PATH = ROOT / "audits" / "ontology_coverage.json"
 PACKETS_DIR = ROOT / "packets"
 PUBLISH_DIR = ROOT / "publish"
 
-CSS = """\
-:root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-alt: #f3f1ec;
-  --ink: #18181b;
-  --muted: #52525b;
-  --line: #e4e2dc;
-  --accent: #1d4ed8;
-  --accent-soft: #eff6ff;
-  --ok: #15803d;
-  --ok-bg: #f0fdf4;
-  --warn: #b45309;
-  --warn-bg: #fffbeb;
-  --ind: #7c3aed;
-  --ind-bg: #f5f3ff;
-  --radius: 10px;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.55;
-}
-header.topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-.topbar-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.brand {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-}
-nav.main-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-nav.main-nav a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-}
-nav.main-nav a:hover, nav.main-nav a.active {
-  background: var(--surface-alt);
-  color: var(--ink);
-}
-main {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-h1 { font-size: 2rem; margin: 0 0 0.6rem; }
-h2 { font-size: 1.4rem; margin: 2.2rem 0 0.9rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
-h3 { font-size: 1.1rem; margin: 1.2rem 0 0.45rem; }
-.lead { color: var(--muted); font-size: 1.05rem; max-width: 78ch; margin: 0 0 1.6rem; }
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.9rem;
-  margin: 1.2rem 0 2rem;
-}
-.kpi {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
-}
-.kpi-val { font-size: 1.65rem; font-weight: 700; line-height: 1.15; }
-.kpi-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 1rem;
-}
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-  gap: 1rem;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.15rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-.card-title { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
-.card-title:hover { color: var(--accent); }
-.meta { font-size: 0.84rem; color: var(--muted); }
-.badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-.badge {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.16rem 0.52rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-alt);
-  color: var(--ink);
-}
-.badge.breakout { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
-.badge.scaling { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
-.badge.industry { background: var(--ind-bg); color: var(--ind); border-color: #ddd6fe; }
-.badge.plateau { background: var(--warn-bg); color: var(--warn); border-color: #fde68a; }
-.bar-track {
-  width: 100%;
-  height: 7px;
-  background: var(--surface-alt);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.bar-fill { height: 100%; border-radius: 999px; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  font-size: 0.9rem;
-}
-th, td {
-  padding: 0.65rem 0.8rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-th { background: var(--surface-alt); font-weight: 600; font-size: 0.82rem; color: var(--muted); }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.table-wrap { overflow-x: auto; }
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1rem 0 1.2rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 0.9rem;
-  border-radius: var(--radius);
-}
-.controls input, .controls select {
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 0.88rem;
-  background: var(--bg);
-  color: var(--ink);
-}
-.controls input { flex: 1 1 240px; }
-.sub-section {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1.2rem;
-}
-.ex-item {
-  border-left: 3px solid var(--line);
-  padding: 0.45rem 0 0.45rem 0.85rem;
-  margin: 0.6rem 0;
-}
-.ex-item.ind { border-left-color: var(--ind); }
-.ex-item.acad { border-left-color: var(--accent); }
-footer {
-  max-width: 1180px;
-  margin: 2rem auto 0;
-  padding: 1.25rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-@media (max-width: 640px) {
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-}
-"""
+CSS = H.CSS
 
 
 def esc(s: object) -> str:
@@ -247,7 +45,7 @@ def badge_cls(label: str) -> str:
     return "badge"
 
 
-def sparkline_svg(year_shares: dict[str, float], color: str = "#1d4ed8", w: int = 110, h: int = 28) -> str:
+def sparkline_svg(year_shares: dict[str, float], color: str = "var(--ink)", w: int = 110, h: int = 28) -> str:
     years = ["2022", "2023", "2024", "2025", "2026"]
     vals = [float(year_shares.get(y, 0.0)) for y in years]
     vmax = max(vals) if max(vals) > 0 else 1.0
@@ -258,9 +56,9 @@ def sparkline_svg(year_shares: dict[str, float], color: str = "#1d4ed8", w: int 
         pts.append(f"{x},{y}")
     last_x, last_y = pts[-1].split(",")
     return (
-        f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-label="2022-2026 share trend" role="img">'
-        f'<polyline fill="none" stroke="{esc(color)}" stroke-width="2" points="{" ".join(pts)}"/>'
-        f'<circle cx="{last_x}" cy="{last_y}" r="2.6" fill="{esc(color)}"/>'
+        f'<svg class="spark" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-label="2022-2026 share trend" role="img">'
+        f'<polyline fill="none" stroke-width="2" points="{" ".join(pts)}"/>'
+        f'<circle cx="{last_x}" cy="{last_y}" r="2.6"/>'
         f"</svg>"
     )
 
@@ -283,7 +81,7 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
         ("methodology.html", "Bounds", "methodology"),
     ]
     nav_html = "".join(
-        f'<a href="{prefix}{href}" class="{"active" if key == active else ""}">{esc(label)}</a>'
+        f'<li><a href="{prefix}{href}"{' aria-current="page"' if key == active else ''}>{esc(label)}</a></li>'
         for href, label, key in nav_items
     )
     return f"""<!doctype html>
@@ -292,16 +90,16 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — RecSys, KDD &amp; Data Mining Atlas</title>
-<link rel="stylesheet" href="{prefix}styles.css">
+{H.head_links(prefix)}
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="{prefix}index.html">RecSys · KDD · Data Mining Atlas</a>
-    <nav class="main-nav">{nav_html}</nav>
-  </div>
+{H.svg_defs()}
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="{prefix}index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
 </header>
-<main>
+<nav class="site-nav" aria-label="Pages"><ul>{nav_html}</ul></nav>
+<main id="main">
 {body}
 </main>
 <footer>
@@ -333,7 +131,7 @@ def build_index(trends: dict, ont: dict) -> str:
         top_v = ", ".join(f"{v['venue']} ({v['count']})" for v in p["top_venues"][:3])
         pillar_cards.append(
             f"""
-            <article class="card" style="border-top: 3px solid {esc(p['color'])};">
+            <article class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.6rem;">
                 <a class="card-title" href="pillars/{esc(p['id'])}.html">{esc(p['name'])}</a>
                 {spark}
@@ -346,7 +144,7 @@ def build_index(trends: dict, ont: dict) -> str:
                 <span class="badge">{p['industry_share_pct']}% industry</span>
               </div>
               <div class="bar-track" title="Industry share: {p['industry_share_pct']}%">
-                <div class="bar-fill" style="width:{min(100, p['industry_share_pct'])}%;background:{esc(p['color'])};"></div>
+                <div class="bar-fill" style="width:{min(100, p['industry_share_pct'])}%;background:var(--ink);"></div>
               </div>
               <div class="meta">Top venues: {esc(top_v)} · {len(p['subthemes'])} subthemes</div>
             </article>
@@ -369,9 +167,19 @@ def build_index(trends: dict, ont: dict) -> str:
             """
         )
 
+    by_size = sorted(trends["pillars"], key=lambda p: -p["total"])
+    pillar_chart = H.chart_figure(
+        "Records in each pillar",
+        H.bar_chart([(p["name"], p["total"], f"{p['total']:,}") for p in by_size], max(p["total"] for p in by_size),
+                    "Records in each pillar, largest first"),
+        "Measured", 2, "Records per pillar, to scale",
+        "Counted from data/trends.json: each record sits in one pillar, as the repo's own classifier placed it.",
+    )
     body = f"""
-    <h1>RecSys, KDD &amp; Data Mining Intelligence Atlas</h1>
+    <p class="hk-kicker"><span>Atlas</span><span>2022–2026</span></p>
+    <h1>RecSys, KDD &amp; Data Mining <em>Intelligence Atlas</em></h1>
     <p class="lead">One end-to-end map of recommendation systems, search, knowledge discovery, and data mining across <strong>academia</strong>, <strong>conference industry tracks</strong>, and <strong>industrial research labs</strong> (2022–2026).</p>
+    <div class="fig-row">{H.atlas_drawing()}{pillar_chart}</div>
     {kpis}
     <h2>Nine Canonical Pillars</h2>
     <div class="grid-3">{''.join(pillar_cards)}</div>
@@ -537,8 +345,8 @@ def render_mml_box(pkt: dict) -> str:
       <div style="margin-top:0.3rem;">{esc(l1['layer_1_plain_answer'])}</div>
       <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> {esc(l1['answer_changing_condition'])}</div>
       <details style="margin-top:0.65rem;">
-        <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
-        <div style="margin-top:0.65rem;font-size:0.9rem;">
+        <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <div style="margin-top:0.65rem;font-size:var(--t-label);">
           <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
           <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
           <p><strong>3. Why that matters ({esc(wl['fundamental_limit'])}):</strong> {esc(wl['why_that_matters'])}</p>
@@ -581,8 +389,8 @@ def build_mml_index(
         )
         return f"""
         <details style="margin-top:0.45rem;">
-          <summary style="cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--accent);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
-          <div style="margin-top:0.5rem;font-size:0.86rem;">
+          <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
+          <div style="margin-top:0.5rem;font-size:var(--t-label);">
             <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
             <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
             <p><strong>3. Why that matters ({esc(wl['fundamental_limit'])}):</strong> {esc(wl['why_that_matters'])}</p>
@@ -615,7 +423,7 @@ def build_mml_index(
                   </div>
                   <a class="card-title" href="pillars/{esc(p['id'])}.html#{esc(s['id'])}">{esc(s['name'])}</a>
                   <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
-                  <div style="font-size:0.9rem;">{esc(l1['layer_1_plain_answer'])}</div>
+                  <div style="font-size:var(--t-label);">{esc(l1['layer_1_plain_answer'])}</div>
                   {expandable_details(pkt)}
                 </article>
                 """
@@ -634,7 +442,7 @@ def build_mml_index(
               </div>
               <a class="card-title" href="industry.html">{esc(pkt['title'])}</a>
               <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
-              <div style="font-size:0.9rem;">{esc(l1['layer_1_plain_answer'])}</div>
+              <div style="font-size:var(--t-label);">{esc(l1['layer_1_plain_answer'])}</div>
               {expandable_details(pkt)}
             </article>
             """
@@ -653,16 +461,28 @@ def build_mml_index(
               </div>
               <div class="card-title">{esc(pkt['title'])}</div>
               <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
-              <div style="font-size:0.9rem;">{esc(l1['layer_1_plain_answer'])}</div>
+              <div style="font-size:var(--t-label);">{esc(l1['layer_1_plain_answer'])}</div>
               {expandable_details(pkt)}
             </article>
             """
         )
 
     total_mml = len(cards)
+    all_pkts = list(packets.values()) + system_packets + paper_packets
+    per_limit = {k: sum(1 for x in all_pkts if x["why_ladder"]["fundamental_limit"] == k) for k, _ in limit_names}
+    limit_rows = sorted(((v, per_limit[k]) for k, v in limit_names), key=lambda r: -r[1])
+    limit_chart = H.chart_figure(
+        "Guides that end at each limit",
+        H.bar_chart([(n, c, str(c)) for n, c in limit_rows], max(c for _, c in limit_rows),
+                    "Guides that end at each fundamental limit, largest first"),
+        "Measured", 2, "Guides per fundamental limit, to scale",
+        f"Counted from the fundamental_limit field of the {len(all_pkts)} packets this page is built from.",
+    )
     body = f"""
-    <h1>First-Principles Atlas ({total_mml} Validated 5-Rung Why-Ladder + MML Briefs)</h1>
+    <p class="hk-kicker"><span>Guides</span><span>Why-ladder</span></p>
+    <h1>First-Principles Atlas <em>({total_mml} Validated 5-Rung Why-Ladder + MML Briefs)</em></h1>
     <p class="lead">Covering all <strong>48 canonical subthemes</strong>, <strong>{len(system_packets)} deployed industrial systems</strong>, and <strong>{len(paper_packets)} audited full-paper reviews</strong> — boiled down to everyday words first and anchored to the 6 fundamental limits. All packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human meaning review.</p>
+    <div class="fig-row">{H.ladder_drawing()}{limit_chart}</div>
     <div class="controls">
       <input id="q" type="search" placeholder="Search title, plain explanation, analogy, limit...">
       <select id="fk">
@@ -929,6 +749,7 @@ def main() -> None:
     (PUBLISH_DIR / "pillars").mkdir(parents=True, exist_ok=True)
     (PUBLISH_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (PUBLISH_DIR / "styles.css").write_text(CSS, encoding="utf-8")
+    H.copy_kit(PUBLISH_DIR)
 
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")
