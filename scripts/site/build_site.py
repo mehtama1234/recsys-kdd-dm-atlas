@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import workshop_pages as WP
 import extra_pages as EP
 import house as H
+import md_pages as MD
+import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
@@ -26,6 +28,16 @@ PACKETS_DIR = ROOT / "packets"
 PUBLISH_DIR = ROOT / "publish"
 
 CSS = H.CSS
+
+
+LIMIT_PLAIN = {
+    "information": "missing information",
+    "waiting_or_movement": "waiting or movement",
+    "feedback_or_delay": "feedback or delay",
+    "sample_support": "too few examples",
+    "boundary_constraint": "a fixed constraint",
+    "incentive_or_proxy_gap": "a gap between the measure and the goal",
+}
 
 
 def esc(s: object) -> str:
@@ -63,8 +75,29 @@ def sparkline_svg(year_shares: dict[str, float], color: str = "var(--ink)", w: i
     )
 
 
+NEXT_STEP = {
+    "trends": [("mml.html", "Read the plain-words guide to each topic"), ("explorer.html", "Search every record")],
+    "industry": [("explorer.html", "Search every record"), ("compare.html", "Compare two systems side by side")],
+    "explorer": [("methodology.html", "See how the records were collected and where they stop")],
+    "methodology": [("library/index.html", "Open the library of reports")],
+    "compare": [("tracks.html", "Follow a guided learning track")],
+    "tracks": [("studio.html", "Practise with the check questions")],
+    "hub": [("mml.html", "Read the plain-words guides")],
+    "studio": [("advisor.html", "Pick what to build for your own system")],
+    "advisor": [("labs.html", "Try the six experiments")],
+    "radar": [("industry.html", "See the industry and company-lab records")],
+    "index": [("index.html", "Back to all nine pillars"), ("mml.html", "Read the plain-words guides")],
+}
+
+
 def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
     prefix = "../" * depth
+    if 'class="next-step"' not in body and active in NEXT_STEP:
+        links = "".join(
+            f'<a class="hk-btn{"" if k == 0 else " hk-btn--line"}" href="{prefix}{href}">{esc(label)}</a>'
+            for k, (href, label) in enumerate(NEXT_STEP[active])
+        )
+        body += f'\n<nav class="next-step" aria-label="Where to go next">{links}</nav>\n'
     nav_items = [
         ("index.html", "Landscape", "index"),
         ("trends.html", "Trends", "trends"),
@@ -79,6 +112,7 @@ def page_shell(title: str, active: str, body: str, depth: int = 0) -> str:
         ("industry.html", "Industry", "industry"),
         ("explorer.html", "Explorer", "explorer"),
         ("methodology.html", "Bounds", "methodology"),
+        ("library/index.html", "Library", "library"),
     ]
     nav_html = "".join(
         f'<li><a href="{prefix}{href}"{' aria-current="page"' if key == active else ''}>{esc(label)}</a></li>'
@@ -117,12 +151,13 @@ def build_index(trends: dict, ont: dict) -> str:
 
     kpis = f"""
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-val">{trends['total_records']:,}</div><div class="kpi-lbl">Deduplicated records (2022–2026)</div></div>
-      <div class="kpi"><div class="kpi-val">9 / 48</div><div class="kpi-lbl">Canonical pillars &amp; subthemes</div></div>
-      <div class="kpi"><div class="kpi-val">{ind_total:,}</div><div class="kpi-lbl">Industry track &amp; industrial-lab records</div></div>
-      <div class="kpi"><div class="kpi-val">{deployed}</div><div class="kpi-lbl">Curated deployed production systems</div></div>
-      <div class="kpi"><div class="kpi-val">{ont['unclassified_pct']}%</div><div class="kpi-lbl">Unclassified / Other bucket</div></div>
+      <div class="kpi"><div class="kpi-val">{trends['total_records']:,}</div><div class="kpi-lbl">Records from 2022 to 2026, after removing duplicates</div></div>
+      <div class="kpi"><div class="kpi-val">9 / 48</div><div class="kpi-lbl">Pillars (large areas) and subthemes (narrow topics)</div></div>
+      <div class="kpi"><div class="kpi-val">{ind_total:,}</div><div class="kpi-lbl">Records from industry: conference industry tracks, company labs and engineering blogs</div></div>
+      <div class="kpi"><div class="kpi-val">{deployed}</div><div class="kpi-lbl">Systems that companies run in production, chosen by hand</div></div>
+      <div class="kpi"><div class="kpi-val">{ont['unclassified_pct']}%</div><div class="kpi-lbl">Records that fit no subtheme</div></div>
     </div>
+    <p class="fig-note">All five counts are Measured. The repo's pipeline counted them from data/trends.json and audits/ontology_coverage.json.</p>
     """
 
     pillar_cards = []
@@ -141,12 +176,12 @@ def build_index(trends: dict, ont: dict) -> str:
                 <span class="badge">{p['total']:,} records</span>
                 <span class="{badge_cls(p['maturity'])}">{esc(p['maturity'])}</span>
                 <span class="{badge_cls(p['lead_signal'])}">{esc(p['lead_signal'])}</span>
-                <span class="badge">{p['industry_share_pct']}% industry</span>
+                <span class="badge">{p['industry_share_pct']}% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: {p['industry_share_pct']}%">
                 <div class="bar-fill" style="width:{min(100, p['industry_share_pct'])}%;background:var(--ink);"></div>
               </div>
-              <div class="meta">Top venues: {esc(top_v)} · {len(p['subthemes'])} subthemes</div>
+              <div class="meta">Venues with the most records: {esc(top_v)} · {len(p['subthemes'])} subthemes</div>
             </article>
             """
         )
@@ -175,23 +210,42 @@ def build_index(trends: dict, ont: dict) -> str:
         "Measured", 2, "Records per pillar, to scale",
         "Counted from data/trends.json: each record sits in one pillar, as the repo's own classifier placed it.",
     )
+    acad = st.get("academia", 0)
     body = f"""
-    <p class="hk-kicker"><span>Atlas</span><span>2022–2026</span></p>
-    <h1>RecSys, KDD &amp; Data Mining <em>Intelligence Atlas</em></h1>
-    <p class="lead">One end-to-end map of recommendation systems, search, knowledge discovery, and data mining across <strong>academia</strong>, <strong>conference industry tracks</strong>, and <strong>industrial research labs</strong> (2022–2026).</p>
+    <p class="hk-kicker"><span>RecSys, KDD &amp; Data Mining Atlas</span><span>2022–2026</span></p>
+    <h1>A map of research on recommendation, search and data mining, <em>2022 to 2026</em></h1>
+    <div class="opening">
+      <p class="lead">This site sorts {trends['total_records']:,} research records into nine large areas of the field. Of these, {acad:,} come from academic papers and {ind_total:,} come from industry. It is for engineers, students and researchers who want to see the whole field in one place.</p>
+      <p class="lead">You will see which topics grew fastest, which topics industry leads, and where to read a plain-words guide to each one.</p>
+    </div>
     <div class="fig-row">{H.atlas_drawing()}{pillar_chart}</div>
+    <h2>The atlas in five numbers</h2>
     {kpis}
-    <h2>Nine Canonical Pillars</h2>
+    <h2>The nine pillars: how big each one is and who leads it</h2>
+    <p class="lead">A pillar is one large area of the field. Each card shows the pillar's record count, its stage, who leads it and the share of its records that come from industry. The small line shows the pillar's share of all records in each year from 2022 to 2026.</p>
+    <details class="hk-fold"><summary><span>How the stage and lead words are worked out</span></summary><div class="hk-fold__body">
+      <p><strong>Growth</strong> is a topic's share of all records in 2025–26 divided by its share in 2022–23. A small 0.05 is added to both shares first, so a share of zero does not break the division.</p>
+      <p><strong>Breakout</strong> means growth of at least 1.45 and a 2025–26 share of at least 1.2%. <strong>Scaling / Productionizing</strong> means at least 20% of the records come from industry, or growth of at least 1.1 with at least 14% from industry. <strong>Plateauing</strong> means growth of 0.78 or less. <strong>Mature</strong> means none of these. A topic with fewer than 10 records is an <strong>Emerging Niche</strong>.</p>
+      <p><strong>Industry-Led</strong> means at least 22% of the records come from industry, or the topic has two or more systems in production. <strong>Co-Evolving</strong> means at least 12% from industry, or one system in production. <strong>Academia-Led</strong> means neither.</p>
+      <p>These rules are in scripts/analyze/compute_trends.py.</p>
+    </div></details>
     <div class="grid-3">{''.join(pillar_cards)}</div>
-    <h2>Fastest-Rising Subthemes (2022–23 vs. 2025–26 Share Velocity)</h2>
+    <h2>The ten subthemes that grew fastest</h2>
+    <p class="lead">A subtheme is one narrow topic inside a pillar. This table ranks subthemes by growth, as defined above.</p>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share Shift</th><th class="num">Velocity</th><th>5-Yr Curve</th><th class="num">Industry %</th><th>Lead</th></tr>
+          <tr><th>Subtheme</th><th class="num">Records</th><th class="num">Share of all records, 2022–23 → 2025–26</th><th class="num">Growth</th><th>Share by year, 2022–2026</th><th class="num">Share from industry</th><th>Who leads</th></tr>
         </thead>
         <tbody>{''.join(breakout_rows)}</tbody>
       </table>
     </div>
+    <p class="fig-note">All counts and shares in this table are Measured, from data/trends.json.</p>
+    <nav class="next-step" aria-label="Where to go next">
+      <a class="hk-btn" href="mml.html">Read the plain-words guides</a>
+      <a class="hk-btn hk-btn--line" href="labs.html">Try the six experiments</a>
+      <a class="hk-btn hk-btn--line" href="library/index.html">Open the library of reports</a>
+    </nav>
     """
     return page_shell("Executive Landscape", "index", body)
 
@@ -337,23 +391,23 @@ def render_mml_box(pkt: dict) -> str:
     return f"""
     <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
       <div class="badge-row" style="margin-bottom:0.45rem;">
-        <span class="badge scaling">Limit: {esc(wl['fundamental_limit'])}</span>
+        <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
         <span class="badge">MML Layer 1 (Everyday Words: {ew})</span>
         <span class="badge plateau">{esc(pkt['review_status'])}</span>
       </div>
       <div><strong>{esc(l1['question_and_purpose'])}</strong></div>
       <div style="margin-top:0.3rem;">{esc(l1['layer_1_plain_answer'])}</div>
-      <div class="meta" style="margin-top:0.35rem;"><strong>When it changes:</strong> {esc(l1['answer_changing_condition'])}</div>
+      <div class="meta" style="margin-top:0.35rem;"><strong>When the answer changes:</strong> {esc(l1['answer_changing_condition'])}</div>
       <details style="margin-top:0.65rem;">
-        <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Open 5-Rung Why-Ladder, Analogy, Transfer Puzzle &amp; Precise Terms</summary>
+        <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Show the five steps, the check question and the technical terms</summary>
         <div style="margin-top:0.65rem;font-size:var(--t-label);">
           <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
           <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
-          <p><strong>3. Why that matters ({esc(wl['fundamental_limit'])}):</strong> {esc(wl['why_that_matters'])}</p>
-          <p><strong>4. Simple picture:</strong> {esc(wl['simple_picture'])}</p>
-          <p><strong>5. Disproof test:</strong> {esc(wl['disproof_test'])}</p>
-          <p><strong>Familiar situation:</strong> {esc(l2['familiar_situation'])} <em>(Does not preserve: {esc(l2['what_analogy_does_not_preserve'])})</em></p>
-          <p><strong>Transfer puzzle:</strong> {esc(l2['transfer']['puzzle'])}</p>
+          <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}):</strong> {esc(wl['why_that_matters'])}</p>
+          <p><strong>4. Everyday example:</strong> {esc(wl['simple_picture'])}</p>
+          <p><strong>5. Test that would prove this wrong:</strong> {esc(wl['disproof_test'])}</p>
+          <p><strong>Everyday example:</strong> {esc(l2['familiar_situation'])} <em>(Where it stops matching: {esc(l2['what_analogy_does_not_preserve'])})</em></p>
+          <p><strong>Check question:</strong> {esc(l2['transfer']['puzzle'])}</p>
           <ul style="margin:0.4rem 0 0.6rem 1.2rem;">{terms_html}</ul>
           <div class="meta">Provenance: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
         </div>
@@ -369,12 +423,12 @@ def build_mml_index(
     paper_packets: list[dict],
 ) -> str:
     limit_names = [
-        ("information", "Information"),
-        ("waiting_or_movement", "Waiting or Movement"),
-        ("feedback_or_delay", "Feedback or Delay"),
-        ("sample_support", "Sample Support"),
-        ("boundary_constraint", "Boundary Constraint"),
-        ("incentive_or_proxy_gap", "Incentive or Proxy Gap"),
+        ("information", "Missing information"),
+        ("waiting_or_movement", "Waiting or movement"),
+        ("feedback_or_delay", "Feedback or delay"),
+        ("sample_support", "Too few examples"),
+        ("boundary_constraint", "A fixed constraint"),
+        ("incentive_or_proxy_gap", "A gap between the measure and the goal"),
     ]
     limit_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in limit_names)
     pillar_opts = "".join(f'<option value="{esc(p["id"])}">{esc(p["name"])}</option>' for p in trends["pillars"])
@@ -389,15 +443,15 @@ def build_mml_index(
         )
         return f"""
         <details style="margin-top:0.45rem;">
-          <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Open 5-Rung Why-Ladder, Analogy &amp; Transfer Puzzle</summary>
+          <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Show the five steps and the check question</summary>
           <div style="margin-top:0.5rem;font-size:var(--t-label);">
             <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
             <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
-            <p><strong>3. Why that matters ({esc(wl['fundamental_limit'])}):</strong> {esc(wl['why_that_matters'])}</p>
-            <p><strong>4. Simple picture:</strong> {esc(wl['simple_picture'])}</p>
-            <p><strong>5. Disproof test:</strong> {esc(wl['disproof_test'])}</p>
-            <p><strong>Analogy boundary:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
-            <p><strong>Transfer puzzle:</strong> {esc(l2['transfer']['puzzle'])}</p>
+            <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}):</strong> {esc(wl['why_that_matters'])}</p>
+            <p><strong>4. Everyday example:</strong> {esc(wl['simple_picture'])}</p>
+            <p><strong>5. Test that would prove this wrong:</strong> {esc(wl['disproof_test'])}</p>
+            <p><strong>Where the example stops matching:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
+            <p><strong>Check question:</strong> {esc(l2['transfer']['puzzle'])}</p>
             <ul style="margin:0.3rem 0 0.4rem 1.1rem;">{terms_html}</ul>
             <div class="meta">Source: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
           </div>
@@ -417,7 +471,7 @@ def build_mml_index(
                 <article class="card mml-card" data-kind="conference_topic" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="{esc(p['id'])}">
                   <div class="badge-row">
                     <span class="badge">Subtheme</span>
-                    <span class="badge scaling">{esc(wl['fundamental_limit'])}</span>
+                    <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
                     <span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])}</span>
                     <span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span>
                   </div>
@@ -437,7 +491,7 @@ def build_mml_index(
             <article class="card mml-card" data-kind="deployed_system" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
               <div class="badge-row">
                 <span class="badge industry">Deployed Industrial System</span>
-                <span class="badge scaling">{esc(wl['fundamental_limit'])}</span>
+                <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
                 <span class="badge plateau">{esc(pkt['review_status'])}</span>
               </div>
               <a class="card-title" href="industry.html">{esc(pkt['title'])}</a>
@@ -456,7 +510,7 @@ def build_mml_index(
             <article class="card mml-card" data-kind="research_paper" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
               <div class="badge-row">
                 <span class="badge breakout">Full-Paper Review</span>
-                <span class="badge scaling">{esc(wl['fundamental_limit'])}</span>
+                <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
                 <span class="badge plateau">{esc(pkt['review_status'])}</span>
               </div>
               <div class="card-title">{esc(pkt['title'])}</div>
@@ -479,23 +533,35 @@ def build_mml_index(
         f"Counted from the fundamental_limit field of the {len(all_pkts)} packets this page is built from.",
     )
     body = f"""
-    <p class="hk-kicker"><span>Guides</span><span>Why-ladder</span></p>
-    <h1>First-Principles Atlas <em>({total_mml} Validated 5-Rung Why-Ladder + MML Briefs)</em></h1>
-    <p class="lead">Covering all <strong>48 canonical subthemes</strong>, <strong>{len(system_packets)} deployed industrial systems</strong>, and <strong>{len(paper_packets)} audited full-paper reviews</strong> — boiled down to everyday words first and anchored to the 6 fundamental limits. All packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human meaning review.</p>
+    <p class="hk-kicker"><span>Guides</span><span>{total_mml} drafts</span></p>
+    <h1>{total_mml} guides that explain each topic <em>in plain words first</em></h1>
+    <div class="opening">
+      <p class="lead">Each guide explains one topic, one company system or one research paper. There are 48 subthemes, {len(system_packets)} systems that companies run in production, and {len(paper_packets)} papers the repo reviewed in full. Each guide starts with an everyday question and a plain answer. It then explains, in five steps, the basic limit underneath.</p>
+      <p class="lead">The guides are for anyone new to the field. They are drafts: no person has checked their meaning yet, so none of them is a claim. In the files this shows as <code>draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code>.</p>
+    </div>
+    <details class="hk-fold"><summary><span>What the five steps and the six limits are</span></summary><div class="hk-fold__body">
+      <p>The five steps are: what changed, why it helps, why that matters, an everyday example, and a test that would prove the explanation wrong.</p>
+      <p>The third step names one of six basic limits. A limit is a reason a system cannot simply do better. There are six limits. They are missing information, waiting or movement, feedback or delay, too few examples, a fixed constraint, and a gap between the measure and the goal.</p>
+    </div></details>
     <div class="fig-row">{H.ladder_drawing()}{limit_chart}</div>
     <div class="controls">
-      <input id="q" type="search" placeholder="Search title, plain explanation, analogy, limit...">
-      <select id="fk">
-        <option value="">All {total_mml} Briefs</option>
+      <input id="q" type="search" aria-label="Search the guides" placeholder="Search titles, answers, examples and limits">
+      <select id="fk" aria-label="Kind of guide">
+        <option value="">All {total_mml} guides</option>
         <option value="conference_topic">48 Subthemes</option>
         <option value="deployed_system">{len(system_packets)} Deployed Industrial Systems</option>
         <option value="research_paper">{len(paper_packets)} Audited Full-Paper Reviews</option>
       </select>
-      <select id="fl"><option value="">All 6 Fundamental Limits</option>{limit_opts}</select>
-      <select id="fp"><option value="">All 9 Pillars (Subthemes)</option>{pillar_opts}</select>
+      <select id="fl" aria-label="Limit"><option value="">All 6 limits</option>{limit_opts}</select>
+      <select id="fp" aria-label="Pillar"><option value="">All 9 pillars (subthemes only)</option>{pillar_opts}</select>
     </div>
-    <div id="mml-count" class="meta" style="margin-bottom:0.8rem;">Showing {total_mml} of {total_mml} validated briefs</div>
+    <div id="mml-count" class="meta" style="margin-bottom:0.8rem;">Showing {total_mml} of {total_mml} guides</div>
     <div class="grid-2" id="mml-grid">{''.join(cards)}</div>
+    <nav class="next-step" aria-label="Where to go next">
+      <a class="hk-btn" href="studio.html">Practise with the check questions</a>
+      <a class="hk-btn hk-btn--line" href="library/index.html#briefs">Read the full briefs in the library</a>
+      <a class="hk-btn hk-btn--line" href="labs.html">Try the six experiments</a>
+    </nav>
     <script>
     (function(){{
       const q=document.getElementById('q'), fk=document.getElementById('fk'), fl=document.getElementById('fl'), fp=document.getElementById('fp'), cnt=document.getElementById('mml-count');
@@ -511,7 +577,7 @@ def build_mml_index(
           c.style.display = ok ? '' : 'none';
           if(ok) shown++;
         }});
-        cnt.textContent = `Showing ${{shown}} of ${{cards.length}} validated briefs`;
+        cnt.textContent = `Showing ${{shown}} of ${{cards.length}} guides`;
       }}
       [q,fk,fl,fp].forEach(el=>el.addEventListener('input',apply));
     }})();
@@ -750,6 +816,9 @@ def main() -> None:
     (PUBLISH_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (PUBLISH_DIR / "styles.css").write_text(CSS, encoding="utf-8")
     H.copy_kit(PUBLISH_DIR)
+    if (PUBLISH_DIR / "library").exists():
+        shutil.rmtree(PUBLISH_DIR / "library")
+    md_docs = MD.build_all(page_shell, PUBLISH_DIR, H.library_drawing())
 
     (PUBLISH_DIR / "index.html").write_text(build_index(trends, ont), encoding="utf-8")
     (PUBLISH_DIR / "trends.html").write_text(build_trends(trends), encoding="utf-8")

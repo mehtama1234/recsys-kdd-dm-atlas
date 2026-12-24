@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Stores, Embeddings &amp; Vector Indexes — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Feature Stores, Embeddings &amp; Vector Indexes</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/feature-stores-embeddings-vector-indexes.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:feature-stores-embeddings-vector-indexes</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/systems-scaling-production-infra.md</code></li><li><strong>SHA-256:</strong> <code>5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Feature Stores, Embeddings &amp; Vector Indexes' section in reports/pillars/systems-scaling-production-infra.md (21 records, Plateauing, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Systems deploy collisionless/filtered embedding tables (e.g., ByteDance Monolith), hierarchical HNSW/IVF vector indexes, and unified online-offline feature stores instead of ad-hoc hashed tables and mismatched offline/serving feature scripts.</li><li><strong>Why it helps:</strong> Eliminating hash collisions preserves rare-item representations, fast vector indexes cut billion-scale lookup from seconds to milliseconds, and shared feature stores prevent silent training-serving skew.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Serving millions of entities hits a waiting_or_movement limit: moving terabytes of sparse embeddings across memory tiers or recomputing features live violates millisecond SLAs, while naive hashing corrupts tail items.</li><li><strong>Simple picture:</strong> Organizing a warehouse with clear aisle indexes and keeping the exact same part labels on the order form and the shelf lets workers grab the right box in seconds without grabbing the wrong twin.</li><li><strong>Disproof test:</strong> Compare collisionless/eviction-managed embedding tables and unified feature stores against simple hashed tables on memory footprint, tail-latency p99, and training-serving parity; if catalog cardinality is small (&lt;100k IDs), simple in-memory tables achieve zero collisions with far less complexity.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>shelf</code>, <code>fast</code>, <code>mix-up</code>, <code>labels</code>, <code>memory</code>, <code>match</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How do large apps store billions of user and item numbers and fetch the right ones in a few milliseconds without mix-ups?</p>
+<p><strong>Plain answer:</strong> Cramming billions of IDs into a tiny hashed table causes mix-ups, while scanning everything live is too slow. Filtering out dead IDs, indexing nearby vectors, and using one shared feature shelf keeps lookups fast and exact.</p>
+<p><strong>Answer-changing condition:</strong> Heavy index and table engineering pays off at millions of IDs and strict millisecond deadlines. When a catalog easily fits in plain memory, simple tables avoid extra operational risk.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Using a clean phone directory where old disconnected numbers are cleared out and two people never get forced onto the same line.</p>
+<p><strong>What the analogy does not preserve:</strong> A phone directory only does exact name lookups, whereas vector indexes (HNSW/IVF) perform approximate geometry search where recall must be tuned against memory and latency.</p>
+<p><strong>Transfer puzzle:</strong> A team hashes 50 million product IDs into a 1-million-slot embedding table to save RAM, and notices rare niche products suddenly inherit the scores of popular unrelated items. What happened?</p>
+<ul><li><strong>Strong:</strong> Hash collisions force unrelated IDs to share the same embedding row under memory limits (waiting_or_movement); collisionless tables with frequency filtering/eviction (like Monolith) prevent popular items from overwriting tail items.</li><li><strong>Partial:</strong> Identifies hash collisions without suggesting frequency filtering, eviction, or collisionless tables.</li><li><strong>Misconception:</strong> Thinks training longer will allow a model to untangle two unrelated items forced into the exact same embedding slot.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Collisionless Embedding Table</strong> — <em>no two active IDs forced into one slot</em>: Dynamic hash tables (e.g., Cuckoo hashing with frequency filtering in Monolith) that avoid ID collision degradation.</li><li><strong>ANN Vector Index (HNSW / IVF)</strong> — <em>fast geometric shortcut through millions of vectors</em>: Graph- or partition-based indexes enabling sub-10ms approximate nearest-neighbor retrieval.</li><li><strong>Training-Serving Skew</strong> — <em>offline features not matching live serving features</em>: Silent accuracy drop caused when feature computation logic differs between offline training pipelines and online serving.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Feature Stores, Embeddings &amp; Vector Indexes: 21 records (17 academia, 2 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.26% (2025–26) (0.63x velocity, 19.0% industry share, Plateauing, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Monolith: Real Time Recommendation System With Collisionless Embedding Table (RecSys 2022, deployed_system); MonacGraph: A Monadic Second-Order Logic Extended Graph Database System with Community-Aware Storage (SIGIR 2026, deep_essay); Multi-Probe Zero Collision Hash (MPZCH): Mitigating Embedding Collisions and Enhancing Model Freshness in Large-Scale Recommenders (RecSys 2026, abstract).</li><li>Academic frontier exemplars in source dossier: Accelerating Storage-based Training for Graph Neural Networks (KDD 2026, deep_essay); Enhancing Domain-Adaptive Hashing via Evidential Learning and Progressive Alignment (WWW 2026, deep_essay); AgentSearch: Indexing, Retrieval, and Ranking of AI Agents (SIGIR 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Monolith: Real Time Recommendation System With Collisionless): High operational complexity for fault-tolerant parameter snapshots and risk of rapid feedback-loop amplification.</li><li>Recorded exemplar limit (MonacGraph: A Monadic Second-Order Logic Extended Graph Data): The system depends on precomputed community structures; if the graph is constantly changing, precomputation is costly. It also assumes that set-level queries are the right abstraction for the application; if most queries</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/fairness-multi-stakeholder-accountability.html" rel="prev">Previous: Fairness &amp; Multi-Stakeholder Accountability</a><a class="hk-btn" href="../../library/briefs/fraud-abuse-anomaly-detection.html" rel="next">Next: Fraud, Abuse &amp; Anomaly Detection</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

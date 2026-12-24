@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy, Federated Learning &amp; Unlearning — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Privacy, Federated Learning &amp; Unlearning</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/privacy-federated-unlearning.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:privacy-federated-unlearning</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/trust-safety-privacy-fairness.md</code></li><li><strong>SHA-256:</strong> <code>29b9b18ae631a3ecebb16e6240f4605c88a29702e69313554fe526a5b6f38562</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Privacy, Federated Learning &amp; Unlearning' section in reports/pillars/trust-safety-privacy-fairness.md (136 records, Mature, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Systems keep raw user data on-device via federated learning, add differential privacy noise, and support machine unlearning (forgetting deleted users' influence) instead of centralizing all raw personal logs forever.</li><li><strong>Why it helps:</strong> Bounding how much any single user's data can leak through gradients or weights satisfies legal deletion rights and reduces breach blast radius without abandoning personalization.</li><li><strong>Why that matters (<code>boundary_constraint</code>):</strong> Personalization hits a boundary_constraint limit: legal regulations (like GDPR right-to-be-forgotten) and user privacy expectations strictly bound what raw personal data may leave a device or remain memorized in weights.</li><li><strong>Simple picture:</strong> A neighborhood survey collects anonymous tallies at each house instead of posting everyone's private diary on a central bulletin board, and erases your card cleanly if you ask to opt out.</li><li><strong>Disproof test:</strong> Run gradient-inversion or membership-inference attacks against a federated or unlearned model (even with LoRA adapters); if an attacker can still reconstruct user text or tell whether a forgotten user was in training, the privacy claim fails.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>private</code>, <code>device</code>, <code>share</code>, <code>forget</code>, <code>leak</code>, <code>safe</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can an app learn useful patterns from millions of people without hoarding everyone's private data in one place?</p>
+<p><strong>Plain answer:</strong> Each device learns small updates locally and shares only blurred summaries, while forget-steps scrub a user's trace when they opt out. That keeps raw private data off central servers while still learning group patterns.</p>
+<p><strong>Answer-changing condition:</strong> Local updates only protect privacy when blurred enough to block reconstruction attacks. Unprotected updates can still leak private text even when raw files never leave the phone.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Voting by secret ballot so the town learns the total count without anyone seeing how a single neighbor voted.</p>
+<p><strong>What the analogy does not preserve:</strong> A paper ballot count cannot be reverse-engineered into individual votes, whereas high-dimensional neural weight updates can sometimes be inverted back into private user sentences unless formally bounded.</p>
+<p><strong>Transfer puzzle:</strong> A messaging app freezes its large language model and uses federated LoRA adapters so users never upload raw texts — only small adapter updates. A security team still recovers private sentences from the updates. Why?</p>
+<ul><li><strong>Strong:</strong> Privacy is a hard boundary_constraint: keeping raw text on-device does not stop gradient-inversion attacks on small adapter updates unless paired with formal differential privacy noise or secure aggregation.</li><li><strong>Partial:</strong> Notes adapter updates still leak info without naming gradient inversion or differential privacy.</li><li><strong>Misconception:</strong> Assumes federated learning automatically guarantees zero data leakage because raw text stays on the phone.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Federated Learning (FL)</strong> — <em>learning locally and sharing only updates</em>: Distributed training where devices compute model updates locally without uploading raw user data.</li><li><strong>Differential Privacy (DP)</strong> — <em>adding calibrated noise to hide any single person</em>: A mathematical guarantee bounding how much a model's output can change if any one user's record is added or removed.</li><li><strong>Machine Unlearning</strong> — <em>scrubbing a user's influence without full retraining</em>: Removing the statistical effect of deleted user data from a trained model to honor deletion requests.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Privacy, Federated Learning &amp; Unlearning: 136 records (131 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.75% (2022–23) to 1.79% (2025–26) (1.02x velocity, 3.7% industry share, Mature, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Snap Spotlight &amp; Real-Time On-Device / Cloud Personalization Under Trust Constraints (UMAP 2025, deployed_system); FedUMM: A General Framework for Federated Learning with Unified Multimodal Models (WWW 2026, deep_essay); Does Ad-Free Mean Less Data Collection? An Empirical Study of Platform Data Practices and User Expectations (WWW 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: DIARY: Differentially Private Recovery with Adaptive Privacy Budgets in Federated Unlearning (WWW 2026, deep_essay); WinFLoRA: Incentivizing Client-Adaptive Aggregation in Federated LoRA under Privacy Heterogeneity (WWW 2026, deep_essay); CelebCaption: A Benchmark Dataset for Identity-Sensitive Unlearning in Image Captioning (WSDM 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Snap Spotlight &amp; Real-Time On-Device / Cloud Personalization): User trust perceptions vary widely by transparency framing and cannot be inferred from engagement clicks alone.</li><li>Recorded exemplar limit (FedUMM: A General Framework for Federated Learning with Unif): The abstract supports an empirical experience report, not a universal guarantee. The method assumes the frozen BLIP3o backbone already has enough broad capability that small adapters can express the needed changes. It al</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/pricing-assortment-ecommerce.html" rel="prev">Previous: Pricing, Assortment &amp; E-Commerce Conversion</a><a class="hk-btn" href="../../library/briefs/query-understanding-intent.html" rel="next">Next: Query Understanding &amp; Intent</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

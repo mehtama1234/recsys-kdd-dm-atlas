@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for RecSys &amp; IR — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Scaling Laws for RecSys &amp; IR</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/scaling-laws-recsys-ir.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:scaling-laws-recsys-ir</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/systems-scaling-production-infra.md</code></li><li><strong>SHA-256:</strong> <code>5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Scaling Laws for RecSys &amp; IR' section in reports/pillars/systems-scaling-production-infra.md (51 records, Scaling / Productionizing, Industry-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Industrial labs replace heterogeneous hand-crafted DLRM stacks with homogeneous sequence-transformer architectures (e.g., Meta HSTU/ULTRA-HSTU) that exhibit smooth compute-and-data scaling laws.</li><li><strong>Why it helps:</strong> Removing irregular memory-bound feature bottlenecks lets additional training FLOPs and longer user histories convert predictably into measurable quality gains.</li><li><strong>Why that matters (<code>boundary_constraint</code>):</strong> Traditional recommendation architectures hit a boundary_constraint limit: giant sparse ID embedding tables are memory-bandwidth bound rather than compute bound, so throwing more GPUs at them yields flat returns until the architecture itself becomes compute-scalable.</li><li><strong>Simple picture:</strong> Widening a highway only speeds up traffic if you also remove the single-lane tollbooth choking every car at the entrance.</li><li><strong>Disproof test:</strong> Measure quality gain per 10x compute increase on a small-catalog or low-traffic domain while accounting for serving FLOPs and memory cost; if the scaling slope flattens early or serving cost outstrips business lift, large-scale compute scaling does not pay off in that regime.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>scale</code>, <code>choke</code>, <code>more</code>, <code>power</code>, <code>payoff</code>, <code>shape</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why did adding more computing power make language tools much smarter while old recommendation systems barely budged?</p>
+<p><strong>Plain answer:</strong> Old recommendation systems spent most of their time looking up giant ID tables, so extra power sat idle at a memory choke point. Giving the system a uniform step-by-step shape lets more power turn into steady payoff as you scale.</p>
+<p><strong>Answer-changing condition:</strong> Bigger scale only gives a real payoff when you have huge event streams and enough traffic to cover the bill. On a small catalog, a compact setup hits the ceiling cheaply.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Upgrading a kitchen with four extra ovens only produces more meals if you also widen the tiny prep counter where cooks were waiting in line.</p>
+<p><strong>What the analogy does not preserve:</strong> Kitchen throughput is easy to count in meals per hour, whereas in recommendation scaling, offline log-loss slopes can keep improving even when live user engagement plateaus.</p>
+<p><strong>Transfer puzzle:</strong> A mid-sized e-commerce site with 50,000 products copies a trillion-parameter generative scaling architecture from a giant social platform, spends 20x more on GPUs, and sees no online lift over its gradient-boosted + small transformer ranker. Why?</p>
+<ul><li><strong>Strong:</strong> Scaling laws overcome memory-bound bottlenecks (boundary_constraint) at massive data/catalog scale, but on a 50k-item catalog data/sample size — not model capacity — is the bottleneck, making huge compute uneconomical.</li><li><strong>Partial:</strong> Notes the catalog is too small without contrasting memory-bound vs. compute-bound regimes and data ceilings.</li><li><strong>Misconception:</strong> Assumes published trillion-parameter scaling curves automatically justify giant models at any company size.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Recommendation Scaling Laws</strong> — <em>predictable gains as compute and data grow</em>: Empirical power-law relationships between training FLOPs, sequence length, model size, and ranking loss (e.g., Meta HSTU / ULTRA-HSTU).</li><li><strong>Memory-Bandwidth Bound vs. Compute Bound</strong> — <em>waiting on table lookups vs. doing math</em>: Hardware regime distinction explaining why sparse DLRM embedding tables stall GPU utilization compared to dense attention layers.</li><li><strong>Scaling Slope</strong> — <em>how much quality rises per 10x compute</em>: The exponent governing return on extra FLOPs — which can vary sharply between offline loss and online business metrics.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Scaling Laws for RecSys &amp; IR: 51 records (24 academia, 15 industry track, 12 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.68% (2025–26) (1.49x velocity, 52.9% industry share, Scaling / Productionizing, Industry-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Bending the Scaling Law Curve in Large-Scale Recommendation Systems (KDD 2026, full_paper_review); Unified Semantic Modeling Framework for Large-Scale Job Understanding at Linkedin (SIGIR 2026, deep_essay); Energy Scaling Laws for Diffusion Models: Quantifying Compute in Image Generation (FAccT 2026, abstract).</li><li>Academic frontier exemplars in source dossier: Scaling and Stabilizing Large-Scale Embedding-Based Retrieval (SIGIR 2026, deep_essay); C3Flow: SIMD-Style Concurrent Claude Code Workflow for Scaling Deep Research (SIGIR 2026, deep_essay); Coarse-Fine: A Novel VPA Strategy for Boosting Resource Utilization of Transient Offline Tasks (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Unified Semantic Modeling Framework for Large-Scale Job Unde): The method assumes that the taxonomy of attributes covers the jobs users care about—if a new job type appears (e.g., prompt engineer five years ago), the system may struggle until fine-tuned on examples. It relies on the</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/retrieval-augmented-generation.html" rel="prev">Previous: Retrieval-Augmented Generation (RAG)</a><a class="hk-btn" href="../../library/briefs/sequential-long-horizon-modeling.html" rel="next">Next: Sequential &amp; Long-Horizon Modeling</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

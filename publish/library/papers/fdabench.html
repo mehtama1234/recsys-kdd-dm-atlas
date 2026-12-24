@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDABench: Evaluating Analytical Agents Across Heterogeneous Data Sources (KDD 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">FDABench: Evaluating Analytical Agents Across Heterogeneous Data Sources (KDD 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/fdabench.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:fdabench</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/fdabench-review.md</code></li><li><strong>SHA-256:</strong> <code>e164fadc628ab289865f532ab09f87c4d5ddae9e8dc0aa739b25c6c31a229a95</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/fdabench-review.md (8 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> FDABench evaluates analytical data agents across multi-source, multi-step tasks combining exact choice matching with process-level measures (SQL accuracy, external evidence integration, reasoning) validated against 3 experts on 200 tasks.</li><li><strong>Why it helps:</strong> Checking both intermediate tool steps and final reports catches agents that write valid-looking prose over broken SQL or ignore required external data sources.</li><li><strong>Why that matters (<code>incentive_or_proxy_gap</code>):</strong> Agent evaluation hits an incentive_or_proxy_gap limit: grading only a single SQL string or final prose hides silent multi-step tool failures, while automated report judges still carry uncertainty beyond the 200 expert-checked tasks.</li><li><strong>Simple picture:</strong> Grading a science lab report on both the lab measurements and the written conclusion instead of just checking whether the final paragraph sounds convincing.</li><li><strong>Disproof test:</strong> Compare an agent's final-prose score against its intermediate SQL/tool accuracy; if plausible reports mask wrong intermediate queries, outcome-only grading is broken.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>steps</code>, <code>check</code>, <code>sources</code>, <code>final</code>, <code>hide</code>, <code>proof</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why is grading a data-analysis agent only on its final summary paragraph not enough?</p>
+<p><strong>Plain answer:</strong> A smooth final summary can hide broken queries or skipped data sources along the way. Checking both the middle tool steps and the final answer shows whether the agent actually did the work right.</p>
+<p><strong>Answer-changing condition:</strong> Process-plus-outcome checks work well where expert spot-checks validate the automated grader. Outside the tested task mix, automated graders still carry unverified uncertainty.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Auditing a tax preparer by checking both the receipts they added up and the final number on the form.</p>
+<p><strong>What the analogy does not preserve:</strong> Tax receipts have one exact legal total, whereas open-ended analytical reports rely on an automated judge whose agreement was checked on 200 expert tasks.</p>
+<p><strong>Transfer puzzle:</strong> A company evaluates its internal BI agent solely on whether managers like the tone of its final slide summary, and misses repeated SQL join errors. What does FDABench show is missing?</p>
+<ul><li><strong>Strong:</strong> Outcome-only grading creates an incentive_or_proxy_gap; multi-source analytical agents require both process checks (SQL/tool accuracy, source integration) and expert-anchored judge validation.</li><li><strong>Partial:</strong> Suggests checking the SQL queries without mentioning multi-source integration or judge validation bounds.</li><li><strong>Misconception:</strong> Assumes a well-written executive summary implies correct underlying data queries.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Process + Outcome Agent Evaluation</strong> — <em>grading both tool steps and final report</em>: FDABench's combined assessment of SQL accuracy, external evidence integration, reasoning, and final answers.</li><li><strong>Expert-Anchored Judge Validation</strong> — <em>checking the automated grader against 3 experts on 200 tasks</em>: Empirical check bounding judge reliability without claiming universal accuracy across unseen task regimes.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: FDABench: evaluating analytical agents across heterogeneous sources (KDD 2026).</li><li>Pinned review source: recsys-kdd-research/papers/fdabench-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/diger.html" rel="prev">Previous: DIGER: Differentiable Indexing &amp; Exploration in Generative Recommendation (SIGIR 2026)</a><a class="hk-btn" href="../../library/papers/forge.html" rel="next">Next: FORGE: Industrial Semantic Identifiers and Asynchronous Generative Retrieval (KDD 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReDial Re-Evaluation: What Changes When Evaluation Is Standardized? (SIGIR 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">ReDial Re-Evaluation: What Changes When Evaluation Is Standardized? (SIGIR 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/redial.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:redial</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/redial-review.md</code></li><li><strong>SHA-256:</strong> <code>a751360525d3f27e2f24077486e94451e6c829be6fcd04e8f74fd8ef2a6f4385</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/redial-review.md (17 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> The study reproduced seven conversational recommendation systems under their original method-specific preprocessing (which dropped 4–22% of test cases) and then re-evaluated all seven under one standardized benchmark keeping all target items.</li><li><strong>Why it helps:</strong> Holding test coverage and preprocessing identical exposes when published leaderboard wins came from silently dropping hard test items rather than genuine model superiority.</li><li><strong>Why that matters (<code>incentive_or_proxy_gap</code>):</strong> Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.</li><li><strong>Simple picture:</strong> If seven runners each measure their own 5K by skipping whichever uphill blocks they dislike, you only learn who is actually fastest when everyone runs the exact same course.</li><li><strong>Disproof test:</strong> Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; if system rankings flip when skipped items are restored, preprocessing differences drove prior published claims.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>same</code>, <code>course</code>, <code>skip</code>, <code>drop</code>, <code>fair</code>, <code>rank</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why can seven published papers on the exact same data collection report numbers you cannot actually compare?</p>
+<p><strong>Plain answer:</strong> Each paper quietly dropped between 4% and 22% of hard test cases during setup. Putting all seven systems onto one exact test course with zero skipped targets reveals which gains were real.</p>
+<p><strong>Answer-changing condition:</strong> Standardizing the test makes systems comparable to each other, yet offline movie-chat logs still cannot replace testing with real live users.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Comparing seven students' test averages only makes sense when none of them were allowed to cross out the hardest five questions.</p>
+<p><strong>What the analogy does not preserve:</strong> In ML benchmarks, dropping 'unmapped entities' often happens silently inside preprocessing scripts rather than intentionally, yet still distorts leaderboards just as badly.</p>
+<p><strong>Transfer puzzle:</strong> Model A reports 0.34 Recall on ReDial after dropping 18% of unlinked movie mentions, while Model B reports 0.31 Recall on 100% of test mentions. Can you conclude Model A is better?</p>
+<ul><li><strong>Strong:</strong> No — unequal test coverage (78–96% vs. 100%) makes scores incomparable (incentive_or_proxy_gap); both must be evaluated on the exact same standardized test instances.</li><li><strong>Partial:</strong> Says Model A dropped hard cases without connecting it to standardized full-coverage re-evaluation.</li><li><strong>Misconception:</strong> Compares published table numbers across papers assuming the same dataset name guarantees the same test set.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Preprocessing Coverage Skew</strong> — <em>silently dropping 4–22% of test cases</em>: Method-specific entity filtering in ReDial (covering only 78.3–95.6% of test instances) that breaks cross-paper comparability.</li><li><strong>Standardized Re-Evaluation</strong> — <em>putting all models on the exact same test set</em>: Keeping unavailable target items as unique unmapped IDs so every system is scored on 100% of test cases.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: ReDial re-evaluation: what changes when evaluation is standardized? (SIGIR 2026).</li><li>Pinned review source: recsys-kdd-research/papers/redial-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/quizsf.html" rel="prev">Previous: QuiZSF: External Retrieval Under Two Zero-Shot Forecasting Protocols (WWW 2026)</a><a class="hk-btn" href="../../library/papers/saraf.html" rel="next">Next: SARAF: Stationarity-Aware Retrieval for Time-Series Forecasting (KDD 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

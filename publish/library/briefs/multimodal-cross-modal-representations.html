@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimodal &amp; Cross-Modal Representations — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Multimodal &amp; Cross-Modal Representations</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/multimodal-cross-modal-representations.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:multimodal-cross-modal-representations</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/data-graphs-representations.md</code></li><li><strong>SHA-256:</strong> <code>55a80e368b11dbf1587f9974174c5be27f5e227a6ad1fb6506d4dfdfe193bc8d</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Multimodal &amp; Cross-Modal Representations' section in reports/pillars/data-graphs-representations.md (387 records, Scaling / Productionizing, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Models align images, video, audio, text, and interaction signals into a shared representation space via contrastive or vision-language pre-training instead of relying on text titles or item IDs alone.</li><li><strong>Why it helps:</strong> Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.</li><li><strong>Why that matters (<code>information</code>):</strong> Text-only or ID-only pipelines hit an information limit: a photo or short video contains decisive taste signals that are never written down in a five-word title.</li><li><strong>Simple picture:</strong> Trying to buy a jacket from a five-word receipt line ('blue coat size M') hides the fabric, cut, and color shade that you see in one glance at a photo.</li><li><strong>Disproof test:</strong> Test multimodal features against text-plus-ID baselines on items whose visual packaging carries little preference signal (e.g., standardized industrial parts or pure code snippets); if visual encoders add serving cost without lifting recall, multimodal fusion is unnecessary there.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>photo</code>, <code>words</code>, <code>clues</code>, <code>match</code>, <code>style</code>, <code>shared</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why is reading an item's title not enough to know whether someone will like it?</p>
+<p><strong>Plain answer:</strong> Short titles leave out visual style, color, and mood clues that people notice right away. Putting photos, sound, and words onto one shared map lets the system match what people actually see.</p>
+<p><strong>Answer-changing condition:</strong> This helps when look or sound drives the choice, such as clothes, videos, or music. For plain technical parts defined by exact specs, photos add cost without useful clues.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Picking a restaurant dish from photos on a menu rather than a vague three-word dish name you have never heard before.</p>
+<p><strong>What the analogy does not preserve:</strong> A menu photo shows one dish at a time to a human eye, whereas production multimodal systems must compress millions of images and videos into compact vectors and keep them updated as tastes shift.</p>
+<p><strong>Transfer puzzle:</strong> A home-decor marketplace has accurate product titles ('wooden chair') but poor recommendations for newly listed artisan furniture. How does cross-modal alignment help, and when would it fail?</p>
+<ul><li><strong>Strong:</strong> Visual representations capture style, finish, and silhouette omitted by generic titles (information limit), helping cold-start matching; it fails if seller photos are misleading or if visual similarity ignores price/size constraints.</li><li><strong>Partial:</strong> Suggests adding image features to the model without naming what information titles miss or where image-only matching fails.</li><li><strong>Misconception:</strong> Believes writing slightly longer text descriptions manually is equivalent to learning visual representations at scale.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Cross-Modal Alignment</strong> — <em>putting photos and words on one shared map</em>: Training encoders (e.g., via contrastive loss) so matching image-text or video-text pairs land close together in vector space.</li><li><strong>Vision-Language Model (VLM)</strong> — <em>joint image-and-text reader</em>: A multimodal model capable of encoding or reasoning over visual and textual inputs jointly (used in systems like Pinterest VLM evaluation).</li><li><strong>Contrastive Learning</strong> — <em>pulling matches close and pushing mismatches apart</em>: A self-supervised objective that aligns positive pairs while separating negative pairs in representation space.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Multimodal &amp; Cross-Modal Representations: 387 records (331 academia, 11 industry track, 45 industrial lab, 0 engineering blog); share shifted from 4.09% (2022–23) to 5.21% (2025–26) (1.27x velocity, 14.5% industry share, Scaling / Productionizing, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: PinSage &amp; Visual-Language Multimodal Representation Learning at Pinterest (KDD 2024, deployed_system); Structural and Disentangled Adaptation of Large Vision Language Models for Multimodal Recommendation (SIGIR 2026, deep_essay); 1st Workshop on Applied AI and Multimodal Visualization Technologies (AAIMVT 2026) (WWW 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Label-Free Contrastive Learning for Open-World Multimodal Social Event Detection (WSDM 2026, deep_essay); Breaking Cross-modal Alignment in Embodied Intelligence: A Multimodal Adversarial Attack Framework for Vision-Language-Action Models (WWW 2026, deep_essay); MCRec: Few-Shot Multimodal Cover Recommendation via User Interest Profiles (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (PinSage &amp; Visual-Language Multimodal Representation Learning): Embedding refresh cost and judge-calibration drift require periodic human-labeled anchor audits.</li><li>Recorded exemplar limit (Structural and Disentangled Adaptation of Large Vision Langu): The method assumes intra-modal structure is stable and predictive of ranking quality. If images and text communicate different signals (e.g., an image is misleading while text is accurate), using intra-modal structure as</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/multi-stage-cascade-ranking.html" rel="prev">Previous: Multi-Stage Cascade Ranking</a><a class="hk-btn" href="../../library/briefs/neural-llm-reranking.html" rel="next">Next: Neural &amp; LLM Reranking</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BONSAI: Optimizing Textual Decoding Tries in LLM-Based Generative Recommendation (RecSys 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">BONSAI: Optimizing Textual Decoding Tries in LLM-Based Generative Recommendation (RecSys 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/bonsai.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:bonsai</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/bonsai-review.md</code></li><li><strong>SHA-256:</strong> <code>177121e4b0609402316fb84a020eb42f349906673d5e596df1352512e66b9664</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/bonsai-review.md (23 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> BONSAI builds variable-depth textual item ID tries via greedy set cover over item metadata terms instead of fixed-depth, fixed-width item code trees.</li><li><strong>Why it helps:</strong> Reducing early branching width concentrates beam-search probability mass on informative early splits so the decoder wastes fewer steps on dead branches.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.</li><li><strong>Simple picture:</strong> Organizing a phone menu so the first button cleanly splits callers into three sharp groups instead of twenty vague choices.</li><li><strong>Disproof test:</strong> Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; if accuracy drops below fixed-width codes when metadata is noisy, the idealized branching-only optimality model does not hold.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>tree</code>, <code>branch</code>, <code>narrow</code>, <code>steps</code>, <code>pick</code>, <code>words</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why can two item codes with the exact same words give very different recommendation accuracy?</p>
+<p><strong>Plain answer:</strong> The order of words shapes the search tree. Putting sharp splitting words first narrows early choices so the search wastes fewer steps and keeps the right pick alive.</p>
+<p><strong>Answer-changing condition:</strong> Reshaping the tree helps when item descriptions have clear splitting words. The paper's math proof only covers a simplified branching model, not every messy live catalog.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Playing 20 Questions by asking 'is it alive?' first instead of guessing individual animals one by one.</p>
+<p><strong>What the analogy does not preserve:</strong> In 20 Questions a human answers yes/no reliably, whereas language-model token probabilities vary unevenly across words, breaking simple equal-branch assumptions.</p>
+<p><strong>Transfer puzzle:</strong> A team switches from fixed 4-digit item codes to variable-depth word trees on a catalog whose seller titles are mostly brandless noise ('item 123'). Why might BONSAI lose its edge?</p>
+<ul><li><strong>Strong:</strong> BONSAI cuts branching overhead (waiting_or_movement) by exploiting informative metadata splits; noisy metadata eliminates clean early splits.</li><li><strong>Partial:</strong> Notes noisy titles hurt the tree without connecting it to early branching survival.</li><li><strong>Misconception:</strong> Assumes BONSAI's theoretical optimality holds unconditionally for any catalog.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Variable-Depth Decoding Trie</strong> — <em>uneven word tree built for sharp early splits</em>: A prefix tree of item-metadata terms constructed via greedy set cover to minimize early branching.</li><li><strong>Branching-Only Survival Model</strong> — <em>idealized math model used for the optimality proof</em>: Simplified probabilistic assumption under which BONSAI's global/local optimality guarantees hold.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: BONSAI: optimize the search structure, then qualify the guarantee (RecSys 2026).</li><li>Pinned review source: recsys-kdd-research/papers/bonsai-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/auction-ope.html" rel="prev">Previous: Breaking Determinism: Off-Policy Evaluation for Ad Auctions (WSDM 2026)</a><a class="hk-btn" href="../../library/papers/convergent-validity.html" rel="next">Next: On the Convergent Validity of Offline Evaluation Designs for Recommender Systems (RecSys 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

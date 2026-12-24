@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL &amp; Long-Term Value Optimization — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">RL &amp; Long-Term Value Optimization</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/reinforcement-learning-long-term-value.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:reinforcement-learning-long-term-value</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/causal-auctions-ads-marketplaces.md</code></li><li><strong>SHA-256:</strong> <code>33826074eaf867f9f11b1b75f749a3180f78e79b669483e268194f9151492d45</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'RL &amp; Long-Term Value Optimization' section in reports/pillars/causal-auctions-ads-marketplaces.md (62 records, Scaling / Productionizing, Industry-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Sequential decision policies use bandits and offline reinforcement learning to optimize cumulative multi-session value (LTV, retention) rather than greedily maximizing immediate next-click reward.</li><li><strong>Why it helps:</strong> Explicitly valuing future states allows the policy to invest in exploratory, trust-building, or low-fatigue actions today that pay off across later sessions.</li><li><strong>Why that matters (<code>feedback_or_delay</code>):</strong> Myopic optimization hits a feedback_or_delay limit: actions taken today (like sending too many push notifications or showing repetitive content) cause delayed churn or loyalty days later.</li><li><strong>Simple picture:</strong> A good personal trainer does not push you to exhaustion on day one for a big workout score; they pace intensity so you actually come back all month.</li><li><strong>Disproof test:</strong> Evaluate an offline RL policy using high-confidence off-policy bounds and a multi-week online holdout; if cumulative 28-day retention does not beat a tuned multi-objective greedy ranker, high variance in long-horizon credit assignment is erasing the theoretical gain.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>today</code>, <code>later</code>, <code>pace</code>, <code>return</code>, <code>burn</code>, <code>value</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> Why can maximizing what happens right now hurt how much people use a service next month?</p>
+<p><strong>Plain answer:</strong> Pushing hard for a click today — like sending constant alerts — can burn people out so they leave next week. Scoring actions by their total value across future visits keeps today's choice aligned with lasting return.</p>
+<p><strong>Answer-changing condition:</strong> Long-horizon planning pays off when today's choice changes whether someone comes back later. When visits are rare one-offs, planning far ahead mostly adds noise.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> A coffee shop giving a friendly quick refill instead of hard-selling pastries every morning so regular customers keep coming back all year.</p>
+<p><strong>What the analogy does not preserve:</strong> A barista sees a regular's annoyance right away, whereas offline RL policies learn from logged data where rarely taken long-term actions have huge uncertainty.</p>
+<p><strong>Transfer puzzle:</strong> A mobile app trains a push-notification model to maximize same-day opens; opens jump 20% in week 1, then 30% of users disable notifications by week 4. How does long-term value optimization frame this?</p>
+<ul><li><strong>Strong:</strong> Notification fatigue is a delayed consequence (feedback_or_delay); long-term value / RL formulations explicitly penalize permission disablement and optimize cumulative multi-week active days rather than single-day opens.</li><li><strong>Partial:</strong> Suggests capping notifications per day without framing delayed credit assignment or cumulative value optimization.</li><li><strong>Misconception:</strong> Thinks same-day open rate is a sufficient objective if you just add more user features.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Offline Reinforcement Learning</strong> — <em>learning multi-step policies from past logs</em>: Optimizing sequential policies for cumulative discounted reward using logged trajectories without unsafe live exploration.</li><li><strong>Contextual Bandits</strong> — <em>balancing trying new picks against safe picks</em>: Online exploration-exploitation policies that condition action choice on current user/context features.</li><li><strong>Long-Term Value (LTV) / Credit Assignment</strong> — <em>linking today's choice to next month's outcome</em>: Attributing delayed retention or revenue outcomes back to earlier ranking or notification decisions.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for RL &amp; Long-Term Value Optimization: 62 records (47 academia, 7 industry track, 8 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.68% (2025–26) (0.48x velocity, 24.2% industry share, Scaling / Productionizing, Industry-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Effective Online 3D Bin Packing with Lookahead Parcels Using Monte Carlo Tree Search (KDD 2026, deep_essay); A Long-term Value Prediction Framework In Video Ranking (WWW 2026, deep_essay); CC-OR-Net: A Unified Framework for LTV Prediction through Structural Decoupling (WWW 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Revisiting IPS-based Algorithms for Off-Policy Evaluation of Contextual Bandits (WWW 2026, deep_essay); Toward Generalized Web Agent Training: A Deep Dive into Entropy-Balanced Reinforcement Learning (WWW 2026, deep_essay); Anonymous Linear Bandits for Multi-User Systems (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Effective Online 3D Bin Packing with Lookahead Parcels Using): The method assumes that lookahead information is accurate and available, which may not hold if items are mislabeled or if the queue is disrupted by rush orders. If lookahead is unavailable or too short for the method to </li><li>Recorded exemplar limit (A Long-term Value Prediction Framework In Video Ranking): The main assumptions are that the evidence preserved by the method is the evidence that really matters, and that the measured patterns continue outside the reported setting. the abstract says the current focus is the aut</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/query-understanding-intent.html" rel="prev">Previous: Query Understanding &amp; Intent</a><a class="hk-btn" href="../../library/briefs/retrieval-augmented-generation.html" rel="next">Next: Retrieval-Augmented Generation (RAG)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

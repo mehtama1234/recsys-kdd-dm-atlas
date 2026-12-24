@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Bing &amp; Prometheus: Hybrid Web-Scale Retrieval &amp; Grounded Search — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Deployed-system briefs</span></p>
+    <h1 class="doc-title">Microsoft Bing &amp; Prometheus: Hybrid Web-Scale Retrieval &amp; Grounded Search</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one system that a company runs in production. It is built from the repo&#x27;s own registry of production systems. It is for engineers and curious readers who want to know what the system changed and why that matters. You will get what the system changed, the limit it works against, a test that would disprove the explanation, and its sources.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/systems/microsoft-bing-prometheus.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>deployed_system</code> · <strong>ID:</strong> <code>deployed_system:microsoft-bing-prometheus</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>data/industrial_production_registry.json</code></li><li><strong>SHA-256:</strong> <code>15f079ff00536a6529164d1eec130db3a656834cb1cc943da4262a29851cd3de</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Registry entry #16: Microsoft Bing &amp; Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking &amp; Grounded Search (https://www.microsoft.com/en-us/research/).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Microsoft combined query orchestration, multi-index hybrid retrieval, distilled cross-encoder rerankers, and citation-constrained generation to serve grounded answers at web scale.</li><li><strong>Why it helps:</strong> Separating fast multi-index retrieval and distilled reranking from grounded synthesis keeps end-to-end web answers fresh and interactive under strict latency budgets.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Web-scale grounded search hits a waiting_or_movement limit: searching billions of fresh web pages and synthesizing cited answers live requires tightly budgeted orchestration across fast indexes and distilled rerankers.</li><li><strong>Simple picture:</strong> A newsroom desk where fast researchers pull five verified clippings in two seconds and hand them to a writer who drafts a brief paragraph with footnotes.</li><li><strong>Disproof test:</strong> Audit multi-document synthesized answers for citation entailment (does the cited page actually support the exact merged sentence?); if cross-page synthesis introduces ungrounded blends, citation checks are failing.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>fast</code>, <code>fresh</code>, <code>clip</code>, <code>cite</code>, <code>blend</code>, <code>check</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can a web search engine pull fresh pages from billions of sites and write a cited answer in seconds?</p>
+<p><strong>Plain answer:</strong> Split the job: fast indexes pull fresh pages, a compact scorer picks the top few, and the writer summarizes only those pages with clear citations. That keeps live web answers fast and checkable.</p>
+<p><strong>Answer-changing condition:</strong> Cited summaries stay trustworthy only when every blended claim actually matches its cited page. Merging facts from several pages still risks subtle mix-ups.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> An executive assistant handing you a three-bullet brief with sticky notes marking the exact source pages.</p>
+<p><strong>What the analogy does not preserve:</strong> A careful assistant flags when two pages disagree, whereas automated web synthesizers can smoothly blend two conflicting pages under one footnote.</p>
+<p><strong>Transfer puzzle:</strong> A grounded web search engine cites two valid articles in one sentence, yet the combined sentence states a date that appears in neither article. Where did the pipeline fail?</p>
+<ul><li><strong>Strong:</strong> Orchestrated retrieval solves web latency (waiting_or_movement), but multi-document synthesis still faces citation-faithfulness failures unless sentence-level entailment is verified.</li><li><strong>Partial:</strong> Notes the writer blended two sources wrongly without naming citation faithfulness.</li><li><strong>Misconception:</strong> Assumes attaching live URLs to a generated answer guarantees every sentence is entailed by those URLs.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Prometheus Orchestrator</strong> — <em>coordinating query rewriting, web indexes, and grounded writing</em>: Microsoft's serving layer bridging Bing's live web index with LLM synthesis.</li><li><strong>Multi-Document Citation Faithfulness</strong> — <em>ensuring merged sentences match their sources</em>: Verifying that synthesized claims across multiple retrieved pages remain strictly entailed by cited passages.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>System: Microsoft Bing &amp; Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking &amp; Grounded Search (Microsoft · SIGIR 2024 · Industry).</li><li>Author-reported outcome: Productionized across Bing/Copilot search surfaces with measurable gains in complex query satisfaction.</li><li>Mapped canonical subtheme: retrieval-search-ranking / neural-llm-reranking.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Citation faithfulness under multi-document synthesis remains an active failure mode.</li><li>Production metrics are author-reported; no independent deployment reproduction was performed.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/systems/meta-hstu.html" rel="prev">Previous: Meta HSTU: Trillion-Parameter Sequential Transducers for Generative Recommendations</a><a class="hk-btn" href="../../library/systems/netflix-foundation-recsys.html" rel="next">Next: Netflix: Foundation Models for Personalized Recommendations</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

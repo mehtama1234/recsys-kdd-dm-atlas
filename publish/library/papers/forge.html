@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE: Industrial Semantic Identifiers and Asynchronous Generative Retrieval (KDD 2026) — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Paper briefs</span></p>
+    <h1 class="doc-title">FORGE: Industrial Semantic Identifiers and Asynchronous Generative Retrieval (KDD 2026)</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one research paper that the repo reviewed in full. It is for readers who want to know what the paper did, what it found and where its findings stop. You will get the paper&#x27;s change, why it matters, the test that would disprove the explanation, and the review&#x27;s source file.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/papers/forge.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>research_paper</code> · <strong>ID:</strong> <code>research_paper:forge</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>../recsys-kdd-research/papers/forge-review.md</code></li><li><strong>SHA-256:</strong> <code>359c0458225b64a85bf328244355a158938a43522c4013f49b1e4cdc5c7781b6</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Full-paper review card recsys-kdd-research/papers/forge-review.md (8 non-empty lines).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> FORGE builds multimodal + behavioral contrastive semantic IDs at industrial scale (131M users, 251M items, 14B interactions) and runs generative retrieval asynchronously after item-detail clicks, caching candidates in 200 ms while keeping a downstream ranker.</li><li><strong>Why it helps:</strong> Running generative retrieval asynchronously into a cache absorbs decoding latency off the critical request path while preserving a specialized downstream ranker for final scoring.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> Billion-scale generative retrieval hits a waiting_or_movement limit: synchronous autoregressive decoding over 251M items is too slow for the main request path, so real industrial deployment decouples it asynchronously and keeps downstream ranking.</li><li><strong>Simple picture:</strong> As soon as you pick up a book in a store, a quiet assistant fetches 20 related titles onto a side cart in 200 milliseconds so they are already waiting before you turn the corner.</li><li><strong>Disproof test:</strong> Move FORGE's 200 ms generative retrieval onto the synchronous critical serving path or remove the downstream ranker; if p99 latency spikes or ranking quality drops, asynchronous caching and downstream ranking are doing essential work.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>wait</code>, <code>ahead</code>, <code>cache</code>, <code>click</code>, <code>ready</code>, <code>stage</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How do giant shopping apps use slow code-generating retrieval without making users wait?</p>
+<p><strong>Plain answer:</strong> Run the slow code generator quietly right after a user taps an item. Stash its picks on a fast ready shelf, and let the final picker order them without delaying the screen.</p>
+<p><strong>Answer-changing condition:</strong> Background prep works when user clicks give a brief head start before the next page loads. For cold first-screen loads with no prior tap, it cannot pre-fill in advance.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> A waiter noticing you just ordered spicy tacos and bringing extra napkins to the table before you even ask.</p>
+<p><strong>What the analogy does not preserve:</strong> FORGE does not replace the downstream ranker — it feeds candidates into a cache that a separate ranking stage still scores.</p>
+<p><strong>Transfer puzzle:</strong> A team cites FORGE to argue they should delete their downstream ranker and run 200 ms generative decoding synchronously on every homepage request. What did they misread?</p>
+<ul><li><strong>Strong:</strong> FORGE works around serving latency (waiting_or_movement) by running generative retrieval asynchronously into a 200 ms cache while explicitly retaining a downstream ranking stage.</li><li><strong>Partial:</strong> Notes 200 ms is too slow synchronously without noting FORGE retains the downstream ranker.</li><li><strong>Misconception:</strong> Thinks FORGE proves synchronous single-stage generative retrieval replaced downstream ranking.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Asynchronous Cached Generative Retrieval</strong> — <em>running slow generation quietly into a fast cache</em>: Triggering 200 ms generative candidate lookup after an item-detail click so results are pre-cached.</li><li><strong>AL-GR Industrial Scale</strong> — <em>131M users, 251M items, 14B interactions</em>: Production dataset scale reported in FORGE alongside strict next-day testing.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Audited full-paper review card: FORGE: industrial semantic identifiers and their evaluation (KDD 2026).</li><li>Pinned review source: recsys-kdd-research/papers/forge-review.md.</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>Findings and qualifications come from the audited full-paper inspection in recsys-kdd-research; no experiments or code were re-executed.</li><li>Keep review_status='draft_awaiting_meaning_review' and claims_allowed=false until human meaning review.</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/papers/fdabench.html" rel="prev">Previous: FDABench: Evaluating Analytical Agents Across Heterogeneous Data Sources (KDD 2026)</a><a class="hk-btn" href="../../library/papers/judge-reporting.html" rel="next">Next: How to Correctly Report LLM-as-a-Judge Evaluations (ICML 2026)</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

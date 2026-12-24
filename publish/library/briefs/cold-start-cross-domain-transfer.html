@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold-Start &amp; Cross-Domain Transfer — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Cold-Start &amp; Cross-Domain Transfer</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/cold-start-cross-domain-transfer.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:cold-start-cross-domain-transfer</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/recommender-systems-personalization.md</code></li><li><strong>SHA-256:</strong> <code>124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Cold-Start &amp; Cross-Domain Transfer' section in reports/pillars/recommender-systems-personalization.md (81 records, Scaling / Productionizing, Industry-Led).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and leverage content/LLM priors instead of waiting for interaction counts to accumulate on every new user or item.</li><li><strong>Why it helps:</strong> Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.</li><li><strong>Why that matters (<code>sample_support</code>):</strong> Collaborative filtering hits a sample_support limit: with zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.</li><li><strong>Simple picture:</strong> When a friend moves to a new city and asks for restaurant tips, you use what they loved back home plus menu descriptions instead of waiting until they have tried 30 local spots.</li><li><strong>Disproof test:</strong> Test cross-domain transfer between two weakly correlated domains (e.g., grocery staples → music taste); if transferred priors hurt cold-start accuracy relative to a simple popularity-plus-content baseline, negative transfer is occurring.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>new</code>, <code>empty</code>, <code>bridge</code>, <code>other</code>, <code>clues</code>, <code>start</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How can a service recommend anything useful to a brand-new user or a newly uploaded item with zero clicks?</p>
+<p><strong>Plain answer:</strong> With zero clicks, a plain history table is completely blank. Borrowing clues from item descriptions or from what the person liked in a related area gives a sensible starting point right away.</p>
+<p><strong>Answer-changing condition:</strong> Borrowing clues only works when tastes actually carry over between areas. If two areas have unrelated tastes, borrowing can steer new users the wrong way.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> A librarian recommending a mystery podcast to a first-time podcast listener because they know she borrows detective novels every week.</p>
+<p><strong>What the analogy does not preserve:</strong> A librarian asks permission and sees only one bridge, whereas automated cross-domain transfer can leak private signals across apps or amplify noise when domains barely overlap.</p>
+<p><strong>Transfer puzzle:</strong> A super-app transfers a user's ride-hailing destination history directly into its music recommender for new listeners and sees worse song skips. Why did transfer fail?</p>
+<ul><li><strong>Strong:</strong> Cold-start suffers from zero local clicks (sample_support), so transfer only helps when source and target domains share preference structure; unrelated domains (commute routes → music taste) cause negative transfer.</li><li><strong>Partial:</strong> Notes the two domains are unrelated without tying it to sample support or negative transfer.</li><li><strong>Misconception:</strong> Assumes adding more data from any other domain always improves cold-start recommendations.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Cold-Start Problem</strong> — <em>starting with zero clicks</em>: Making predictions for new users or newly added items that lack prior interaction history.</li><li><strong>Cross-Domain Recommendation (CDR)</strong> — <em>bridging tastes across related areas</em>: Transferring user or item representations from a data-rich source domain to a sparse target domain.</li><li><strong>Negative Transfer</strong> — <em>when borrowed clues hurt instead of help</em>: Degradation in target-domain accuracy caused by transferring mismatched patterns from an unrelated source domain.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Cold-Start &amp; Cross-Domain Transfer: 81 records (62 academia, 8 industry track, 11 industrial lab, 0 engineering blog); share shifted from 1.17% (2022–23) to 0.95% (2025–26) (0.82x velocity, 23.5% industry share, Scaling / Productionizing, Industry-Led).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: GenHAR: Generalizing Cross-domain Human Activity Recognition for Last-mile Delivery (KDD 2026, deep_essay); Set-Based Cross-Domain Recommendation (SIGIR 2026, deep_essay); Meta-Learning Driven Few-Shot Knowledge Transfer with Dual-Stage Adaptive Data Replay for Cross-Domain Recommendation (WWW 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Sharpness-Consistent Cross-Domain Recommendation for Cold-Start Items (WWW 2026, deep_essay); DDIREC: Domain-Disentanglement on Item Representations for Cross-Domain Recommendation (WSDM 2026, deep_essay); Bridging Time and Domains: A Time-aware Framework for Cross-Domain Sequential Recommendation (WWW 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (GenHAR: Generalizing Cross-domain Human Activity Recognition): The method assumes that activities have consistent temporal structure across cities and sensors. If an activity is performed very differently in different regions (e.g., local traffic rules change how workers navigate), </li><li>Recorded exemplar limit (Set-Based Cross-Domain Recommendation): The paper does not establish that permutation-invariant architectures outperform simpler methods (like concatenating domain-specific embeddings) on standard benchmarks. The domain indicator is a simple binary tag; more c</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/causal-discovery-uplift.html" rel="prev">Previous: Causal Discovery &amp; Uplift Modeling</a><a class="hk-btn" href="../../library/briefs/compression-quantization-distillation.html" rel="next">Next: Compression, Quantization &amp; Distillation</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>

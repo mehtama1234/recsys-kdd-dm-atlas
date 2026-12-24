@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression, Quantization &amp; Distillation — RecSys, KDD &amp; Data Mining Atlas</title>
+<link rel="stylesheet" href="../../house-kit/fonts.css">
+<link rel="stylesheet" href="../../house-kit/tokens.css">
+<link rel="stylesheet" href="../../house-kit/components.css">
+<link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../../house-kit/premium.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../house-kit/premium.js"></script>
+<script src="../../house-kit/components.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the content</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../../index.html"><b>RecSys · KDD · Data Mining Atlas</b></a>
+</header>
+<nav class="site-nav" aria-label="Pages"><ul><li><a href="../../index.html">Landscape</a></li><li><a href="../../trends.html">Trends</a></li><li><a href="../../mml.html">86 Guides</a></li><li><a href="../../labs.html">6 Labs</a></li><li><a href="../../compare.html">Compare</a></li><li><a href="../../tracks.html">Tracks</a></li><li><a href="../../studio.html">Practice</a></li><li><a href="../../advisor.html">Build Picker</a></li><li><a href="../../radar.html">Radar</a></li><li><a href="../../hub.html">AI Hub</a></li><li><a href="../../industry.html">Industry</a></li><li><a href="../../explorer.html">Explorer</a></li><li><a href="../../methodology.html">Bounds</a></li><li><a href="../../library/index.html" aria-current="page">Library</a></li></ul></nav>
+<main id="main">
+
+    <p class="hk-kicker"><span>Library</span><span>Subtheme briefs</span></p>
+    <h1 class="doc-title">Compression, Quantization &amp; Distillation</h1>
+    <aside class="hk-here doc-open"><span class="hk-here__k">About this page</span><p>This is a brief on one subtheme. A subtheme is one narrow topic inside a pillar. It is for readers who want one topic explained from an everyday question up to the technical terms. You will get the plain answer, the five-step explanation, a check question you can try, and where the claims come from.</p></aside>
+    <p class="doc-src">Source file: <code>reports/mml-briefs/compression-quantization-distillation.md</code>. The text below is shown as written in that file.</p>
+    <article class="prose"><blockquote class="md-note"><p><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> · <strong>Claims allowed:</strong> <code>false</code> · <strong>Kind:</strong> <code>conference_topic</code> · <strong>ID:</strong> <code>conference_topic:compression-quantization-distillation</code></p></blockquote>
+<h3>Provenance</h3>
+<ul><li><strong>Source:</strong> <code>reports/pillars/systems-scaling-production-infra.md</code></li><li><strong>SHA-256:</strong> <code>5544943272f91ab1bad06f4ac5b1a8f68d501304c87e34eb6a48229eaf9e701b</code></li><li><strong>Inspection scope:</strong> <code>selected_sections_read</code></li><li><strong>Sections inspected:</strong> Pillar overview and 'Compression, Quantization &amp; Distillation' section in reports/pillars/systems-scaling-production-infra.md (181 records, Breakout, Co-Evolving).</li></ul>
+<h3>5-Rung Why-Ladder</h3>
+<ol><li><strong>What changed:</strong> Serving pipelines distill large teacher models into compact student rankers/verifiers and apply FP8/INT8 quantization and pruning instead of serving raw billion-parameter models directly on every request.</li><li><strong>Why it helps:</strong> Shrinking weight precision and model depth slashes memory bandwidth and inference latency by 4–10x while retaining most of the teacher's ranking or verification decisions.</li><li><strong>Why that matters (<code>waiting_or_movement</code>):</strong> High-QPS production serving hits a waiting_or_movement limit: moving full-precision weights for huge models across GPU memory on every user request exceeds both millisecond latency budgets and hardware cost ceilings.</li><li><strong>Simple picture:</strong> A master chef writes a crisp one-page prep card so line cooks can plate 200 dinners an hour at almost the same quality instead of having the master chef cook every single dish alone.</li><li><strong>Disproof test:</strong> Measure not just average NDCG/accuracy after distillation or quantization, but tail-slice accuracy on rare/hard queries and calibration error; if compression preserves easy head queries while quietly collapsing on hard tail slices, the student lost the teacher's hardest decisions.</li></ol>
+<h3>MML Layer 1 — Everyday Words First</h3>
+<ul><li><strong>Declared everyday words (6):</strong> <code>shrink</code>, <code>fast</code>, <code>teach</code>, <code>cost</code>, <code>keep</code>, <code>small</code></li></ul>
+<p><strong>Question &amp; purpose:</strong> How do apps use the smarts of a giant model when serving it live to millions of people would be too slow and expensive?</p>
+<p><strong>Plain answer:</strong> Train the giant model offline, then have it teach a small fast model and shrink its numbers so it runs cheaply in milliseconds. That keeps most of the good decisions at a fraction of the time and cost.</p>
+<p><strong>Answer-changing condition:</strong> Shrinking works best when the small model is tested on hard edge cases, not just easy averages. If compression quietly breaks rare or safety-critical cases, the speedup is a false saving.</p>
+<h3>MML Layer 2 — Analogy, Boundary &amp; Transfer</h3>
+<p><strong>Familiar situation:</strong> Compressing a huge raw studio audio file into a compact streaming file that sounds almost identical while downloading ten times faster.</p>
+<p><strong>What the analogy does not preserve:</strong> Audio compression degrades smoothly across the whole track, whereas model quantization or distillation can look spotless on average while abruptly breaking rare long-tail or safety edge cases.</p>
+<p><strong>Transfer puzzle:</strong> A team distills a huge fact-checking LLM into a 10x smaller student model; average test accuracy drops only 0.4%, so they ship it — then discover it misses 40% of subtle multi-hop contradictions. Why?</p>
+<ul><li><strong>Strong:</strong> Distillation solves the serving latency/memory limit (waiting_or_movement), but average metrics hide tail collapse on hard reasoning slices; evaluation must check hard-slice preservation explicitly.</li><li><strong>Partial:</strong> Notes the small model is weaker on hard cases without tying it to average-vs-tail verification.</li><li><strong>Misconception:</strong> Assumes a &lt;1% drop in average test accuracy guarantees uniform preservation across all query types.</li></ul>
+<h3>MML Layer 3 — Precise Terms &amp; Evidence Boundaries</h3>
+<h4>Precise Terms Anchored to Plain Meanings</h4>
+<ul><li><strong>Knowledge Distillation</strong> — <em>training a small fast student from a large teacher</em>: Transferring soft logits, rankings, or intermediate states from an expensive offline teacher into a compact serving model.</li><li><strong>Quantization (INT8 / FP8)</strong> — <em>storing weights with fewer bits</em>: Reducing numerical precision of weights and activations to cut memory bandwidth and accelerate GPU/edge throughput.</li><li><strong>Hard-Slice / Tail Degradation</strong> — <em>compression breaking rare tough cases first</em>: Disproportionate accuracy loss on rare or complex inputs even when aggregate benchmark scores barely move.</li></ul>
+<h4>Supported Evidence (Pinned to Source)</h4>
+<ul><li>Unified 2022–2026 atlas counts for Compression, Quantization &amp; Distillation: 181 records (156 academia, 9 industry track, 14 industrial lab, 2 engineering blog); share shifted from 1.61% (2022–23) to 2.39% (2025–26) (1.47x velocity, 13.8% industry share, Breakout, Co-Evolving).</li><li>Industrial-lab &amp; industry-track exemplars in source dossier: Accelerating Generative Recommendation via Simple Categorical User Sequence Compression (WSDM 2026, deep_essay); HyFunc: Accelerating LLM-based Function Calls for Agentic AI through Hybrid-Model Cascade and Dynamic Templating (KDD 2026, deep_essay); HybridSparse: An End-to-End Hybrid Framework for Efficient Large-Scale Retrieval (SIGIR 2026, deep_essay).</li><li>Academic frontier exemplars in source dossier: Efficient Sparse Retrieval with Lightweight Superblock Pruning (SIGIR 2026, deep_essay); jina-embeddings-v5-text: Compact and Robust Text Embedding Models using Task-Targeted Distillation (SIGIR 2026, deep_essay); Layer-wise Token Compression for Efficient Document Reranking (SIGIR 2026, deep_essay).</li></ul>
+<h4>Boundaries &amp; Limits</h4>
+<ul><li>All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.</li><li>Author-reported online or benchmark gains in linked papers were not independently reproduced.</li><li>Recorded exemplar limit (Accelerating Generative Recommendation via Simple Categorica): The abstract does not prove that category-based compression will work for every catalog or every user. It assumes item categorical features are available and meaningful, and that users' important interests can often be p</li><li>Recorded exemplar limit (HyFunc: Accelerating LLM-based Function Calls for Agentic AI): The method assumes that user intent can be reliably compressed into a soft token that a retriever can understand. If users describe functions in ways that don't align with the retriever's embedding space, relevant functi</li></ul></article>
+    <nav class="next-step" aria-label="Where to go next"><a class="hk-btn hk-btn--line" href="../../library/briefs/cold-start-cross-domain-transfer.html" rel="prev">Previous: Cold-Start &amp; Cross-Domain Transfer</a><a class="hk-btn" href="../../library/briefs/continuous-training-freshness-feedback.html" rel="next">Next: Continuous Training, Freshness &amp; Feedback Loops</a><a class="hk-btn hk-btn--line" href="../index.html">Back to the library</a></nav>
+    
+</main>
+<footer>
+  Unified intelligence atlas merging <strong>recsys-kdd-research</strong>, <strong>data-mining-conferences-2026</strong>, 2022–2025 arXiv baselines, and curated industrial-lab production systems. Zero external runtime dependencies.
+</footer>
+</body>
+</html>
