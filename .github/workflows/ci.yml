@@ -43,6 +43,7 @@ jobs:
       - name: Run full validation suite & strict v2 MML audit
         run: |
           python3 scripts/validate/check_all.py
+          python3 publish/kit/check_labels.py publish
           python3 scripts/why_ladder.py audit packets/
 
       - name: Upload Pages artifact
