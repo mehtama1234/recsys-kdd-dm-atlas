@@ -1,7 +1,8 @@
 """House-style layer for the static site: stylesheet, kit copy, and the drawn figures on the key pages.
 
 The kit's core files live in vendor/house-kit (MIT, see vendor/house-kit/LICENSE). build_site.py copies them into
-publish/house-kit on every build, and this module draws each figure at build time with the kit's drawkit library,
+publish/house-kit on every build (tokens.css and fonts.css are then rewritten by kit_bridge.py to load the current
+house kit in publish/kit), and this module draws each figure at build time with the kit's drawkit library,
 so pages ship plain SVG and need no script to show it.
 
 Evidence labels used on figures (one per figure, nothing appended):
@@ -43,6 +44,9 @@ def copy_kit(publish_dir: Path) -> None:
         out = dst / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(KIT_SRC / rel, out)
+    # tokens.css and fonts.css now load the current house kit (publish/kit); see kit_bridge.py.
+    from kit_bridge import write as write_bridge  # noqa: E402
+    write_bridge()
 
 
 def head_links(prefix: str) -> str:
