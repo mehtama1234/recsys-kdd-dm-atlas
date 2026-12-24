@@ -11,8 +11,8 @@ from typing import Callable
 
 def build_compare_page(page_shell: Callable, esc: Callable) -> str:
     body = """
-    <h1>Compare Any Two Systems, Papers, or Subthemes</h1>
-    <p class="lead">Pick any two of the <strong>86 validated guides</strong> side by side to compare what changed, which fundamental limit they hit, reported outcomes, and where each one breaks.</p>
+    <h1>Compare any two systems, papers or subthemes</h1>
+    <p class="lead">Pick any two of the <strong>86 draft guides</strong> and see them side by side. <span class="badge">Measured</span> You can compare what changed, which basic limit each one hits, the results reported and where each one fails.</p>
 
     <div class="badge-row" style="margin-bottom:0.9rem;">
       <span class="meta" style="font-weight:700;">Quick comparisons:</span>
@@ -151,8 +151,8 @@ def build_tracks_page(page_shell: Callable, esc: Callable) -> str:
         )
 
     body = f"""
-    <h1>3 Guided Learning Tracks</h1>
-    <p class="lead">Follow a step-by-step path matched to your role. Check off each step as you go — your progress saves automatically in your browser.</p>
+    <h1>3 guided learning paths</h1>
+    <p class="lead">Follow a step-by-step path for your role. Tick each step as you finish it. Your progress saves in your browser.</p>
     <div class="grid-3">{''.join(track_html)}</div>
     <script>
     (function(){{
@@ -218,8 +218,8 @@ def build_hub_page(page_shell: Callable, esc: Callable, cross_field: dict) -> st
         )
 
     body = f"""
-    <h1>Cross-Field AI Hub (Vision · Graphics · Speech · Robotics · RecSys/KDD/DM)</h1>
-    <p class="lead">Big breakthroughs rarely stay inside one conference. This hub links all <strong>{len(cross_field.get('ecosystems') or [])} live conference sites</strong> in your workspace and maps how six core ideas jump across fields under the same 6 fundamental limits.</p>
+    <h1>Ideas shared across AI fields: <em>vision, graphics, speech, robotics and recommendation</em></h1>
+    <p class="lead">Ideas often move from one research field to another. This hub links all <strong>{len(cross_field.get('ecosystems') or [])} conference sites</strong> in this workspace. <span class="badge">Measured</span> It shows how six core ideas appear in several fields, under the same 6 basic limits.</p>
 
     <h2>Connected Live Conference Atlases</h2>
     <div class="grid-3">{''.join(eco_cards)}</div>

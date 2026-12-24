@@ -23,7 +23,7 @@
 <main id="main">
 
     <p class="hk-kicker"><span>RecSys, KDD &amp; Data Mining Atlas</span><span>2022–2026</span></p>
-    <h1>A map of research on recommendation, search and data mining, <em>2022 to 2026</em></h1>
+    <h1>A guide to research on recommendation, search and data mining, <em>2022 to 2026</em></h1>
     <div class="opening">
       <p class="lead">This site sorts 7,867 research records into nine large areas of the field. Of these, 6,623 come from academic papers and 1,244 come from industry. It is for engineers, students and researchers who want to see the whole field in one place.</p>
       <p class="lead">You will see which topics grew fastest, which topics industry leads, and where to read a plain-words guide to each one.</p>
@@ -43,9 +43,10 @@
     <h2>The nine pillars: how big each one is and who leads it</h2>
     <p class="lead">A pillar is one large area of the field. Each card shows the pillar's record count, its stage, who leads it and the share of its records that come from industry. The small line shows the pillar's share of all records in each year from 2022 to 2026.</p>
     <details class="hk-fold"><summary><span>How the stage and lead words are worked out</span></summary><div class="hk-fold__body">
-      <p><strong>Growth</strong> is a topic's share of all records in 2025–26 divided by its share in 2022–23. A small 0.05 is added to both shares first, so a share of zero does not break the division.</p>
-      <p><strong>Breakout</strong> means growth of at least 1.45 and a 2025–26 share of at least 1.2%. <strong>Scaling / Productionizing</strong> means at least 20% of the records come from industry, or growth of at least 1.1 with at least 14% from industry. <strong>Plateauing</strong> means growth of 0.78 or less. <strong>Mature</strong> means none of these. A topic with fewer than 10 records is an <strong>Emerging Niche</strong>.</p>
-      <p><strong>Industry-Led</strong> means at least 22% of the records come from industry, or the topic has two or more systems in production. <strong>Co-Evolving</strong> means at least 12% from industry, or one system in production. <strong>Academia-Led</strong> means neither.</p>
+      <p><strong>Growth</strong> is a topic's share of all records in 2025–26 divided by its share in 2022–23. A small 0.05 is added to both shares first, so the division still works when a share is zero.</p>
+      <p><strong>Growing fast</strong> means growth of at least 1.45 and a 2025–26 share of at least 1.2%. <strong>Moving into products</strong> means at least 20% of the records come from industry. It also covers growth of at least 1.1 with at least 14% from industry. <strong>Losing share</strong> means growth of 0.78 or less. <strong>Steady</strong> means none of these. A topic with fewer than 10 records is marked <strong>Too few to judge</strong>.</p>
+      <p><strong>Led by industry</strong> means at least 22% of the records come from industry, or the topic has two or more systems in production. <strong>Shared lead</strong> means at least 12% from industry, or one system in production. <strong>Led by academia</strong> means neither.</p>
+      <p>The data files and the library use the classifier's own names for these words. In the same order they are Breakout, Scaling / Productionizing, Plateauing, Mature, Emerging Niche, Industry-Led, Co-Evolving and Academia-Led.</p>
       <p>These rules are in scripts/analyze/compute_trends.py.</p>
     </div></details>
     <div class="grid-3">
@@ -57,8 +58,8 @@
               <div class="meta">How structured entities, graphs, knowledge bases, tables, and multimodal signals are represented as learnable structures.</div>
               <div class="badge-row">
                 <span class="badge">1,308 records</span>
-                <span class="badge">Mature</span>
-                <span class="badge">Co-Evolving</span>
+                <span class="badge">Steady</span>
+                <span class="badge">Shared lead</span>
                 <span class="badge">10.6% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 10.6%">
@@ -75,8 +76,8 @@
               <div class="meta">Finding and ordering the most relevant candidates from large corpora under strict latency budgets.</div>
               <div class="badge-row">
                 <span class="badge">514 records</span>
-                <span class="badge">Mature</span>
-                <span class="badge industry">Industry-Led</span>
+                <span class="badge">Steady</span>
+                <span class="badge industry">Led by industry</span>
                 <span class="badge">15.2% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 15.2%">
@@ -93,8 +94,8 @@
               <div class="meta">Predicting and shaping personalized item slates, sequences, and interactive experiences.</div>
               <div class="badge-row">
                 <span class="badge">1,480 records</span>
-                <span class="badge scaling">Scaling / Productionizing</span>
-                <span class="badge industry">Industry-Led</span>
+                <span class="badge scaling">Moving into products</span>
+                <span class="badge industry">Led by industry</span>
                 <span class="badge">25.5% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 25.5%">
@@ -111,8 +112,8 @@
               <div class="meta">Large language models, post-training, autonomous tool-using agents, and structured reasoning.</div>
               <div class="badge-row">
                 <span class="badge">1,552 records</span>
-                <span class="badge breakout">Breakout</span>
-                <span class="badge">Co-Evolving</span>
+                <span class="badge breakout">Growing fast</span>
+                <span class="badge">Shared lead</span>
                 <span class="badge">17.5% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 17.5%">
@@ -129,8 +130,8 @@
               <div class="meta">Modeling temporal dynamics, geographic mobility, streaming drift, and rare adversarial anomalies.</div>
               <div class="badge-row">
                 <span class="badge">565 records</span>
-                <span class="badge">Mature</span>
-                <span class="badge">Academia-Led</span>
+                <span class="badge">Steady</span>
+                <span class="badge">Led by academia</span>
                 <span class="badge">8.8% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 8.8%">
@@ -147,8 +148,8 @@
               <div class="meta">Decision-making under intervention, online advertising auctions, pricing, and marketplace equilibrium.</div>
               <div class="badge-row">
                 <span class="badge">484 records</span>
-                <span class="badge scaling">Scaling / Productionizing</span>
-                <span class="badge industry">Industry-Led</span>
+                <span class="badge scaling">Moving into products</span>
+                <span class="badge industry">Led by industry</span>
                 <span class="badge">24.8% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 24.8%">
@@ -165,8 +166,8 @@
               <div class="meta">Measuring real impact reliably across offline benchmarks, causal estimators, and live A/B tests.</div>
               <div class="badge-row">
                 <span class="badge">459 records</span>
-                <span class="badge">Mature</span>
-                <span class="badge">Co-Evolving</span>
+                <span class="badge">Steady</span>
+                <span class="badge">Shared lead</span>
                 <span class="badge">13.5% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 13.5%">
@@ -183,8 +184,8 @@
               <div class="meta">Protecting users, providers, and data against bias, manipulation, leakage, and societal harms.</div>
               <div class="badge-row">
                 <span class="badge">1,074 records</span>
-                <span class="badge breakout">Breakout</span>
-                <span class="badge industry">Industry-Led</span>
+                <span class="badge breakout">Growing fast</span>
+                <span class="badge industry">Led by industry</span>
                 <span class="badge">3.8% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 3.8%">
@@ -201,8 +202,8 @@
               <div class="meta">Making large-scale data mining, search, and recommendation fast, affordable, and reliable in production.</div>
               <div class="badge-row">
                 <span class="badge">431 records</span>
-                <span class="badge scaling">Scaling / Productionizing</span>
-                <span class="badge industry">Industry-Led</span>
+                <span class="badge scaling">Moving into products</span>
+                <span class="badge industry">Led by industry</span>
                 <span class="badge">24.6% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: 24.6%">
@@ -226,7 +227,7 @@
               <td class="num"><strong>14.0x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,18.9 80.5,18.1 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">2.3%</td>
-              <td><span class="badge">Academia-Led</span></td>
+              <td><span class="badge">Led by academia</span></td>
             </tr>
             
             <tr>
@@ -236,7 +237,7 @@
               <td class="num"><strong>9.95x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,21.3 55.0,13.0 80.5,12.2 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">56.6%</td>
-              <td><span class="badge industry">Industry-Led</span></td>
+              <td><span class="badge industry">Led by industry</span></td>
             </tr>
             
             <tr>
@@ -246,7 +247,7 @@
               <td class="num"><strong>5.6x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,8.8 80.5,12.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">12.5%</td>
-              <td><span class="badge">Co-Evolving</span></td>
+              <td><span class="badge">Shared lead</span></td>
             </tr>
             
             <tr>
@@ -256,7 +257,7 @@
               <td class="num"><strong>5.22x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,17.3 29.5,24.0 55.0,13.6 80.5,8.4 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">14.1%</td>
-              <td><span class="badge">Co-Evolving</span></td>
+              <td><span class="badge">Shared lead</span></td>
             </tr>
             
             <tr>
@@ -266,7 +267,7 @@
               <td class="num"><strong>4.6x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,24.0 55.0,24.0 80.5,24.0 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">50.0%</td>
-              <td><span class="badge industry">Industry-Led</span></td>
+              <td><span class="badge industry">Led by industry</span></td>
             </tr>
             
             <tr>
@@ -276,7 +277,7 @@
               <td class="num"><strong>4.07x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,21.2 29.5,17.3 55.0,5.4 80.5,4.0 106.0,4.4"/><circle cx="106.0" cy="4.4" r="2.6"/></svg></td>
               <td class="num">18.9%</td>
-              <td><span class="badge">Co-Evolving</span></td>
+              <td><span class="badge">Shared lead</span></td>
             </tr>
             
             <tr>
@@ -286,7 +287,7 @@
               <td class="num"><strong>4.0x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,17.5 55.0,24.0 80.5,19.1 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">33.3%</td>
-              <td><span class="badge industry">Industry-Led</span></td>
+              <td><span class="badge industry">Led by industry</span></td>
             </tr>
             
             <tr>
@@ -296,7 +297,7 @@
               <td class="num"><strong>3.79x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,19.2 29.5,20.2 55.0,19.6 80.5,20.9 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">3.0%</td>
-              <td><span class="badge">Co-Evolving</span></td>
+              <td><span class="badge">Shared lead</span></td>
             </tr>
             
             <tr>
@@ -306,7 +307,7 @@
               <td class="num"><strong>3.35x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,16.2 29.5,24.0 55.0,24.0 80.5,19.9 106.0,4.0"/><circle cx="106.0" cy="4.0" r="2.6"/></svg></td>
               <td class="num">4.8%</td>
-              <td><span class="badge">Academia-Led</span></td>
+              <td><span class="badge">Led by academia</span></td>
             </tr>
             
             <tr>
@@ -316,7 +317,7 @@
               <td class="num"><strong>2.6x</strong></td>
               <td><svg class="spark" width="110" height="28" viewBox="0 0 110 28" aria-label="2022-2026 share trend" role="img"><polyline fill="none" stroke-width="2" points="4.0,24.0 29.5,18.0 55.0,4.0 80.5,14.9 106.0,14.3"/><circle cx="106.0" cy="14.3" r="2.6"/></svg></td>
               <td class="num">43.2%</td>
-              <td><span class="badge industry">Industry-Led</span></td>
+              <td><span class="badge industry">Led by industry</span></td>
             </tr>
             </tbody>
       </table>

@@ -44,6 +44,23 @@ def esc(s: object) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
 
+# The trend words in data/trends.json are the classifier's own names; the pages show them in plain words.
+WORDS = {
+    "Breakout": "Growing fast",
+    "Scaling / Productionizing": "Moving into products",
+    "Plateauing": "Losing share",
+    "Mature": "Steady",
+    "Emerging Niche": "Too few to judge",
+    "Industry-Led": "Led by industry",
+    "Co-Evolving": "Shared lead",
+    "Academia-Led": "Led by academia",
+}
+
+
+def word(label: str) -> str:
+    return WORDS.get(label, label)
+
+
 def badge_cls(label: str) -> str:
     low = label.lower()
     if "breakout" in low:
@@ -174,8 +191,8 @@ def build_index(trends: dict, ont: dict) -> str:
               <div class="meta">{esc(p['description'])}</div>
               <div class="badge-row">
                 <span class="badge">{p['total']:,} records</span>
-                <span class="{badge_cls(p['maturity'])}">{esc(p['maturity'])}</span>
-                <span class="{badge_cls(p['lead_signal'])}">{esc(p['lead_signal'])}</span>
+                <span class="{badge_cls(p['maturity'])}">{esc(word(p['maturity']))}</span>
+                <span class="{badge_cls(p['lead_signal'])}">{esc(word(p['lead_signal']))}</span>
                 <span class="badge">{p['industry_share_pct']}% from industry</span>
               </div>
               <div class="bar-track" title="Industry share: {p['industry_share_pct']}%">
@@ -197,7 +214,7 @@ def build_index(trends: dict, ont: dict) -> str:
               <td class="num"><strong>{s['velocity']}x</strong></td>
               <td>{sparkline_svg(s['year_shares_pct'])}</td>
               <td class="num">{s['industry_share_pct']}%</td>
-              <td><span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span></td>
+              <td><span class="{badge_cls(s['lead_signal'])}">{esc(word(s['lead_signal']))}</span></td>
             </tr>
             """
         )
@@ -213,7 +230,7 @@ def build_index(trends: dict, ont: dict) -> str:
     acad = st.get("academia", 0)
     body = f"""
     <p class="hk-kicker"><span>RecSys, KDD &amp; Data Mining Atlas</span><span>2022–2026</span></p>
-    <h1>A map of research on recommendation, search and data mining, <em>2022 to 2026</em></h1>
+    <h1>A guide to research on recommendation, search and data mining, <em>2022 to 2026</em></h1>
     <div class="opening">
       <p class="lead">This site sorts {trends['total_records']:,} research records into nine large areas of the field. Of these, {acad:,} come from academic papers and {ind_total:,} come from industry. It is for engineers, students and researchers who want to see the whole field in one place.</p>
       <p class="lead">You will see which topics grew fastest, which topics industry leads, and where to read a plain-words guide to each one.</p>
@@ -224,9 +241,10 @@ def build_index(trends: dict, ont: dict) -> str:
     <h2>The nine pillars: how big each one is and who leads it</h2>
     <p class="lead">A pillar is one large area of the field. Each card shows the pillar's record count, its stage, who leads it and the share of its records that come from industry. The small line shows the pillar's share of all records in each year from 2022 to 2026.</p>
     <details class="hk-fold"><summary><span>How the stage and lead words are worked out</span></summary><div class="hk-fold__body">
-      <p><strong>Growth</strong> is a topic's share of all records in 2025–26 divided by its share in 2022–23. A small 0.05 is added to both shares first, so a share of zero does not break the division.</p>
-      <p><strong>Breakout</strong> means growth of at least 1.45 and a 2025–26 share of at least 1.2%. <strong>Scaling / Productionizing</strong> means at least 20% of the records come from industry, or growth of at least 1.1 with at least 14% from industry. <strong>Plateauing</strong> means growth of 0.78 or less. <strong>Mature</strong> means none of these. A topic with fewer than 10 records is an <strong>Emerging Niche</strong>.</p>
-      <p><strong>Industry-Led</strong> means at least 22% of the records come from industry, or the topic has two or more systems in production. <strong>Co-Evolving</strong> means at least 12% from industry, or one system in production. <strong>Academia-Led</strong> means neither.</p>
+      <p><strong>Growth</strong> is a topic's share of all records in 2025–26 divided by its share in 2022–23. A small 0.05 is added to both shares first, so the division still works when a share is zero.</p>
+      <p><strong>Growing fast</strong> means growth of at least 1.45 and a 2025–26 share of at least 1.2%. <strong>Moving into products</strong> means at least 20% of the records come from industry. It also covers growth of at least 1.1 with at least 14% from industry. <strong>Losing share</strong> means growth of 0.78 or less. <strong>Steady</strong> means none of these. A topic with fewer than 10 records is marked <strong>Too few to judge</strong>.</p>
+      <p><strong>Led by industry</strong> means at least 22% of the records come from industry, or the topic has two or more systems in production. <strong>Shared lead</strong> means at least 12% from industry, or one system in production. <strong>Led by academia</strong> means neither.</p>
+      <p>The data files and the library use the classifier's own names for these words. In the same order they are Breakout, Scaling / Productionizing, Plateauing, Mature, Emerging Niche, Industry-Led, Co-Evolving and Academia-Led.</p>
       <p>These rules are in scripts/analyze/compute_trends.py.</p>
     </div></details>
     <div class="grid-3">{''.join(pillar_cards)}</div>
@@ -268,26 +286,26 @@ def build_trends(trends: dict) -> str:
               <td>{sparkline_svg(s['year_shares_pct'])}</td>
               <td class="num">{s['velocity']}x</td>
               <td class="num">{s['industry_share_pct']}%</td>
-              <td><span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])}</span></td>
-              <td><span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span></td>
+              <td><span class="{badge_cls(s['maturity'])}">{esc(word(s['maturity']))}</span></td>
+              <td><span class="{badge_cls(s['lead_signal'])}">{esc(word(s['lead_signal']))}</span></td>
             </tr>
             """
         )
 
     pillar_opts = "".join(f'<option value="{esc(p["id"])}">{esc(p["name"])}</option>' for p in trends["pillars"])
     body = f"""
-    <h1>Multi-Year Trend Atlas (2022–2026)</h1>
-    <p class="lead">All 48 canonical subthemes ranked by share velocity from 2022–2023 baselines to 2025–2026, paired with industry participation and lead signals.</p>
+    <h1>How each topic changed, <em>2022–2026</em></h1>
+    <p class="lead">This table ranks all 48 subthemes by growth, from 2022–2023 to 2025–2026. <span class="badge">Measured</span> Growth compares a subtheme's share of all records in the two periods. Each row also shows the share from industry and who leads.</p>
     <div class="controls">
       <input id="q" type="search" placeholder="Filter subthemes...">
       <select id="fp"><option value="">All 9 Pillars</option>{pillar_opts}</select>
       <select id="fm">
-        <option value="">All Maturity Tiers</option>
-        <option>Breakout</option><option>Scaling / Productionizing</option><option>Mature</option><option>Plateauing</option>
+        <option value="">Every stage</option>
+        {''.join(f'<option value="{esc(k)}">{esc(word(k))}</option>' for k in ("Breakout", "Scaling / Productionizing", "Mature", "Plateauing"))}
       </select>
       <select id="fl">
-        <option value="">All Lead Signals</option>
-        <option>Industry-Led</option><option>Co-Evolving</option><option>Academia-Led</option>
+        <option value="">Any lead</option>
+        {''.join(f'<option value="{esc(k)}">{esc(word(k))}</option>' for k in ("Industry-Led", "Co-Evolving", "Academia-Led"))}
       </select>
     </div>
     <div class="table-wrap">
@@ -363,8 +381,8 @@ def build_industry(trends: dict, records: list[dict]) -> str:
         )
 
     body = f"""
-    <h1>Industry &amp; Industrial Lab Radar</h1>
-    <p class="lead">Tracking where industrial research labs and production engineering teams lead or co-evolve with academia, with explicit deployed outcomes and operational limits.</p>
+    <h1>Where industry labs <em>lead or share the lead</em></h1>
+    <p class="lead">This page shows where company research labs and production teams lead academia, or work alongside it. It lists the results they report from systems in use, and the limits those systems hit.</p>
     <h2>Industrial Lab Profiles</h2>
     <div class="grid-3">{''.join(lab_cards)}</div>
     <h2>Curated Deployed Production Systems ({len(deployed_recs)})</h2>
@@ -455,8 +473,8 @@ def build_mml_index(
                   <div class="badge-row">
                     <span class="badge">Subtheme</span>
                     <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
-                    <span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])}</span>
-                    <span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span>
+                    <span class="{badge_cls(s['maturity'])}">{esc(word(s['maturity']))}</span>
+                    <span class="{badge_cls(s['lead_signal'])}">{esc(word(s['lead_signal']))}</span>
                   </div>
                   <a class="card-title" href="pillars/{esc(p['id'])}.html#{esc(s['id'])}">{esc(s['name'])}</a>
                   <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
@@ -598,8 +616,8 @@ def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
               <td class="num">{s['velocity']}x</td>
               <td>{sparkline_svg(s['year_shares_pct'], color=pillar['color'])}</td>
               <td class="num">{s['industry_share_pct']}%</td>
-              <td><span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])}</span></td>
-              <td><span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])}</span></td>
+              <td><span class="{badge_cls(s['maturity'])}">{esc(word(s['maturity']))}</span></td>
+              <td><span class="{badge_cls(s['lead_signal'])}">{esc(word(s['lead_signal']))}</span></td>
             </tr>
             """
         )
@@ -646,8 +664,8 @@ def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
               </div>
               <div class="badge-row" style="margin:0.75rem 0;">
                 <span class="badge">{s['total']:,} records</span>
-                <span class="{badge_cls(s['maturity'])}">{esc(s['maturity'])} ({s['velocity']}x)</span>
-                <span class="{badge_cls(s['lead_signal'])}">{esc(s['lead_signal'])} ({s['industry_share_pct']}% industry)</span>
+                <span class="{badge_cls(s['maturity'])}">{esc(word(s['maturity']))} · growth {s['velocity']}x</span>
+                <span class="{badge_cls(s['lead_signal'])}">{esc(word(s['lead_signal']))} · {s['industry_share_pct']}% from industry</span>
               </div>
               {mml_html}
               <div class="grid-2">
@@ -670,8 +688,8 @@ def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
     <p class="lead">{esc(pillar['description'])}</p>
     <div class="badge-row" style="margin-bottom:1.2rem;">
       <span class="badge">{pillar['total']:,} total records</span>
-      <span class="{badge_cls(pillar['maturity'])}">{esc(pillar['maturity'])} ({pillar['velocity']}x)</span>
-      <span class="{badge_cls(pillar['lead_signal'])}">{esc(pillar['lead_signal'])} ({pillar['industry_share_pct']}% industry)</span>
+      <span class="{badge_cls(pillar['maturity'])}">{esc(word(pillar['maturity']))} · growth {pillar['velocity']}x</span>
+      <span class="{badge_cls(pillar['lead_signal'])}">{esc(word(pillar['lead_signal']))} · {pillar['industry_share_pct']}% from industry</span>
     </div>
     <h2>Subthemes ({len(pillar['subthemes'])})</h2>
     <div class="table-wrap">
@@ -690,8 +708,8 @@ def build_explorer(trends: dict) -> str:
     pillar_opts = "".join(f'<option value="{esc(p["id"])}">{esc(p["name"])}</option>' for p in trends["pillars"])
     venue_opts = "".join(f'<option value="{esc(v)}">{esc(v)} ({c:,})</option>' for v, c in list(trends["venue_totals"].items())[:20])
     body = f"""
-    <h1>Unified Corpus Explorer</h1>
-    <p class="lead">Search and filter across all <strong>{trends['total_records']:,}</strong> deduplicated records spanning academia, industry tracks, industrial labs, and deployed production systems.</p>
+    <h1>Search every record</h1>
+    <p class="lead">Search and filter all <strong>{trends['total_records']:,}</strong> records, with repeats removed. <span class="badge">Measured</span> They come from academic papers, industry tracks, company labs and systems in production.</p>
     <div class="controls">
       <input id="q" type="search" placeholder="Search title, org, subtheme...">
       <select id="fp"><option value="">All Pillars</option>{pillar_opts}</select>
@@ -763,8 +781,8 @@ def build_methodology(trends: dict, coverage: dict, ont: dict) -> str:
         f"<tr><td>{esc(v)}</td><td class='num'>{c:,}</td></tr>" for v, c in trends["venue_totals"].items()
     )
     body = f"""
-    <h1>Methodology, Coverage &amp; Evidence Boundaries</h1>
-    <p class="lead">This atlas keeps discovery, abstract-only, deep-essay, full-paper review, and deployed-system evidence strictly separated so volume trends never masquerade as replicated production guarantees.</p>
+    <h1>How the atlas was made, <em>and what it cannot show</em></h1>
+    <p class="lead">The atlas keeps these kinds of evidence apart: early finds, abstracts only, long essays, full paper reviews and systems in production. A rise in the number of papers on a topic is not proof that it works in production.</p>
     <h2>Data Sources &amp; Deduplication</h2>
     <ul>
       <li><strong>Upstream Repository 1 (<code>recsys-kdd-research</code>):</strong> 4,396 canonical catalog records (185 reviews including 20 full-paper reviews) + 1,352 six-conference expansion records (UMAP, ECML-PKDD, ECIR, CHI, SDM, FAccT).</li>
