@@ -355,8 +355,8 @@ def build_labs_page(page_shell: Callable, esc: Callable, proofs: dict | None = N
 
 def build_studio_page(page_shell: Callable, esc: Callable) -> str:
     body = """
-    <h1>Practice &amp; Meaning-Review Studio (All 86 Guides)</h1>
-    <p class="lead">Test your understanding on real transfer puzzles, or review draft guides (<code>Accept / Revise / Reject</code>) and export your signed review ledger JSON. Everything saves automatically in your browser.</p>
+    <h1>Practise and review <em>all 86 guides</em></h1>
+    <p class="lead">Test what you understand with puzzles that ask you to use an idea in a new setting. Or review the draft guides: accept, revise or reject each guide. Then download your signed review file. Everything saves in your browser.</p>
 
     <div class="kpi-grid" id="st-kpis">
       <div class="kpi"><div class="kpi-val" id="k-total">86</div><div class="kpi-lbl">Total validated guides</div></div>
@@ -549,8 +549,8 @@ def build_studio_page(page_shell: Callable, esc: Callable) -> str:
 
 def build_advisor_page(page_shell: Callable, esc: Callable) -> str:
     body = """
-    <h1>"What Should I Build?" Picker</h1>
-    <p class="lead">Pick your real situation below. Get a plain-English starting stack, a list of big-tech tricks you should <strong>skip</strong>, and the first 3 tests to run before launch.</p>
+    <h1>What should I build? <em>A picker</em></h1>
+    <p class="lead">Pick the situation closest to yours. You get a plain starting set of tools and a list of big-company tricks to <strong>skip</strong>. You also get the first 3 tests to run before launch.</p>
 
     <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;">
       <label class="meta">1. How big is your catalog?<br>
@@ -720,8 +720,8 @@ def build_radar_page(page_shell: Callable, esc: Callable, radar: dict) -> str:
     )
 
     body = f"""
-    <h1>Weekly Signal Radar ("What Changed")</h1>
-    <p class="lead">Automatically updated every Monday via GitHub Actions: live engineering blog posts, newest industrial-lab preprints, and feed health status. Last refresh: <strong>{esc(radar.get('generated_at_utc', '—'))}</strong>.</p>
+    <h1>What changed this week</h1>
+    <p class="lead">This page updates every Monday through GitHub Actions. It lists new engineering blog posts and the newest early papers from company labs. It also shows whether each news feed is working. Last update: <strong>{esc(radar.get('generated_at_utc', '—'))}</strong>.</p>
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-val">{radar.get('total_corpus', 0):,}</div><div class="kpi-lbl">Total deduplicated records</div></div>
       <div class="kpi"><div class="kpi-val">{bf.get('feeds_succeeded', 0)} / {bf.get('feeds_attempted', 0)}</div><div class="kpi-lbl">Live engineering RSS feeds OK</div></div>
