@@ -13,10 +13,10 @@
   "why_ladder": {
     "what_changed": "Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.",
     "why_it_helps": "Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.",
-    "why_that_matters": "Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.",
+    "why_that_matters": "Live streams hit a limit of feedback or delay. The world changes all the time, while the true labels arrive late. So static batch models fall further and further out of step with what is happening now.",
     "fundamental_limit": "feedback_or_delay",
     "simple_picture": "A payment company scores each card purchase for fraud as it happens. Fraud patterns change from week to week. The system keeps compact summaries of recent purchases and compares them with older ones. When the mix of purchases shifts, it updates the model in small steps. A model trained once and rerun monthly would keep missing new fraud.",
-    "disproof_test": "Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated."
+    "disproof_test": "Inject sudden and gradual distribution shifts into a live stream. Compare drift-triggered adaptation against periodic fixed retraining. If noisy drift alarms cause constant back-and-forth updates that hurt stability, the detector threshold is set wrong."
   },
   "mml": {
     "layer_1": {
@@ -38,7 +38,7 @@
       "transfer": {
         "puzzle": "A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?",
         "rubric": {
-          "strong": "Streaming updates solve distribution drift (feedback_or_delay), but adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.",
+          "strong": "Streaming updates solve distribution drift (a limit of feedback or delay). But adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.",
           "partial": "Notes 5-minute updates are too fast without connecting label delay to proxy over-reaction.",
           "misconception": "Assumes faster continuous updates are always safer than slower batch retraining."
         }

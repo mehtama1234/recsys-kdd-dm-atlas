@@ -13,7 +13,7 @@
 
 1. **What changed:** ULTRA-HSTU halves sequence length by adding item and action vectors rather than interleaving them, replaces full quadratic attention with fixed-window semi-local attention `O((K1+K2)L)`, and allocates compute selectively across ranking stages.
 2. **Why it helps:** Halving token length and making attention linear in history length (for fixed windows) bends the quality-vs-FLOPs curve so much longer histories fit inside production serving budgets.
-3. **Why that matters (`waiting_or_movement`):** Long-history ranking hits a waiting_or_movement limit: quadratic attention over interleaved user histories explodes in FLOPs and latency, so structural compute allocation separates quality scaling from raw serving cost.
+3. **Why that matters (waiting or movement):** Long-history ranking hits a waiting_or_movement limit: quadratic attention over interleaved user histories explodes in FLOPs and latency, so structural compute allocation separates quality scaling from raw serving cost.
 4. **Where you see it:** A large social or video app ranks posts using each user's long history of items and actions. Older models stored each item and the user's action on it as two separate entries. ULTRA-HSTU adds them into one entry, which halves the history length. Each entry then looks only at nearby entries plus a fixed set of key entries, not at every other entry. Cost grows in step with history length, so much longer histories fit the serving budget.
 5. **Disproof test:** Scale window sizes `K1, K2` proportionally with history length `L` or compare offline scaling slope against live online engagement lift; if cost turns quadratic when windows grow or live gains lag offline slopes, linear scaling claims are bounded.
 

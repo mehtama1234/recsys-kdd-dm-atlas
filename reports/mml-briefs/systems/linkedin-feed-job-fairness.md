@@ -13,7 +13,7 @@
 
 1. **What changed:** LinkedIn paired dual-encoder/LLM retrieval tuned for qualified job applications with post-processing fairness reranking ensuring representative exposure across candidate groups.
 2. **Why it helps:** Optimizing for qualified recruiter responses and representative exposure prevents historical click skew from locking qualified underrepresented candidates out of visibility.
-3. **Why that matters (`incentive_or_proxy_gap`):** Professional marketplaces hit an incentive_or_proxy_gap limit: raw click counts reward flashy titles and amplify historical demographic skew rather than qualified, fair hiring matches.
+3. **Why that matters (a gap between the measure and the goal):** Professional marketplaces hit an incentive_or_proxy_gap limit: raw click counts reward flashy titles and amplify historical demographic skew rather than qualified, fair hiring matches.
 4. **Where you see it:** A recruiter searches LinkedIn for candidates for a job. The search is tuned to find qualified people who draw recruiter responses, not just profiles that get clicks. A final step then checks the top results. It makes sure qualified candidates from different groups are seen, not only those with popular buzzwords.
 5. **Disproof test:** Measure qualified-applicant and recruiter-response rates alongside demographic exposure parity; if parity constraints hold while qualified matches stay flat or improve, fairness did not harm hiring utility.
 

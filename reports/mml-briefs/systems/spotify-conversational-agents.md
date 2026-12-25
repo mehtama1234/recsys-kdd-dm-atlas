@@ -13,7 +13,7 @@
 
 1. **What changed:** Spotify paired LLM conversational agents grounded in music catalog retrieval with synthetic-data self-improvement loops for open-ended mood and context discovery.
 2. **Why it helps:** Letting listeners describe nuanced moods and constraints in natural language elicits intent that static playlist browsing hides.
-3. **Why that matters (`information`):** Static music feeds hit an information limit: silent skips never explain a listener's specific mood or occasion, yet evaluating conversational agents requires separating the UX shift from the underlying training loop.
+3. **Why that matters (missing information):** Static music feeds hit an information limit: silent skips never explain a listener's specific mood or occasion, yet evaluating conversational agents requires separating the UX shift from the underlying training loop.
 4. **Where you see it:** A listener opens Spotify's chat assistant and types 'calm rainy-day jazz with no vocals'. The assistant searches the music catalog for matching tracks and builds a list. Spotify also trains the assistant on made-up practice conversations so it keeps improving. To credit a gain correctly, a test must keep the chat screen the same and switch off only that training.
 5. **Disproof test:** Run a matched-experience ablation keeping the conversational UI identical while turning off the synthetic-data self-improvement loop; if online lift disappears, the UX change — not the self-improvement loop — drove the gain.
 

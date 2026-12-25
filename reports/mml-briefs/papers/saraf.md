@@ -13,7 +13,7 @@
 
 1. **What changed:** SARAF estimates how stationary a time series is and adapts retrieval from training windows to trade off similarity against diversity across 8 datasets and 4 horizons.
 2. **Why it helps:** Stable series benefit from tight similar past matches, whereas shifting non-stationary series need broader diverse historical analogies to avoid locking onto one outdated pattern.
-3. **Why that matters (`feedback_or_delay`):** Forecasting hits a feedback_or_delay limit: when a series is drifting, retrieving only the single closest past window repeats stale dynamics, so retrieval balance must adapt to stationarity.
+3. **Why that matters (feedback or delay):** Forecasting hits a feedback_or_delay limit: when a series is drifting, retrieving only the single closest past window repeats stale dynamics, so retrieval balance must adapt to stationarity.
 4. **Where you see it:** A utility or a retailer forecasts a number over time, such as electricity demand or daily sales. SARAF first measures how steady the series is. When the series is steady, it pulls the closest matching past windows from training data. When the series is shifting, it pulls a wider, more varied set of past windows. This keeps the forecast from copying one outdated pattern.
 5. **Disproof test:** Compare SARAF's similarity-score closeness redundancy proxy against direct candidate-to-candidate diversity measurement; if direct diversity behaves differently, the redundancy approximation needs careful interpretation.
 

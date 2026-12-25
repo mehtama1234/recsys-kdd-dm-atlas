@@ -13,9 +13,9 @@
 
 1. **What changed:** Sequential decision policies use bandits and offline reinforcement learning to optimize cumulative multi-session value (LTV, retention) rather than greedily maximizing immediate next-click reward.
 2. **Why it helps:** Explicitly valuing future states allows the policy to invest in exploratory, trust-building, or low-fatigue actions today that pay off across later sessions.
-3. **Why that matters (`feedback_or_delay`):** Myopic optimization hits a feedback_or_delay limit: actions taken today (like sending too many push notifications or showing repetitive content) cause delayed churn or loyalty days later.
+3. **Why that matters (feedback or delay):** Short-sighted optimization hits a limit of feedback or delay. Actions taken today (like sending too many push notifications or showing repetitive content) cause delayed churn or loyalty days later.
 4. **Where you see it:** A news app decides how many alerts to send each user. Sending many alerts gets more taps today. It also makes some users turn alerts off or delete the app. The system scores each choice by its total value across future visits, not just the next tap. So it paces alerts and tries new topics to keep users coming back.
-5. **Disproof test:** Evaluate an offline RL policy using high-confidence off-policy bounds and a multi-week online holdout; if cumulative 28-day retention does not beat a tuned multi-objective greedy ranker, high variance in long-horizon credit assignment is erasing the theoretical gain.
+5. **Disproof test:** Evaluate an offline RL policy using high-confidence off-policy bounds and a multi-week online holdout. If cumulative 28-day retention does not beat a tuned multi-objective greedy ranker, high variance in long-horizon credit assignment is erasing the theoretical gain.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A mobile app trains a push-notification model to maximize same-day opens; opens jump 20% in week 1, then 30% of users disable notifications by week 4. How does long-term value optimization frame this?
 
-- **Strong:** Notification fatigue is a delayed consequence (feedback_or_delay); long-term value / RL formulations explicitly penalize permission disablement and optimize cumulative multi-week active days rather than single-day opens.
+- **Strong:** Notification fatigue is a delayed consequence (a limit of feedback or delay). Long-term value / RL formulations explicitly penalize permission disablement and optimize cumulative multi-week active days rather than single-day opens.
 - **Partial:** Suggests capping notifications per day without framing delayed credit assignment or cumulative value optimization.
 - **Misconception:** Thinks same-day open rate is a sufficient objective if you just add more user features.
 

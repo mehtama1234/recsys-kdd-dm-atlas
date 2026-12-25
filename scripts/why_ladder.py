@@ -20,6 +20,16 @@ FUNDAMENTAL_LIMITS = {
     "incentive_or_proxy_gap",
 }
 
+# The plain names the site uses for each limit (scripts/site/build_site.py LIMIT_PLAIN).
+LIMIT_PLAIN = {
+    "information": "missing information",
+    "waiting_or_movement": "waiting or movement",
+    "feedback_or_delay": "feedback or delay",
+    "sample_support": "too few examples",
+    "boundary_constraint": "a fixed constraint",
+    "incentive_or_proxy_gap": "a gap between the measure and the goal",
+}
+
 INSPECTION_SCOPES = {
     "selected_sections_read",
     "complete_source_read",
@@ -328,7 +338,7 @@ def cmd_render(args: argparse.Namespace) -> None:
         "",
         f"1. **What changed:** {wl['what_changed']}",
         f"2. **Why it helps:** {wl['why_it_helps']}",
-        f"3. **Why that matters (`{wl['fundamental_limit']}`):** {wl['why_that_matters']}",
+        f"3. **Why that matters ({LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit'])}):** {wl['why_that_matters']}",
         f"4. **Where you see it:** {wl['simple_picture']}",
         f"5. **Disproof test:** {wl['disproof_test']}",
         "",

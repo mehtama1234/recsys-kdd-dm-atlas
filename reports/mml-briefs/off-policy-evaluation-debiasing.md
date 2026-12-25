@@ -13,7 +13,7 @@
 
 1. **What changed:** Offline evaluators reweight logged interactions by inverse logging propensities (IPS / doubly robust estimators) instead of treating historical click logs as if every item had an equal chance of being shown.
 2. **Why it helps:** Dividing by the probability that the old system showed an item corrects for exposure skew so rarely shown items are not unfairly penalized in offline replay.
-3. **Why that matters (`sample_support`):** Logged interaction data hits a sample_support limit: you only observe clicks on items the old policy actually chose to display, leaving near-zero support for actions the old policy rarely took.
+3. **Why that matters (too few examples):** Logged interaction data hits a sample_support limit: you only observe clicks on items the old policy actually chose to display, leaving near-zero support for actions the old policy rarely took.
 4. **Where you see it:** A streaming service wants to test a new recommender on last month's logs. The old system showed some items often and kept others almost hidden. For example, raw counts can make a heavily shown item look 50 times more popular than a rarely shown one. So each logged click is divided by the chance the old system showed that item. Rarely shown items get extra weight, and the comparison becomes fair.
 5. **Disproof test:** Check effective sample size and propensity overlap when evaluating a radically new policy; if logging propensities are near zero for the new policy's top picks, IPS weights explode and doubly robust estimates collapse back to the biased reward model.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** Serving pipelines distill large teacher models into compact student rankers/verifiers and apply FP8/INT8 quantization and pruning instead of serving raw billion-parameter models directly on every request.
 2. **Why it helps:** Shrinking weight precision and model depth slashes memory bandwidth and inference latency by 4–10x while retaining most of the teacher's ranking or verification decisions.
-3. **Why that matters (`waiting_or_movement`):** High-QPS production serving hits a waiting_or_movement limit: moving full-precision weights for huge models across GPU memory on every user request exceeds both millisecond latency budgets and hardware cost ceilings.
+3. **Why that matters (waiting or movement):** High-QPS production serving hits a waiting_or_movement limit: moving full-precision weights for huge models across GPU memory on every user request exceeds both millisecond latency budgets and hardware cost ceilings.
 4. **Where you see it:** A shopping site has a large, accurate model for ranking search results. Running it on every search is too slow and too costly. The team uses the large model's answers to train a small model. They also store the small model's numbers with fewer digits. When 200 searches arrive at once, the small model answers each within milliseconds. Most of its rankings match the large model.
 5. **Disproof test:** Measure not just average NDCG/accuracy after distillation or quantization, but tail-slice accuracy on rare/hard queries and calibration error; if compression preserves easy head queries while quietly collapsing on hard tail slices, the student lost the teacher's hardest decisions.
 

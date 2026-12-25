@@ -13,7 +13,7 @@
 
 1. **What changed:** AIGP trains a double critic with expectile value regression and 3-step TD on 5M historical transitions (LTVE), then uses its action rankings to construct preference pairs for DPO alignment of pricing policies.
 2. **Why it helps:** Anchoring preference alignment to a multi-step long-term value critic aligns pricing decisions with 7-to-14-day GMV, ROI, and milestone outcomes rather than myopic single-transaction margin.
-3. **Why that matters (`feedback_or_delay`):** Dynamic pricing hits a feedback_or_delay limit: today's price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.
+3. **Why that matters (feedback or delay):** Dynamic pricing hits a feedback_or_delay limit: today's price or discount shapes customer retention and repeat orders over weeks, so value must be validated across multi-week horizons rather than single-click conversion.
 4. **Where you see it:** An online shopping platform sets a price or discount on each order. A plain pricing system judges each choice only by the profit from that single sale. AIGP first trains a scoring model on past records to estimate what each price brings in over the following weeks, including repeat orders. It then shows the pricing system pairs of choices, one scored higher than the other. The system is trained to prefer the higher one. As a result, a discount that earns a little less today but brings customers back can win.
 5. **Disproof test:** Validate the LTVE critic's value rankings against true 14-day randomized holdouts; if 14-day live GMV/ROI fails to match offline critic rankings, DPO inherited flawed critic labels.
 

@@ -13,9 +13,9 @@
 
 1. **What changed:** Forecasting shifts from per-series ARIMA/ETS fitting to patched transformers and zero-shot time-series foundation models trained across thousands of diverse series with explicit seasonal and exogenous signals.
 2. **Why it helps:** Sharing temporal shapes (weekly cycles, holiday spikes, trend ramps) across many series enables reasonable forecasts for new or short series that lack years of own history.
-3. **Why that matters (`feedback_or_delay`):** Forecasting hits a feedback_or_delay limit: future outcomes are only observed after time passes, and short series cannot reveal annual cycles or rare regime shifts on their own.
+3. **Why that matters (feedback or delay):** Forecasting hits a limit of feedback or delay. Future outcomes are only seen after time passes. Short series cannot reveal annual cycles or rare regime shifts on their own.
 4. **Where you see it:** A grocery chain adds a new ice-cream product with three weeks of sales. A forecasting model trained on thousands of other products already knows weekly cycles, summer peaks and holiday spikes. It applies those shapes to the new product. The forecast rises into summer and falls in winter instead of copying the last three weeks.
-5. **Disproof test:** Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows; if simple seasonal persistence matches it on stable series, heavy foundation inference is unnecessary.
+5. **Disproof test:** Compare a time-series foundation model against a simple seasonal-naive or linear baseline (DLinear) on rolling-origin out-of-sample windows. If simple seasonal persistence matches it on stable series, heavy foundation inference is not needed.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A retail chain uses a pre-trained demand forecaster that predicts every store's weekly sales well, but misses a sudden 3x spike during an unannounced local festival. Why?
 
-- **Strong:** Past time-series shapes address delayed seasonal feedback (feedback_or_delay), but purely historical waves cannot anticipate unobserved external shocks unless exogenous event signals are supplied.
+- **Strong:** Past time-series shapes address delayed seasonal feedback (a limit of feedback or delay). But purely historical waves cannot anticipate unobserved external shocks unless exogenous event signals are supplied.
 - **Partial:** Says the model didn't know about the festival without connecting historical wave borrowing to exogenous-event limits.
 - **Misconception:** Thinks training on more historical years of normal weeks will let a forecaster predict unannounced one-off events.
 

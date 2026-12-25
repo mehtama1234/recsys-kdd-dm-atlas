@@ -13,7 +13,7 @@
 
 1. **What changed:** Graph learners explicitly model multiple node/edge types and time-stamped edge streams rather than flattening a network into one static, single-type adjacency snapshot.
 2. **Why it helps:** Separating edge types and timestamps stops different behaviors from canceling each other out (e.g., clicks vs. purchases, or old vs. recent links). It also stops future edges from leaking into past state.
-3. **Why that matters (`feedback_or_delay`):** Real networks hit a limit of feedback or delay. Edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.
+3. **Why that matters (feedback or delay):** Real networks hit a limit of feedback or delay. Edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.
 4. **Where you see it:** A shopping site records clicks, cart adds, and purchases as links between users and products, each with a time stamp. An older model merges them into one static snapshot. A click from last year then counts the same as a purchase from this morning. A time-aware model keeps link types separate and processes links in time order. It also never uses a future link to explain a past choice.
 5. **Disproof test:** Evaluate on a slowly changing single-type network, such as a static road grid. If a time-aware multi-type graph model adds overhead without beating a static GNN, mixed and changing link types are not the bottleneck.
 

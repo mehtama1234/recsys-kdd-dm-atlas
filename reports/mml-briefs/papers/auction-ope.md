@@ -13,7 +13,7 @@
 
 1. **What changed:** DPM-OPE splits auction market scores into adaptive quantile bins, estimates a non-parametric bin hazard in place of missing policy propensities for SNIPS, and clips weights at the 99th percentile.
 2. **Why it helps:** Exploiting natural stochasticity in competing auction bids enables off-policy evaluation even when the platform's own bidding policy is deterministic.
-3. **Why that matters (`sample_support`):** Deterministic auction policies hit a sample_support limit: standard IPS fails when the policy never randomizes its own bids, so DPM-OPE leverages market-price randomness via bin hazards — while 99th-percentile clipping trades bias for variance.
+3. **Why that matters (too few examples):** Deterministic auction policies hit a sample_support limit: standard IPS fails when the policy never randomizes its own bids, so DPM-OPE leverages market-price randomness via bin hazards — while 99th-percentile clipping trades bias for variance.
 4. **Where you see it:** An ad platform enters an auction each time a page loads. Its own bidding rule is fixed: the same situation always gets the same bid. The other advertisers' bids change from one auction to the next. DPM-OPE groups the market prices into bins and measures how often each bin occurs. From that spread, the team estimates how often a different bid would have won, using only past logs.
 5. **Disproof test:** Test DPM-OPE when competing bids are tightly concentrated or when weight clipping at the 99th percentile truncates large tail bids; if clipping hides rare high-value auctions, bias grows sharply.
 

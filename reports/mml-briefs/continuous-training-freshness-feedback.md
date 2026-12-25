@@ -13,7 +13,7 @@
 
 1. **What changed:** Large feeds run minute-level streaming/online training (e.g., ByteDance Monolith, YouTube Music continuous training) with explicit freshness and feedback-loop monitoring instead of daily or weekly batch retrains.
 2. **Why it helps:** Updating weights within minutes lets models capture breaking trends, sudden viral videos, and newly launched items before their relevance window closes.
-3. **Why that matters (`feedback_or_delay`):** Fast-moving platforms hit a feedback_or_delay limit: waiting 24 hours to retrain misses short-lived trends, yet continuous retraining on live logs tightly couples the model to its own serving decisions, which can neutralize diversity tweaks or amplify runaway loops.
+3. **Why that matters (feedback or delay):** Fast-moving platforms hit a feedback_or_delay limit: waiting 24 hours to retrain misses short-lived trends, yet continuous retraining on live logs tightly couples the model to its own serving decisions, which can neutralize diversity tweaks or amplify runaway loops.
 4. **Where you see it:** A short-video app updates its model every few minutes from live viewing logs. A video that goes viral at noon reaches more feeds quickly. Each update also learns from videos the app itself chose to show. So popular videos get shown more, then learned from more. Without checks, this loop cancels the app's own rules for keeping variety in the feed.
 5. **Disproof test:** Measure both immediate engagement and multi-week discovery/diversity under continuous retraining vs. periodic holdout snapshots (as in the YouTube Music industry study); if continuous retraining erodes discovery or neutralizes serving interventions within days, feedback-loop controls are missing.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** The paper applies the Rogan–Gladen prevalence correction `theta_hat = (p_hat + q0_hat - 1) / (q0_hat + q1_hat - 1)` using a human-labeled calibration set to estimate true human success rates and confidence intervals from noisy LLM judges.
 2. **Why it helps:** Correcting raw judge pass rates for measured sensitivity (`q1`) and specificity (`q0`) removes systematic judge error and reports honest uncertainty intervals instead of overconfident raw percentages.
-3. **Why that matters (`sample_support`):** Automated judge reporting hits a sample_support limit: a finite calibration set (e.g., m=200 human labels) leaves real uncertainty in `q0` and `q1`, so raw LLM judge percentages misstate both the true human rate and its error bar.
+3. **Why that matters (too few examples):** Automated judge reporting hits a sample_support limit: a finite calibration set (e.g., m=200 human labels) leaves real uncertainty in `q0` and `q1`, so raw LLM judge percentages misstate both the true human rate and its error bar.
 4. **Where you see it:** A team uses a language model as an automatic judge to grade a chatbot's answers. Humans also grade a small check set of answers. The team measures how often the judge passes answers humans failed, and fails answers humans passed. Suppose the judge wrongly passes 10% of answers that humans would fail. The team then adjusts the raw pass rate with the Rogan–Gladen formula and reports a margin of error.
 5. **Disproof test:** Apply the Rogan–Gladen correction when `q0 + q1` is close to 1 (a near-random judge) or when the calibration set comes from a different distribution than the evaluated items; confidence intervals widen dramatically or bias returns.
 

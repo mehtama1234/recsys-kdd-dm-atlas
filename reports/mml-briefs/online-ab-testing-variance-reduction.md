@@ -13,7 +13,7 @@
 
 1. **What changed:** Experimentation platforms apply pre-experiment covariate adjustment (CUPED), cluster/graph randomization, and surrogate metrics instead of relying on raw unadjusted difference-in-means over user splits.
 2. **Why it helps:** Subtracting predictable pre-experiment user variation shrinks measurement noise without biasing the average, letting teams detect small real effects with far fewer users or days.
-3. **Why that matters (`sample_support`):** Online experiments hit a sample_support limit: real user metrics have huge natural variance (heavy users vs. casual users), drowning out true 0.5% product improvements unless noise is reduced.
+3. **Why that matters (too few examples):** Online experiments hit a sample_support limit: real user metrics have huge natural variance (heavy users vs. casual users), drowning out true 0.5% product improvements unless noise is reduced.
 4. **Where you see it:** A shopping app tests a faster checkout page on half its users. Some users shop daily and some once a month, so raw averages swing a lot. The team subtracts each user's own activity from before the test. What is left is closer to the change caused by the new page. This way a small real effect, such as a 2-second gain, stands out instead of getting lost.
 5. **Disproof test:** Run an A/A test (identical treatment and control) with the variance-reduction pipeline enabled; if false-positive rates exceed 5% at alpha=0.05 or pre-experiment covariates leak post-treatment state, the estimator is invalid.
 

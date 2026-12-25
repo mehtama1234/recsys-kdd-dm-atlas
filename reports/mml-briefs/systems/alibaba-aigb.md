@@ -13,7 +13,7 @@
 
 1. **What changed:** Alibaba modeled day-long ad auto-bidding as conditional diffusion trajectory generation trained on logged auction histories rather than myopic step-by-step RL.
 2. **Why it helps:** Planning the whole day's bidding trajectory jointly respects hard budget and ROI constraints across changing traffic waves instead of reacting greedily to single auctions.
-3. **Why that matters (`boundary_constraint`):** Ad auto-bidding hits a boundary_constraint limit: advertisers face strict daily spend caps and ROI floors inside shifting auctions where greedy early bids starve afternoon opportunities.
+3. **Why that matters (a fixed constraint):** Ad auto-bidding hits a boundary_constraint limit: advertisers face strict daily spend caps and ROI floors inside shifting auctions where greedy early bids starve afternoon opportunities.
 4. **Where you see it:** An advertiser on a shopping site sets a daily budget and a minimum return on ad spend. Each ad slot is sold in an auction, and the system bids for the advertiser. Alibaba AIGB plans the bids for the whole day at once, learned from past auction records. This saves money for busy afternoon hours instead of spending it all on early auctions.
 5. **Disproof test:** Deploy generative auto-bidders for multiple competing advertisers simultaneously in a live or multi-agent market; if clearing prices shift so single-agent offline gains shrink, equilibrium adaptation must be modeled.
 

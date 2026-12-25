@@ -13,7 +13,7 @@
 
 1. **What changed:** TRUE generates label-specific relevance rubrics from 10% labeled query-document samples of each evaluated dataset before running a 'zero-shot' judging prompt.
 2. **Why it helps:** Explicit data-derived rubrics make automated judging criteria inspectable and reproducible across runs instead of relying on ad-hoc hand-written prompts.
-3. **Why that matters (`information`):** Evaluation pipelines hit an information boundary: labeling the judging prompt 'zero-shot' while deriving its rubric from labeled examples of the evaluated dataset leaks dataset-specific label information, and rubric reproducibility is different from true ranking agreement.
+3. **Why that matters (missing information):** Evaluation pipelines hit an information boundary: labeling the judging prompt 'zero-shot' while deriving its rubric from labeled examples of the evaluated dataset leaks dataset-specific label information, and rubric reproducibility is different from true ranking agreement.
 4. **Where you see it:** A search team uses a language model to judge whether documents answer search queries. TRUE first writes a grading checklist from 10% of the human-labeled query-document pairs in the test data. The judge then grades with that checklist and no examples in its prompt. Grading becomes consistent across runs. But the judge is not blind to the test data, so it is not truly zero-shot.
 5. **Disproof test:** Generate TRUE's rubric strictly on Dataset A and evaluate blind on an unseen Dataset B with zero Dataset B examples; if agreement drops sharply, the rubric relied on in-dataset label information.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** Rankers jointly optimize multiple signals (clicks, dwell time, completion, satisfaction, diversity, freshness) across a whole page/slate rather than greedily picking the top-K single-item click probabilities.
 2. **Why it helps:** Optimizing the whole slate balances competing goals and prevents ten near-identical clickbait items from crowding out discovery, novelty, and long-term return.
-3. **Why that matters (`incentive_or_proxy_gap`):** Single-metric ranking hits a gap between the measure and the goal. Short-term click probability is a noisy proxy for true satisfaction, so greedily maximizing it degrades diversity and long-term user retention.
+3. **Why that matters (a gap between the measure and the goal):** Single-metric ranking hits a gap between the measure and the goal. Short-term click probability is a noisy proxy for true satisfaction, so greedily maximizing it degrades diversity and long-term user retention.
 4. **Where you see it:** A video app fills a home page with about ten slots. If it picks each slot by click chance alone, it shows near-identical clickbait videos. Instead it scores the whole page together. It weighs clicks, watch time, finished views, variety and freshness. The page ends up with a mix that keeps people coming back.
 5. **Disproof test:** Track 14-day voluntary return and satisfaction alongside immediate clicks when tuning multi-objective weights. If a diversity boost lowers clicks without lifting return or satisfaction, the proxy weights are set wrong.
 

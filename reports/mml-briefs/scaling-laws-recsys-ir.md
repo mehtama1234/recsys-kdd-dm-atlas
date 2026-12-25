@@ -13,7 +13,7 @@
 
 1. **What changed:** Industrial labs replace heterogeneous hand-crafted DLRM stacks with homogeneous sequence-transformer architectures (e.g., Meta HSTU/ULTRA-HSTU) that exhibit smooth compute-and-data scaling laws.
 2. **Why it helps:** Removing irregular memory-bound feature bottlenecks lets additional training FLOPs and longer user histories convert predictably into measurable quality gains.
-3. **Why that matters (`boundary_constraint`):** Traditional recommendation architectures hit a boundary_constraint limit: giant sparse ID embedding tables are memory-bandwidth bound rather than compute bound, so throwing more GPUs at them yields flat returns until the architecture itself becomes compute-scalable.
+3. **Why that matters (a fixed constraint):** Traditional recommendation architectures hit a boundary_constraint limit: giant sparse ID embedding tables are memory-bandwidth bound rather than compute bound, so throwing more GPUs at them yields flat returns until the architecture itself becomes compute-scalable.
 4. **Where you see it:** Older recommendation systems were built from many hand-made feature parts. Much of their time went to looking up huge tables of item IDs in memory. Adding more computers barely helped, because memory was the bottleneck. Meta's HSTU design replaced those parts with one uniform model that reads long user histories. With that design, extra training compute and longer histories turned into steady quality gains.
 5. **Disproof test:** Measure quality gain per 10x compute increase on a small-catalog or low-traffic domain while accounting for serving FLOPs and memory cost; if the scaling slope flattens early or serving cost outstrips business lift, large-scale compute scaling does not pay off in that regime.
 

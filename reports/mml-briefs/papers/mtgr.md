@@ -13,7 +13,7 @@
 
 1. **What changed:** MTGR is an encoder-based candidate ranker (predicting CTR/CTCVR) that aggregates multiple candidates per user request to share HSTU-style user-history computation while keeping domain cross features via group layer normalization and masked attention.
 2. **Why it helps:** Sharing heavy user-sequence encoding once across all candidates in a request cuts serving cost while preserving real-time cross features that pure sequence models drop.
-3. **Why that matters (`waiting_or_movement`):** Industrial ranking hits a waiting_or_movement limit: recomputing a deep user transformer separately for every candidate item is too slow, so user-level aggregation plus masked cross-feature attention is needed for real-time local-commerce serving.
+3. **Why that matters (waiting or movement):** Industrial ranking hits a waiting_or_movement limit: recomputing a deep user transformer separately for every candidate item is too slow, so user-level aggregation plus masked cross-feature attention is needed for real-time local-commerce serving.
 4. **Where you see it:** On a local food delivery app, a user opens the home screen. MTGR processes the user's long order history once for that request. It then scores 50 nearby candidate stores or dishes against that shared work, not 50 separate times. Each candidate keeps its own real-time cross features, which describe this user and this item together. A masking rule stops candidates from seeing each other while they are scored.
 5. **Disproof test:** Disable user-level candidate aggregation or drop cross features on local-commerce traffic; if latency spikes linearly with candidate count or conversion drops, both shared user compute and cross features are load-bearing.
 

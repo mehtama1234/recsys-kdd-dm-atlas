@@ -13,7 +13,7 @@
 
 1. **What changed:** Verification and social-integrity pipelines combine multi-step evidence retrieval, claim decomposition, and social-cascade network analysis instead of judging isolated posts from surface writing style alone.
 2. **Why it helps:** Checking atomic sub-claims against credible external evidence and spotting coordinated amplification networks catches plausible, fluent fabrications that style-only classifiers miss.
-3. **Why that matters (`information`):** Misinformation detection hits an information limit: modern synthetic or edited rumors look stylistically identical to real news, so veracity cannot be determined from text style alone without external evidence and provenance.
+3. **Why that matters (missing information):** Misinformation detection hits an information limit: modern synthetic or edited rumors look stylistically identical to real news, so veracity cannot be determined from text style alone without external evidence and provenance.
 4. **Where you see it:** A post claims a store is giving away $100 gift cards, and 500 identical copies appear within minutes. The writing looks polished and real. A checking system splits the post into single claims. It searches the store's official pages for proof. It also notices that brand-new accounts posted the copies at the same time. Both signals mark the post as fake.
 5. **Disproof test:** Test a fact-checker on newly emerging breaking events with conflicting early reports and adversarial paraphrases; if accuracy collapses outside static benchmark datasets (CHEF/HOVER), the verifier relies on dataset artifacts rather than grounded evidence.
 

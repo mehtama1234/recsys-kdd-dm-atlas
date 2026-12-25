@@ -13,7 +13,7 @@
 
 1. **What changed:** Meituan built an HSTU-style encoder ranker (MTGR) that retains real-time heterogeneous cross features alongside user action sequences using group layer normalization and user-level candidate aggregation.
 2. **Why it helps:** Keeping live cross features (location, store ETA, inventory) inside a sequence encoder prevents local-commerce ranking from losing critical real-time context while sharing user computation across candidates.
-3. **Why that matters (`information`):** Local-commerce ranking hits an information limit: pure sequence-only generative models drop real-time physical cross features (distance, kitchen busyness, price) that decide whether a diner actually orders.
+3. **Why that matters (missing information):** Local-commerce ranking hits an information limit: pure sequence-only generative models drop real-time physical cross features (distance, kitchen busyness, price) that decide whether a diner actually orders.
 4. **Where you see it:** A diner opens Meituan to order food. MTGR reads the diner's past orders and keeps live facts for each store, such as distance, delivery time, price, and stock. A favorite noodle shop that is 20 miles away or closed right now drops down. The model also computes the diner's history once and shares it across all candidate stores, which saves serving time.
 5. **Disproof test:** Measure serving memory and latency alongside CTR/CVR as cross-feature token count grows; if added sequence length busts QPS latency budgets without incremental conversion lift over a compact cross-feature ranker, hybridization is too costly.
 

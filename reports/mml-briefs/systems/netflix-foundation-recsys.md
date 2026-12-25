@@ -13,7 +13,7 @@
 
 1. **What changed:** Netflix trained a single shared long-horizon user-interaction foundation model to produce transferable representations consumed by multiple downstream surfaces (homepage, search, notifications) instead of separate silos.
 2. **Why it helps:** Sharing one deep user-history backbone spreads long-horizon taste understanding across surfaces while caching/distilling representations keeps live per-request serving within strict latency budgets.
-3. **Why that matters (`waiting_or_movement`):** Multi-surface personalization hits a waiting_or_movement limit: running a huge autoregressive foundation model live on every homepage scroll is too slow, so heavy representation learning must be decoupled via caching or distillation.
+3. **Why that matters (waiting or movement):** Multi-surface personalization hits a waiting_or_movement limit: running a huge autoregressive foundation model live on every homepage scroll is too slow, so heavy representation learning must be decoupled via caching or distillation.
 4. **Where you see it:** Netflix trains one large shared model on each member's long viewing history. The model produces a summary of each member's tastes. The homepage, search, and notifications all reuse that summary. It is computed ahead of time or shrunk into a smaller model, so each page loads within strict time limits.
 5. **Disproof test:** Compare cached foundation representations against fresh real-time features during an immediate mid-session mood switch; if cached profiles lag behind right-now clicks, real-time short-term signals must still be fused at serving time.
 

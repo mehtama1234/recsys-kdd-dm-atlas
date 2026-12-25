@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Ad platforms replace myopic per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB) that pace spend across the full day under strict ROI and budget constraints.
+1. **What changed:** Ad platforms replace short-sighted per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB). These pace spend across the full day under strict ROI and budget constraints.
 2. **Why it helps:** Planning bids across the entire horizon avoids burning the daily budget on expensive morning auctions and balances winning impressions against ROI targets.
-3. **Why that matters (`boundary_constraint`):** Real-time ad auctions hit a boundary_constraint limit: every advertiser has a hard daily budget and ROI floor competing against other strategic bidders whose prices shift hour by hour.
+3. **Why that matters (a fixed constraint):** Real-time ad auctions hit a fixed constraint. Every advertiser has a hard daily budget and ROI floor. Each competes against other strategic bidders whose prices shift hour by hour.
 4. **Where you see it:** An advertiser on a shopping site sets a daily budget of $500. Ad slots are sold in auctions, one auction each time a user loads a page. A simple bidder spends all $500 on costly morning auctions. A pacing system plans bids across the whole day. It holds money back for cheaper afternoon auctions while still meeting the advertiser's return target.
-5. **Disproof test:** Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids simultaneously; if offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices.
+5. **Disproof test:** Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids at the same time. If offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** Other advertisers adjust their own bids at the same time. Their choices change the price you pay in each auction. A plan built on yesterday's prices stops working when rivals change tactics together.
 
-**Transfer puzzle:** An ad team trains a new auto-bidder on last month's logged auction prices and sees +15% simulated revenue, but live revenue rises only +1% once rolled out to all advertisers. Why?
+**Transfer puzzle:** An ad team trains a new auto-bidder on last month's logged auction prices, and sees +15% simulated revenue. But live revenue rises only +1% once it is rolled out to all advertisers. Why?
 
-- **Strong:** Logged auctions assume fixed rival prices; under hard budget/ROI constraints (boundary_constraint), rolling out an aggressive bidder to everyone shifts market clearing prices (equilibrium effect).
+- **Strong:** Logged auctions assume fixed rival prices; under hard budget/ROI constraints (a fixed constraint), rolling out an aggressive bidder to everyone shifts market clearing prices (equilibrium effect).
 - **Partial:** Notes competitors reacted without explaining logged-price simulation bias vs. multi-agent equilibrium.
 - **Misconception:** Assumes offline replay against historical winning prices accurately predicts market-wide rollout revenue.
 

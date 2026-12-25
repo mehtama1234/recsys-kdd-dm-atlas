@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Models decompose multi-step logic, math, and complex QA into explicit intermediate verification steps (chain-of-thought, programmatic checks, evidence filtering) rather than jumping directly to a final answer token.
+1. **What changed:** Models break multi-step logic, math, and complex QA into explicit intermediate checking steps (chain-of-thought, programmatic checks, evidence filtering). They no longer jump straight to a final answer token.
 2. **Why it helps:** Allocating intermediate scratchpad steps breaks deep compositional problems into small verifiable sub-steps that fit within a single forward pass's computational depth.
-3. **Why that matters (`boundary_constraint`):** Direct one-step answering hits a boundary_constraint limit: a fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.
+3. **Why that matters (a fixed constraint):** Direct one-step answering hits a fixed constraint. A fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.
 4. **Where you see it:** A user asks a chat assistant a math word problem. The model writes out each step: what is known, each calculation, and a check of the result. Each step is small enough for one pass of the model. Some systems also run a short program to check the arithmetic. The final answer is built from those checked steps.
-5. **Disproof test:** Test whether the model's printed reasoning steps actually determine its final answer by perturbing an intermediate step; if the final answer stays unchanged despite a broken middle step, the explanation is post-hoc rationalization rather than genuine reasoning.
+5. **Disproof test:** Test whether the model's printed reasoning steps actually decide its final answer, by changing an intermediate step. If the final answer stays the same despite a broken middle step, the explanation was made up afterwards rather than being real reasoning.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** The written steps do not always cause the final answer. A language model can write steps that look right but that its answer does not use. Checking the steps does not prove the answer came from them.
 
-**Transfer puzzle:** An automated grading assistant prints five neat math steps and a correct final answer, but when an auditor intentionally swaps a plus to a minus in step 2, it still prints the old final answer. What does that reveal?
+**Transfer puzzle:** An automated grading assistant prints five neat math steps and a correct final answer. An auditor then swaps a plus to a minus in step 2 on purpose, and it still prints the old final answer. What does that reveal?
 
-- **Strong:** Intermediate steps overcome fixed-pass computational depth (boundary_constraint), but invariance to broken middle steps proves the printed steps are unfaithful rationalization rather than causal computation.
+- **Strong:** Intermediate steps overcome fixed-pass computational depth (a fixed constraint), but invariance to broken middle steps proves the printed steps are unfaithful rationalization rather than causal computation.
 - **Partial:** Notes the steps don't match the answer without identifying unfaithful rationalization or the perturbation test.
 - **Misconception:** Assumes a neat step-by-step explanation guarantees the model followed those steps to reach its answer.
 

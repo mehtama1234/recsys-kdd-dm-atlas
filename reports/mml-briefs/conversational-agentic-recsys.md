@@ -13,7 +13,7 @@
 
 1. **What changed:** Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.
 2. **Why it helps:** Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.
-3. **Why that matters (`information`):** Implicit-feedback feeds hit a limit of missing information. A skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
+3. **Why that matters (missing information):** Implicit-feedback feeds hit a limit of missing information. A skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
 4. **Where you see it:** A music app lets a listener type a request such as 'same vibe, less intense, shorter'. The assistant reads the request and changes the playlist in one step. Without this, the app sees only silent skips. A skip does not say whether the song was too slow, already heard, or wrong for the moment.
 5. **Disproof test:** Compare a conversational agent against a matched-UX non-agentic baseline. This separates the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis. If the lift vanishes once UX is matched, the gain came from the interface, not the agent reasoning.
 

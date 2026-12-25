@@ -13,10 +13,10 @@
   "why_ladder": {
     "what_changed": "Specialized foundation models pre-train on domain-native structures (molecules, clinical records, climate grids, financial filings, scientific literature) instead of applying generic web-text models out of the box.",
     "why_it_helps": "Domain-native tokenization and pre-training encode physical, biological, or regulatory regularities that generic web text rarely sees, enabling transfer to scarce specialized tasks.",
-    "why_that_matters": "High-stakes scientific and enterprise domains hit a sample_support limit: labeled experiments (drug trials, rare diseases, extreme weather) are costly and sparse, while generic web corpora lack domain invariants.",
+    "why_that_matters": "High-stakes scientific and enterprise domains hit a limit of too few examples. Labeled experiments (drug trials, rare diseases, extreme weather) are costly and sparse. Generic web text lacks the rules that always hold in the domain.",
     "fundamental_limit": "sample_support",
     "simple_picture": "A hospital uses a model pre-trained on many clinical records and lab results. A general web-text model rarely saw such data. The hospital has few labeled cases of a rare disease. The pre-trained model starts from patterns common across clinical records. So it needs fewer local examples to flag warning signs of that disease.",
-    "disproof_test": "Compare a domain-specialized foundation model against a strong domain-specific physical/statistical baseline (e.g., physics simulator or XGBoost on clinical features) on prospective out-of-time splits; if the domain FM fails to beat the lightweight baseline, pre-training has not captured transferable domain laws."
+    "disproof_test": "Compare a domain-specialized foundation model against a strong domain-specific physical/statistical baseline (e.g., physics simulator or XGBoost on clinical features). Use prospective out-of-time splits. If the domain FM fails to beat the lightweight baseline, pre-training has not captured domain laws that transfer."
   },
   "mml": {
     "layer_1": {
@@ -36,9 +36,9 @@
       "familiar_situation": "A weather service trains a forecast model on decades of radar and pressure readings, not on news articles about storms. A person sees the result in the forecast on their phone.",
       "what_analogy_does_not_preserve": "Weather experts combine radar data with explicit physics laws. A model trained only on data does not know those laws. Outside its training data, it breaks conservation laws or clinical safety rules.",
       "transfer": {
-        "puzzle": "A hospital trains a clinical foundation model on ten years of adult ICU charts and deploys it directly to a pediatric ward with few labeled cases, seeing dangerous dosing suggestions. Why?",
+        "puzzle": "A hospital trains a clinical foundation model on ten years of adult ICU charts. It deploys the model directly to a pediatric ward with few labeled cases, and sees dangerous dosing suggestions. Why?",
         "rubric": {
-          "strong": "Domain pre-training addresses scarce labels (sample_support) only where underlying domain invariants hold; pediatric physiology violates adult-ICU assumptions, creating a dangerous distribution shift.",
+          "strong": "Domain pre-training addresses scarce labels (too few examples) only where underlying domain invariants hold; pediatric physiology violates adult-ICU assumptions, creating a dangerous distribution shift.",
           "partial": "Notes kids are different from adults without framing sample support vs. domain-invariant transfer limits.",
           "misconception": "Assumes any 'medical' foundation model transfers safely across all clinical subpopulations."
         }

@@ -13,7 +13,7 @@
 
 1. **What changed:** Amazon grounded domain-adapted shopping LLMs on live catalog attributes, verified customer reviews, and hybrid lexical-dense product retrieval instead of keyword-only search.
 2. **Why it helps:** Retrieving structured product specs and review evidence lets the assistant answer comparative and compatibility questions across hundreds of millions of SKUs.
-3. **Why that matters (`information`):** Retail Q&A hits an information limit: static model weights cannot track live prices, stock, or exact compatibility specs across hundreds of millions of changing SKUs.
+3. **Why that matters (missing information):** Retail Q&A hits an information limit: static model weights cannot track live prices, stock, or exact compatibility specs across hundreds of millions of changing SKUs.
 4. **Where you see it:** A shopper asks Amazon Rufus whether a coffee filter fits their machine. Rufus first searches the live catalog for the product's listed details and verified customer reviews. The search uses both exact keyword matches and matches by meaning. Then Rufus writes the answer from those retrieved facts, not from what its model memorized earlier.
 5. **Disproof test:** Test compatibility and price-spec questions on newly listed or recently updated products; if the assistant invents an unsupported compatibility claim instead of abstaining, grounding verification is leaking.
 

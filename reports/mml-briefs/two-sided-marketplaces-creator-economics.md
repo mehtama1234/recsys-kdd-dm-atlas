@@ -13,9 +13,9 @@
 
 1. **What changed:** Marketplace ranking and dispatch systems jointly optimize both sides of the market (consumers + couriers/merchants/creators) and evaluate with cluster or switchback tests instead of consumer-only ranking.
 2. **Why it helps:** Accounting for limited supply (drivers, kitchen capacity, creator attention) prevents sending every consumer to one overloaded supplier and measures true marketplace equilibrium.
-3. **Why that matters (`boundary_constraint`):** Two-sided platforms hit a boundary_constraint limit: physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).
+3. **Why that matters (a fixed constraint):** Two-sided platforms hit a fixed constraint. Physical supply is finite and shared, so improving one user's match directly consumes supply needed by another user (network interference).
 4. **Where you see it:** A food delivery app has one small, top-rated cafe and many good cafes nearby. If it shows the top cafe first to everyone, that kitchen gets a two-hour backlog. Food arrives late and cold while the other cafes sit idle. So the app ranks with kitchen capacity and courier supply in mind. It tests changes by switching whole areas or time blocks, because one user's order affects others.
-5. **Disproof test:** Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market; if the user-level test shows a huge lift that vanishes under switchback, the apparent gain was cannibalized from control users.
+5. **Disproof test:** Compare a standard user-randomized A/B test against a time-region switchback test on a supply-constrained delivery market. If the user-level test shows a huge lift that vanishes under switchback, the apparent gain was taken from control users.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A food-delivery app runs a user-level A/B test where treatment users get faster courier priority and order 10% more. Leadership projects +10% company-wide orders upon full launch, but orders stay flat. Why?
 
-- **Strong:** Couriers are a finite shared resource (boundary_constraint); treatment users simply stole courier capacity from control users (network interference), which a switchback or cluster experiment would expose.
+- **Strong:** Couriers are a finite shared resource (a fixed constraint). Treatment users simply stole courier capacity from control users (network interference), which a switchback or cluster experiment would expose.
 - **Partial:** Notes there aren't enough drivers for everyone without naming network interference or switchback testing.
 - **Misconception:** Assumes a 10% lift in a user-randomized marketplace A/B test scales linearly to 100% rollout.
 

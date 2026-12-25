@@ -13,7 +13,7 @@
 
 1. **What changed:** YouTube Music evaluated serving-time freshness and diversity interventions under live continuous retraining while holding candidate generation fixed, separating new releases from unlistened catalog items.
 2. **Why it helps:** Testing interventions over extended retraining cycles reveals whether a serving tweak creates lasting discovery or gets quietly undone by the model's own daily updates.
-3. **Why that matters (`feedback_or_delay`):** Production feeds hit a feedback_or_delay limit: continuous retraining adapts to live interaction feedback, so static serving-time diversity boosts can be neutralized over days, and reducing popularity dominance does not automatically create discovery.
+3. **Why that matters (feedback or delay):** Production feeds hit a feedback_or_delay limit: continuous retraining adapts to live interaction feedback, so static serving-time diversity boosts can be neutralized over days, and reducing popularity dominance does not automatically create discovery.
 4. **Where you see it:** YouTube Music added a serving rule that pushed new releases and unheard catalog songs into listeners' feeds. Meanwhile, the model kept retraining every day on new listening data. Over several days, the retrained model learned around the rule and its effect faded. Fewer plays of famous hits also did not mean listeners found new songs they kept playing.
 5. **Disproof test:** Compare a 3-day A/B test of a serving diversity boost against a 21-day test under continuous retraining; if day-3 gains vanish by day 21, short-window tests masked adaptation neutralization.
 

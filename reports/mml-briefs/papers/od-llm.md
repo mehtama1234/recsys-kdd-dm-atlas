@@ -13,7 +13,7 @@
 
 1. **What changed:** OD-LLM applies task-adaptive low-rank compression to a recommendation-tuned LLaMA-7B model (LC-Rec with RQ-VAE codes) to shrink memory and runtime across three Amazon benchmarks.
 2. **Why it helps:** Pruning low-impact singular directions tailored to recommendation tasks cuts parameter memory and inference runtime while preserving more quality than uniform compression.
-3. **Why that matters (`waiting_or_movement`):** On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.
+3. **Why that matters (waiting or movement):** On-device LLM serving hits a waiting_or_movement limit: a full 7B model exceeds phone RAM and battery/latency budgets, though offline Amazon runtime tradeoffs alone do not prove end-to-end live phone deployment.
 4. **Where you see it:** A shopping app wants to run its recommendation language model on the user's phone instead of a server. The full model is too large for phone memory. OD-LLM removes the parts of the model that matter least for the recommendation task. This cuts memory use and running time while keeping more quality than cutting evenly everywhere. The tests used stored Amazon data, so real phone use still needs its own trial.
 5. **Disproof test:** Measure real phone memory, thermal throttling, battery drain, and live catalog updates on actual mobile hardware; if latency or heat spikes fail on a real phone, server-simulated Amazon runtime gains do not prove live mobile readiness.
 

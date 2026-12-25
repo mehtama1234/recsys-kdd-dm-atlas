@@ -13,7 +13,7 @@
 
 1. **What changed:** Pipelines run expensive cross-encoder or listwise LLM rerankers only on the top 20–100 candidates from a fast retriever. They also correct for positional bias in long candidate lists.
 2. **Why it helps:** Reading the query and each candidate together lets the reranker catch subtle negation, comparison, and multi-aspect fit that independent bi-encoder vectors miss. Compute stays limited to a tiny shortlist.
-3. **Why that matters (`waiting_or_movement`):** Deep query-document comparison hits a limit of waiting or movement. Cross-attention over millions of documents is physically too slow for interactive search. So deep comparison must focus on a small top slice.
+3. **Why that matters (waiting or movement):** Deep query-document comparison hits a limit of waiting or movement. Cross-attention over millions of documents is physically too slow for interactive search. So deep comparison must focus on a small top slice.
 4. **Where you see it:** A search engine first runs a fast filter over its whole collection. For example, the fast filter finds 1,000 matching pages and keeps the top 15. Then a slow, careful model reads the question and each kept page together. It catches details the fast filter misses, such as 'not' or 'cheaper than'. Because it reads only a few pages, the wait stays short.
 5. **Disproof test:** Shuffle the input order of the same top-20 candidates fed to a listwise LLM reranker. The LLM reranker is unreliable if the top-5 output changes a lot with input order (positional bias). It is also unreliable if it fails to beat a distilled cross-encoder at 10x lower latency.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** Evaluation audits enforce chronological splits, full-catalog candidate scoring, leakage checks, and offline-to-online correlation studies instead of tiny sampled leave-one-out leaderboards.
 2. **Why it helps:** Removing future-data leakage and sampled-candidate distortions ensures reported offline gains reflect genuine generalization rather than benchmark artifacts.
-3. **Why that matters (`incentive_or_proxy_gap`):** Offline leaderboards hit an incentive_or_proxy_gap limit: convenient academic shortcuts (like ranking 1 true item among 99 random negatives or random time splits) reward models that game the benchmark instead of improving real serving.
+3. **Why that matters (a gap between the measure and the goal):** Offline leaderboards hit an incentive_or_proxy_gap limit: convenient academic shortcuts (like ranking 1 true item among 99 random negatives or random time splits) reward models that game the benchmark instead of improving real serving.
 4. **Where you see it:** A research team tests a new recommender on past shopping logs. The test hides one item each user bought and mixes it with a small pool of random items. The model only has to rank the bought item above random ones. A score of 99% on such a test says little about real use. On a shopping site, real users choose among all products, and the easy test score does not carry over.
 5. **Disproof test:** Re-evaluate top leaderboard methods under strict global time splits, full-catalog ranking, and hyperparameter-tuned simple baselines (e.g., ItemKNN/BM25); if complex models lose their lead once leakage and sampling shortcuts are removed, the original benchmark was invalid.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** Parajuli, Barenji, and Ekstrand evaluated 45 LensKit recommender variants against denser feedback references rather than assuming sparse full-candidate offline splits are automatically valid ground truth.
 2. **Why it helps:** Checking whether different offline designs agree with a denser reference exposes when sparse test splits rank models inconsistently or depend heavily on implicit-threshold choices.
-3. **Why that matters (`sample_support`):** Offline evaluation hits a sample_support limit: sparse interaction matrices miss most true user preferences, so even full-candidate offline metrics are noisy measurements rather than exact truth.
+3. **Why that matters (too few examples):** Offline evaluation hits a sample_support limit: sparse interaction matrices miss most true user preferences, so even full-candidate offline metrics are noisy measurements rather than exact truth.
 4. **Where you see it:** A team building a movie or shopping recommender tests models on held-back past ratings before going live. Each user has rated only a few items, so the test data is sparse. Parajuli, Barenji, and Ekstrand compared several offline test designs against a denser set of feedback. They checked whether each design ranks the models the same way the denser feedback does. Even the better designs still disagreed in places, so every offline score carries noise.
 5. **Disproof test:** Compare rankings of the 45 LensKit variants across implicit-feedback thresholds and denser reference sets; if rank correlation shifts materially across thresholds, no single sparse offline setup is a gold-standard oracle.
 

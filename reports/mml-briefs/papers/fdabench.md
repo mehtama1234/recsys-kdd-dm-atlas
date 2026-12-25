@@ -13,7 +13,7 @@
 
 1. **What changed:** FDABench evaluates analytical data agents across multi-source, multi-step tasks combining exact choice matching with process-level measures (SQL accuracy, external evidence integration, reasoning) validated against 3 experts on 200 tasks.
 2. **Why it helps:** Checking both intermediate tool steps and final reports catches agents that write valid-looking prose over broken SQL or ignore required external data sources.
-3. **Why that matters (`incentive_or_proxy_gap`):** Agent evaluation hits an incentive_or_proxy_gap limit: grading only a single SQL string or final prose hides silent multi-step tool failures, while automated report judges still carry uncertainty beyond the 200 expert-checked tasks.
+3. **Why that matters (a gap between the measure and the goal):** Agent evaluation hits an incentive_or_proxy_gap limit: grading only a single SQL string or final prose hides silent multi-step tool failures, while automated report judges still carry uncertainty beyond the 200 expert-checked tasks.
 4. **Where you see it:** A company uses an AI agent to answer business questions from several data sources. The agent writes database queries, pulls outside documents, and writes a report. FDABench grades both the middle steps and the final answer. It checks whether the queries are correct and whether required outside evidence was used. An agent that writes a convincing report on top of a broken query loses points.
 5. **Disproof test:** Compare an agent's final-prose score against its intermediate SQL/tool accuracy; if plausible reports mask wrong intermediate queries, outcome-only grading is broken.
 

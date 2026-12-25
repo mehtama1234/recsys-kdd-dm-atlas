@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Mobility and urban models jointly encode road/region topology, multi-scale spatial hierarchies, and time-of-day dynamics (including volunteer/web signals when GPS is sparse) instead of treating coordinates as isolated points.
+1. **What changed:** Mobility and urban models encode road/region topology, multi-scale spatial hierarchies, and time-of-day patterns together. They add volunteer/web signals when GPS is sparse. They no longer treat coordinates as isolated points.
 2. **Why it helps:** Respecting physical road connectivity and coarse-to-fine regional patterns reconstructs missing trajectory segments and predicts travel times even where direct GPS pings are sparse.
-3. **Why that matters (`information`):** Geospatial data hits an information limit: GPS traces drop out in tunnels, rural areas, or disasters, and straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.
+3. **Why that matters (missing information):** Geospatial data hits a limit of missing information. GPS traces drop out in tunnels, rural areas, or disasters. Straight-line distance ignores actual road networks, bridges, and rush-hour bottlenecks.
 4. **Where you see it:** A delivery service loses a van's GPS signal for five minutes. The system knows the road network, including one-way streets. It also knows typical traffic for that time of day. It fills the gap with the most likely route along real roads. Its travel time estimates follow real streets, not straight lines through buildings.
-5. **Disproof test:** Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth (not just simulated masking on clean urban datasets); if recovered paths violate physical road constraints or fail across travel modes, the model overfit urban regularity.
+5. **Disproof test:** Test trajectory recovery on real unseen emergency or cross-region deployments with independent sensor ground truth. Do not rely only on simulated masking on clean urban datasets. If recovered paths break physical road constraints or fail across travel modes, the model overfit regular urban patterns.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A disaster-response team deploys a trajectory-recovery model trained on normal weekday city commutes to locate stranded travelers after an earthquake destroys two bridges. What breaks?
 
-- **Strong:** Normal road topology and commute priors fill missing GPS gaps (information limit), but destroyed bridges invalidate the learned spatial graph — requiring live local sensor/map validation rather than simulated-dataset trust.
+- **Strong:** Normal road topology and commute priors fill missing GPS gaps (a limit of missing information). But destroyed bridges make the learned spatial graph wrong. That requires live local sensor/map checks rather than trust in simulated datasets.
 - **Partial:** Notes the bridges are out without tying it to stale spatial-graph assumptions vs. simulated benchmarks.
 - **Misconception:** Assumes high accuracy on simulated GPS-masking benchmarks proves safety in real emergencies.
 

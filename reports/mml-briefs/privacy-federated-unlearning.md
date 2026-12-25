@@ -13,7 +13,7 @@
 
 1. **What changed:** Systems keep raw user data on-device via federated learning, add differential privacy noise, and support machine unlearning (forgetting deleted users' influence) instead of centralizing all raw personal logs forever.
 2. **Why it helps:** Bounding how much any single user's data can leak through gradients or weights satisfies legal deletion rights and reduces breach blast radius without abandoning personalization.
-3. **Why that matters (`boundary_constraint`):** Personalization hits a boundary_constraint limit: legal regulations (like GDPR right-to-be-forgotten) and user privacy expectations strictly bound what raw personal data may leave a device or remain memorized in weights.
+3. **Why that matters (a fixed constraint):** Personalization hits a boundary_constraint limit: legal regulations (like GDPR right-to-be-forgotten) and user privacy expectations strictly bound what raw personal data may leave a device or remain memorized in weights.
 4. **Where you see it:** A phone keyboard app learns to suggest the next word. Your typing stays on your phone. The phone computes a small model update and adds random noise to it. Only that blurred update goes to the company's server, where it is combined with updates from many phones. If you delete your account, an unlearning step removes your influence from the model.
 5. **Disproof test:** Run gradient-inversion or membership-inference attacks against a federated or unlearned model (even with LoRA adapters); if an attacker can still reconstruct user text or tell whether a forgotten user was in training, the privacy claim fails.
 

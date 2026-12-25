@@ -13,7 +13,7 @@
 
 1. **What changed:** NVIDIA co-located hierarchical GPU/host parameter servers, FP8/INT8 quantization, and fused CUDA kernels for embedding lookup and ranking instead of CPU-bound inference clusters.
 2. **Why it helps:** Keeping hot embeddings and fused matrix operations directly on GPUs removes CPU-GPU transfer stalls and multiplies throughput per watt under sub-20ms SLAs.
-3. **Why that matters (`waiting_or_movement`):** Terabyte-scale recommender serving hits a waiting_or_movement limit: shuttling sparse embeddings over slow CPU memory buses violates millisecond latency and energy budgets.
+3. **Why that matters (waiting or movement):** Terabyte-scale recommender serving hits a waiting_or_movement limit: shuttling sparse embeddings over slow CPU memory buses violates millisecond latency and energy budgets.
 4. **Where you see it:** A large app serves recommendations with NVIDIA Merlin and HugeCTR. The most-used parts of its huge lookup tables stay in the memory of graphics chips (GPUs), next to the chips doing the math. Less-used parts sit in slower main memory. Numbers are stored with fewer bits, and several math steps run as one. Requests finish within tight deadlines without waiting on transfers from the main processor.
 5. **Disproof test:** Benchmark tail latency (p99.9) under sudden cold-item cache misses when embeddings spill from GPU HBM to host RAM; if memory-tier misses spike p99.9 latency, tiering policy needs tuning.
 

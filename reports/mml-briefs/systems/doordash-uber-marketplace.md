@@ -13,7 +13,7 @@
 
 1. **What changed:** Delivery and mobility platforms jointly optimize consumer conversion, courier/kitchen load, and ETA reliability, and test changes with time-region switchback experiments rather than naive user splits.
 2. **Why it helps:** Balancing demand across finite couriers and kitchens prevents delivery bottlenecks, while switchback testing measures true market-wide impact without treatment stealing couriers from control.
-3. **Why that matters (`boundary_constraint`):** Physical delivery marketplaces hit a boundary_constraint limit: couriers and kitchen prep slots are finite and shared, so naive user-level ranking and user-level A/B tests both fail from congestion and cannibalization.
+3. **Why that matters (a fixed constraint):** Physical delivery marketplaces hit a boundary_constraint limit: couriers and kitchen prep slots are finite and shared, so naive user-level ranking and user-level A/B tests both fail from congestion and cannibalization.
 4. **Where you see it:** A food-delivery app such as DoorDash ranks restaurants for hungry customers. It weighs how busy each kitchen is and how many couriers are nearby, not only what the customer likes. So it spreads orders across several good kitchens instead of piling 100 orders onto one small kitchen. To test a new dispatch rule, it switches the rule on for whole areas during set hours, then off. The test group and the control group never compete for the same couriers at the same time.
 5. **Disproof test:** Compare a user-randomized dispatch test against a geographic-temporal switchback test; if the user-level lift disappears in switchback, the apparent win was pure supply cannibalization.
 

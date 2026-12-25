@@ -13,7 +13,7 @@
 
 1. **What changed:** Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time, and base the answer on them. They no longer answer only from frozen model weights.
 2. **Why it helps:** Injecting up-to-date, verifiable source passages gives the generator access to private, recent, or long-tail facts absent from training data and enables explicit source citations.
-3. **Why that matters (`information`):** Parametric language models hit a limit of missing information. Weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.
+3. **Why that matters (missing information):** Parametric language models hit a limit of missing information. Weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.
 4. **Where you see it:** A customer asks a store's chat assistant about the current return policy. Before writing, the system searches the store's live policy pages and product catalog. It passes the matching passages to the model along with the question. The model writes its answer from those passages and cites them. A policy change made last week shows up in the answer without training the model again.
 5. **Disproof test:** Test the RAG system with deliberately contradictory or irrelevant retrieved passages. If the generator still makes confident unsupported claims, or cites passages that do not support the answer, the grounding is for show only.
 
