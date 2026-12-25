@@ -13,7 +13,7 @@
 
 1. **What changed:** Tabular foundation models and structured cross-feature networks learn explicit feature interactions and in-context table priors. They do not treat table rows as plain text or as independent flat numbers.
 2. **Why it helps:** Capturing sharp threshold splits and cross-column combinations preserves non-smooth relational signals (like exact price-to-income ratios or category pairs) that smooth text encoders blur.
-3. **Why that matters (`information`):** Structured tables hit a limit of missing information. Crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.
+3. **Why that matters (missing information):** Structured tables hit a limit of missing information. Crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.
 4. **Where you see it:** A bank decides whether a loan is safe. The answer depends on income and debt read together, at an exact cutoff. A table model learns this rule from rows of past loans. It checks the two columns as a pair against the cutoff. A text model that reads the row as a sentence tends to blur that exact line.
 5. **Disproof test:** Compare a tabular foundation model against gradient-boosted trees on large high-cardinality tables with shifting schemas. If boosted trees match or beat it at a fraction of the serving cost, tabular pre-training adds no net value there.
 

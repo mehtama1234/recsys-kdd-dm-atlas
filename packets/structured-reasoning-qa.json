@@ -11,12 +11,12 @@
     "sections_inspected": "Pillar overview and 'Structured Reasoning & QA' section in reports/pillars/foundation-models-agents-reasoning.md (245 records, Mature, Co-Evolving)."
   },
   "why_ladder": {
-    "what_changed": "Models decompose multi-step logic, math, and complex QA into explicit intermediate verification steps (chain-of-thought, programmatic checks, evidence filtering) rather than jumping directly to a final answer token.",
+    "what_changed": "Models break multi-step logic, math, and complex QA into explicit intermediate checking steps (chain-of-thought, programmatic checks, evidence filtering). They no longer jump straight to a final answer token.",
     "why_it_helps": "Allocating intermediate scratchpad steps breaks deep compositional problems into small verifiable sub-steps that fit within a single forward pass's computational depth.",
-    "why_that_matters": "Direct one-step answering hits a boundary_constraint limit: a fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.",
+    "why_that_matters": "Direct one-step answering hits a fixed constraint. A fixed-depth forward pass has bounded sequential computation per token, so multi-step logic fails unless expanded into intermediate steps.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "A user asks a chat assistant a math word problem. The model writes out each step: what is known, each calculation, and a check of the result. Each step is small enough for one pass of the model. Some systems also run a short program to check the arithmetic. The final answer is built from those checked steps.",
-    "disproof_test": "Test whether the model's printed reasoning steps actually determine its final answer by perturbing an intermediate step; if the final answer stays unchanged despite a broken middle step, the explanation is post-hoc rationalization rather than genuine reasoning."
+    "disproof_test": "Test whether the model's printed reasoning steps actually decide its final answer, by changing an intermediate step. If the final answer stays the same despite a broken middle step, the explanation was made up afterwards rather than being real reasoning."
   },
   "mml": {
     "layer_1": {
@@ -36,9 +36,9 @@
       "familiar_situation": "You ask a chat assistant how much you will pay on a loan. It shows its working line by line. You can follow each step and spot an error yourself.",
       "what_analogy_does_not_preserve": "The written steps do not always cause the final answer. A language model can write steps that look right but that its answer does not use. Checking the steps does not prove the answer came from them.",
       "transfer": {
-        "puzzle": "An automated grading assistant prints five neat math steps and a correct final answer, but when an auditor intentionally swaps a plus to a minus in step 2, it still prints the old final answer. What does that reveal?",
+        "puzzle": "An automated grading assistant prints five neat math steps and a correct final answer. An auditor then swaps a plus to a minus in step 2 on purpose, and it still prints the old final answer. What does that reveal?",
         "rubric": {
-          "strong": "Intermediate steps overcome fixed-pass computational depth (boundary_constraint), but invariance to broken middle steps proves the printed steps are unfaithful rationalization rather than causal computation.",
+          "strong": "Intermediate steps overcome fixed-pass computational depth (a fixed constraint), but invariance to broken middle steps proves the printed steps are unfaithful rationalization rather than causal computation.",
           "partial": "Notes the steps don't match the answer without identifying unfaithful rationalization or the perturbation test.",
           "misconception": "Assumes a neat step-by-step explanation guarantees the model followed those steps to reach its answer."
         }

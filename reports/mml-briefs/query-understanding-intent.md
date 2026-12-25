@@ -13,7 +13,7 @@
 
 1. **What changed:** Search pipelines rewrite, expand, and classify raw user queries before they reach the index, using query logs and language models. They no longer pass noisy literal strings straight to retrieval.
 2. **Why it helps:** Resolving abbreviations, typos, synonyms, and implicit intent bridges the vocabulary gap between how users type and how documents are written.
-3. **Why that matters (`information`):** Raw user queries hit a limit of missing information. People type 2–4 terse, misspelled, or ambiguous words that omit the exact terms used in the best documents.
+3. **Why that matters (missing information):** Raw user queries hit a limit of missing information. People type 2–4 terse, misspelled, or ambiguous words that omit the exact terms used in the best documents.
 4. **Where you see it:** A user types 'fix leaky sink u-pipe' into a hardware store's search box. Before looking up products, the search engine rewrites the query. It fixes typos, expands short forms and adds the trade term 'P-trap plumbing repair'. Product pages written with 'P-trap' now show up. Without the rewrite, the user's words and the page's words would not overlap.
 5. **Disproof test:** Evaluate query rewriting on strict Boolean or rare-entity queries. If aggressive LLM rewriting drifts away from the user's literal constraint (topic drift), precision drops below literal matching.
 

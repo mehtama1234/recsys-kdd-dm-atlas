@@ -13,7 +13,7 @@
 
 1. **What changed:** Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and use content/LLM priors. They no longer wait for interaction counts to build up on every new user or item.
 2. **Why it helps:** Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.
-3. **Why that matters (`sample_support`):** Collaborative filtering hits a limit of too few examples. With zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.
+3. **Why that matters (too few examples):** Collaborative filtering hits a limit of too few examples. With zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.
 4. **Where you see it:** A person has rated many books in an app that also sells movies. They open the movie section for the first time with no movie history. The app uses their book ratings and the movie descriptions to pick first suggestions. It does not wait until the person has rated 30 movies. A brand-new movie gets shown based on its description and genre, before anyone has watched it.
 5. **Disproof test:** Test cross-domain transfer between two weakly related domains (e.g., grocery staples → music taste). If transferred priors hurt cold-start accuracy compared with a simple popularity-plus-content baseline, negative transfer is happening.
 

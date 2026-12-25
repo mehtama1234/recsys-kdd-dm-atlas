@@ -13,7 +13,7 @@
 
 1. **What changed:** Search engines combine lexical inverted indexes (BM25 / learned sparse) with dense bi-encoder vector indexes (ANN). They no longer rely on exact keyword overlap alone, or run slow full-text scorers over the whole corpus.
 2. **Why it helps:** Pre-computing document vectors and indexing them lets the engine fetch semantically related passages in milliseconds while lexical terms preserve exact names, codes, and rare identifiers.
-3. **Why that matters (`waiting_or_movement`):** Web-scale search hits a limit of waiting or movement. Scoring millions of documents deeply per query takes far too long. Pure keyword matching misses paraphrases, and pure dense vectors miss exact codes.
+3. **Why that matters (waiting or movement):** Web-scale search hits a limit of waiting or movement. Scoring millions of documents deeply per query takes far too long. Pure keyword matching misses paraphrases, and pure dense vectors miss exact codes.
 4. **Where you see it:** A shopper searches an electronics site for 'quiet laptop for travel'. One index finds pages with those exact words. A second index stores each page as a list of numbers that captures its meaning. It also finds pages about 'silent lightweight notebooks'. The engine blends both result lists in milliseconds. Exact codes such as part numbers still match through the word index.
 5. **Disproof test:** Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations). Compare it against pure dense retrieval on conceptual queries. If the fusion weights hurt either slice, or fail to beat the simpler index, the fusion rule is badly set.
 

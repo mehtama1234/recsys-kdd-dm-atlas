@@ -13,7 +13,7 @@
 
 1. **What changed:** QuiZSF pairs a numerical time-series backbone (TTM-Base trained on 38.7M points) with an external retrieval base of 27 datasets (34M–143M points across 7 domains) under two distinct zero-shot protocols.
 2. **Why it helps:** Retrieving matching historical shapes from a large external library supplies forecasting context for held-out datasets without fine-tuning on the target dataset.
-3. **Why that matters (`sample_support`):** Zero-shot forecasting hits a sample_support limit: target series have zero local training data, so performance depends heavily on how large and domain-relevant the external retrieval library is — and what 'zero-shot' actually means.
+3. **Why that matters (too few examples):** Zero-shot forecasting hits a sample_support limit: target series have zero local training data, so performance depends heavily on how large and domain-relevant the external retrieval library is — and what 'zero-shot' actually means.
 4. **Where you see it:** A business wants to forecast a new number over time, with no past training on it. QuiZSF pairs a forecasting model with an outside collection of 27 data collections from other fields. For a new series, it finds past series with matching shapes in that collection. It feeds those matches to the model as extra context. No extra training on the new series is needed.
 5. **Disproof test:** Test QuiZSF on a held-out domain completely absent from its 7-domain retrieval library and inspect unresolved windowing/retrieval choices; if gains vanish when the library lacks domain neighbors, zero-shot strength came from library overlap.
 

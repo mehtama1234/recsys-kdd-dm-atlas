@@ -13,7 +13,7 @@
 
 1. **What changed:** Airbnb combined listing/user representations with multi-task rankers modeling total price sensitivity, trip context, host acceptance, and post-stay quality rather than raw listing views.
 2. **Why it helps:** Factoring in total price, host reliability, and trip context surfaces homes guests actually book and enjoy instead of photogenic listings that get clicked and abandoned.
-3. **Why that matters (`feedback_or_delay`):** High-stakes travel search hits a feedback_or_delay limit: bookings are rare and ground-truth trip satisfaction arrives weeks or months after the search click, forcing careful multi-stage funnel modeling.
+3. **Why that matters (feedback or delay):** High-stakes travel search hits a feedback_or_delay limit: bookings are rare and ground-truth trip satisfaction arrives weeks or months after the search click, forcing careful multi-stage funnel modeling.
 4. **Where you see it:** A traveler searches Airbnb for a weekend stay. Airbnb's ranking weighs the total price, the trip details, how often the host accepts requests, and how past stays were rated. Homes the traveler can afford and actually get booked into move up. Listings that draw clicks but rarely end in a completed stay move down.
 5. **Disproof test:** Track completed stays, host rejections, and post-stay review quality alongside booking clicks; if a ranker lifts clicks while raising cancellations or lowering stay ratings, short-term proxies are misaligned.
 

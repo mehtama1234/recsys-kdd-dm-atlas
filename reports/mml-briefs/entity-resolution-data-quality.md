@@ -13,7 +13,7 @@
 
 1. **What changed:** Pipelines pair blocking, schema matching, and learned entity alignment (including LLM-assisted verification) to merge duplicate records and repair missing fields before downstream modeling.
 2. **Why it helps:** Linking scattered records of the same real-world entity stops downstream models from splitting one customer or product across broken-up histories. It also stops bad inputs from corrupting training.
-3. **Why that matters (`information`):** Raw enterprise and web data hits a limit of missing information. The same person, store, or product may appear under five spellings with missing fields. Then downstream learners receive broken, contradictory evidence.
+3. **Why that matters (missing information):** Raw enterprise and web data hits a limit of missing information. The same person, store, or product may appear under five spellings with missing fields. Then downstream learners receive broken, contradictory evidence.
 4. **Where you see it:** A store's customer data comes from its website, its app, and its shops. One customer appears as 'J. Smith', 'John Smith', and 'Johnny Smith'. A matching system compares names, emails, and addresses. It merges records that belong to the same person and fills missing fields. The recommender then sees one full purchase history instead of three partial ones.
 5. **Disproof test:** Measure downstream ranking or forecasting metrics before and after entity deduplication on a clean, single-ID dataset. If duplicate rates are near zero, extra resolution steps add latency and false-merge risk without lifting downstream quality.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** Pinterest combined web-scale board-graph random-walk GNNs (PinSage/ItemSage) with unified vision-language representations and VLM-assisted evaluation.
 2. **Why it helps:** Blending visual image cues with curated user-board graph links captures aesthetic style and context that short titles miss, while VLM evaluation expands measurement coverage.
-3. **Why that matters (`information`):** Visual discovery hits an information limit: short text captions omit fabric, mood, and composition, so image-plus-graph fusion supplies decisive signals for cold-start visual items.
+3. **Why that matters (missing information):** Visual discovery hits an information limit: short text captions omit fabric, mood, and composition, so image-plus-graph fusion supplies decisive signals for cold-start visual items.
 4. **Where you see it:** A user saves a photo of a chair on Pinterest. PinSage looks at the photo itself and at the boards where people saved it next to other pins. A chair pinned beside rugs and lamps of one style gets linked to that style, even with a short caption. Pinterest also uses vision-language models, which read images and text together, to help check results.
 5. **Disproof test:** Audit VLM-assisted evaluation against periodic human-labeled anchor sets; if VLM judge scores drift away from human taste judgments on new visual trends, uncalibrated VLM evaluation becomes misleading.
 

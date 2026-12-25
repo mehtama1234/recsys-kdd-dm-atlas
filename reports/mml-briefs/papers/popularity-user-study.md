@@ -13,7 +13,7 @@
 
 1. **What changed:** A 40-participant user study compared RankALS, Calibrated Popularity, and FA*IR across three randomly ordered playlist tasks, finding no statistically significant direct satisfaction difference (p=0.687–0.756) while linking lower familiarity to lower satisfaction.
 2. **Why it helps:** Directly asking real listeners tests whether offline popularity-debiasing gains actually feel good to humans rather than assuming lower popularity equals happier users.
-3. **Why that matters (`sample_support`):** Small human studies hit a sample_support limit: with 40 participants and zero identified mainstream listeners, 'no statistically significant difference' is NOT proof of 'no harm' or lasting artist benefit.
+3. **Why that matters (too few examples):** Small human studies hit a sample_support limit: with 40 participants and zero identified mainstream listeners, 'no statistically significant difference' is NOT proof of 'no harm' or lasting artist benefit.
 4. **Where you see it:** A music app wants to recommend fewer chart hits and more lesser-known artists. Researchers tried three such playlist methods with 40 participants. None of them was identified as a mainstream listener. Participants reported no statistically clear difference in satisfaction between the methods. That does not show that mainstream listeners would be happy, or that small artists gain lasting fans.
 5. **Disproof test:** Replicate with a larger powered sample that explicitly includes mainstream listeners and tracks 14-day voluntary return plus artist discovery; if mainstream listeners drop satisfaction when familiarity falls, the null result was underpowered and sample-skewed.
 

@@ -13,9 +13,9 @@
 
 1. **What changed:** AIOps pipelines parse unstructured system logs, distributed microservice traces, and metrics jointly (often with LLM-assisted root-cause localization) instead of relying on brittle hand-written regex alerts.
 2. **Why it helps:** Correlating call-graph traces with log anomalies pinpoints the single failing upstream service rather than burying engineers under hundreds of cascading downstream symptom alerts.
-3. **Why that matters (`information`):** Modern cloud systems hit an information limit: one failing database triggers thousands of noisy downstream timeouts across microservices, hiding the true root cause inside raw log volume.
+3. **Why that matters (missing information):** Modern cloud systems hit a limit of missing information. One failing database triggers thousands of noisy downstream timeouts across microservices. The true root cause is hidden inside the sheer volume of raw logs.
 4. **Where you see it:** A database inside a large web app fails. Every service that calls it times out, and hundreds of alerts fire. A log-mining system reads logs and call traces together. A trace records which service called which during one request. Following the traces backward points to the database as the first failure. Engineers fix that one part instead of chasing every alert.
-5. **Disproof test:** Inject novel fault types (unseen latency spikes, partial packet loss) into a microservice testbed and measure time-to-root-cause against simple service-dependency rule alerts; if the model only spots previously seen log templates, it has memorized past outages rather than causal traces.
+5. **Disproof test:** Inject new fault types (unseen latency spikes, partial packet loss) into a microservice testbed. Measure time-to-root-cause against simple service-dependency rule alerts. If the model only spots log templates it has seen before, it has memorized past outages rather than causal traces.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** Cloud services retry failed calls, store copies of results, and depend on each other in circles. A symptom loops back and looks like the cause. The path from symptom to cause is not a simple one-way branch.
 
-**Transfer puzzle:** A cloud team trains a log-only outage classifier on last year's crash messages, but when a slow memory leak hits a new service, it blames the healthy frontend gateway that logged timeout errors. Why?
+**Transfer puzzle:** A cloud team trains a log-only outage classifier on last year's crash messages. Then a slow memory leak hits a new service, and the classifier blames the healthy frontend gateway that logged timeout errors. Why?
 
-- **Strong:** Log-only symptoms suffer from cascading noise (information limit); without distributed call-trace topology, downstream timeout logs look like the fault instead of the upstream memory leak.
+- **Strong:** Log-only symptoms suffer from cascading noise (a limit of missing information). Without distributed call-trace topology, downstream timeout logs look like the fault instead of the upstream memory leak.
 - **Partial:** Says the frontend is just timing out without explaining trace-plus-log root-cause localization.
 - **Misconception:** Assumes training on more frontend timeout logs will teach a classifier to identify unseen backend leaks.
 

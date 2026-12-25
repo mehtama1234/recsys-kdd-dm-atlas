@@ -13,7 +13,7 @@
 
 1. **What changed:** Production funnels calibrate pre-ranking objectives directly against downstream ranker and online reward outcomes instead of training pre-rankers solely on raw impression clicks.
 2. **Why it helps:** Teaching the fast early filter what the final ranker actually promotes stops the pre-ranker from cutting high-value candidates before the main ranker runs.
-3. **Why that matters (`waiting_or_movement`):** Web-scale serving hits a waiting_or_movement limit that forces a multi-stage funnel; without cross-stage calibration, sample selection bias causes early stages to discard items the final stage wants.
+3. **Why that matters (waiting or movement):** Web-scale serving hits a waiting_or_movement limit that forces a multi-stage funnel; without cross-stage calibration, sample selection bias causes early stages to discard items the final stage wants.
 4. **Where you see it:** In large apps at Alibaba and Tencent, the system picks a few items to show from a huge catalog. A fast early filter cuts the catalog to a short list. A slower final model then orders that list. The early filter is trained on what the final model and users reward, not only on raw clicks. So it stops cutting items the final model would have put near the top.
 5. **Disproof test:** Change the final ranker's business objective without recalibrating the pre-ranker; if end-to-end recall drops, the cascade proxy is strictly coupled to its surrounding environment.
 

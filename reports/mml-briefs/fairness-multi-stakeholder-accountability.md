@@ -13,7 +13,7 @@
 
 1. **What changed:** Ranking and decision systems incorporate multi-stakeholder fairness constraints, participatory input, and transparent explanations (e.g., LinkedIn representative job exposure, FAccT participatory ranking) instead of optimizing consumer clicks alone.
 2. **Why it helps:** Explicitly representing providers, job seekers, and affected communities surfaces trade-offs between short-term engagement and equitable opportunity before harm scales.
-3. **Why that matters (`incentive_or_proxy_gap`):** Consumer-only optimization hits an incentive_or_proxy_gap limit: maximizing one stakeholder's immediate metric can systematically starve minority providers, candidates, or viewpoints unless multi-stakeholder constraints are explicitly encoded.
+3. **Why that matters (a gap between the measure and the goal):** Consumer-only optimization hits an incentive_or_proxy_gap limit: maximizing one stakeholder's immediate metric can systematically starve minority providers, candidates, or viewpoints unless multi-stakeholder constraints are explicitly encoded.
 4. **Where you see it:** A job site ranks job seekers for recruiters. Ranking only by past recruiter clicks keeps showing the same kinds of candidates. Qualified people from smaller groups get little exposure. The site adds rules that keep exposure representative across groups. It also asks affected groups for input and explains how the ranking works.
 5. **Disproof test:** Audit both consumer satisfaction and provider exposure parity across tiers over time; if parity constraints hold only on static tests or if transparency controls fail when gamed adversarially (as in FAccT 2026), the fairness guarantee breaks.
 

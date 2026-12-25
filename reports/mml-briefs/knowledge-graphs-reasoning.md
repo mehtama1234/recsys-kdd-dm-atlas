@@ -13,7 +13,7 @@
 
 1. **What changed:** Systems store facts as typed entity-relation triples and traverse multi-hop paths (often paired with language models) instead of relying solely on unstructured text memorization.
 2. **Why it helps:** Explicit links preserve exact multi-step chains across distant facts, letting the system verify how two entities connect rather than guessing from surface word co-occurrence.
-3. **Why that matters (`information`):** Unstructured text hits a limit of missing information. Rare facts separated across different documents lose their exact relational chain inside compressed model weights.
+3. **Why that matters (missing information):** Unstructured text hits a limit of missing information. Rare facts separated across different documents lose their exact relational chain inside compressed model weights.
 4. **Where you see it:** A search engine stores facts as named links, such as 'brand - owned by - parent company'. A user asks which country a brand's parent company is based in. The system walks two links: brand to parent company, then parent company to country. Each step is a stored fact that can be checked. The system does not guess from words that happen to appear together in text.
 5. **Disproof test:** Test on queries where the needed relation is missing or mislabeled in the graph. If incomplete edges block valid answers more often than text retrieval misses them, graph structure alone is not enough.
 

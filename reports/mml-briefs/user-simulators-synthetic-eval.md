@@ -13,7 +13,7 @@
 
 1. **What changed:** Researchers build LLM-powered or decision-theoretic user simulators to test multi-turn search, recommendation, and agent loops offline before risking live traffic.
 2. **Why it helps:** Simulators let policies interact across multiple turns and explore counterfactual slates cheaply without exposing real users to broken prototypes.
-3. **Why that matters (`information`):** Offline multi-turn testing hits an information limit: static click logs cannot tell you how a real human would reply to a brand-new turn 2, yet simulated users only reflect the simplified behavioral assumptions built into them.
+3. **Why that matters (missing information):** Offline multi-turn testing hits an information limit: static click logs cannot tell you how a real human would reply to a brand-new turn 2, yet simulated users only reflect the simplified behavioral assumptions built into them.
 4. **Where you see it:** A search team builds a new chat-style search feature. Before real users see it, the team runs it against simulated users built from a language model. Each simulated user asks questions over several turns and reacts to the results. The team finds broken flows without exposing real people to them. The test predicts real impact only if the simulated reactions match real behavior.
 5. **Disproof test:** Rank five candidate policies inside the user simulator and then in a real user study or online A/B test; if the simulator's ranking fails to correlate with real human outcomes (low convergent validity), simulator wins do not predict real impact.
 

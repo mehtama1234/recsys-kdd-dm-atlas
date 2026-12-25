@@ -13,7 +13,7 @@
 
 1. **What changed:** Systems deploy collisionless/filtered embedding tables (e.g., ByteDance Monolith), hierarchical HNSW/IVF vector indexes, and unified online-offline feature stores instead of ad-hoc hashed tables and mismatched offline/serving feature scripts.
 2. **Why it helps:** Eliminating hash collisions preserves rare-item representations, fast vector indexes cut billion-scale lookup from seconds to milliseconds, and shared feature stores prevent silent training-serving skew.
-3. **Why that matters (`waiting_or_movement`):** Serving millions of entities hits a waiting_or_movement limit: moving terabytes of sparse embeddings across memory tiers or recomputing features live violates millisecond SLAs, while naive hashing corrupts tail items.
+3. **Why that matters (waiting or movement):** Serving millions of entities hits a waiting_or_movement limit: moving terabytes of sparse embeddings across memory tiers or recomputing features live violates millisecond SLAs, while naive hashing corrupts tail items.
 4. **Where you see it:** A video app stores a list of numbers for each user and each video. A simple table forces two different videos into the same row when it runs out of slots. A rare video then gets mixed up with a popular one. A collision-free table gives each ID its own row and removes dead IDs. A shared feature store computes each input the same way for training and for live serving.
 5. **Disproof test:** Compare collisionless/eviction-managed embedding tables and unified feature stores against simple hashed tables on memory footprint, tail-latency p99, and training-serving parity; if catalog cardinality is small (<100k IDs), simple in-memory tables achieve zero collisions with far less complexity.
 

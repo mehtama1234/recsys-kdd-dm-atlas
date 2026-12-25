@@ -13,7 +13,7 @@
 
 1. **What changed:** Recommenders model thousands of ordered lifelong user actions using compressed subsequences, hierarchical transformers, or state-space models instead of looking only at the last 20–50 clicks.
 2. **Why it helps:** Longer action histories preserve recurring seasonal tastes and distinct multi-interest clusters rather than letting one recent binge overwrite a user's long-term profile.
-3. **Why that matters (`waiting_or_movement`):** Lifelong user modeling hits a limit of waiting or movement. Full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets. This forces compression or state-space architectures.
+3. **Why that matters (waiting or movement):** Lifelong user modeling hits a limit of waiting or movement. Full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets. This forces compression or state-space architectures.
 4. **Where you see it:** A video app has years of watch history for a user who loves jazz and hiking. One weekend the user watches plumbing tutorials. A model that reads only the last 20–50 clicks fills the feed with plumbing. A model that reads thousands of past actions, in compressed form, still shows jazz and hiking too.
 5. **Disproof test:** Compare a 10,000-event lifelong sequence model against a 50-event recent-window model on fast-changing impulse categories (e.g., breaking news). If old history adds noise or latency without lifting retention, short windows are enough.
 

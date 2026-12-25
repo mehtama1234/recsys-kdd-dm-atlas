@@ -13,7 +13,7 @@
 
 1. **What changed:** Models align images, video, audio, text, and interaction signals into a shared representation space, through contrastive or vision-language pre-training. They no longer rely on text titles or item IDs alone.
 2. **Why it helps:** Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.
-3. **Why that matters (`information`):** Text-only or ID-only pipelines hit a limit of missing information. A photo or short video contains decisive taste signals that are never written down in a five-word title.
+3. **Why that matters (missing information):** Text-only or ID-only pipelines hit a limit of missing information. A photo or short video contains decisive taste signals that are never written down in a five-word title.
 4. **Where you see it:** A clothing site gets a new jacket listing with a short title such as 'blue coat'. The system also reads the product photo. It picks up the cut, fabric look and exact shade that the title leaves out. Photos, text and past clicks are turned into lists of numbers in one shared space. The new jacket can then be shown to shoppers who liked jackets of that style, before anyone has clicked on it.
 5. **Disproof test:** Test multimodal features against text-plus-ID baselines on items whose look carries little preference signal (e.g., standardized industrial parts or pure code snippets). If visual encoders add serving cost without lifting recall, multimodal fusion is not needed there.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** UGR adds confidence-sensitive rewards, difficulty-aware optimization, and explicit confidence expression to generative recommendation (tested with Qwen3-8B and 4-level codes on Amazon and Yelp).
 2. **Why it helps:** Separating high-confidence picks from uncertain guesses lets downstream selection prioritize items the model is relatively surer about.
-3. **Why that matters (`information`):** Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.
+3. **Why that matters (missing information):** Generative recommenders hit an information limit: raw token probabilities do not automatically reflect true reliability across easy vs. hard user histories, though UGR optimizes *relative* confidence ordering rather than calibrated true probabilities.
 4. **Where you see it:** A shopping or review app uses a language model that writes out item codes to recommend items. UGR trains the model to also state how sure it is about each pick. Rewards depend on that confidence, and hard user histories are treated differently from easy ones. The app then shows surer picks first. The confidence means 'more likely than my other picks', not an exact chance such as 90%.
 5. **Disproof test:** Test whether UGR's expressed confidence scores match true empirical hit-rate probabilities; if raw scores deviate from empirical hit rates on a calibration curve, they cannot be used as true probabilities without separate calibration.
 

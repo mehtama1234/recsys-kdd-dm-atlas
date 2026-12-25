@@ -13,10 +13,10 @@
   "why_ladder": {
     "what_changed": "E-commerce rankers model price elasticity, multi-step conversion funnels (click → cart → purchase → non-return), and fine-grained SKU assortment instead of optimizing raw product clicks.",
     "why_it_helps": "Distinguishing curiosity clicks from real purchase willingness and accounting for total price (including fees and shipping) aligns ranking with net completed transactions and customer satisfaction.",
-    "why_that_matters": "Retail ranking hits an incentive_or_proxy_gap limit: cheap-looking or clickbait listings draw high click rates but fail to convert or trigger high returns, diverging sharply from true purchase value.",
+    "why_that_matters": "Retail ranking hits a gap between the measure and the goal. Cheap-looking or clickbait listings draw high click rates, but fail to convert or lead to many returns. Their clicks are far from their true purchase value.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "A clothing site sees that a flashy $500 jacket gets many clicks but few sales. Its ranking tracks each step: click, add to cart, purchase, and no return. It also counts the full price, including fees and shipping. Products that people buy and keep move up. Products that only draw curious clicks move down.",
-    "disproof_test": "Track post-purchase return rates, host/seller acceptance, and net bookings alongside click-through rate; if a ranker boosts clicks while net completed orders or trip quality drop, the funnel proxy is misaligned."
+    "disproof_test": "Track post-purchase return rates, host/seller acceptance, and net bookings alongside click-through rate. If a ranker boosts clicks while net completed orders or trip quality drop, the funnel proxy points the wrong way."
   },
   "mml": {
     "layer_1": {
@@ -38,7 +38,7 @@
       "transfer": {
         "puzzle": "An e-commerce ranker adds a strong boost for high-click-rate items and sees clicks jump 14%, while completed purchases fall 3% and returns rise. What caused the split?",
         "rubric": {
-          "strong": "Clicks are a weak proxy for completed, kept purchases (incentive_or_proxy_gap); optimizing clicks promotes curiosity-bait or mispriced items instead of price-elastic, high-conversion, low-return SKUs.",
+          "strong": "Clicks are a weak proxy for completed, kept purchases (a gap between the measure and the goal). Optimizing clicks promotes curiosity-bait or mispriced items instead of price-elastic, high-conversion, low-return SKUs.",
           "partial": "Notes clicks don't equal purchases without connecting it to price elasticity and post-purchase return signals.",
           "misconception": "Assumes higher product page clicks always translate proportionally into higher net revenue."
         }

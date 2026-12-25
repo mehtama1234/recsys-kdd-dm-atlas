@@ -13,7 +13,7 @@
 
 1. **What changed:** Context-aware and session-based recommenders base collaborative filtering on immediate session intent, time, and location (e.g., next-POI, current basket). They no longer rely on a single timeless user vector.
 2. **Why it helps:** Separating right-now context from long-term averages lets the system distinguish a weekday commute from a weekend family trip or a gift purchase for someone else.
-3. **Why that matters (`information`):** Static collaborative filtering hits a limit of missing information. Averaging all past behavior into one timeless user profile erases the immediate context. That context can completely change what is relevant right now.
+3. **Why that matters (missing information):** Static collaborative filtering hits a limit of missing information. Averaging all past behavior into one timeless user profile erases the immediate context. That context can completely change what is relevant right now.
 4. **Where you see it:** A food delivery app sees the same user order one quick coffee at 7 a.m. on a weekday. At 8 p.m. on a Saturday, that user orders dinner for six people. A single average profile would mix these two habits. Instead the app reads the current session, the time and the location. It suggests what fits this order, not the user's blended average.
 5. **Disproof test:** Compare context-conditioned scoring against static collaborative filtering on a single-context utility (e.g., B2B parts reordering); if time/location context adds zero lift, static co-occurrence captures the signal.
 

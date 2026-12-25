@@ -13,7 +13,7 @@
 
 1. **What changed:** DIGER connects semantic indexing directly to recommendation training using hard-sampled forward codes with soft Gumbel-updated codebooks and decaying exploration noise (SDUD / FrqUD) instead of frozen two-stage codebooks.
 2. **Why it helps:** End-to-end differentiable updates align item codes with actual collaborative recommendation signals while controlled exploration prevents naive straight-through codebook collapse.
-3. **Why that matters (`information`):** Two-stage discrete indexing hits an information limit: freezing item codes before recommendation training locks in content clusters that ignore collaborative taste signals, while naive discrete updates collapse onto a few overused codes.
+3. **Why that matters (missing information):** Two-stage discrete indexing hits an information limit: freezing item codes before recommendation training locks in content clusters that ignore collaborative taste signals, while naive discrete updates collapse onto a few overused codes.
 4. **Where you see it:** A shopping or video app gives each item a short code made of a few parts. The recommender predicts the next item by writing out its code. In the older approach, the codes are fixed from item descriptions before the recommender trains. DIGER keeps updating the codes during recommender training, using what users actually pick together. It adds small random noise that fades over time, so items do not pile onto a few overused codes.
 5. **Disproof test:** Test DIGER beyond its three leave-one-out benchmarks and small T5-style generator under chronological splits and full-scale catalogs; if gains narrow on larger catalogs or chronological splits, evidence remains bounded to the tested regime.
 

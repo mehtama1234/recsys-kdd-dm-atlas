@@ -13,7 +13,7 @@
 
 1. **What changed:** Ranking systems explicitly model position, familiarity, and popularity biases and audit multi-day exposure drift (e.g., controlled-account audits) rather than treating raw click counts as unbiased preference.
 2. **Why it helps:** Separating 'clicked because it was placed #1 and already famous' from genuine fit slows rich-get-richer feedback loops and surfaces overlooked long-tail items.
-3. **Why that matters (`feedback_or_delay`):** Interactive feeds hit a feedback_or_delay limit: showing popular items at the top generates more clicks, which trains tomorrow's model to show them even more, creating self-reinforcing exposure skew and drift.
+3. **Why that matters (feedback or delay):** Interactive feeds hit a feedback_or_delay limit: showing popular items at the top generates more clicks, which trains tomorrow's model to show them even more, creating self-reinforcing exposure skew and drift.
 4. **Where you see it:** A music app puts last week's 10 most-played songs at the top of every home screen. People tap the top items more because they see them first. Those taps feed into next week's training data. The model concludes the same 10 songs are best and pushes them harder. Modeling position and fame separately gives new songs a fair chance.
 5. **Disproof test:** Run a multi-week live study under continuous retraining (like the YouTube Music industry study) measuring both popularity concentration and genuine discovery; if continuous retraining neutralizes a serving-time debiasing boost within days, static debiasing is insufficient.
 

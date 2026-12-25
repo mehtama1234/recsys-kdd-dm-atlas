@@ -13,7 +13,7 @@
 
 1. **What changed:** Kuaishou replaced its multi-stage retrieve-and-rank short-video funnel with a single encoder-decoder generative recommender using semantic session codes and iterative preference alignment.
 2. **Why it helps:** Generating the final session picks inside one model eliminates stage-to-stage hand-offs where an upstream retriever discards videos before the downstream ranker sees them.
-3. **Why that matters (`waiting_or_movement`):** Production short-video stacks hit a waiting_or_movement limit that historically forced multi-stage funnels, creating objective mismatch between retrieval and ranking; unified session generation collapses those stages.
+3. **Why that matters (waiting or movement):** Production short-video stacks hit a waiting_or_movement limit that historically forced multi-stage funnels, creating objective mismatch between retrieval and ranking; unified session generation collapses those stages.
 4. **Where you see it:** On Kuaishou's short-video app, OneRec replaces separate steps that first gather candidate videos and then rank them. One model reads a viewer's history and writes out the list of videos for the session. It names each video by a short code shared with similar videos. No early step can drop a good video before the final choice is made.
 5. **Disproof test:** Freeze OneRec's semantic codebook for two weeks on a fast-churning short-video feed and compare online watch time against a freshly updated cascade; if codebook drift erodes gains, continuous codebook refresh is essential.
 

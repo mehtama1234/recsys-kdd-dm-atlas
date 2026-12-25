@@ -13,9 +13,9 @@
 
 1. **What changed:** Targeting systems estimate incremental treatment effects (uplift / CATE) and causal graphs rather than targeting whoever has the highest raw predicted conversion probability.
 2. **Why it helps:** Separating persuadable users from 'sure things' (who would buy anyway) and 'do-not-disturbs' focuses subsidies, coupons, or nudges where the action actually changes the outcome.
-3. **Why that matters (`incentive_or_proxy_gap`):** Predictive targeting hits an incentive_or_proxy_gap limit: correlation predicts who *will* convert, not who converts *because* of the coupon — wasting budget on people who would have bought anyway.
+3. **Why that matters (a gap between the measure and the goal):** Predictive targeting hits a gap between the measure and the goal. Correlation predicts who *will* convert, not who converts *because* of the coupon. That wastes budget on people who would have bought anyway.
 4. **Where you see it:** An online store plans to send a 20% off coupon. A simple system picks the shoppers most likely to buy. Many of them buy anyway, so the coupon only cuts the store's profit. An uplift system estimates how much the coupon changes each shopper's chance of buying. It sends coupons to shoppers whose choice actually depends on the discount.
-5. **Disproof test:** Run a randomized holdout comparing uplift targeting against raw conversion-probability targeting at equal coupon budget; if uplift targeting fails to generate higher incremental profit per dollar spent, unmeasured confounding broke the causal estimate.
+5. **Disproof test:** Run a randomized holdout comparing uplift targeting against raw conversion-probability targeting at equal coupon budget. If uplift targeting fails to generate higher incremental profit per dollar spent, unmeasured confounding broke the causal estimate.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A streaming app emails retention discounts to users predicted to renew next month and celebrates a 92% renewal rate among emailed users. Why is that metric misleading?
 
-- **Strong:** Raw renewal rate measures outcome correlation, not incremental lift (incentive_or_proxy_gap); without a randomized holdout or valid counterfactual estimate, those 92% may have renewed anyway.
+- **Strong:** Raw renewal rate measures outcome correlation, not incremental lift (a gap between the measure and the goal). Without a randomized holdout or valid counterfactual estimate, those 92% may have renewed anyway.
 - **Partial:** Notes they need a control group without distinguishing conversion prediction from incremental uplift.
 - **Misconception:** Treats a high conversion rate among targeted users as proof that the targeting campaign caused the conversions.
 

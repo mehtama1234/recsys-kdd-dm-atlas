@@ -13,7 +13,7 @@
 
 1. **What changed:** Production stacks use GPU-fused kernels, hierarchical caching, eBPF/demand-aware network QoS, and on-device/edge execution instead of generic CPU-only request-response serving.
 2. **Why it helps:** Keeping hot weights and packet paths close to compute hardware eliminates serialization overhead and tail-latency stalls under bursty high-QPS traffic.
-3. **Why that matters (`waiting_or_movement`):** Interactive apps hit a waiting_or_movement limit: network round-trips, CPU-GPU memory copies, and queueing collisions at traffic peaks directly breach p99 latency budgets and degrade user experience.
+3. **Why that matters (waiting or movement):** Interactive apps hit a waiting_or_movement limit: network round-trips, CPU-GPU memory copies, and queueing collisions at traffic peaks directly breach p99 latency budgets and degrade user experience.
 4. **Where you see it:** A video app must return recommendations within a strict time limit. During evening peaks, thousands of requests arrive at once. The app keeps the most-used model data in the memory of its graphics chips (GPUs), right next to where computing happens. It stores recent results for popular requests and runs some steps on the phone itself. Requests skip slow memory copies and long queues.
 5. **Disproof test:** Benchmark tail latency (p99/p99.9), throughput-per-watt, and tenant isolation under realistic bursty and adversarial traffic (not just steady average QPS); if caching stale results hurts freshness or priority controls starve lower-priority tenants, the serving trade-off is misconfigured.
 

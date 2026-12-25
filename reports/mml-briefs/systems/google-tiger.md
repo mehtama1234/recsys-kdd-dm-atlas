@@ -13,7 +13,7 @@
 
 1. **What changed:** Google quantized item content features into hierarchical discrete Semantic IDs using RQ-VAE and trained a sequence-to-sequence model to autoregressively generate the next item's code.
 2. **Why it helps:** Similar items share leading code digits, letting newly added or rare items inherit meaning from neighboring items instead of starting with a blank random ID vector.
-3. **Why that matters (`information`):** Flat item ID tables hit an information limit: random IDs carry zero shared structure across items, so cold-start items have no signal until they accumulate many interactions.
+3. **Why that matters (missing information):** Flat item ID tables hit an information limit: random IDs carry zero shared structure across items, so cold-start items have no signal until they accumulate many interactions.
 4. **Where you see it:** In Google's TIGER design, each item gets a short code built from its content features, the facts that describe it. Items with similar content share the first parts of the code. A model reads the codes of items a user viewed and writes out the code of the next item, part by part. A new item gets its code on day one. Because it shares code parts with similar items, the model can recommend it before anyone clicks it.
 5. **Disproof test:** Disable constrained decoding or skip codebook updates on a changing catalog; if the generator outputs invalid codes or misplaces new items, codebook upkeep and trie constraints are non-negotiable.
 

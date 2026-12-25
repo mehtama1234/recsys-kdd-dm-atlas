@@ -13,7 +13,7 @@
 
 1. **What changed:** The study reproduced seven conversational recommendation systems under their original method-specific preprocessing (which dropped 4–22% of test cases) and then re-evaluated all seven under one standardized benchmark keeping all target items.
 2. **Why it helps:** Holding test coverage and preprocessing identical exposes when published leaderboard wins came from silently dropping hard test items rather than genuine model superiority.
-3. **Why that matters (`incentive_or_proxy_gap`):** Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.
+3. **Why that matters (a gap between the measure and the goal):** Fragmented benchmarks hit an incentive_or_proxy_gap limit: when each paper filters out 4–22% of awkward test instances differently, reported numbers are not comparable and reward convenient filtering over real accuracy.
 4. **Where you see it:** Researchers compare chat-based movie recommenders, which suggest films during a conversation. Each published paper prepared the test data its own way. Some setups silently dropped test cases whose movies were not matched to the catalog. The study re-ran seven systems on one shared test that keeps every target item. Only then do the scores show which system actually performs best.
 5. **Disproof test:** Compare relative system rankings before and after standardizing test coverage from 78.3–95.6% up to 100%; if system rankings flip when skipped items are restored, preprocessing differences drove prior published claims.
 

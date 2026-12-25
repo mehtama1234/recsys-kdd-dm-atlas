@@ -13,7 +13,7 @@
 
 1. **What changed:** Meta replaced hand-engineered sparse DLRM ranking stacks with unified Hierarchical Sequential Transduction Units (HSTU) over raw user action streams and M-FALCON inference.
 2. **Why it helps:** Uniform sequence-transducer layers remove memory-bandwidth bottlenecks in sparse feature tables so extra GPU compute and longer action histories translate smoothly into ranking quality.
-3. **Why that matters (`boundary_constraint`):** Traditional DLRM stacks hit a hardware boundary_constraint limit: sparse ID table lookups stall GPU compute cores, blocking predictable scaling laws until the model itself becomes compute-scalable.
+3. **Why that matters (a fixed constraint):** Traditional DLRM stacks hit a hardware boundary_constraint limit: sparse ID table lookups stall GPU compute cores, blocking predictable scaling laws until the model itself becomes compute-scalable.
 4. **Where you see it:** At Meta, a ranking model decides which items each person sees. HSTU replaces a stack of hand-built features with one model that reads the person's raw stream of actions. Older designs spent much time waiting on huge lookup tables while the graphics chips sat idle. HSTU uses the same kind of layer throughout. So adding chips and longer histories keeps raising ranking quality.
 5. **Disproof test:** Deploy HSTU on a small-catalog or low-traffic product without custom GPU kernels and compare against a compact feature-cross baseline at matched serving cost; if scaling flattens early, the compute regime does not justify it.
 

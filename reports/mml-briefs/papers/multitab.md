@@ -13,7 +13,7 @@
 
 1. **What changed:** MultiTab benchmarked 13 tabular models across 196 datasets grouped by seven dataset-characteristic axes, distinguishing feature-interaction models from sample-similarity models after cleaning missing columns.
 2. **Why it helps:** Stratifying results by dataset traits shows *when* tree/interaction models beat similarity/neural models instead of declaring one universal winner across all tables.
-3. **Why that matters (`sample_support`):** Tabular benchmarking hits a sample_support limit: aggregate averages across arbitrary datasets mask sharp regime differences, and normalized min-max scores shift whenever the comparator list or missing-data preprocessing changes.
+3. **Why that matters (too few examples):** Tabular benchmarking hits a sample_support limit: aggregate averages across arbitrary datasets mask sharp regime differences, and normalized min-max scores shift whenever the comparator list or missing-data preprocessing changes.
 4. **Where you see it:** A data team must pick a model that predicts an outcome from a table of records. MultiTab compared 13 models on many tables, grouped by seven table traits. Models that combine features did best on some groups. Models that compare similar rows did best on others. Removing some models from the comparison changes every other model's relative score.
 5. **Disproof test:** Add or remove one strong comparator or retain heavily missing raw columns without quantile preprocessing; if normalized relative rankings shift, model selection is strictly conditional on preprocessing and comparator set.
 

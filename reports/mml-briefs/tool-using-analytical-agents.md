@@ -12,10 +12,10 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed:** Agents plan multi-step workflows and call external deterministic tools (SQL engines, Python, search APIs, browsers) rather than trying to compute exact answers purely inside text generation.
-2. **Why it helps:** Delegating arithmetic, database joins, and live lookups to exact tools prevents silent calculation errors and lets the model inspect real intermediate outputs before deciding the next step.
-3. **Why that matters (`boundary_constraint`):** Pure text prediction hits a boundary_constraint limit: exact database aggregation, live web state, and deterministic code execution cannot be reliably simulated inside fixed-precision next-token weights.
+2. **Why it helps:** Handing arithmetic, database joins, and live lookups to exact tools prevents silent calculation errors. It also lets the model inspect real intermediate outputs before it decides the next step.
+3. **Why that matters (a fixed constraint):** Pure text prediction hits a fixed constraint. Exact database aggregation, live web state, and deterministic code execution cannot be reliably simulated inside fixed-precision next-token weights.
 4. **Where you see it:** An analyst asks an AI agent for total sales by region across 50,000 sales rows. The agent writes a SQL query and runs it on the database. It reads the result and checks that the totals add up. Then it plans the next step, such as a chart, and explains the numbers. No arithmetic happens inside the model's own text.
-5. **Disproof test:** Run an analytical agent on multi-table benchmarks (like FDABench) with strict execution checks and noisy schemas; if tool-call errors compound across steps so a single-pass SQL template beats the agent, open-ended agent planning is brittle there.
+5. **Disproof test:** Run an analytical agent on multi-table benchmarks (like FDABench) with strict execution checks and noisy schemas. Tool-call errors may build up across steps, so that a single-pass SQL template beats the agent. If so, open-ended agent planning is fragile there.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A financial data agent queries a database for Q3 revenue, gets an empty table because the column was renamed, and reports '$0 revenue' to executives. Where did the design fail?
 
-- **Strong:** Tools overcome the exact-computation boundary_constraint, but multi-step agents require schema/empty-result verification and explicit failure handling so silent tool errors do not become fabricated reports.
+- **Strong:** Tools overcome the fixed constraint on exact computation. But multi-step agents require schema/empty-result verification and explicit failure handling so silent tool errors do not become fabricated reports.
 - **Partial:** Says the agent should check column names without framing tool-verification vs. silent-error propagation.
 - **Misconception:** Assumes connecting a language model to a SQL database guarantees accurate financial answers.
 

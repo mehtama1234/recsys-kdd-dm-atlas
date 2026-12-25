@@ -11,12 +11,12 @@
     "sections_inspected": "Pillar overview and 'Autobidding, Pacing & Ad Auctions' section in reports/pillars/causal-auctions-ads-marketplaces.md (115 records, Scaling / Productionizing, Industry-Led)."
   },
   "why_ladder": {
-    "what_changed": "Ad platforms replace myopic per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB) that pace spend across the full day under strict ROI and budget constraints.",
+    "what_changed": "Ad platforms replace short-sighted per-impression bid rules with trajectory-level RL and generative/diffusion auto-bidders (e.g., Alibaba AIGB). These pace spend across the full day under strict ROI and budget constraints.",
     "why_it_helps": "Planning bids across the entire horizon avoids burning the daily budget on expensive morning auctions and balances winning impressions against ROI targets.",
-    "why_that_matters": "Real-time ad auctions hit a boundary_constraint limit: every advertiser has a hard daily budget and ROI floor competing against other strategic bidders whose prices shift hour by hour.",
+    "why_that_matters": "Real-time ad auctions hit a fixed constraint. Every advertiser has a hard daily budget and ROI floor. Each competes against other strategic bidders whose prices shift hour by hour.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "An advertiser on a shopping site sets a daily budget of $500. Ad slots are sold in auctions, one auction each time a user loads a page. A simple bidder spends all $500 on costly morning auctions. A pacing system plans bids across the whole day. It holds money back for cheaper afternoon auctions while still meeting the advertiser's return target.",
-    "disproof_test": "Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids simultaneously; if offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices."
+    "disproof_test": "Test a generative auto-bidder in a multi-agent market where rival advertisers also adapt their bids at the same time. If offline single-agent gains disappear under equilibrium shift, the bidder overfit static historical prices."
   },
   "mml": {
     "layer_1": {
@@ -36,9 +36,9 @@
       "familiar_situation": "A person searching for running shoes sees a sponsored product at the top of the results. That ad won an auction a moment earlier. Ads whose budget runs out by noon stop showing in the afternoon.",
       "what_analogy_does_not_preserve": "Other advertisers adjust their own bids at the same time. Their choices change the price you pay in each auction. A plan built on yesterday's prices stops working when rivals change tactics together.",
       "transfer": {
-        "puzzle": "An ad team trains a new auto-bidder on last month's logged auction prices and sees +15% simulated revenue, but live revenue rises only +1% once rolled out to all advertisers. Why?",
+        "puzzle": "An ad team trains a new auto-bidder on last month's logged auction prices, and sees +15% simulated revenue. But live revenue rises only +1% once it is rolled out to all advertisers. Why?",
         "rubric": {
-          "strong": "Logged auctions assume fixed rival prices; under hard budget/ROI constraints (boundary_constraint), rolling out an aggressive bidder to everyone shifts market clearing prices (equilibrium effect).",
+          "strong": "Logged auctions assume fixed rival prices; under hard budget/ROI constraints (a fixed constraint), rolling out an aggressive bidder to everyone shifts market clearing prices (equilibrium effect).",
           "partial": "Notes competitors reacted without explaining logged-price simulation bias vs. multi-agent equilibrium.",
           "misconception": "Assumes offline replay against historical winning prices accurately predicts market-wide rollout revenue."
         }

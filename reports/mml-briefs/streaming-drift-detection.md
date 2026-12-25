@@ -13,9 +13,9 @@
 
 1. **What changed:** Streaming learners maintain compact sketches, sliding-window drift detectors, and incremental updates rather than training once on a static batch and re-running monthly.
 2. **Why it helps:** Detecting when incoming feature or label distributions shift triggers fast adaptation before a stale model silently degrades on live traffic.
-3. **Why that matters (`feedback_or_delay`):** Live streams hit a feedback_or_delay limit: the world changes continuously while ground-truth labels arrive late, so static batch models steadily drift out of alignment with current reality.
+3. **Why that matters (feedback or delay):** Live streams hit a limit of feedback or delay. The world changes all the time, while the true labels arrive late. So static batch models fall further and further out of step with what is happening now.
 4. **Where you see it:** A payment company scores each card purchase for fraud as it happens. Fraud patterns change from week to week. The system keeps compact summaries of recent purchases and compares them with older ones. When the mix of purchases shifts, it updates the model in small steps. A model trained once and rerun monthly would keep missing new fraud.
-5. **Disproof test:** Inject sudden and gradual distribution shifts into a live stream and compare drift-triggered adaptation against periodic fixed retraining; if noisy drift alarms cause constant thrashing that hurts stability, the detector threshold is miscalibrated.
+5. **Disproof test:** Inject sudden and gradual distribution shifts into a live stream. Compare drift-triggered adaptation against periodic fixed retraining. If noisy drift alarms cause constant back-and-forth updates that hurt stability, the detector threshold is set wrong.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A live-streaming recommender retrains every 5 minutes on immediate clicks to handle drift, and suddenly locks onto viral clickbait while long-term viewers drop. What trade-off did it hit?
 
-- **Strong:** Streaming updates solve distribution drift (feedback_or_delay), but adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.
+- **Strong:** Streaming updates solve distribution drift (a limit of feedback or delay). But adapting faster than delayed true outcomes arrive makes the model over-react to noisy short-term proxies.
 - **Partial:** Notes 5-minute updates are too fast without connecting label delay to proxy over-reaction.
 - **Misconception:** Assumes faster continuous updates are always safer than slower batch retraining.
 

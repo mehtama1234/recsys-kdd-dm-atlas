@@ -13,7 +13,7 @@
 
 1. **What changed:** BONSAI builds variable-depth textual item ID tries via greedy set cover over item metadata terms instead of fixed-depth, fixed-width item code trees.
 2. **Why it helps:** Reducing early branching width concentrates beam-search probability mass on informative early splits so the decoder wastes fewer steps on dead branches.
-3. **Why that matters (`waiting_or_movement`):** Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.
+3. **Why that matters (waiting or movement):** Constrained generative decoding hits a waiting_or_movement limit: wide early branching forces wider beams and more decoding steps, starving beam survival of the right item.
 4. **Where you see it:** A shopping app uses a language model to recommend items by writing out an item's text ID word by word. Only valid IDs are allowed, so the allowed IDs form a tree of word choices. BONSAI builds that tree from item description words. It picks the words so that the first word splits the catalog into a few clear groups. The model then spends fewer search steps on dead branches, and the right item stays among the kept options more often.
 5. **Disproof test:** Test BONSAI on catalogs with sparse or noisy metadata where greedy set cover creates deep unbalanced chains; if accuracy drops below fixed-width codes when metadata is noisy, the idealized branching-only optimality model does not hold.
 

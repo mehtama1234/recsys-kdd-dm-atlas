@@ -13,7 +13,7 @@
 
 1. **What changed:** Production funnels co-optimize retrieval, pre-ranking, ranking, and reranking objectives (e.g., calibrating pre-ranker rewards directly against downstream ranker outcomes) instead of training each stage in isolation.
 2. **Why it helps:** Early-stage scores are aligned with what the final ranker and the user actually value. This stops the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.
-3. **Why that matters (`waiting_or_movement`):** Large platforms hit a limit of waiting or movement. Serving a million items in 50 milliseconds forces a multi-stage funnel. Yet training the stages separately creates sample selection bias, and the stages' goals drift apart.
+3. **Why that matters (waiting or movement):** Large platforms hit a limit of waiting or movement. Serving a million items in 50 milliseconds forces a multi-stage funnel. Yet training the stages separately creates sample selection bias, and the stages' goals drift apart.
 4. **Where you see it:** A video app has millions of videos but only a moment to fill a feed. A fast first stage pulls a large set of candidates. Each later stage keeps fewer items and spends more time on each one. A heavy final model orders the last few. If an early stage scores by a different goal than the final model, it throws away videos the final model would rank high.
 5. **Disproof test:** Hold retrieval and the main ranker fixed, and change only the pre-ranker calibration. Then measure end-to-end online outcomes. If recalibration breaks whenever the main ranker's objective changes, the cascade proxy only works in that setting.
 

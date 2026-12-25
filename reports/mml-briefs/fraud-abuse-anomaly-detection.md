@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Fraud and abuse detectors combine graph/relational context, multi-instance or weakly supervised anomaly scoring, and cross-domain transfer instead of waiting for thousands of labeled examples of every new scam.
+1. **What changed:** Fraud and abuse detectors combine graph/relational context, multi-instance or weakly supervised anomaly scoring, and cross-domain transfer. They no longer wait for thousands of labeled examples of every new scam.
 2. **Why it helps:** Connecting shared devices, payment rails, and abnormal behavioral neighborhoods spots coordinated rings and novel attack shapes even when confirmed fraud labels are tiny and delayed.
-3. **Why that matters (`sample_support`):** Abuse detection hits a sample_support limit: true fraud is rare (<1%), confirmed chargebacks arrive weeks late, and adversaries actively mutate tactics so yesterday's exact signature stops matching.
+3. **Why that matters (too few examples):** Abuse detection hits a limit of too few examples. True fraud is rare (<1%), and confirmed chargebacks arrive weeks late. Attackers also keep changing tactics, so yesterday's exact signature stops matching.
 4. **Where you see it:** A bank's system watches account activity. Within ten minutes, 40 brand-new accounts all send money to the same phone number. No single transfer looks unusual by itself. The shared phone number links the accounts into a group. The system flags the group as a likely fraud ring before any customer reports a loss.
-5. **Disproof test:** Evaluate on chronologically later fraud waves (strict out-of-time split) measuring false-positive friction on legitimate users alongside recall; if precision collapses when attackers change one feature, the detector memorized static surface artifacts.
+5. **Disproof test:** Evaluate on later fraud waves (strict out-of-time split), and measure false-positive friction on legitimate users alongside recall. If precision collapses when attackers change one feature, the detector memorized static surface artifacts.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** Automated fraud systems act on millions of transactions per minute. Every wrong block locks out a real customer. Nobody questions each person on the spot before the system decides.
 
-**Transfer puzzle:** A payment app trains a fraud classifier on last year's labeled phishing scams and gets 99% test accuracy on a random split, yet misses a new wave of account takeovers in production. Why?
+**Transfer puzzle:** A payment app trains a fraud classifier on last year's labeled phishing scams, and gets 99% test accuracy on a random split. Yet it misses a new wave of account takeovers in production. Why?
 
-- **Strong:** Random splits leak old scam patterns; real fraud faces scarce novel labels (sample_support) and adaptive adversaries, requiring relational/graph anomaly signals and strict out-of-time evaluation.
+- **Strong:** Random splits leak old scam patterns; real fraud faces scarce novel labels (too few examples) and adaptive adversaries, requiring relational/graph anomaly signals and strict out-of-time evaluation.
 - **Partial:** Notes attackers changed tactics without explaining random-split leakage or why relational/anomaly structure helps scarce novel attacks.
 - **Misconception:** Believes 99% accuracy on a random historical split guarantees readiness against new fraud waves.
 

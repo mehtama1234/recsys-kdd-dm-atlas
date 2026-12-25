@@ -13,7 +13,7 @@
 
 1. **What changed:** ByteDance paired Cuckoo-hash collisionless embedding tables (with frequency filtering and expiration) with minute-level online streaming parameter sync instead of batch daily retrains and hashed tables.
 2. **Why it helps:** Minute-level updates capture fast-moving short-video trends immediately, while collisionless tables prevent popular IDs from overwriting rare items' learned vectors.
-3. **Why that matters (`feedback_or_delay`):** Short-video feeds hit a feedback_or_delay limit: waiting hours for batch retrains misses viral peaks, while naive hashed tables corrupt rare items under memory pressure.
+3. **Why that matters (feedback or delay):** Short-video feeds hit a feedback_or_delay limit: waiting hours for batch retrains misses viral peaks, while naive hashed tables corrupt rare items under memory pressure.
 4. **Where you see it:** ByteDance's short-video app shows each viewer a feed of clips. Monolith updates the model with new viewing data every minute, not once a day. So a clip that suddenly gets popular reaches more feeds within minutes. Each active video or user ID also gets its own slot in the model's memory table. A popular ID can no longer overwrite what the model learned about a rare one.
 5. **Disproof test:** Compare minute-level streaming sync against 12-hour batch updates on a slow-moving catalog (e.g., appliances or books); if engagement lift is negligible, streaming sync adds operational complexity without payoff.
 

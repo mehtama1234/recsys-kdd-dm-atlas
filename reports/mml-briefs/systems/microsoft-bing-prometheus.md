@@ -13,7 +13,7 @@
 
 1. **What changed:** Microsoft combined query orchestration, multi-index hybrid retrieval, distilled cross-encoder rerankers, and citation-constrained generation to serve grounded answers at web scale.
 2. **Why it helps:** Separating fast multi-index retrieval and distilled reranking from grounded synthesis keeps end-to-end web answers fresh and interactive under strict latency budgets.
-3. **Why that matters (`waiting_or_movement`):** Web-scale grounded search hits a waiting_or_movement limit: searching billions of fresh web pages and synthesizing cited answers live requires tightly budgeted orchestration across fast indexes and distilled rerankers.
+3. **Why that matters (waiting or movement):** Web-scale grounded search hits a waiting_or_movement limit: searching billions of fresh web pages and synthesizing cited answers live requires tightly budgeted orchestration across fast indexes and distilled rerankers.
 4. **Where you see it:** A person types a question into Microsoft Bing. Fast indexes pull candidate pages from the web, and a compact scoring model picks the top few. A language model then writes a short answer from only those pages. Each claim carries a citation to the page it came from. The whole process runs within seconds.
 5. **Disproof test:** Audit multi-document synthesized answers for citation entailment (does the cited page actually support the exact merged sentence?); if cross-page synthesis introduces ungrounded blends, citation checks are failing.
 

@@ -13,7 +13,7 @@
 
 1. **What changed:** The paper systematically separates item encoding, quantization, and sequence recommendation to test scaling each component independently across SID transformers and textual LLMs.
 2. **Why it helps:** Isolating the three stages reveals that bottlenecks in dense semantic encoding and codebook quantization cap downstream scaling even when the sequence model itself grows larger.
-3. **Why that matters (`information`):** Quantized generative pipelines hit an information limit: compressing rich item semantics into a small discrete codebook discards detail that scaling the downstream generator alone cannot recover.
+3. **Why that matters (missing information):** Quantized generative pipelines hit an information limit: compressing rich item semantics into a small discrete codebook discards detail that scaling the downstream generator alone cannot recover.
 4. **Where you see it:** A shopping or video app recommends items using short ID codes. First, a model turns each item's text and features into a long list of numbers. Next, a compression step turns that list into a few short codes. Finally, a recommender predicts the next item's codes. Making the final recommender bigger helps little when the compression step has already thrown away item detail.
 5. **Disproof test:** Scale only the downstream SID sequence transformer 10x while keeping the item encoder and codebook frozen; if accuracy flattens compared to enlarging a textual LLM or injecting richer dense semantics, the codebook is the information bottleneck.
 

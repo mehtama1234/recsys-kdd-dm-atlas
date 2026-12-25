@@ -13,7 +13,7 @@
 
 1. **What changed:** FORGE builds multimodal + behavioral contrastive semantic IDs at industrial scale (131M users, 251M items, 14B interactions) and runs generative retrieval asynchronously after item-detail clicks, caching candidates in 200 ms while keeping a downstream ranker.
 2. **Why it helps:** Running generative retrieval asynchronously into a cache absorbs decoding latency off the critical request path while preserving a specialized downstream ranker for final scoring.
-3. **Why that matters (`waiting_or_movement`):** Billion-scale generative retrieval hits a waiting_or_movement limit: synchronous autoregressive decoding over 251M items is too slow for the main request path, so real industrial deployment decouples it asynchronously and keeps downstream ranking.
+3. **Why that matters (waiting or movement):** Billion-scale generative retrieval hits a waiting_or_movement limit: synchronous autoregressive decoding over 251M items is too slow for the main request path, so real industrial deployment decouples it asynchronously and keeps downstream ranking.
 4. **Where you see it:** On a large shopping app, a user taps an item to open its detail page. That tap starts FORGE's item generator in the background. Within 200 milliseconds it produces 20 related items and stores them in fast memory. When the user moves on, those items are already waiting. A separate ranking stage still orders them before they appear.
 5. **Disproof test:** Move FORGE's 200 ms generative retrieval onto the synchronous critical serving path or remove the downstream ranker; if p99 latency spikes or ranking quality drops, asynchronous caching and downstream ranking are doing essential work.
 

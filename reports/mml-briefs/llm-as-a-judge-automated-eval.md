@@ -13,7 +13,7 @@
 
 1. **What changed:** Evaluation pipelines use calibrated LLMs or VLMs with structured rubrics and human-anchor audits to score relevance and quality at scale instead of relying only on tiny human-labeled sets or raw string overlap.
 2. **Why it helps:** Automated judges score thousands of open-ended answers or visual layouts quickly, expanding evaluation coverage where human labeling is too slow or expensive.
-3. **Why that matters (`incentive_or_proxy_gap`):** Automated judging hits an incentive_or_proxy_gap limit: an LLM judge's preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.
+3. **Why that matters (a gap between the measure and the goal):** Automated judging hits an incentive_or_proxy_gap limit: an LLM judge's preferences (favoring verbosity, familiar phrasing, or its own model family) are a proxy that can systematically diverge from real human utility.
 4. **Where you see it:** A search team changes its ranking and needs to grade the new results. Human raters cannot grade thousands of results each day. The team asks a language model to grade 500 answers overnight with a written scoring guide. People then check a sample of the same answers. If the model favors long answers or its own writing style, the sample shows the gap.
 5. **Disproof test:** Audit the LLM judge on held-out human-labeled pairs testing length swaps, position flips, and self-family preference; if judge agreement drops sharply on adversarial or out-of-family answers, uncalibrated judge scores cannot stand in for human evaluation.
 

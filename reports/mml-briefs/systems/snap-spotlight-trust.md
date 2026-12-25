@@ -13,7 +13,7 @@
 
 1. **What changed:** Snap combined privacy-respecting user signals, mobile context, and longitudinal trust studies (e.g., My AI trust-as-a-situated-state) instead of optimizing mobile engagement clicks in isolation.
 2. **Why it helps:** Tracking how user trust shifts with transparency framing and ongoing use prevents short-term engagement tactics from eroding long-term comfort on personal mobile social apps.
-3. **Why that matters (`boundary_constraint`):** Mobile social personalization hits a boundary_constraint limit: personal privacy norms, device limits, and situated user trust bound what signals can be used and how transparently systems must behave.
+3. **Why that matters (a fixed constraint):** Mobile social personalization hits a boundary_constraint limit: personal privacy norms, device limits, and situated user trust bound what signals can be used and how transparently systems must behave.
 4. **Where you see it:** Snap personalizes Spotlight and My AI on users' phones. It uses signals that respect privacy, plus the phone's context. Snap also runs long-term studies of how much users trust My AI as they keep using it. A feature that raises clicks while trust falls gets caught instead of counted as a win.
 5. **Disproof test:** Measure longitudinal user trust and comfort ratings alongside engagement clicks across different transparency framings; if high engagement co-occurs with falling trust, clicks are hiding trust erosion.
 
