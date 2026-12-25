@@ -30,6 +30,8 @@ LIMIT_PLAIN = {
     "incentive_or_proxy_gap": "a gap between the measure and the goal",
 }
 
+EXEMPLAR_PREFIXES = ("Industrial-lab & industry-track exemplars", "Academic frontier exemplars")
+
 INSPECTION_SCOPES = {
     "selected_sections_read",
     "complete_source_read",
@@ -336,33 +338,33 @@ def cmd_render(args: argparse.Namespace) -> None:
         "",
         "## 5-Rung Why-Ladder",
         "",
-        f"1. **What changed:** {wl['what_changed']}",
-        f"2. **Why it helps:** {wl['why_it_helps']}",
-        f"3. **Why that matters ({LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit'])}):** {wl['why_that_matters']}",
-        f"4. **Where you see it:** {wl['simple_picture']}",
-        f"5. **Disproof test:** {wl['disproof_test']}",
+        f"1. **What changed.** {wl['what_changed']}",
+        f"2. **Why it helps.** {wl['why_it_helps']}",
+        f"3. **Why that matters ({LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit'])}).** {wl['why_that_matters']}",
+        f"4. **Where you see it.** {wl['simple_picture']}",
+        f"5. **Disproof test.** {wl['disproof_test']}",
         "",
         "## MML Layer 1 — Everyday Words First",
         "",
-        f"- **Declared everyday words ({len(l1['everyday_words'])}):** {', '.join(f'`{w}`' for w in l1['everyday_words'])}",
+        f"- **Declared everyday words ({len(l1['everyday_words'])}).** {', '.join(f'`{w}`' for w in l1['everyday_words'])}",
         "",
-        f"**Question & purpose:** {l1['question_and_purpose']}",
+        f"**Question & purpose.** {l1['question_and_purpose']}",
         "",
-        f"**Plain answer:** {l1['layer_1_plain_answer']}",
+        f"**Plain answer.** {l1['layer_1_plain_answer']}",
         "",
-        f"**Answer-changing condition:** {l1['answer_changing_condition']}",
+        f"**Answer-changing condition.** {l1['answer_changing_condition']}",
         "",
         "## MML Layer 2 — Real Example, Limits & Transfer",
         "",
-        f"**Where you see it:** {l2['familiar_situation']}",
+        f"**Where you see it.** {l2['familiar_situation']}",
         "",
-        f"**What this example does not show:** {l2['what_analogy_does_not_preserve']}",
+        f"**What this example does not show.** {l2['what_analogy_does_not_preserve']}",
         "",
-        f"**Transfer puzzle:** {l2['transfer']['puzzle']}",
+        f"**Transfer puzzle.** {l2['transfer']['puzzle']}",
         "",
-        "- **Strong:** " + l2["transfer"]["rubric"]["strong"],
-        "- **Partial:** " + l2["transfer"]["rubric"]["partial"],
-        "- **Misconception:** " + l2["transfer"]["rubric"]["misconception"],
+        "- **Strong.** " + l2["transfer"]["rubric"]["strong"],
+        "- **Partial.** " + l2["transfer"]["rubric"]["partial"],
+        "- **Misconception.** " + l2["transfer"]["rubric"]["misconception"],
         "",
         "## MML Layer 3 — Precise Terms & Evidence Boundaries",
         "",
@@ -370,13 +372,22 @@ def cmd_render(args: argparse.Namespace) -> None:
         "",
     ]
     for item in l3["precise_terms"]:
-        lines.append(f"- **{item['term']}** — *{item['plain_anchor']}*: {item['definition']}")
+        lines.append(f"- **{item['term']}** — *{item['plain_anchor']}*. {item['definition']}")
+    # Lists of exemplar papers and their limits are kept as the source recorded them, under their own headings.
+    claims = l3["evidence"]["supported_claims"]
+    limits = l3["evidence"]["boundaries_and_limits"]
+    exemplars = [c for c in claims if c.startswith(EXEMPLAR_PREFIXES)]
+    exemplar_limits = [b for b in limits if b.startswith("Recorded exemplar limit")]
     lines.extend(["", "### Supported Evidence (Pinned to Source)", ""])
-    for c in l3["evidence"]["supported_claims"]:
-        lines.append(f"- {c}")
+    lines.extend(f"- {c}" for c in claims if c not in exemplars)
+    if exemplars:
+        lines.extend(["", "### Exemplar papers, as recorded", ""])
+        lines.extend(f"- {c}" for c in exemplars)
     lines.extend(["", "### Boundaries & Limits", ""])
-    for b in l3["evidence"]["boundaries_and_limits"]:
-        lines.append(f"- {b}")
+    lines.extend(f"- {b}" for b in limits if b not in exemplar_limits)
+    if exemplar_limits:
+        lines.extend(["", "### Exemplar limits, as recorded", ""])
+        lines.extend(f"- {b}" for b in exemplar_limits)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Conversational & Interactive Search: 18 records (16 academia, 0 industry track, 2 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.2% (2025–26) (0.4x velocity, 11.1% industry share, Plateauing, Academia-Led).",
+          "The unified 2022–2026 atlas counts 18 records for Conversational & Interactive Search. Of these, 16 are from academia, 0 from industry tracks, 2 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.58% (2022–23) to 0.2% (2025–26). Velocity is 0.4x and the industry share is 11.1% (stage: Plateauing; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Can LLMs Really Help Query Understanding In Web Search? A Practical Perspective (CIKM 2025, title); Leveraging Generative Models for Real-Time Query-Driven Text Summarization in Large-Scale Web Search (CIKM 2025, title).",
           "Academic frontier exemplars in source dossier: (Everything You Never Knew You Needed To Know About) Rank-Biased Measurement For Web Search (WWW 2026, deep_essay); Cognitive Style Shapes Search Behaviours: An fNIRS Study of Exploratory Search (SIGIR 2026, deep_essay); Evaluating Proactivity in Conversational Search through Anticipatory Retrieval (SIGIR 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced."
         ]
       }

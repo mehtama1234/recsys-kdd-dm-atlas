@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Dense & Hybrid Retrieval: 129 records (116 academia, 2 industry track, 11 industrial lab, 0 engineering blog); share shifted from 3.5% (2022–23) to 1.52% (2025–26) (0.44x velocity, 10.1% industry share, Plateauing, Academia-Led).",
+          "The unified 2022–2026 atlas counts 129 records for Dense & Hybrid Retrieval. Of these, 116 are from academia, 2 from industry tracks, 11 from industrial labs and 0 from engineering blogs. The topic's share moved from 3.5% (2022–23) to 1.52% (2025–26). Velocity is 0.44x and the industry share is 10.1% (stage: Plateauing; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching for Industrial Music Search (SIGIR 2026, deep_essay); Semantic Search At LinkedIn (arXiv 2026, abstract); Multilingual Semantic Retrieval for Apple Music Search (RecSys 2026, abstract).",
           "Academic frontier exemplars in source dossier: Semantic Recall for Vector Search (SIGIR 2026, deep_essay); Recasting Web-Scale Query Suggestion as dense retrieval: Efficient, Up-to-Date, and Context-Aware Suggestions (SIGIR 2026, deep_essay); Scalable Anomaly Detection for Temporal Web Streams via Approximate Nearest Neighbor Search (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Surface-Form Neural Sparse Retrieval: Robust Fuzzy Matching ): The approach depends on having a good domain-specific tokenization strategy for music. If applied to a different domain (books, movies), the tokenization must be redesigned. The pre-computed term expansions can only expa"
         ]

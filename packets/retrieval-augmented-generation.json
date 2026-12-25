@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Retrieval-Augmented Generation (RAG): 177 records (152 academia, 6 industry track, 17 industrial lab, 2 engineering blog); share shifted from 0.44% (2022–23) to 2.51% (2025–26) (5.22x velocity, 14.1% industry share, Breakout, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 177 records for Retrieval-Augmented Generation (RAG). Of these, 152 are from academia, 6 from industry tracks, 17 from industrial labs and 2 from engineering blogs. The topic's share moved from 0.44% (2022–23) to 2.51% (2025–26). Velocity is 5.22x and the industry share is 14.1% (stage: Breakout; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shopping Assistants (EngineeringBlog 2025, deployed_system); Learning to Trust: Dynamic Utilization of Retrieval-Augmented Generation for E-commerce Search Relevance (SIGIR 2026, deep_essay); Agentic Multi-Source Grounding for Enhanced Query Intent Understanding: A DoorDash Case Study (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA (SIGIR 2026, deep_essay); Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation (SIGIR 2026, deep_essay); DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Amazon Rufus & E-Commerce Hybrid Retrieval-Augmented Shoppin): Hallucinated compatibility claims and stale inventory/price attributes carry direct customer-trust costs.",
           "Recorded exemplar limit (Learning to Trust: Dynamic Utilization of Retrieval-Augmente): The method assumes that comparative signals (with vs. without context) are available during training, which requires either user clicks or explicit relevance labels. It does not establish how well the policy transfers to"

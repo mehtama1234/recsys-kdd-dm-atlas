@@ -319,9 +319,23 @@ def _opening(g: dict) -> str:
             f'<p>{escape(g["what"])} {escape(g["who"])} {escape(g["take"])}</p></aside>')
 
 
+# A brief about one paper or one deployed system is that source's summary, kept as recorded. In other briefs,
+# the lists of exemplar papers are kept as recorded. Both are marked data-record, so the plain-words check
+# reads them for facts but not for sentence length.
+RECORD_NOTE = {"papers": "Paper summary, as recorded", "systems": "System summary, as recorded"}
+
+
+def mark_records(body_html: str, group_key: str) -> str:
+    if group_key in RECORD_NOTE:
+        return (f'<div data-record="{group_key}"><p class="hs-record">{RECORD_NOTE[group_key]}</p>'
+                f'{body_html}</div>')
+    return re.sub(r'(<h(\d)[^>]*>[^<]*, as recorded</h\2>\s*<ul>.*?</ul>)',
+                  r'<div data-record="paper">\1</div>', body_html, flags=re.S)
+
+
 def build_doc_page(page_shell: Callable, d: dict, nxt: dict | None, prev: dict | None) -> str:
     g = d["group"]
-    body_html = render(_strip_first_h1(d["md"]), h_shift=1)
+    body_html = mark_records(render(_strip_first_h1(d["md"]), h_shift=1), g["key"])
     nav = []
     if prev:
         nav.append(f'<a class="hk-btn hk-btn--line" href="../../{prev["href"]}" rel="prev">Previous: {prev["title"]}</a>')

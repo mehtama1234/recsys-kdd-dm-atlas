@@ -37,11 +37,12 @@ def build_subtheme_evidence(sub: dict) -> tuple[list[str], list[str]]:
     ss = sub["source_split"]
     claims = [
         (
-            f"Unified 2022–2026 atlas counts for {sub['name']}: {sub['total']} records "
-            f"({ss['academia']} academia, {ss['industry_track']} industry track, "
-            f"{ss['industrial_lab']} industrial lab, {ss['engineering_blog']} engineering blog); "
-            f"share shifted from {sub['early_share_pct']}% (2022–23) to {sub['late_share_pct']}% (2025–26) "
-            f"({sub['velocity']}x velocity, {sub['industry_share_pct']}% industry share, {sub['maturity']}, {sub['lead_signal']})."
+            f"The unified 2022–2026 atlas counts {sub['total']} records for {sub['name']}. "
+            f"Of these, {ss['academia']} are from academia, {ss['industry_track']} from industry tracks, "
+            f"{ss['industrial_lab']} from industrial labs and {ss['engineering_blog']} from engineering blogs. "
+            f"The topic's share moved from {sub['early_share_pct']}% (2022–23) to {sub['late_share_pct']}% (2025–26). "
+            f"Velocity is {sub['velocity']}x and the industry share is {sub['industry_share_pct']}% "
+            f"(stage: {sub['maturity']}; lead: {sub['lead_signal']})."
         )
     ]
     ind_ex = sub.get("deployed_and_industry") or []
@@ -54,7 +55,7 @@ def build_subtheme_evidence(sub: dict) -> tuple[list[str], list[str]]:
         claims.append(f"Academic frontier exemplars in source dossier: {names}.")
 
     limits = [
-        "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+        "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
         "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
     ]
     for e in ind_ex[:2]:

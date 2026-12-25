@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Streaming & Concept Drift: 54 records (44 academia, 6 industry track, 4 industrial lab, 0 engineering blog); share shifted from 0.58% (2022–23) to 0.72% (2025–26) (1.22x velocity, 18.5% industry share, Scaling / Productionizing, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 54 records for Streaming & Concept Drift. Of these, 44 are from academia, 6 from industry tracks, 4 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.58% (2022–23) to 0.72% (2025–26). Velocity is 1.22x and the industry share is 18.5% (stage: Scaling / Productionizing; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Live or Lie: Action-Aware Capsule Multiple Instance Learning for Risk Assessment in Live Streaming Platforms (KDD 2026, deep_essay); Multi-Objective Ranking for Live-Streaming: Balancing Fresh and Delayed Signals with Segment-Aware Targeting (RecSys 2026, abstract); TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery (RecSys 2026, abstract).",
           "Academic frontier exemplars in source dossier: Anomaly Detection of Interaction Behaviors in Streaming Graphs (WWW 2026, deep_essay); JitterSketch: Finding Jittery Flows in Network Streams (WWW 2026, deep_essay); CREAM: Continual Retrieval on Dynamic Streaming Corpora with Adaptive Soft Memory (KDD 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Live or Lie: Action-Aware Capsule Multiple Instance Learning): The method assumes room-level labels are accurate; if the labeling process is noisy (risky rooms mislabeled as safe, safe rooms mislabeled as risky), the learned model inherits and propagates that noise. The paper is eva"
         ]

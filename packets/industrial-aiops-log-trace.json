@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Industrial & AIOps Log/Trace Mining: 52 records (47 academia, 1 industry track, 2 industrial lab, 2 engineering blog); share shifted from 0.44% (2022–23) to 0.69% (2025–26) (1.51x velocity, 9.6% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 52 records for Industrial & AIOps Log/Trace Mining. Of these, 47 are from academia, 1 from industry tracks, 2 from industrial labs and 2 from engineering blogs. The topic's share moved from 0.44% (2022–23) to 0.69% (2025–26). Velocity is 1.51x and the industry share is 9.6% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: A Taxonomy and Catalog of SERP Elements Across Web Search Engines (SIGIR 2026, deep_essay); Agent Substrate: Advancing Kubernetes for Agents at Scale (EngineeringBlog 2026, abstract); Manage Kubernetes Clusters for GPU Infrastructure with NVIDIA Kubernetes Engine (EngineeringBlog 2026, abstract).",
           "Academic frontier exemplars in source dossier: BeeQoS: A Cloud-Native QoS System for Adaptive and Scalable Multi-Priority Bandwidth Guarantees (WWW 2026, deep_essay); Fine-Grained Traceability for Transparent ML Pipelines (WWW 2026, deep_essay); Glasses: Enabling Fast Environment-aware Few-Shot Learning via Device-Cloud Collaboration (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (A Taxonomy and Catalog of SERP Elements Across Web Search En): The taxonomy is based on six major search engines but may not cover all engines or search-adjacent interfaces (e.g., internal company search, social media search). The definition of element is somewhat subjective: when d",
           "Recorded exemplar limit (Agent Substrate: Advancing Kubernetes for Agents at Scale): Engineering blog post; metrics and architectures are company-reported without independent replication."

@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Entity Resolution & Data Quality: 55 records (50 academia, 1 industry track, 4 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.63% (2025–26) (0.45x velocity, 9.1% industry share, Plateauing, Academia-Led).",
+          "The unified 2022–2026 atlas counts 55 records for Entity Resolution & Data Quality. Of these, 50 are from academia, 1 from industry tracks, 4 from industrial labs and 0 from engineering blogs. The topic's share moved from 1.46% (2022–23) to 0.63% (2025–26). Velocity is 0.45x and the industry share is 9.1% (stage: Plateauing; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Shift-Resilient Diffusive Imputation for Variable Subset Forecasting (WWW 2026, deep_essay); A Deployed Cohort-Aware Counterfactual Imputation Pipeline for Measuring Staggered Rollouts Under Extreme Seasonality: Evidence from Affirm's BNPL Platform (KDD 2026, title); Causal Effect Estimation under Informative Censoring: A Multiple-Imputation Approach with Shadow Calibration (KDD 2026, title).",
           "Academic frontier exemplars in source dossier: Not All Imputations are Trustworthy: An Uncertainty-aware Multi-modal Entity Alignment Framework (SIGIR 2026, deep_essay); SynSym: A Synthetic Data Generation Framework for Psychiatric Symptom Identification (KDD 2026, deep_essay); FSDI: Frequency-Shaped Diffusion For Time-Series Imputation (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Shift-Resilient Diffusive Imputation for Variable Subset For): The claims depend on the decomposition being meaningful: there must be some stable pattern to reuse and some variant pattern that can be learned from the available window. If every relationship among variables changes un"
         ]

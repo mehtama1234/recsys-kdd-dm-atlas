@@ -8,7 +8,7 @@
     "source": "reports/pillars/recommender-systems-personalization.md",
     "sha256": "124d1e1386937cc38a573f7353d6035d3c3204b50e34f34e4644ef88f4db5ae3",
     "inspection_scope": "selected_sections_read",
-    "sections_inspected": "Lines 1-50: Pillar summary, Subtheme Overview table, and Generative Recommendation & Semantic IDs section (deployed systems: MTGR, OneRec, HSTU, TIGER; full-paper reviews: Differentiable Semantic ID, Bonsai, TCA4Rec, UGR)."
+    "sections_inspected": "Lines 1-50: Pillar summary, Subtheme Overview table, and Generative Recommendation & Semantic IDs section. The section covers deployed systems (MTGR, OneRec, HSTU, TIGER) and full-paper reviews (Differentiable Semantic ID, Bonsai, TCA4Rec, UGR)."
   },
   "why_ladder": {
     "what_changed": "Systems replace flat random item ID lookup tables, and separate retrieve-then-rerank funnels. In their place come hierarchical multi-token item codes (Semantic IDs). A single sequence model then generates the next item code directly from a user's action history. Examples are TIGER's RQ-VAE codes and Meta HSTU's unified action transduction. Others are Kuaishou OneRec's encoder-decoder with preference alignment, and Meituan MTGR's hybrid cross-feature generator.",
@@ -69,16 +69,16 @@
       ],
       "evidence": {
         "supported_claims": [
-          "In the unified 2022–2026 atlas, Generative Recommendation & Semantic IDs is a Breakout, Industry-Led subtheme: 135 records (59 academia, 16 industry track, 60 industrial lab), rising from 0.15% share (2022–23) to 1.94% share (2025–26) — 9.95x velocity and 56.3% industry share.",
-          "Deployed industrial reports cited in the source: Meta HSTU (ICML 2024) reported compute scaling laws and 12.4% online metric gains; Kuaishou OneRec (arXiv 2025) reported +1.68% to +6.56% online watch-time gains while consolidating retrieve-and-rank; Meituan MTGR (arXiv 2025) reported online CTR/CVR gains when retaining cross features alongside generative tokens; Google TIGER (NeurIPS 2023) established the RQ-VAE Semantic ID paradigm.",
-          "Academic full-paper reviews in the source inspect specific mechanics: Differentiable Semantic ID (SIGIR 2026, Gumbel exploration), Bonsai (RecSys 2026, decoding-trie depth/width), TCA4Rec (WWW 2026, token-level collaborative alignment), and UGR (KDD 2026, uncertainty-aware selection)."
+          "In the unified 2022–2026 atlas, Generative Recommendation & Semantic IDs is a Breakout, Industry-Led subtheme. It has 135 records (59 academia, 16 industry track, 60 industrial lab). Its share rose from 0.15% (2022–23) to 1.94% (2025–26), with 9.95x velocity and 56.3% industry share.",
+          "Deployed industrial reports cited in the source: Meta HSTU (ICML 2024) reported compute scaling laws and 12.4% online metric gains. Kuaishou OneRec (arXiv 2025) reported +1.68% to +6.56% online watch-time gains while merging retrieve-and-rank into a single step. Meituan MTGR (arXiv 2025) reported online CTR/CVR gains when keeping cross features alongside generative tokens. Google TIGER (NeurIPS 2023) established the RQ-VAE Semantic ID paradigm.",
+          "Academic full-paper reviews in the source look at specific mechanics. They are Differentiable Semantic ID (SIGIR 2026, Gumbel exploration), Bonsai (RecSys 2026, decoding-trie depth/width), TCA4Rec (WWW 2026, token-level collaborative alignment) and UGR (KDD 2026, uncertainty-aware selection)."
         ],
         "boundaries_and_limits": [
           "All online gains above are author-reported from large industrial platforms; no experiments were independently replicated.",
           "Meta HSTU requires massive unified event logging, custom GPU kernels, and large training compute; transfer to small-catalog or low-traffic settings is unproven.",
           "Kuaishou OneRec and Google TIGER face semantic codebook drift under rapid catalog churn and require periodic codebook retraining plus constrained decoding to avoid invalid IDs.",
           "Meituan MTGR's hybridization of cross features with generative tokens increases sequence length and serving memory footprint.",
-          "Academic evaluations cited (e.g., Differentiable Semantic ID on three leave-one-out datasets with a small T5-style generator; Bonsai's idealized branching survival model) do not establish universal superiority over production retrieve-and-rank stacks."
+          "Some academic evaluations are cited, e.g. Differentiable Semantic ID on three leave-one-out datasets with a small T5-style generator, and Bonsai's idealized branching survival model. They do not establish universal superiority over production retrieve-and-rank stacks."
         ]
       }
     }

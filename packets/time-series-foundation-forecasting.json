@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Time-Series Foundation Models & Forecasting: 282 records (265 academia, 5 industry track, 11 industrial lab, 1 engineering blog); share shifted from 4.67% (2022–23) to 3.57% (2025–26) (0.77x velocity, 6.0% industry share, Plateauing, Academia-Led).",
+          "The unified 2022–2026 atlas counts 282 records for Time-Series Foundation Models & Forecasting. Of these, 265 are from academia, 5 from industry tracks, 11 from industrial labs and 1 from engineering blogs. The topic's share moved from 4.67% (2022–23) to 3.57% (2025–26). Velocity is 0.77x and the industry share is 6.0% (stage: Plateauing; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Macro-Micro Collaborative Learning for Logical Data Center Microservice Indicators Forecasting (WWW 2026, deep_essay); Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Coverage Mapping using Dynamic Graph Attention Networks (WWW 2026, deep_essay); Aura: Universal Multi-dimensional Exogenous Integration for Aviation Time Series (KDD 2026, abstract).",
           "Academic frontier exemplars in source dossier: QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting (WWW 2026, full_paper_review); Stationarity-Aware Retrieval-Augmented Time Series Forecasting (KDD 2026, full_paper_review); GFMixer: Decoupled Temporal Gradient and Fourier-Aware Attention for Time Series Forecasting (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Macro-Micro Collaborative Learning for Logical Data Center M): Several assumptions must hold. The Macro Graph must describe real service relationships; if shared-function, backup, or cooperation links are wrong or stale, message passing can spread error. The Micro Matrix must captur",
           "Recorded exemplar limit (Spatial-Temporal Inference of Indoor RSSI and CQI for 3D Cov): The claims depend on the multi-level 5G dataset representing the kinds of high-rise environments where the method would be used. If a new building has different materials, layouts, antenna placements, or exterior sensing"

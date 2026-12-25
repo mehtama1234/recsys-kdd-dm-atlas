@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Knowledge Graphs & Reasoning: 116 records (110 academia, 1 industry track, 4 industrial lab, 1 engineering blog); share shifted from 1.75% (2022–23) to 1.5% (2025–26) (0.86x velocity, 5.2% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 116 records for Knowledge Graphs & Reasoning. Of these, 110 are from academia, 1 from industry tracks, 4 from industrial labs and 1 from engineering blogs. The topic's share moved from 1.75% (2022–23) to 1.5% (2025–26). Velocity is 0.86x and the industry share is 5.2% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Improving Enzyme Prediction with Chemical Reaction Equations by Hypergraph-Enhanced Knowledge Graph Embeddings (KDD 2026, deep_essay); Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale (EngineeringBlog 2026, title); GraTAG: Production AI Search via Graph-Based Query Decomposition and Triplet Aligned Generation with Rich Multimodal Representations (KDD 2026, title).",
           "Academic frontier exemplars in source dossier: CompTox Ontology: Leveraging Knowledge Graphs for PFAS Monitoring and Decision-Making (WWW 2026, deep_essay); DSTAG: A Semantic Tag-Enhanced Dual-Graph Convolutional Network for Temporal Knowledge Graph Completion (WWW 2026, deep_essay); OntoEL: Neuro-Symbolic Biomedical Entity Linking with Differentiable Fuzzy EL&#8869; Reasoning (SIGIR 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Improving Enzyme Prediction with Chemical Reaction Equations): The method assumes hypergraph structure (reactions with multiple participants) is present in the data. For reactions involving only one substrate and one product, hypergraph advantages over pairwise models diminish. The ",
           "Recorded exemplar limit (Ontology-Driven Observability: Building an End-to-End Knowle): Engineering blog post; metrics and architectures are company-reported without independent replication."
