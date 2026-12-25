@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Search engines combine lexical inverted indexes (BM25 / learned sparse) with dense bi-encoder vector indexes (ANN) instead of relying on exact keyword overlap alone or running slow full-text scorers over the whole corpus.
+1. **What changed:** Search engines combine lexical inverted indexes (BM25 / learned sparse) with dense bi-encoder vector indexes (ANN). They no longer rely on exact keyword overlap alone, or run slow full-text scorers over the whole corpus.
 2. **Why it helps:** Pre-computing document vectors and indexing them lets the engine fetch semantically related passages in milliseconds while lexical terms preserve exact names, codes, and rare identifiers.
-3. **Why that matters (`waiting_or_movement`):** Web-scale search hits a waiting_or_movement limit: scoring millions of documents deeply per query takes far too long, while pure keyword matching misses paraphrases and pure dense vectors miss exact codes.
+3. **Why that matters (`waiting_or_movement`):** Web-scale search hits a limit of waiting or movement. Scoring millions of documents deeply per query takes far too long. Pure keyword matching misses paraphrases, and pure dense vectors miss exact codes.
 4. **Where you see it:** A shopper searches an electronics site for 'quiet laptop for travel'. One index finds pages with those exact words. A second index stores each page as a list of numbers that captures its meaning. It also finds pages about 'silent lightweight notebooks'. The engine blends both result lists in milliseconds. Exact codes such as part numbers still match through the word index.
-5. **Disproof test:** Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations) and against pure dense retrieval on conceptual queries; if hybrid fusion weights degrade either slice or fail to beat the simpler index, the fusion rule is miscalibrated.
+5. **Disproof test:** Compare hybrid retrieval against pure BM25 on exact-identifier queries (part numbers, legal citations). Compare it against pure dense retrieval on conceptual queries. If the fusion weights hurt either slice, or fail to beat the simpler index, the fusion rule is badly set.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** The meaning index uses approximate search to stay fast. It sometimes misses the page that is truly the closest match. Each page is stored as a point described by many numbers, not filed under one topic.
 
-**Transfer puzzle:** A medical records search tool switched from keyword search to pure meaning-based vector search; doctors now find symptom descriptions easily but miss exact drug dosage codes like 'B12-500'. Why, and how do you fix it?
+**Transfer puzzle:** A medical records search tool switched from keyword search to pure meaning-based vector search. Doctors now find symptom descriptions easily, but miss exact drug dosage codes like 'B12-500'. Why, and how do you fix it?
 
-- **Strong:** Pure dense vectors compress exact rare tokens/codes; combining lexical (BM25/sparse) and dense retrieval preserves both exact codes and paraphrased symptoms within strict latency limits (waiting_or_movement).
+- **Strong:** Pure dense vectors compress exact rare tokens/codes. Combining lexical (BM25/sparse) and dense retrieval preserves both exact codes and paraphrased symptoms within strict latency limits (waiting or movement).
 - **Partial:** Suggests adding keyword search back without explaining why dense vectors drop exact rare codes or how hybrid fusion works.
 - **Misconception:** Assumes making the dense vector model larger will automatically give exact-string lookup reliability.
 

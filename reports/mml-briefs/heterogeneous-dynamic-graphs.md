@@ -12,10 +12,10 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed:** Graph learners explicitly model multiple node/edge types and time-stamped edge streams rather than flattening a network into one static, single-type adjacency snapshot.
-2. **Why it helps:** Separating edge types and timestamps stops distinct behaviors (e.g., clicks vs. purchases, or old vs. recent links) from canceling each other out and prevents future edges from leaking into past state.
-3. **Why that matters (`feedback_or_delay`):** Real networks hit a feedback_or_delay limit: edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.
+2. **Why it helps:** Separating edge types and timestamps stops different behaviors from canceling each other out (e.g., clicks vs. purchases, or old vs. recent links). It also stops future edges from leaking into past state.
+3. **Why that matters (`feedback_or_delay`):** Real networks hit a limit of feedback or delay. Edges arrive continuously over time, so static snapshots mix stale relationships with fresh shifts and blur causal order.
 4. **Where you see it:** A shopping site records clicks, cart adds, and purchases as links between users and products, each with a time stamp. An older model merges them into one static snapshot. A click from last year then counts the same as a purchase from this morning. A time-aware model keeps link types separate and processes links in time order. It also never uses a future link to explain a past choice.
-5. **Disproof test:** Evaluate on a slowly changing single-type network (such as a static road grid): if a time-aware multi-type graph model adds overhead without beating a static GNN, dynamic heterogeneity is not the bottleneck.
+5. **Disproof test:** Evaluate on a slowly changing single-type network, such as a static road grid. If a time-aware multi-type graph model adds overhead without beating a static GNN, mixed and changing link types are not the bottleneck.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A bank tracks transfers, logins, and device changes as one static monthly network and misses fast account takeovers. How does adding time and link types fix this, and when would it not help?
 
-- **Strong:** Separating link types and preserving event timestamps prevents stale monthly activity from masking a rapid login-to-transfer takeover (feedback_or_delay limit); if fraud happens slowly across months with uniform links, static snapshots suffice.
+- **Strong:** Separating link types and keeping event timestamps stops stale monthly activity from hiding a rapid login-to-transfer takeover (a limit of feedback or delay). If fraud happens slowly across months with uniform links, static snapshots are enough.
 - **Partial:** Mentions updating the graph faster, without explaining link-type mixing or causal time order.
 - **Misconception:** Thinks averaging more months of historical links into a bigger static graph will expose sudden takeovers.
 

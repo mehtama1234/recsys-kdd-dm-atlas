@@ -13,9 +13,9 @@
 
 1. **What changed:** Recommenders model thousands of ordered lifelong user actions using compressed subsequences, hierarchical transformers, or state-space models instead of looking only at the last 20–50 clicks.
 2. **Why it helps:** Longer action histories preserve recurring seasonal tastes and distinct multi-interest clusters rather than letting one recent binge overwrite a user's long-term profile.
-3. **Why that matters (`waiting_or_movement`):** Lifelong user modeling hits a waiting_or_movement limit: running full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets, forcing compression or state-space architectures.
+3. **Why that matters (`waiting_or_movement`):** Lifelong user modeling hits a limit of waiting or movement. Full quadratic attention over 10,000 past events per request exceeds real-time latency and memory budgets. This forces compression or state-space architectures.
 4. **Where you see it:** A video app has years of watch history for a user who loves jazz and hiking. One weekend the user watches plumbing tutorials. A model that reads only the last 20–50 clicks fills the feed with plumbing. A model that reads thousands of past actions, in compressed form, still shows jazz and hiking too.
-5. **Disproof test:** Compare a 10,000-event lifelong sequence model against a 50-event recent-window model on fast-changing impulse categories (e.g., breaking news); if old history adds noise or latency without lifting retention, short windows suffice.
+5. **Disproof test:** Compare a 10,000-event lifelong sequence model against a 50-event recent-window model on fast-changing impulse categories (e.g., breaking news). If old history adds noise or latency without lifting retention, short windows are enough.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** Automated compression picks what to keep without human judgment. It can drop a rare interest. It can also hold on to tastes the user outgrew years ago.
 
-**Transfer puzzle:** A streaming service caches a user's 2-year taste summary to save serving time, but after the user's kids stop watching cartoons, the feed still pushes cartoons for months. What is the trade-off?
+**Transfer puzzle:** A streaming service caches a user's 2-year taste summary to save serving time. After the user's kids stop watching cartoons, the feed still pushes cartoons for months. What is the trade-off?
 
-- **Strong:** Compressing/caching lifelong history solves the serving latency limit (waiting_or_movement), but stale summaries lag behind genuine taste shifts unless paired with decay or recent-interest gating.
+- **Strong:** Compressing/caching lifelong history solves the serving latency limit (waiting or movement), but stale summaries lag behind genuine taste shifts unless paired with decay or recent-interest gating.
 - **Partial:** Suggests updating the cache more often without connecting serving cost to long-vs-short memory balance.
 - **Misconception:** Believes simply storing longer raw histories with no decay always improves relevance.
 

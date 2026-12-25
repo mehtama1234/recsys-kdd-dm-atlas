@@ -13,9 +13,9 @@
 
 1. **What changed:** Graph models pre-train across many networks using shared text-attributed node encoders and prompt templates instead of training a separate GNN from scratch for every new graph.
 2. **Why it helps:** New networks with sparse labels inherit structural and text patterns learned across prior graphs rather than fitting every weight from a few local examples.
-3. **Why that matters (`sample_support`):** Training per-graph hits a sample_support limit: small or newly launched networks lack enough labeled nodes to separate real community structure from noise.
+3. **Why that matters (`sample_support`):** Training per-graph hits a limit of too few examples. Small or newly launched networks lack enough labeled nodes to separate real community structure from noise.
 4. **Where you see it:** A payment company launches in a new market with a fresh network of accounts and transfers. Few accounts there carry labels such as 'fraud' or 'safe'. A graph model learns from points and the links between them. One pre-trained on many earlier networks already knows common link patterns and text clues. It applies those shared patterns to the new network right away instead of learning everything from a few local examples.
-5. **Disproof test:** Compare a pre-trained graph foundation model against a small task-specific GNN on a graph whose node features have no text meaning and whose edge rules differ sharply from pre-training graphs; if transfer gives zero lift or negative transfer, the shared-structure assumption fails.
+5. **Disproof test:** Compare a pre-trained graph foundation model against a small task-specific GNN. Use a graph whose node features have no text meaning, and whose edge rules differ sharply from the pre-training graphs. If transfer gives zero lift or negative transfer, the shared-structure assumption fails.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A logistics company opens in a new country with almost no past delivery-delay labels, only road maps and store descriptions. How would you apply this mechanism, and when could it backfire?
 
-- **Strong:** Pre-train a shared route-and-store reader on mature countries to overcome scarce local labels, and warn that opposite local rules (e.g., different holiday or traffic norms) can cause negative transfer.
+- **Strong:** Pre-train a shared route-and-store reader on mature countries to make up for scarce local labels. Warn that opposite local rules (e.g., different holiday or traffic norms) can cause negative transfer.
 - **Partial:** Suggests reusing models from older countries, but omits why scarce local labels are the limit or when cross-country transfer fails.
 - **Misconception:** Claims adding more layers to a model trained only on the new country's tiny dataset will solve the missing-label problem.
 

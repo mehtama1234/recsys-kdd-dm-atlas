@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time and condition generation on them instead of answering solely from frozen model weights.
+1. **What changed:** Generative systems retrieve fresh external passages, catalog attributes, or graph subgraphs at query time, and base the answer on them. They no longer answer only from frozen model weights.
 2. **Why it helps:** Injecting up-to-date, verifiable source passages gives the generator access to private, recent, or long-tail facts absent from training data and enables explicit source citations.
-3. **Why that matters (`information`):** Parametric language models hit an information limit: weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.
+3. **Why that matters (`information`):** Parametric language models hit a limit of missing information. Weights freeze at training cutoff, cannot hold private or fast-changing inventories, and cannot distinguish remembered fact from plausible fabrication.
 4. **Where you see it:** A customer asks a store's chat assistant about the current return policy. Before writing, the system searches the store's live policy pages and product catalog. It passes the matching passages to the model along with the question. The model writes its answer from those passages and cites them. A policy change made last week shows up in the answer without training the model again.
-5. **Disproof test:** Test the RAG system with deliberately contradictory or irrelevant retrieved passages; if the generator still outputs confident unsupported claims or cites passages that do not entail the answer, grounding is cosmetic rather than faithful.
+5. **Disproof test:** Test the RAG system with deliberately contradictory or irrelevant retrieved passages. If the generator still makes confident unsupported claims, or cites passages that do not support the answer, the grounding is for show only.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,7 +33,7 @@
 
 **What this example does not show:** The model does not always notice when the passages fail to answer the question. It can mix retrieved text with made-up facts from memory. It can then attach a citation that does not support the claim.
 
-**Transfer puzzle:** A retail shopping assistant (like Amazon Rufus) answers whether a charger fits a brand-new laptop by retrieving product specs, yet occasionally invents a wattage number not in the spec sheet. Where is the failure, and how do you test it?
+**Transfer puzzle:** A retail shopping assistant (like Amazon Rufus) answers whether a charger fits a brand-new laptop by retrieving product specs. Yet it sometimes invents a wattage number that is not in the spec sheet. Where is the failure, and how do you test it?
 
 - **Strong:** Separates retrieval failure (wrong/stale spec fetched) from generation faithfulness failure (ignoring the retrieved spec — information limit) and proposes a citation-entailment / abstain test.
 - **Partial:** Blames hallucinations generally without separating lookup quality from faithfulness to retrieved context.

@@ -12,10 +12,10 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed:** Production funnels co-optimize retrieval, pre-ranking, ranking, and reranking objectives (e.g., calibrating pre-ranker rewards directly against downstream ranker outcomes) instead of training each stage in isolation.
-2. **Why it helps:** Aligning early-stage scores with what the final ranker and user actually value prevents the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.
-3. **Why that matters (`waiting_or_movement`):** Large platforms hit a waiting_or_movement limit: serving a million items in 50 milliseconds forces a multi-stage funnel, yet training stages independently creates sample selection bias and stage-to-stage objective drift.
+2. **Why it helps:** Early-stage scores are aligned with what the final ranker and the user actually value. This stops the pre-ranker from discarding high-value candidates that only look weak under a mismatched proxy.
+3. **Why that matters (`waiting_or_movement`):** Large platforms hit a limit of waiting or movement. Serving a million items in 50 milliseconds forces a multi-stage funnel. Yet training the stages separately creates sample selection bias, and the stages' goals drift apart.
 4. **Where you see it:** A video app has millions of videos but only a moment to fill a feed. A fast first stage pulls a large set of candidates. Each later stage keeps fewer items and spends more time on each one. A heavy final model orders the last few. If an early stage scores by a different goal than the final model, it throws away videos the final model would rank high.
-5. **Disproof test:** Hold retrieval and the main ranker fixed while changing only the pre-ranker calibration, then measure end-to-end online outcomes; if recalibration breaks whenever the main ranker's objective changes, the cascade proxy is environment-bound.
+5. **Disproof test:** Hold retrieval and the main ranker fixed, and change only the pre-ranker calibration. Then measure end-to-end online outcomes. If recalibration breaks whenever the main ranker's objective changes, the cascade proxy only works in that setting.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A video app upgrades its final ranker to reward long watch time instead of clicks, but online watch time barely moves. Its pre-ranker was never retrained and still filters by click rate. What happened?
 
-- **Strong:** Identifies cascade misalignment: because the waiting_or_movement budget forces a multi-stage funnel, the click-trained pre-ranker drops high-watch-time videos before the upgraded final ranker ever sees them.
+- **Strong:** Identifies cascade misalignment. The budget for waiting time forces a multi-stage funnel. So the click-trained pre-ranker drops high-watch-time videos before the upgraded final ranker ever sees them.
 - **Partial:** Notes the pre-ranker is outdated without connecting it to stage-boundary candidate dropping or sample selection bias.
 - **Misconception:** Thinks making the final ranker deeper will fix candidates that were already discarded upstream.
 

@@ -13,10 +13,10 @@
   "why_ladder": {
     "what_changed": "Search interfaces support multi-turn dialogue, clarifying questions, and stateful session refinement instead of forcing users to pack an entire complex need into one static keyword box.",
     "why_it_helps": "Asking a targeted clarifying question or refining across turns elicits hidden constraints (budget, skill level, context) that a two-word query omits.",
-    "why_that_matters": "One-shot search hits an information limit: short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.",
+    "why_that_matters": "One-shot search hits a limit of missing information. Short queries are fundamentally underspecified, so no single static ranking can satisfy mutually exclusive user intents at once.",
     "fundamental_limit": "information",
     "simple_picture": "A person types 'tape' into a hardware store's website. Instead of listing 200 kinds of tape, the search asks 'for painting walls or fixing pipes?'. The answer adds a need the first query left out. The site then ranks only tapes that fit that use.",
-    "disproof_test": "Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries ('weather Seattle'); if extra turns increase time-to-success without improving satisfaction, dialogue adds friction."
+    "disproof_test": "Compare a multi-turn clarifying interface against a fast one-shot search page on simple navigational queries ('weather Seattle'). If extra turns increase time-to-success without improving satisfaction, dialogue gets in the way."
   },
   "mml": {
     "layer_1": {

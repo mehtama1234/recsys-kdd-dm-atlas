@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Pipelines run expensive cross-encoder or listwise LLM rerankers only on the top 20–100 candidates returned by a fast retriever, while correcting for positional bias in long candidate lists.
-2. **Why it helps:** Jointly attending to the query and each candidate lets the reranker catch subtle negation, comparison, and multi-aspect fit that independent bi-encoder vectors miss, while keeping compute bounded to a tiny shortlist.
-3. **Why that matters (`waiting_or_movement`):** Deep query-document comparison hits a waiting_or_movement limit: cross-attention over millions of documents is physically too slow for interactive search, so deep comparison must be concentrated on a small top slice.
+1. **What changed:** Pipelines run expensive cross-encoder or listwise LLM rerankers only on the top 20–100 candidates from a fast retriever. They also correct for positional bias in long candidate lists.
+2. **Why it helps:** Reading the query and each candidate together lets the reranker catch subtle negation, comparison, and multi-aspect fit that independent bi-encoder vectors miss. Compute stays limited to a tiny shortlist.
+3. **Why that matters (`waiting_or_movement`):** Deep query-document comparison hits a limit of waiting or movement. Cross-attention over millions of documents is physically too slow for interactive search. So deep comparison must focus on a small top slice.
 4. **Where you see it:** A search engine first runs a fast filter over its whole collection. For example, the fast filter finds 1,000 matching pages and keeps the top 15. Then a slow, careful model reads the question and each kept page together. It catches details the fast filter misses, such as 'not' or 'cheaper than'. Because it reads only a few pages, the wait stays short.
-5. **Disproof test:** Shuffle the input order of the same top-20 candidates fed to a listwise LLM reranker; if the top-5 output changes substantially with input order (positional bias) or fails to beat a distilled cross-encoder at 10x lower latency, the LLM reranker is unreliable.
+5. **Disproof test:** Shuffle the input order of the same top-20 candidates fed to a listwise LLM reranker. The LLM reranker is unreliable if the top-5 output changes a lot with input order (positional bias). It is also unreliable if it fails to beat a distilled cross-encoder at 10x lower latency.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -33,9 +33,9 @@
 
 **What this example does not show:** Language-model rerankers often favor items placed at the start or end of the list they are given. Changing the order of the same shortlist can change the result. The system must correct for this position bias.
 
-**Transfer puzzle:** A legal search team puts an LLM reranker on top of a fast retriever, but notices that reversing the shortlist order changes which court case ranks #1. What went wrong, and what is the upstream limit?
+**Transfer puzzle:** A legal search team puts an LLM reranker on top of a fast retriever. The team notices that reversing the shortlist order changes which court case ranks #1. What went wrong, and what is the upstream limit?
 
-- **Strong:** Diagnoses positional bias in listwise LLM reranking (and notes that any case missed by the fast retriever can never be rescued due to the waiting_or_movement shortlist boundary).
+- **Strong:** Diagnoses positional bias in listwise LLM reranking. Notes that any case the fast retriever misses can never be rescued, because of the shortlist boundary set by waiting time.
 - **Partial:** Identifies order sensitivity in the reranker without connecting it to shortlist latency limits or mitigation (e.g., position debiasing / distilled cross-encoders).
 - **Misconception:** Thinks expanding the shortlist from 20 to 500 candidates inside one LLM prompt will make ordering more stable.
 
