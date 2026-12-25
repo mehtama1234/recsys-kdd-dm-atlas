@@ -185,7 +185,7 @@ def build_index(trends: dict, ont: dict) -> str:
             f"""
             <article class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.6rem;">
-                <a class="card-title" href="pillars/{esc(p['id'])}.html">{esc(p['name'])}</a>
+                <a class="card-title pillar-link" href="pillars/{esc(p['id'])}.html">{H.icon(PILLAR_ICONS[p['id']])}<span>{esc(p['name'])}</span></a>
                 {spark}
               </div>
               <div class="meta">{esc(p['description'])}</div>
@@ -605,6 +605,20 @@ def build_mml_index(
     return page_shell(f"First Principles ({total_mml} MML)", "mml", body)
 
 
+# One house-kit icon per pillar (publish/kit/glyphs/icons). It marks the pillar and carries no numbers.
+PILLAR_ICONS = {
+    "data-graphs-representations": "nodes",
+    "retrieval-search-ranking": "lines",
+    "recommender-systems-personalization": "badge",
+    "foundation-models-agents-reasoning": "chip",
+    "time-series-spatiotemporal-anomaly": "pulse",
+    "causal-auctions-ads-marketplaces": "question",
+    "evaluation-experimentation-offline-online": "check",
+    "trust-safety-privacy-fairness": "shield",
+    "systems-scaling-production-infra": "database",
+}
+
+
 def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
     sub_rows = []
     sub_blocks = []
@@ -684,8 +698,18 @@ def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
             """
         )
 
+    subs = pillar["subthemes"]
+    focus = max(range(len(subs)), key=lambda i: subs[i]["total"])
+    top = max(s["total"] for s in subs)
+    sub_chart = H.chart_figure(
+        "Records in each subtheme",
+        H.bar_chart([(s["name"], s["total"], f"{s['total']:,}") for s in subs], top, "Records in each subtheme"),
+        "Measured", 2, "Records per subtheme, to scale",
+        "Counted from data/trends.json: each record sits in one subtheme, as the repo's own classifier placed it.",
+    )
     body = f"""
     <div class="meta"><a href="../index.html">← All 9 Pillars</a></div>
+    <p class="hk-kicker pillar-kicker">{H.icon(PILLAR_ICONS[pillar['id']])}<span>Pillar</span></p>
     <h1 style="margin-top:0.4rem;">{esc(pillar['name'])}</h1>
     <p class="lead">{esc(pillar['description'])}</p>
     <div class="badge-row" style="margin-bottom:1.2rem;">
@@ -693,6 +717,7 @@ def build_pillar_page(pillar: dict, packets: dict[str, dict]) -> str:
       <span class="{badge_cls(pillar['maturity'])}">{esc(word(pillar['maturity']))} · growth {pillar['velocity']}x</span>
       <span class="{badge_cls(pillar['lead_signal'])}">{esc(word(pillar['lead_signal']))} · {pillar['industry_share_pct']}% from industry</span>
     </div>
+    <div class="fig-row">{H.pillar_drawing(len(subs), focus)}{sub_chart}</div>
     <h2>Subthemes ({len(pillar['subthemes'])})</h2>
     <div class="table-wrap">
       <table>

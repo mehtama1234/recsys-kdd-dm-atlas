@@ -205,6 +205,9 @@ input[type="radio"] { width: 22px; height: 22px; accent-color: var(--ink); }
 /* ---- figures ---- */
 .fig-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s4); align-items: start; margin: var(--s3) 0 var(--s4); }
 .fig-row > * { min-width: 0; }
+.pillar-kicker { display: flex; align-items: center; gap: var(--s1); margin-top: var(--s3); }
+.pillar-link { display: inline-flex; align-items: flex-start; gap: var(--s1); }
+.pillar-link svg, .pillar-kicker svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); }  /* the kit rule for .kit-glyph-icons */
 @media (max-width: 900px) { .fig-row { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } }
 .hk-figure { margin: 0; }
 .fig-note { font: 400 var(--t-label)/1.5 var(--font-ui); color: var(--quiet); margin: var(--s1) 0 0; }
@@ -329,6 +332,38 @@ def atlas_drawing() -> str:
         "Four kinds of source feed one machine that merges, removes repeats and sorts records into a cabinet of pillars; "
         "the human meaning review after it has not been run",
         "Illustrative", n=1, caption="How the atlas is put together", labels_ok=LABELS,
+    )
+
+
+def icon(name: str) -> str:
+    """A house-kit line icon, inline, from the vendored kit (publish/kit/glyphs/icons)."""
+    svg = (ROOT / "publish" / "kit" / "glyphs" / "icons" / f"{name}.svg").read_text(encoding="utf-8").strip()
+    return svg.replace("<svg ", '<svg focusable="false" ', 1)
+
+
+def pillar_drawing(n_sub: int, focus: int, n: int = 1) -> str:
+    """Pillar pages: the home page's cabinet, adapted. One drawer per subtheme; the drawer of the largest subtheme is
+    pulled out and is the one rust focus. Drawers are all the same size, so the drawing carries no numbers."""
+    S = Scene(13, gp=False)
+    S.slab(-1, -1, 22, 12, .5, grid=2)
+    h = 1.3
+    top = .5 + n_sub * h
+    S.sub("A pillar")
+    S.shadow(3, 2, 7, 7, 1, 1)
+    S.box(3, 2, .5, 7, 7, n_sub * h, key=100)
+    for r in range(1, n_sub):
+        z = .5 + r * h
+        S.line((10, 2, z), (10, 9, z), "ln", key=110 + r)
+    S.sub("The largest subtheme")
+    z0 = .5 + focus * h
+    S.shadow(10, 3, 5, 5, .6, .6)
+    S.box(10, 3, z0 + .15, 5, 5, h - .3, cls="focus", key=200)
+    S.halo((12.5, 5.5, z0), 4.4)
+    S.callout((6.5, 2, top), -20, -50, "P", "One pillar", side="above")
+    S.callout((15, 5.5, z0 + h / 2), 40, 40, "S", "Largest subtheme, pulled out", state="focus", side="below")
+    return S.figure(
+        "A cabinet with one drawer for each subtheme of this pillar; the drawer of the largest subtheme is pulled out",
+        "Illustrative", n=n, caption="A pillar and its subthemes", labels_ok=LABELS,
     )
 
 
