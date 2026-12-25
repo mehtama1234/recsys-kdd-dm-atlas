@@ -403,30 +403,30 @@ def render_mml_box(pkt: dict) -> str:
     l3 = pkt["mml"]["layer_3"]
     ew = ", ".join(f"<code>{esc(w)}</code>" for w in l1["everyday_words"])
     terms_html = "".join(
-        f"<li><strong>{esc(t['term'])}</strong> (<em>{esc(t['plain_anchor'])}</em>): {esc(t['definition'])}</li>"
+        f"<li><strong>{esc(t['term'])}</strong> (<em>{esc(t['plain_anchor'])}</em>)<br>{esc(t['definition'])}</li>"
         for t in l3["precise_terms"]
     )
     return f"""
     <div style="background:var(--surface-alt);border:1px solid var(--line);border-radius:8px;padding:0.9rem 1rem;margin:0.8rem 0;">
       <div class="badge-row" style="margin-bottom:0.45rem;">
         <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
-        <span class="badge">MML Layer 1 (Everyday Words: {ew})</span>
         <span class="badge plateau">{esc(pkt['review_status'])}</span>
       </div>
+      <div class="meta" style="margin-bottom:0.35rem;">Everyday words used: {ew}</div>
       <div><strong>{esc(l1['question_and_purpose'])}</strong></div>
       <div style="margin-top:0.3rem;">{esc(l1['layer_1_plain_answer'])}</div>
       <div class="meta" style="margin-top:0.35rem;"><strong>When the answer changes:</strong> {esc(l1['answer_changing_condition'])}</div>
       <details style="margin-top:0.65rem;">
         <summary style="cursor:pointer;font-weight:600;font-size:var(--t-label);color:var(--ink);">Show the five steps, the check question and the technical terms</summary>
         <div style="margin-top:0.65rem;font-size:var(--t-label);">
-          <p><strong>1. What changed:</strong> {esc(wl['what_changed'])}</p>
-          <p><strong>2. Why it helps:</strong> {esc(wl['why_it_helps'])}</p>
-          <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}):</strong> {esc(wl['why_that_matters'])}</p>
-          <p><strong>4. Where you see it:</strong> {esc(wl['simple_picture'])}</p>
-          <p><strong>5. Test that would prove this wrong:</strong> {esc(wl['disproof_test'])}</p>
-          <p><strong>Where you see it:</strong> {esc(l2['familiar_situation'])}</p>
-          <p><strong>What this example does not show:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
-          <p><strong>Check question:</strong> {esc(l2['transfer']['puzzle'])}</p>
+          <p><strong>1. What changed</strong><br>{esc(wl['what_changed'])}</p>
+          <p><strong>2. Why it helps</strong><br>{esc(wl['why_it_helps'])}</p>
+          <p><strong>3. Why that matters ({esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))})</strong><br>{esc(wl['why_that_matters'])}</p>
+          <p><strong>4. Where you see it</strong><br>{esc(wl['simple_picture'])}</p>
+          <p><strong>5. Test that would prove this wrong</strong><br>{esc(wl['disproof_test'])}</p>
+          <p><strong>Where you see it</strong><br>{esc(l2['familiar_situation'])}</p>
+          <p><strong>What this example does not show</strong><br>{esc(l2['what_analogy_does_not_preserve'])}</p>
+          <p><strong>Check question</strong><br>{esc(l2['transfer']['puzzle'])}</p>
           <ul style="margin:0.4rem 0 0.6rem 1.2rem;">{terms_html}</ul>
           <div class="meta">Provenance: <code>{esc(pkt['provenance']['source'])}</code> · SHA-256 <code>{esc(pkt['provenance']['sha256'][:12])}</code> · <code>claims_allowed: false</code></div>
         </div>

@@ -13,9 +13,9 @@
 
 1. **What changed:** Interactive and agentic recommenders let users state goals, critique suggestions, and steer personas in natural language rather than communicating solely through silent clicks and skips.
 2. **Why it helps:** Explicit natural-language feedback resolves ambiguity in one turn (e.g., 'same vibe, less intense, under 30 minutes') that would take dozens of implicit skips to infer.
-3. **Why that matters (`information`):** Implicit-feedback feeds hit an information limit: a skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
+3. **Why that matters (`information`):** Implicit-feedback feeds hit a limit of missing information. A skip never tells the system *why* you skipped (wrong mood, already seen, too long, or busy right now).
 4. **Where you see it:** A music app lets a listener type a request such as 'same vibe, less intense, shorter'. The assistant reads the request and changes the playlist in one step. Without this, the app sees only silent skips. A skip does not say whether the song was too slow, already heard, or wrong for the moment.
-5. **Disproof test:** Compare a conversational agent against a matched-UX non-agentic baseline (isolating the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis); if the lift vanishes once UX is matched, the gain came from the interface rather than the agent reasoning.
+5. **Disproof test:** Compare a conversational agent against a matched-UX non-agentic baseline. This separates the synthetic-data/agent loop from the UI change, as noted in RecSys 2026 Spotify industry analysis. If the lift vanishes once UX is matched, the gain came from the interface, not the agent reasoning.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A music app launches a conversational DJ and sees higher session length than its old playlist page, then credits its new LLM self-improvement loop. What confound did they miss?
 
-- **Strong:** Explicit dialogue removes implicit-skip ambiguity (information limit), but comparing a brand-new conversational UX against an old static UI confounds the interface change with the underlying agent/training loop (requires matched-UX ablation).
+- **Strong:** Explicit dialogue removes the doubt about what a skip means (a limit of missing information). But comparing a brand-new conversational UX against an old static UI mixes up the interface change with the agent/training loop. It needs a matched-UX ablation.
 - **Partial:** Notes the comparison is unfair because the UI changed, without explaining the implicit-feedback limit or matched-UX test.
 - **Misconception:** Treats any online engagement lift on a new chat surface as proof that the LLM reasoning loop itself caused the gain.
 

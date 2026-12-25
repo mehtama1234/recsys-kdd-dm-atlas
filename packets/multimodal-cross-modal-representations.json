@@ -11,12 +11,12 @@
     "sections_inspected": "Pillar overview and 'Multimodal & Cross-Modal Representations' section in reports/pillars/data-graphs-representations.md (387 records, Scaling / Productionizing, Co-Evolving)."
   },
   "why_ladder": {
-    "what_changed": "Models align images, video, audio, text, and interaction signals into a shared representation space via contrastive or vision-language pre-training instead of relying on text titles or item IDs alone.",
+    "what_changed": "Models align images, video, audio, text, and interaction signals into a shared representation space, through contrastive or vision-language pre-training. They no longer rely on text titles or item IDs alone.",
     "why_it_helps": "Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.",
-    "why_that_matters": "Text-only or ID-only pipelines hit an information limit: a photo or short video contains decisive taste signals that are never written down in a five-word title.",
+    "why_that_matters": "Text-only or ID-only pipelines hit a limit of missing information. A photo or short video contains decisive taste signals that are never written down in a five-word title.",
     "fundamental_limit": "information",
     "simple_picture": "A clothing site gets a new jacket listing with a short title such as 'blue coat'. The system also reads the product photo. It picks up the cut, fabric look and exact shade that the title leaves out. Photos, text and past clicks are turned into lists of numbers in one shared space. The new jacket can then be shown to shoppers who liked jackets of that style, before anyone has clicked on it.",
-    "disproof_test": "Test multimodal features against text-plus-ID baselines on items whose visual packaging carries little preference signal (e.g., standardized industrial parts or pure code snippets); if visual encoders add serving cost without lifting recall, multimodal fusion is unnecessary there."
+    "disproof_test": "Test multimodal features against text-plus-ID baselines on items whose look carries little preference signal (e.g., standardized industrial parts or pure code snippets). If visual encoders add serving cost without lifting recall, multimodal fusion is not needed there."
   },
   "mml": {
     "layer_1": {
@@ -38,7 +38,7 @@
       "transfer": {
         "puzzle": "A home-decor marketplace has accurate product titles ('wooden chair') but poor recommendations for newly listed artisan furniture. How does cross-modal alignment help, and when would it fail?",
         "rubric": {
-          "strong": "Visual representations capture style, finish, and silhouette omitted by generic titles (information limit), helping cold-start matching; it fails if seller photos are misleading or if visual similarity ignores price/size constraints.",
+          "strong": "Visual representations capture style, finish, and silhouette that generic titles leave out (a limit of missing information). This helps cold-start matching. It fails if seller photos are misleading, or if visual similarity ignores price/size constraints.",
           "partial": "Suggests adding image features to the model without naming what information titles miss or where image-only matching fails.",
           "misconception": "Believes writing slightly longer text descriptions manually is equivalent to learning visual representations at scale."
         }

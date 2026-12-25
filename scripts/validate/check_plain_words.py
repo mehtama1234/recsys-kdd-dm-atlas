@@ -10,8 +10,8 @@ labels; not code, scripts or styles) now and at a git ref, and reports:
   out of a headline and kept in the labelled counts below it) is reported as a repeat removed, not a change.
 - long sentences: any sentence over 26 words in the new prose.
 
-    python3 scripts/validate/check_plain_words.py publish/index.html publish/trends.html
-    python3 scripts/validate/check_plain_words.py --ref origin/main publish/index.html
+    python3 scripts/check_plain_words.py publish/index.html publish/trends.html
+    python3 scripts/check_plain_words.py --ref origin/main publish/index.html
 
 Exit 1 if any page has a changed fact or a long sentence. Standard library only.
 """
@@ -41,10 +41,13 @@ def prose(page_html: str) -> str:
     body = DROP.sub(" ", body)
     blocks = []
     for m in re.finditer(r"<(p|li|dt|dd|td|th|h1|h2|h3|figcaption|summary)\b[^>]*>(.*?)</\1>", body, re.S):
-        text = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
-        text = re.sub(r"\s+", " ", text).strip()
-        if text:
-            blocks.append(text)
+        # A block that holds other blocks (a list item with a heading and a paragraph) is read part by part.
+        inner = re.sub(r"<(?:p|li|div|dt|dd|h[1-6]|br|ul|ol)\b[^>]*>|</(?:p|li|div|dt|dd|h[1-6]|ul|ol)>", "\n", m.group(2))
+        for part in inner.split("\n"):
+            text = html.unescape(re.sub(r"<[^>]+>", " ", part))
+            text = re.sub(r"\s+", " ", text).strip()
+            if text:
+                blocks.append(text)
     return "\n".join(blocks)
 
 
@@ -57,7 +60,7 @@ def facts(text: str) -> Counter:
 def sentences(text: str) -> list[str]:
     out = []
     for block in text.splitlines():
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(])", block):
+        for s in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’]))\s+(?=[A-Z0-9\"“‘(])", block):
             if s.strip():
                 out.append(s.strip())
     return out

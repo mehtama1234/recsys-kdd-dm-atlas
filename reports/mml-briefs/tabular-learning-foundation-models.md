@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Tabular foundation models and structured cross-feature networks learn explicit feature interactions and in-context table priors rather than treating table rows as plain text or independent flat numbers.
+1. **What changed:** Tabular foundation models and structured cross-feature networks learn explicit feature interactions and in-context table priors. They do not treat table rows as plain text or as independent flat numbers.
 2. **Why it helps:** Capturing sharp threshold splits and cross-column combinations preserves non-smooth relational signals (like exact price-to-income ratios or category pairs) that smooth text encoders blur.
-3. **Why that matters (`information`):** Structured tables hit an information limit: crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.
+3. **Why that matters (`information`):** Structured tables hit a limit of missing information. Crucial meaning lives in sharp column boundaries and joint combinations across columns that vanish when columns are read independently.
 4. **Where you see it:** A bank decides whether a loan is safe. The answer depends on income and debt read together, at an exact cutoff. A table model learns this rule from rows of past loans. It checks the two columns as a pair against the cutoff. A text model that reads the row as a sentence tends to blur that exact line.
-5. **Disproof test:** Compare a tabular foundation model against gradient-boosted trees on large high-cardinality tables with shifting schemas; if boosted trees match or beat it at a fraction of serving cost, tabular pre-training adds no net value there.
+5. **Disproof test:** Compare a tabular foundation model against gradient-boosted trees on large high-cardinality tables with shifting schemas. If boosted trees match or beat it at a fraction of the serving cost, tabular pre-training adds no net value there.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** An insurance team feeds spreadsheet claims (age, vehicle type, deductible, zip code) as plain English sentences into a general text model and sees poor risk scores. Why did that happen, and what fixes it?
 
-- **Strong:** Identifies that sharp numeric cutoffs and cross-column interactions (information limit) are blurred by text serialization; recommends explicit tabular/cross-feature models and notes boosted trees as a strong baseline.
+- **Strong:** Sees that turning rows into text blurs sharp numeric cutoffs and cross-column interactions (a limit of missing information). Recommends explicit tabular/cross-feature models, and notes boosted trees as a strong baseline.
 - **Partial:** Suggests using a tabular model without explaining why column pairs and sharp cutoffs are lost in text form.
 - **Misconception:** Claims writing longer English prompts around the spreadsheet rows will fix numeric cutoff accuracy.
 

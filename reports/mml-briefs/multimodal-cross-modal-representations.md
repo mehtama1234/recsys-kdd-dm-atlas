@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Models align images, video, audio, text, and interaction signals into a shared representation space via contrastive or vision-language pre-training instead of relying on text titles or item IDs alone.
+1. **What changed:** Models align images, video, audio, text, and interaction signals into a shared representation space, through contrastive or vision-language pre-training. They no longer rely on text titles or item IDs alone.
 2. **Why it helps:** Visual and audio cues carry attributes (style, color, mood, layout) that titles omit, allowing matching across modalities and immediate scoring of newly uploaded visual items.
-3. **Why that matters (`information`):** Text-only or ID-only pipelines hit an information limit: a photo or short video contains decisive taste signals that are never written down in a five-word title.
+3. **Why that matters (`information`):** Text-only or ID-only pipelines hit a limit of missing information. A photo or short video contains decisive taste signals that are never written down in a five-word title.
 4. **Where you see it:** A clothing site gets a new jacket listing with a short title such as 'blue coat'. The system also reads the product photo. It picks up the cut, fabric look and exact shade that the title leaves out. Photos, text and past clicks are turned into lists of numbers in one shared space. The new jacket can then be shown to shoppers who liked jackets of that style, before anyone has clicked on it.
-5. **Disproof test:** Test multimodal features against text-plus-ID baselines on items whose visual packaging carries little preference signal (e.g., standardized industrial parts or pure code snippets); if visual encoders add serving cost without lifting recall, multimodal fusion is unnecessary there.
+5. **Disproof test:** Test multimodal features against text-plus-ID baselines on items whose look carries little preference signal (e.g., standardized industrial parts or pure code snippets). If visual encoders add serving cost without lifting recall, multimodal fusion is not needed there.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A home-decor marketplace has accurate product titles ('wooden chair') but poor recommendations for newly listed artisan furniture. How does cross-modal alignment help, and when would it fail?
 
-- **Strong:** Visual representations capture style, finish, and silhouette omitted by generic titles (information limit), helping cold-start matching; it fails if seller photos are misleading or if visual similarity ignores price/size constraints.
+- **Strong:** Visual representations capture style, finish, and silhouette that generic titles leave out (a limit of missing information). This helps cold-start matching. It fails if seller photos are misleading, or if visual similarity ignores price/size constraints.
 - **Partial:** Suggests adding image features to the model without naming what information titles miss or where image-only matching fails.
 - **Misconception:** Believes writing slightly longer text descriptions manually is equivalent to learning visual representations at scale.
 

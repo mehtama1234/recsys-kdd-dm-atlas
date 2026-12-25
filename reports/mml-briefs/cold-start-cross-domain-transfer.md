@@ -11,11 +11,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and leverage content/LLM priors instead of waiting for interaction counts to accumulate on every new user or item.
+1. **What changed:** Recommenders transfer user preferences across domains (e.g., books → movies, search → feed) and use content/LLM priors. They no longer wait for interaction counts to build up on every new user or item.
 2. **Why it helps:** Side information and cross-domain bridges supply initial signal when interaction history is empty, preventing new users and new items from being starved of exposure.
-3. **Why that matters (`sample_support`):** Collaborative filtering hits a sample_support limit: with zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.
+3. **Why that matters (`sample_support`):** Collaborative filtering hits a limit of too few examples. With zero or one interaction, pure ID co-occurrence has no statistical support to tell good matches from random noise.
 4. **Where you see it:** A person has rated many books in an app that also sells movies. They open the movie section for the first time with no movie history. The app uses their book ratings and the movie descriptions to pick first suggestions. It does not wait until the person has rated 30 movies. A brand-new movie gets shown based on its description and genre, before anyone has watched it.
-5. **Disproof test:** Test cross-domain transfer between two weakly correlated domains (e.g., grocery staples → music taste); if transferred priors hurt cold-start accuracy relative to a simple popularity-plus-content baseline, negative transfer is occurring.
+5. **Disproof test:** Test cross-domain transfer between two weakly related domains (e.g., grocery staples → music taste). If transferred priors hurt cold-start accuracy compared with a simple popularity-plus-content baseline, negative transfer is happening.
 
 ## MML Layer 1 — Everyday Words First
 
@@ -35,7 +35,7 @@
 
 **Transfer puzzle:** A super-app transfers a user's ride-hailing destination history directly into its music recommender for new listeners and sees worse song skips. Why did transfer fail?
 
-- **Strong:** Cold-start suffers from zero local clicks (sample_support), so transfer only helps when source and target domains share preference structure; unrelated domains (commute routes → music taste) cause negative transfer.
+- **Strong:** Cold-start suffers from zero local clicks (too few examples). So transfer only helps when the source and target domains share preference structure. Unrelated domains (commute routes → music taste) cause negative transfer.
 - **Partial:** Notes the two domains are unrelated without tying it to sample support or negative transfer.
 - **Misconception:** Assumes adding more data from any other domain always improves cold-start recommendations.
 
