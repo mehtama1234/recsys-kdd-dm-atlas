@@ -24,7 +24,7 @@ Each pillar page has the same three pieces, filled from that pillar's own data.
 
 | Drawing | Kind | Origin | Source in the code | Label | Data |
 | --- | --- | --- | --- | --- | --- |
-| Fig. 1 · A pillar and its subthemes | Isometric scene: a cabinet with one drawer per subtheme; the largest subtheme's drawer is pulled out, the one rust focus | Adapted from the landing page's cabinet (`atlas_drawing()`) | `pillar_drawing()` | Illustrative | none shown: all drawers are the same size; which drawer is pulled out follows `data/trends.json` |
+| Fig. 1 · A pillar and its subthemes | Isometric scene: a cabinet with one drawer per subtheme; the largest subtheme's drawer is pulled out, the one rust focus | Adapted from the landing page's cabinet (`atlas_drawing()`) | `pillar_drawing()` | Illustrative | none shown: all drawers are the same size. The caption says the open drawer is the largest subtheme by record count and points to Fig. 2, which carries the counts from `data/trends.json` |
 | Fig. 2 · Records per subtheme, to scale | Bar chart drawn to scale | Reused (the landing chart's builder) | `bar_chart()`, `chart_figure()` | Measured | `data/trends.json` |
 | Pillar icon, beside the "Pillar" kicker | Line icon, in ink | Reused | `PILLAR_ICONS`; `icon()` | none | none |
 

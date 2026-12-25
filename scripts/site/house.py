@@ -363,7 +363,7 @@ def pillar_drawing(n_sub: int, focus: int, n: int = 1) -> str:
     S.callout((15, 5.5, z0 + h / 2), 40, 40, "S", "Largest subtheme, pulled out", state="focus", side="below")
     return S.figure(
         "A cabinet with one drawer for each subtheme of this pillar; the drawer of the largest subtheme is pulled out",
-        "Illustrative", n=n, caption="A pillar and its subthemes", labels_ok=LABELS,
+        "Illustrative", n=n, caption="A pillar and its subthemes. The open drawer is the largest subtheme by record count (see Fig. 2).", labels_ok=LABELS,
     )
 
 
