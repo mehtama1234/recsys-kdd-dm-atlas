@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Causal Discovery & Uplift Modeling: 118 records (102 academia, 4 industry track, 10 industrial lab, 2 engineering blog); share shifted from 1.31% (2022–23) to 1.55% (2025–26) (1.18x velocity, 13.6% industry share, Mature, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 118 records for Causal Discovery & Uplift Modeling. Of these, 102 are from academia, 4 from industry tracks, 10 from industrial labs and 2 from engineering blogs. The topic's share moved from 1.31% (2022–23) to 1.55% (2025–26). Velocity is 1.18x and the industry share is 13.6% (stage: Mature; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Optimizing Marketing Subsidies via Counterfactual Learning with Asymmetric Reward Function (SIGIR 2026, deep_essay); MCLMR: A Model-Agnostic Causal Learning Framework for Multi-Behavior Recommendation (WWW 2026, deep_essay); TRACE: A Conversational Framework for Sustainable Tourism Recommendation with Agentic Counterfactual Explanations (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Counterfactual Augmented Causal Reasoning for Aspect-Based Sentiment Analysis (WWW 2026, deep_essay); Beyond Semantic Relevance: Counterfactual Risk Minimization for Robust Retrieval-Augmented Generation (SIGIR 2026, deep_essay); From Sold-Out to Sales Uplift: Causal Inference for Intelligent Inventory Management on Online Travel Platforms (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Optimizing Marketing Subsidies via Counterfactual Learning w): The method assumes that historical subsidy allocations provide sufficient signal to estimate optimal subsidies, which may not hold if past policies were poorly designed. The asymmetric loss requires knowing profit margin",
           "Recorded exemplar limit (MCLMR: A Model-Agnostic Causal Learning Framework for Multi-): The abstract does not specify the exact causal graph, the intervention formula, the datasets, the target behaviors, or the size of the reported gains. The method depends on the causal assumptions being approximately righ"

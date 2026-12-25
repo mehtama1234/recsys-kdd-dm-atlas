@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Spatio-Temporal & Mobility Mining: 109 records (96 academia, 10 industry track, 3 industrial lab, 0 engineering blog); share shifted from 1.02% (2022–23) to 1.43% (2025–26) (1.38x velocity, 11.9% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 109 records for Spatio-Temporal & Mobility Mining. Of these, 96 are from academia, 10 from industry tracks, 3 from industrial labs and 0 from engineering blogs. The topic's share moved from 1.02% (2022–23) to 1.43% (2025–26). Velocity is 1.38x and the industry share is 11.9% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation (KDD 2026, deep_essay); Towards Rare Social Event Prediction via Mediator Learning (WWW 2026, deep_essay); Language Disparities in Moderation Workforce Allocation by Social Media Platforms (FAccT 2026, abstract).",
           "Academic frontier exemplars in source dossier: TRACE: Trajectory Recovery with State Propagation Diffusion for Urban Mobility (WWW 2026, deep_essay); LLM-Enhanced Web-Centric Spatio-Temporal Intelligence: Methods, Applications, and Frontier Research (WWW 2026, deep_essay); Incident-Guided Spatiotemporal Traffic Forecasting (KDD 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adap): The method assumes that expert specialization by road type captures the main sources of heterogeneity. If traffic dynamics are determined by other factors (weather, special events, construction), the expert design may no",
           "Recorded exemplar limit (Towards Rare Social Event Prediction via Mediator Learning): The claim depends on the event streams containing real precursor structure. If rare social events occur because of outside shocks not visible in the web-based streams, the router may find weak or misleading mediators. It"

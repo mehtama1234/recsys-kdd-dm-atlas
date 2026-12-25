@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Sequential & Long-Horizon Modeling: 125 records (99 academia, 7 industry track, 18 industrial lab, 1 engineering blog); share shifted from 2.19% (2022–23) to 1.44% (2025–26) (0.67x velocity, 20.8% industry share, Scaling / Productionizing, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 125 records for Sequential & Long-Horizon Modeling. Of these, 99 are from academia, 7 from industry tracks, 18 from industrial labs and 1 from engineering blogs. The topic's share moved from 2.19% (2022–23) to 1.44% (2025–26). Velocity is 0.67x and the industry share is 20.8% (stage: Scaling / Productionizing; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Foundation Models for Personalized Recommendations at Netflix (EngineeringBlog 2025, deployed_system); Countering Interest Over-Smoothing: Distilling Latent Factors via Diffusion for Multi-Interest Retrieval (SIGIR 2026, deep_essay); Purifying Interaction Sequences: Topology-Aware Spectral Denoising for Side-Information Integrated Sequential Recommendation (RecSys 2026, abstract).",
           "Academic frontier exemplars in source dossier: Lifelong Sequential Recommendation with Adaptive Subsequence Compression and Contextual Fusion (WWW 2026, deep_essay); An Analysis of Attribute Utilization in Side Information-integrated Sequential Recommendation (SIGIR 2026, deep_essay); Temporal-Series-Aware Adaptive Positional Encoding for Transformer-based Sequential Recommendation (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Foundation Models for Personalized Recommendations at Netfli): Latency budgets still require distilling or caching foundation representations rather than running full autoregressive decoding per request.",
           "Recorded exemplar limit (Countering Interest Over-Smoothing: Distilling Latent Factor): The method assumes that interests are genuinely disentangled in user behavior, which may not hold if interests are correlated or overlapping. A cooking enthusiast might also be interested in nutrition, and these interest"

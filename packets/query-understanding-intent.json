@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Query Understanding & Intent: 44 records (43 academia, 0 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.0% (2022–23) to 0.65% (2025–26) (14.0x velocity, 2.3% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 44 records for Query Understanding & Intent. Of these, 43 are from academia, 0 from industry tracks, 1 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.0% (2022–23) to 0.65% (2025–26). Velocity is 14.0x and the industry share is 2.3% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Powering Job Search at Scale: LLM-Enhanced Query Understanding in Job Matching Systems (CIKM 2025, title).",
           "Academic frontier exemplars in source dossier: AdaQE-CG: Adaptive Query Expansion for Web-Scale Generative AI Model and Data Card Generation (WWW 2026, deep_essay); Intent-Aware Neural Query Reformulation for Behavior-Aligned Product Search (SIGIR 2025, abstract); BOND: Bootstrapping From-Scratch Name Disambiguation with Multi-task Promoting (WWW 2024, abstract)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced."
         ]
       }

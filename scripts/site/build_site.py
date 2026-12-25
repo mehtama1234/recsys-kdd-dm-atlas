@@ -489,12 +489,13 @@ def build_mml_index(
         l1 = pkt["mml"]["layer_1"]
         cards.append(
             f"""
-            <article class="card mml-card" data-kind="deployed_system" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
+            <article class="card mml-card" data-record="deployed_system" data-kind="deployed_system" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
               <div class="badge-row">
                 <span class="badge industry">Deployed Industrial System</span>
                 <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
                 <span class="badge plateau">{esc(pkt['review_status'])}</span>
               </div>
+              <p class="hs-record">System summary, as recorded</p>
               <a class="card-title" href="industry.html">{esc(pkt['title'])}</a>
               <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
               <div style="font-size:var(--t-label);">{esc(l1['layer_1_plain_answer'])}</div>
@@ -508,12 +509,13 @@ def build_mml_index(
         l1 = pkt["mml"]["layer_1"]
         cards.append(
             f"""
-            <article class="card mml-card" data-kind="research_paper" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
+            <article class="card mml-card" data-record="research_paper" data-kind="research_paper" data-limit="{esc(wl['fundamental_limit'])}" data-pillar="">
               <div class="badge-row">
                 <span class="badge breakout">Full-Paper Review</span>
                 <span class="badge scaling">Limit: {esc(LIMIT_PLAIN.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span>
                 <span class="badge plateau">{esc(pkt['review_status'])}</span>
               </div>
+              <p class="hs-record">Paper summary, as recorded</p>
               <div class="card-title">{esc(pkt['title'])}</div>
               <div class="meta"><strong>{esc(l1['question_and_purpose'])}</strong></div>
               <div style="font-size:var(--t-label);">{esc(l1['layer_1_plain_answer'])}</div>

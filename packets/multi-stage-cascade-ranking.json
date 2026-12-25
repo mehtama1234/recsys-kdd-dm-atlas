@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Multi-Stage Cascade Ranking: 22 records (13 academia, 8 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.44% (2022–23) to 0.29% (2025–26) (0.69x velocity, 40.9% industry share, Scaling / Productionizing, Industry-Led).",
+          "The unified 2022–2026 atlas counts 22 records for Multi-Stage Cascade Ranking. Of these, 13 are from academia, 8 from industry tracks, 1 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.44% (2022–23) to 0.29% (2025–26). Velocity is 0.69x and the industry share is 40.9% (stage: Scaling / Productionizing; lead: Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Large-Scale Multi-Stage Cascade Calibration & Pre-Ranking Reward Alignment (KDD 2025, deployed_system); Alignment + Accuracy: The Cascade Reward Representation for Preranking (RecSys 2026, abstract); PinEqualizer: Full Funnel Content Exploration and Debiasing System at Pinterest (KDD 2026, abstract).",
           "Academic frontier exemplars in source dossier: Not All Candidates are Created Equal: A Heterogeneity-Aware Approach to Pre-ranking in Recommender Systems (WWW 2026, deep_essay); Query-Attention Dual-Stream Framework with Cross-Category Transfer for Efficient Fine-Grained Interest Pre-Ranking (SIGIR 2026, deep_essay); Many Hands Make Light Work: Group-based Information Diffusion Prediction over Long-Context Cascades (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Large-Scale Multi-Stage Cascade Calibration & Pre-Ranking Re): Calibrated proxies must be re-fit whenever retrieval or final ranking objectives change."
         ]

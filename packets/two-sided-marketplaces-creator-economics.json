@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Two-Sided Marketplaces & Creator Economics: 75 records (65 academia, 5 industry track, 5 industrial lab, 0 engineering blog); share shifted from 0.88% (2022–23) to 0.96% (2025–26) (1.09x velocity, 13.3% industry share, Mature, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 75 records for Two-Sided Marketplaces & Creator Economics. Of these, 65 are from academia, 5 from industry tracks, 5 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.88% (2022–23) to 0.96% (2025–26). Velocity is 1.09x and the industry share is 13.3% (stage: Mature; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Two-Sided Marketplace Ranking & Real-Time Dispatch Optimization at DoorDash and Uber (KDD 2024, deployed_system); LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenue in Ranking-Dependent DeFi (WWW 2026, deep_essay); Quantum-Safe, Efficient, and AI-Enhanced Blockchains for the Web: A Cooperative Tutorial on Quantum Computing, Blockchain Applications, and Data Standards (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Alzo: Auto-Tuning with Reinforcement Learning for DAG-based Blockchains (WWW 2026, deep_essay); Decentralized Video Provenance at the Edge: Blockchain-Assisted Integrity for Security Camera Streams (WWW 2026, deep_essay); ZABAPAD 2026: 1st Workshop on Zero-knowledge Proof and Blockchain for WEB 4.0: Advancing the Post-quantum and Decentralized Era (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Two-Sided Marketplace Ranking & Real-Time Dispatch Optimizat): Switchback experiments have lower statistical power and require careful geographic/temporal clustering.",
           "Recorded exemplar limit (LiquidityPool: Game-Theoretic Analysis of Stakeholder Revenu): The available abstract does not provide the payoff equation, leader/follower timing, information assumptions, stability proof details, Ethereum sample period, pool fees, governance, withdrawal rules, or the definition of"

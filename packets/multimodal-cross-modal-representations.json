@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Multimodal & Cross-Modal Representations: 387 records (331 academia, 11 industry track, 45 industrial lab, 0 engineering blog); share shifted from 4.09% (2022–23) to 5.21% (2025–26) (1.27x velocity, 14.5% industry share, Scaling / Productionizing, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 387 records for Multimodal & Cross-Modal Representations. Of these, 331 are from academia, 11 from industry tracks, 45 from industrial labs and 0 from engineering blogs. The topic's share moved from 4.09% (2022–23) to 5.21% (2025–26). Velocity is 1.27x and the industry share is 14.5% (stage: Scaling / Productionizing; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: PinSage & Visual-Language Multimodal Representation Learning at Pinterest (KDD 2024, deployed_system); Structural and Disentangled Adaptation of Large Vision Language Models for Multimodal Recommendation (SIGIR 2026, deep_essay); 1st Workshop on Applied AI and Multimodal Visualization Technologies (AAIMVT 2026) (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Label-Free Contrastive Learning for Open-World Multimodal Social Event Detection (WSDM 2026, deep_essay); Breaking Cross-modal Alignment in Embodied Intelligence: A Multimodal Adversarial Attack Framework for Vision-Language-Action Models (WWW 2026, deep_essay); MCRec: Few-Shot Multimodal Cover Recommendation via User Interest Profiles (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (PinSage & Visual-Language Multimodal Representation Learning): Embedding refresh cost and judge-calibration drift require periodic human-labeled anchor audits.",
           "Recorded exemplar limit (Structural and Disentangled Adaptation of Large Vision Langu): The method assumes intra-modal structure is stable and predictive of ranking quality. If images and text communicate different signals (e.g., an image is misleading while text is accurate), using intra-modal structure as"

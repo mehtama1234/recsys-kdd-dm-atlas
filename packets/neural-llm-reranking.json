@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Neural & LLM Reranking: 124 records (96 academia, 13 industry track, 14 industrial lab, 1 engineering blog); share shifted from 3.21% (2022–23) to 1.43% (2025–26) (0.45x velocity, 22.6% industry share, Scaling / Productionizing, Industry-Led).",
+          "The unified 2022–2026 atlas counts 124 records for Neural & LLM Reranking. Of these, 96 are from academia, 13 from industry tracks, 14 from industrial labs and 1 from engineering blogs. The topic's share moved from 3.21% (2022–23) to 1.43% (2025–26). Velocity is 0.45x and the industry share is 22.6% (stage: Scaling / Productionizing; lead: Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM Reranking & Grounded Search (SIGIR 2024, deployed_system); Diagnosing Identifiability in Two-Tower Models for Unbiased Learning to Rank (SIGIR 2026, deep_essay); A Unified Generative Re-ranking Framework with Adaptive Multi-objective Fusion (RecSys 2026, abstract).",
           "Academic frontier exemplars in source dossier: LongRanker: Efficient One-Pass Document Reranking with Long-Context Large Language Models (WWW 2026, deep_essay); One Pass, Any Order: Position-Invariant Listwise Reranking for LLM-Based Recommendation (SIGIR 2026, deep_essay); LTRR: Learning To Rank Retrievers for LLMs (SIGIR 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Microsoft Bing & Prometheus: Hybrid Web-Scale Retrieval, LLM): Citation faithfulness under multi-document synthesis remains an active failure mode.",
           "Recorded exemplar limit (Diagnosing Identifiability in Two-Tower Models for Unbiased ): The method assumes that prediction loss is a meaningful test of whether a shifted parameter has damaged the model's explanation of clicks. It also depends on how retraining is done after a shift; if the retraining proced"

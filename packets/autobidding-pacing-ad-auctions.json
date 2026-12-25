@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Autobidding, Pacing & Ad Auctions: 115 records (70 academia, 12 industry track, 28 industrial lab, 5 engineering blog); share shifted from 1.17% (2022–23) to 1.49% (2025–26) (1.26x velocity, 39.1% industry share, Scaling / Productionizing, Industry-Led).",
+          "The unified 2022–2026 atlas counts 115 records for Autobidding, Pacing & Ad Auctions. Of these, 70 are from academia, 12 from industry tracks, 28 from industrial labs and 5 from engineering blogs. The topic's share moved from 1.17% (2022–23) to 1.49% (2025–26). Velocity is 1.26x and the industry share is 39.1% (stage: Scaling / Productionizing; lead: Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: AIGB / Generative Auto-Bidding in Online Advertising Auctions (NeurIPS 2024, deployed_system); Generative Auto-Bidding with Unified Modeling and Exploration (SIGIR 2026, deep_essay); Q-Regularized Generative Auto-Bidding: From Suboptimal Trajectories to Optimal Policies (KDD 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: TAR: Generative Auto-Bidding and Budget Pacing via Multi-Scale Trajectory Modeling (SIGIR 2026, deep_essay); LBM: Hierarchical Large Auto-Bidding Model via Reasoning and Acting (WWW 2026, deep_essay); AHBid: An Adaptable Hierarchical Bidding Framework for Cross-Channel Advertising (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (AIGB / Generative Auto-Bidding in Online Advertising Auction): Offline-to-online market equilibrium shifts when multiple advertisers adopt generative bidders simultaneously.",
           "Recorded exemplar limit (Generative Auto-Bidding with Unified Modeling and Exploratio): This approach has limitations that should be understood. It assumes certain properties of input data that may not always hold. It depends on quality of structure and relationships being correctly extracted. If source inf"

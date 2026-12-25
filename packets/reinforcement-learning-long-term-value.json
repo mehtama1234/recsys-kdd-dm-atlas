@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for RL & Long-Term Value Optimization: 62 records (47 academia, 7 industry track, 8 industrial lab, 0 engineering blog); share shifted from 1.46% (2022–23) to 0.68% (2025–26) (0.48x velocity, 24.2% industry share, Scaling / Productionizing, Industry-Led).",
+          "The unified 2022–2026 atlas counts 62 records for RL & Long-Term Value Optimization. Of these, 47 are from academia, 7 from industry tracks, 8 from industrial labs and 0 from engineering blogs. The topic's share moved from 1.46% (2022–23) to 0.68% (2025–26). Velocity is 0.48x and the industry share is 24.2% (stage: Scaling / Productionizing; lead: Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: Effective Online 3D Bin Packing with Lookahead Parcels Using Monte Carlo Tree Search (KDD 2026, deep_essay); A Long-term Value Prediction Framework In Video Ranking (WWW 2026, deep_essay); CC-OR-Net: A Unified Framework for LTV Prediction through Structural Decoupling (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Revisiting IPS-based Algorithms for Off-Policy Evaluation of Contextual Bandits (WWW 2026, deep_essay); Toward Generalized Web Agent Training: A Deep Dive into Entropy-Balanced Reinforcement Learning (WWW 2026, deep_essay); Anonymous Linear Bandits for Multi-User Systems (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Effective Online 3D Bin Packing with Lookahead Parcels Using): The method assumes that lookahead information is accurate and available, which may not hold if items are mislabeled or if the queue is disrupted by rush orders. If lookahead is unavailable or too short for the method to ",
           "Recorded exemplar limit (A Long-term Value Prediction Framework In Video Ranking): The main assumptions are that the evidence preserved by the method is the evidence that really matters, and that the measured patterns continue outside the reported setting. the abstract says the current focus is the aut"

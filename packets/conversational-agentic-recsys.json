@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Conversational & Agentic RecSys: 297 records (237 academia, 19 industry track, 37 industrial lab, 4 engineering blog); share shifted from 3.65% (2022–23) to 3.72% (2025–26) (1.02x velocity, 20.2% industry share, Scaling / Productionizing, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 297 records for Conversational & Agentic RecSys. Of these, 237 are from academia, 19 from industry tracks, 37 from industrial labs and 4 from engineering blogs. The topic's share moved from 3.65% (2022–23) to 3.72% (2025–26). Velocity is 1.02x and the industry share is 20.2% (stage: Scaling / Productionizing; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Conversational & Proactive Music Discovery Agents at Spotify (RecSys 2026, deployed_system); HumanLLM: Towards Personalized Understanding and Simulation of Human Nature (KDD 2026, deep_essay); PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: AgenticShop: Benchmarking Agentic Product Curation for Personalized Web Shopping (WWW 2026, deep_essay); Exploring and Improving Cross- and Multi-Domain Personalized Question Answering via a Dual Retrieval Augmentation Approach (SIGIR 2026, deep_essay); Not All Information Brings Benefits: Personalization-Driven Agent Debate for Conversational Recommendation (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Conversational & Proactive Music Discovery Agents at Spotify): Online lift conflates the broader conversational UX change with the underlying synthetic-data training loop.",
           "Recorded exemplar limit (HumanLLM: Towards Personalized Understanding and Simulation ): The paper assumes public platform data accurately represents individual thinking; people present different selves on different platforms, and public posts are filtered versions. The dataset covers only users on specific "

@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for LLM Post-Training & Alignment: 1053 records (854 academia, 51 industry track, 144 industrial lab, 4 engineering blog); share shifted from 3.5% (2022–23) to 14.39% (2025–26) (4.07x velocity, 18.9% industry share, Breakout, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 1053 records for LLM Post-Training & Alignment. Of these, 854 are from academia, 51 from industry tracks, 144 from industrial labs and 4 from engineering blogs. The topic's share moved from 3.5% (2022–23) to 14.39% (2025–26). Velocity is 4.07x and the industry share is 18.9% (stage: Breakout; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: AIGP: An LLM-Based Framework for Long-Term Value Alignment in E-Commerce Pricing (KDD 2026, full_paper_review); Can Large Language Models Govern Themselves? A Technical, Ethical, and Governance Perspective (WWW 2026, deep_essay); D-Models and E-Models: Diversity-Stability Trade-offs in the Sampling Behavior of Large Language Models (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: On-Device Large Language Models for Sequential Recommendation (WSDM 2026, full_paper_review); VC-Soup: Value-Consistency Guided Multi-Value Alignment for Large Language Models (WWW 2026, deep_essay); TraceLLM: Evaluating and Exploring Large Language Models on Trace Analysis in Microservice-based Web Applications (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Can Large Language Models Govern Themselves? A Technical, Et): The abstract presents a technical, ethical, and philosophical analysis, not an empirical demonstration that a specific architecture governs itself in deployment. It names mechanisms such as feedback loops, embedded const"
         ]

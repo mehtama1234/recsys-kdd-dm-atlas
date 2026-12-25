@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Heterogeneous & Dynamic Graphs: 640 records (585 academia, 17 industry track, 38 industrial lab, 0 engineering blog); share shifted from 9.93% (2022–23) to 8.19% (2025–26) (0.83x velocity, 8.6% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 640 records for Heterogeneous & Dynamic Graphs. Of these, 585 are from academia, 17 from industry tracks, 38 from industrial labs and 0 from engineering blogs. The topic's share moved from 9.93% (2022–23) to 8.19% (2025–26). Velocity is 0.83x and the industry share is 8.6% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: IACLR: Intention Alignment via Contrastive Learning for Bipartite Graph Recommendation (WWW 2026, deep_essay); DIGEST: Dynamic Graph Refinement with Dual Contrastive Semantic Transfer for Multimodal Recommendation (SIGIR 2026, deep_essay); Pre-training Language Model for Friend Recommendation: A Case Study of Large Social Graph (WSDM 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: TDHGNN: A Temporal Directed Hypergraph Neural Network for Bitcoin Fraud Detection (SIGIR 2026, deep_essay); Heterophily-Agnostic Hypergraph Neural Networks with Riemannian Local Exchanger (WWW 2026, deep_essay); Invariant Learning on Heterogeneous Graphs via Subgraph Environment Inference (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (IACLR: Intention Alignment via Contrastive Learning for Bipa): Several assumptions must hold. The added intent nodes must correspond to real shared behavioral or semantic patterns, not just convenient clusters created by the training process. The multiple data views must preserve th",
           "Recorded exemplar limit (DIGEST: Dynamic Graph Refinement with Dual Contrastive Seman): The method assumes that noisy edges can be identified by whether they lead to prediction errors; if an edge is noisy but still leads to correct predictions, it will not be downweighted. The approach assumes that interact"

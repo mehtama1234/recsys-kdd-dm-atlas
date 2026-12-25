@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Multi-Agent Coordination & Simulation: 42 records (40 academia, 1 industry track, 1 industrial lab, 0 engineering blog); share shifted from 0.15% (2022–23) to 0.62% (2025–26) (3.35x velocity, 4.8% industry share, Mature, Academia-Led).",
+          "The unified 2022–2026 atlas counts 42 records for Multi-Agent Coordination & Simulation. Of these, 40 are from academia, 1 from industry tracks, 1 from industrial labs and 0 from engineering blogs. The topic's share moved from 0.15% (2022–23) to 0.62% (2025–26). Velocity is 3.35x and the industry share is 4.8% (stage: Mature; lead: Academia-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: StarVerus: LLM-Powered Multi-Agent Collaboration for Industrial Rust Code Verification Automation (KDD 2026, title); DECKBench: Benchmarking Multi-Agent Frameworks for Academic Slide Generation and Editing (KDD 2026, title).",
           "Academic frontier exemplars in source dossier: Belief-Driven Multi-Agent Collaboration via Approximate Perfect Bayesian Equilibrium for Social Simulation (WWW 2026, deep_essay); CSMAD: Hallucination Detection via Multi-Agent Debate with NLI-Verified Contradictory Statements (SIGIR 2026, deep_essay); QChunker: Learning Question-Aware Text Chunking for Domain RAG via Multi-Agent Debate (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced."
         ]
       }

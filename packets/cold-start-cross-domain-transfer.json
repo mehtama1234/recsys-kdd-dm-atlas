@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Cold-Start & Cross-Domain Transfer: 81 records (62 academia, 8 industry track, 11 industrial lab, 0 engineering blog); share shifted from 1.17% (2022–23) to 0.95% (2025–26) (0.82x velocity, 23.5% industry share, Scaling / Productionizing, Industry-Led).",
+          "The unified 2022–2026 atlas counts 81 records for Cold-Start & Cross-Domain Transfer. Of these, 62 are from academia, 8 from industry tracks, 11 from industrial labs and 0 from engineering blogs. The topic's share moved from 1.17% (2022–23) to 0.95% (2025–26). Velocity is 0.82x and the industry share is 23.5% (stage: Scaling / Productionizing; lead: Industry-Led).",
           "Industrial-lab & industry-track exemplars in source dossier: GenHAR: Generalizing Cross-domain Human Activity Recognition for Last-mile Delivery (KDD 2026, deep_essay); Set-Based Cross-Domain Recommendation (SIGIR 2026, deep_essay); Meta-Learning Driven Few-Shot Knowledge Transfer with Dual-Stage Adaptive Data Replay for Cross-Domain Recommendation (WWW 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Sharpness-Consistent Cross-Domain Recommendation for Cold-Start Items (WWW 2026, deep_essay); DDIREC: Domain-Disentanglement on Item Representations for Cross-Domain Recommendation (WSDM 2026, deep_essay); Bridging Time and Domains: A Time-aware Framework for Cross-Domain Sequential Recommendation (WWW 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (GenHAR: Generalizing Cross-domain Human Activity Recognition): The method assumes that activities have consistent temporal structure across cities and sensors. If an activity is performed very differently in different regions (e.g., local traffic rules change how workers navigate), ",
           "Recorded exemplar limit (Set-Based Cross-Domain Recommendation): The paper does not establish that permutation-invariant architectures outperform simpler methods (like concatenating domain-specific embeddings) on standard benchmarks. The domain indicator is a simple binary tag; more c"

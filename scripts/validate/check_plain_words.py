@@ -35,10 +35,37 @@ WORD_NUMBERS = ("zero one two three four five six seven eight nine ten eleven tw
 WORD_NUMBER = re.compile(r"\b(" + "|".join(WORD_NUMBERS) + r")\b", re.I)
 
 
-def prose(page_html: str) -> str:
+TAG = re.compile(r"<(/?)([a-zA-Z][\w-]*)\b[^>]*?(/?)>")
+VOID = {"br", "hr", "img", "input", "meta", "link", "source", "wbr"}
+
+
+def drop_records(body: str) -> str:
+    """Remove every element marked data-record: a paper summary kept as recorded, not page prose to rewrite."""
+    out, i = [], 0
+    while True:
+        m = re.search(r"<([a-zA-Z][\w-]*)\b[^>]*\bdata-record=", body[i:])
+        if not m:
+            out.append(body[i:])
+            return "".join(out)
+        start, name, depth = i + m.start(), m.group(1).lower(), 0
+        out.append(body[i:start])
+        for t in TAG.finditer(body, start):
+            if t.group(2).lower() != name or t.group(3) or name in VOID:
+                continue
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                i = t.end()
+                break
+        else:
+            return "".join(out)
+
+
+def prose(page_html: str, keep_records: bool = True) -> str:
     """The page's reading text, one block per line, with code, scripts, drawings and the menus removed."""
     body = page_html.split("<main", 1)[-1]
     body = DROP.sub(" ", body)
+    if not keep_records:
+        body = drop_records(body)
     blocks = []
     for m in re.finditer(r"<(p|li|dt|dd|td|th|h1|h2|h3|figcaption|summary)\b[^>]*>(.*?)</\1>", body, re.S):
         # A block that holds other blocks (a list item with a heading and a paragraph) is read part by part.
@@ -89,7 +116,8 @@ def main() -> int:
         added = {n: after[n] for n in after if n not in before}
         dropped = {n: before[n] for n in before if n not in after}
         fewer = {n: before[n] - after[n] for n in before if n in after and after[n] < before[n]}
-        longs = long_sentences(new)
+        # Summaries kept as recorded still count for the facts, but not for sentence length.
+        longs = long_sentences(prose((ROOT / path).read_text(encoding="utf-8"), keep_records=False))
         changed = len(added) + len(dropped)
         total_changed += changed
         total_long += len(longs)

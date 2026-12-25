@@ -49,6 +49,15 @@ def long_sentences(text: str) -> list[str]:
     return [s for s in parts if len(s.split()) > MAX_WORDS]
 
 
+# Kept as the source recorded them, so they count for facts but not for sentence length: the briefs about one
+# paper or one deployed system, and the lists of exemplar papers and their limits in the topic briefs.
+RECORDED_PREFIXES = ("Industrial-lab & industry-track exemplars", "Academic frontier exemplars", "Recorded exemplar limit")
+
+
+def recorded(rel: str, text: str) -> bool:
+    return rel.startswith(("packets/papers/", "packets/systems/")) or text.startswith(RECORDED_PREFIXES)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ref", default="origin/main")
@@ -69,6 +78,8 @@ def main() -> int:
                 changed += 1
                 print(f"{rel}{key}: numbers differ: {sorted((a - b).elements())} -> {sorted((b - a).elements())}")
         for key, text in after.items():
+            if recorded(rel, text):
+                continue
             for s in long_sentences(text):
                 long += 1
                 print(f"{rel}{key}: long ({len(s.split())} words): {s[:110]}")

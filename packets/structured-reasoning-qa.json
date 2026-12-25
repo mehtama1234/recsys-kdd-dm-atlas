@@ -64,12 +64,12 @@
       ],
       "evidence": {
         "supported_claims": [
-          "Unified 2022–2026 atlas counts for Structured Reasoning & QA: 245 records (212 academia, 7 industry track, 21 industrial lab, 5 engineering blog); share shifted from 3.07% (2022–23) to 3.24% (2025–26) (1.05x velocity, 13.5% industry share, Mature, Co-Evolving).",
+          "The unified 2022–2026 atlas counts 245 records for Structured Reasoning & QA. Of these, 212 are from academia, 7 from industry tracks, 21 from industrial labs and 5 from engineering blogs. The topic's share moved from 3.07% (2022–23) to 3.24% (2025–26). Velocity is 1.05x and the industry share is 13.5% (stage: Mature; lead: Co-Evolving).",
           "Industrial-lab & industry-track exemplars in source dossier: Retain to Refine: Adaptive Online Question Answering via Query Routing and Long-Short Memory (KDD 2026, deep_essay); Click-to-Ask: An AI Live Streaming Assistant with Offline Copywriting and Online Interactive QA (WWW 2026, deep_essay); Peerispect: Claim Verification in Scientific Peer Reviews (SIGIR 2026, deep_essay).",
           "Academic frontier exemplars in source dossier: Matrix as Plan: Structured Logical Reasoning with Feedback-Driven Replanning (WWW 2026, deep_essay); Reasoning in Trees: Improving Retrieval-Augmented Generation for Multi-Hop Question Answering (WWW 2026, deep_essay); SciCheck: Reasoning Distillation for Biomedical Claim Verification (SIGIR 2026, deep_essay)."
         ],
         "boundaries_and_limits": [
-          "All counts reflect the unified atlas corpus (upstream 2024–2026 conference catalogs + 2022–2025 arXiv-indexed baselines + curated industrial registry) rather than an exhaustive proceedings census.",
+          "All counts come from the unified atlas corpus, not from a complete count of every proceedings paper. The corpus joins upstream 2024–2026 conference catalogs, 2022–2025 arXiv-indexed baselines and a curated industrial registry.",
           "Author-reported online or benchmark gains in linked papers were not independently reproduced.",
           "Recorded exemplar limit (Retain to Refine: Adaptive Online Question Answering via Que): The approach assumes that query difficulty can be predicted accurately from the question alone; truly adversarial queries designed to mislead the classifier could evade routing. Long-term and short-term memory separation",
           "Recorded exemplar limit (Click-to-Ask: An AI Live Streaming Assistant with Offline Co): Several assumptions must hold. The offline product information has to be accurate and complete enough that structured data can support trustworthy answers. Compliance rules must be represented well; otherwise generated p"
